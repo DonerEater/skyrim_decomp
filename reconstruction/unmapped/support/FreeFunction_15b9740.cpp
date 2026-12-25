@@ -1,13 +1,14 @@
-// Source exposure: binary-analysis
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (the published Windows Sockets declarations; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x15b9740 Function15b9740
+// CI hash: 0x15b9740 ?Function15b9740@@YAHXZ
 // Adapted bodies: none
-// Function15b9740, StartupData_15b9740, data_00, g_wsaStartup_17c8bf8: GUESS(low) STANDIN
 #include "FreeFunction_15b9740.h"
 
-std::int32_t Function15b9740()
+// Starts the socket library, version 2.2. What the library reports about itself is not kept.
+int Function15b9740()
 {
-    StartupData_15b9740 data;
-    return g_wsaStartup_17c8bf8(0x202u, &data);
+    WSAData data;
+    return WSAStartup(0x0202, &data);
 }

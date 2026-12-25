@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x315d90 ConcreteFormFactory<BGSCameraPath, 97>::CreateImpl
 // CI hash: 0x315d90 ?CreateImpl@?$ConcreteFormFactory@VBGSCameraPath@@$0GB@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_315d90.h"
 
 // Creates an empty camera path form on the game's heap; gives null when the heap has no room.

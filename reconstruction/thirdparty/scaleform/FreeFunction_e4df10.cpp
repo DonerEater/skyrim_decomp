@@ -1,15 +1,25 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
 // 0xe4df10 Scaleform::Render::Text::DocView::GetViewRect
+// CI hash: 0xe4df10 ?GetViewRect@DocView@Text@Render@Scaleform@@QEAAAEBUViewRecte4df10@234@XZ
 // Adapted bodies: none
 #include "FreeFunction_e4df10.h"
 
-// Refreshes the layout when its dirty bits are set, then returns the view rectangle.
-ViewRect* DocView::GetViewRect()
+namespace Scaleform {
+namespace Render {
+namespace Text {
+
+// Lays the document out again if that is due, then returns the view rectangle.
+const ViewRecte4df10& DocView::GetViewRect()
 {
-    if ((layoutFlags1C8 & 3) != 0) {
+    if ((layoutFlags & kLayoutDirtyMask) != 0) {
         Functione4b740(this);
-        layoutFlags1C8 &= 0xFC;
+        layoutFlags &= ~kLayoutDirtyMask;
     }
-    return &viewRect158;
+    return viewRect;
 }
+
+}  // namespace Text
+}  // namespace Render
+}  // namespace Scaleform

@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x1aa120 Function1aa120
+// CI hash: 0x1aa120 ?Function1aa120@@YAIPEBURecord1aa120@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_1aa120.h"
 

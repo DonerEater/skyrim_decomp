@@ -1,75 +1,80 @@
-// Source exposure: mixed (names and declarations from the sibling decompilation; the pinned image listing).
-// Code origin: adapted from the sibling decompilation named in the .cpp; stand-in declarations come from it too.
-// SPDX-License-Identifier: CC0-1.0
-// Func0090ad80_Class: GUESS(low); placeholder name
-// Func0090ad80_Class::Func0090ad80: GUESS(low); placeholder name
-// vslot_0_, vslot_1_, vslot_2_, vslot_3_, vslot_4_, vslot_5_, vslot_6_, vslot_7_, vslot_8_, vslot_9_, vslot_10_, vslot_11_, vslot_12_, vslot_13_, vslot_14_, vslot_15_, vslot_16_, vslot_17_, vslot_18_, vslot_19_, vslot_20_, vslot_21_, vslot_22_, vslot_23_, vslot_24_, vslot_25_, vslot_26_, vslot_27_, vslot_28_, vslot_29_, vslot_30_, vslot_31_, vslot_32_, vslot_33_, vslot_34_, vslot_35_, vslot_36_, vslot_37_, vslot_38_, padding_8_: GUESS(low); placeholder name
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its run-time type information; the sibling decompilation named in the .cpp).
+// Code origin: adapted from the sibling decompilation named in the .cpp; the class declarations are original, from the pinned image listing and its virtual tables.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity: EXE_RTTI
+// SetReferencedObject, AdjustRefCount, referencedObject, GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpEntity, hkpPhantom, bhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ahkpWorld, userData: CRASHLOGGER_PDB(59818@2026.10.24)
+// RemoveEntity, RemovePhantom, GetUserData, unk000: GUESS(low)
+// NiObject, hkReferencedObject: from gamebryo/nimain/NiObject.h and bshavok/hkReferencedObject.h, labelled there
+// Func0090ad80_Class: GUESS(low); the unit's name
 #pragma once
 
-namespace f3m_0090ad80 {
-namespace task0983 {
-struct LinkedObject;
-struct PhysicsAction;
+#include <cstddef>
+#include <cstdint>
 
+#include "../../bshavok/hkReferencedObject.h"
+#include "../../gamebryo/nimain/NiObject.h"
 
-struct PhysicsAction
+// Partial views: only their base is needed here.
+class hkpEntity : public hkReferencedObject
 {
-    bool Func008d5fe0(void* owner);
 };
-struct LinkedObject
+
+class hkpPhantom : public hkReferencedObject
 {
-    PhysicsAction* GetAction() const
-    {
-        return *reinterpret_cast<PhysicsAction* const*>(reinterpret_cast<const char*>(this) + 0x430);
-    }
 };
-// Stand-in layout: the members and virtual slots the function uses, at the target offsets; the padding is a guess.
+
+// A partial view: the engine's world, reached through ahkpWorld::userData.
+class bhkWorld
+{
+public:
+    // Take an object out of the Havok world, now or at the end of the running step.
+    bool RemoveEntity(hkpEntity* a_entity);     // callee at 0x104a570
+    bool RemovePhantom(hkpPhantom* a_phantom);  // callee at 0x104a6e0
+};
+
+// A partial view of the Havok world: only the pointer back to the engine's world is named.
+class ahkpWorld
+{
+public:
+    bhkWorld* GetUserData() const { return userData; }
+
+    std::uint8_t unk000[0x430];  // 000
+    bhkWorld*    userData;       // 430
+};
+static_assert(offsetof(ahkpWorld, userData) == 0x430, "ahkpWorld::userData offset");
+
+class bhkRefObject : public NiObject
+{
+public:
+    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
+    virtual void AdjustRefCount(bool a_increment);                   // 26
+
+    hkReferencedObject* referencedObject;  // 10
+};
+static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "bhkRefObject::referencedObject offset");
+
+class bhkSerializable : public bhkRefObject
+{
+public:
+    virtual ahkpWorld* GetWorld1();                     // 27
+    virtual ahkpWorld* GetWorld2() const;               // 28
+    virtual bool       MoveToWorld(bhkWorld* a_world);  // 29
+    virtual bool       RemoveFromCurrentWorld();        // 2A
+};
+
+class bhkWorldObject : public bhkSerializable
+{
+};
+
+class bhkEntity : public bhkWorldObject
+{
+public:
+    bool RemoveFromCurrentWorld() override;  // 2A, compared: 0x10831e0
+};
+
+// Names the unit; the function is a member of bhkEntity above.
 struct Func0090ad80_Class
 {
-  public:
-    virtual void vslot_0_();
-    virtual void vslot_1_();
-    virtual void vslot_2_();
-    virtual void vslot_3_();
-    virtual void vslot_4_();
-    virtual void vslot_5_();
-    virtual void vslot_6_();
-    virtual void vslot_7_();
-    virtual void vslot_8_();
-    virtual void vslot_9_();
-    virtual void vslot_10_();
-    virtual void vslot_11_();
-    virtual void vslot_12_();
-    virtual void vslot_13_();
-    virtual void vslot_14_();
-    virtual void vslot_15_();
-    virtual void vslot_16_();
-    virtual void vslot_17_();
-    virtual void vslot_18_();
-    virtual void vslot_19_();
-    virtual void vslot_20_();
-    virtual void vslot_21_();
-    virtual void vslot_22_();
-    virtual void vslot_23_();
-    virtual void vslot_24_();
-    virtual void vslot_25_();
-    virtual void vslot_26_();
-    virtual void vslot_27_();
-    virtual void vslot_28_();
-    virtual void vslot_29_();
-    virtual void vslot_30_();
-    virtual void vslot_31_();
-    virtual void vslot_32_();
-    virtual void vslot_33_();
-    virtual void vslot_34_();
-    virtual void vslot_35_();
-    virtual void vslot_36_();
-    virtual void vslot_37_();
-    virtual void vslot_38_();
-    virtual LinkedObject* ResolveLinkedObject();
-    char padding_8_[8];
-    void *handle;
-    bool Func0090ad80();
 };
-}
-}

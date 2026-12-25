@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x26d5b0 ConcreteFormFactory<TESFlora, 39>::CreateImpl
 // CI hash: 0x26d5b0 ?CreateImpl@?$ConcreteFormFactory@VTESFlora@@$0CH@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_26d5b0.h"
 
 // Creates a flora form on the engine heap.

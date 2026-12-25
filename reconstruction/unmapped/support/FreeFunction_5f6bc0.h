@@ -1,39 +1,21 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function5f6bc0, State_5f6bc0, Owner_5f6bc0, Guard_5f6bc0, Enter_5f6bc0, Leave_5f6bc0, Process_5f6bc0, prefix, state, data, extra, lock, pending, held, owner, id, input, result, guard: GUESS(low)
+// SPDX-License-Identifier: CC0-1.0
+// BSCriticalSection, BSAutoLock, RequestQueue5f78c0, ResponseArray5f78c0, AnswerRequests5fd240: declared and labelled in the included headers
+// Requester5f6bc0, Function5f6bc0, unk00, queue: GUESS(low) STANDIN; the owner class is not identified
 #pragma once
 
-struct State_5f6bc0 {
-    void* data;
-    void* extra;
-    unsigned char lock[40];
-    unsigned pending;
+#include <cstddef>
+#include <cstdint>
+
+#include "FreeFunction_5f78c0.h"
+
+// The object that keeps the queue of requests.
+struct Requester5f6bc0
+{
+    void*              unk00;  // 00
+    RequestQueue5f78c0 queue;  // 08
 };
+static_assert(offsetof(Requester5f6bc0, queue) == 0x8, "Requester5f6bc0::queue offset");
 
-struct Owner_5f6bc0 {
-    void* prefix;
-    State_5f6bc0 state;
-};
-
-extern "C" {
-    __declspec(dllimport) void Enter_5f6bc0(void*);
-    __declspec(dllimport) void Leave_5f6bc0(void*);
-}
-
-bool Process_5f6bc0(unsigned, State_5f6bc0*, void*, void**);
-
-struct Guard_5f6bc0 {
-    void* held;
-
-    explicit Guard_5f6bc0(void* lock) : held(lock) {
-        Enter_5f6bc0(held);
-    }
-
-    ~Guard_5f6bc0() {
-        if (held)
-            Leave_5f6bc0(held);
-    }
-};
-
-bool Function5f6bc0(Owner_5f6bc0* owner, unsigned id, void* input);  // compared: 0x5f6bc0
+bool Function5f6bc0(Requester5f6bc0* a_requester, std::uint32_t a_id, ResponseArray5f78c0* a_responses);  // compared: 0x5f6bc0

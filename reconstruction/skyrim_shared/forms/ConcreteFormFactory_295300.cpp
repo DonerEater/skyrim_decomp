@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x295300 ConcreteFormFactory<BGSLightingTemplate, 108>::CreateImpl
 // CI hash: 0x295300 ?CreateImpl@?$ConcreteFormFactory@VBGSLightingTemplate@@$0GM@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_295300.h"
 
 // Creates a lighting template on the engine heap.

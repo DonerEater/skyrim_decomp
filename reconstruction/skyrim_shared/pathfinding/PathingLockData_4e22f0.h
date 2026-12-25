@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names and sibling-build symbol names through the included headers; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f219a0.cpp:87 resembles BSPathingLockData::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // PathingLockData, BSPathingLockData, BSIntrusiveRefCounted: EXE_RTTI STANDIN; named by the type descriptors of the creator and of the class's virtual table
 // refCount, unk10, unk18, unk40, a_size: GUESS(low)
 // ActorLockData: from skyrim_shared/actors/ActorLockData_268110.h, labelled there

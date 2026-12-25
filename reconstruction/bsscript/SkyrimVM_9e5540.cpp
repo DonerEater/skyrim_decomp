@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing, linker map, CrashLogger PDB and community declarations; CrashLogger PDB names; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e5540 SkyrimVM::SaveStatsRegistrations
+// CI hash: 0x9e5540 ?SaveStatsRegistrations@SkyrimVM@@QEAA_NPEAVSaveFileHandleReaderWriter@@PEAVBSStorage@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e5540.h"
 

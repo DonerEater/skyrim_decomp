@@ -1,17 +1,17 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (function names from the CrashLogger PDB table; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0xe00a40 Functione00a40
-// Adapted bodies: none.
+// SPDX-License-Identifier: CC0-1.0
+// 0xe00a40 Text_e00a40::SetText
+// CI hash: 0xe00a40 ?SetText@Text_e00a40@@QEAAXPEB_W_K@Z
+// Adapted bodies: none
 #include "FreeFunction_e00a40.h"
 
-// Replace the buffered text and mark it as changed.
-void Functione00a40(Text_e00a40* text, const char* source, std::size_t length)
+void Text_e00a40::SetText(const wchar_t* a_text, std::size_t a_length)
 {
-    if (length == static_cast<std::size_t>(-1)) {
-        length = Length_e00a40(source);
+    if (a_length == static_cast<std::size_t>(-1)) {
+        a_length = WideLength_cfc570(a_text);
     }
-    Clear_e00a40(&text->buffer);
-    Append_e00a40(&text->buffer, source, length);
-    text->flags |= 0x100;
+    value.Clear();
+    value.Append(a_text, a_length);
+    flags |= 0x100;
 }

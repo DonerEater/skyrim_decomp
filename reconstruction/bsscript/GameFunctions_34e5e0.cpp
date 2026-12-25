@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x34e5e0 GameFunctions::SetActorValue
+// CI hash: 0x34e5e0 ?SetActorValue@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Recipe reason: the whole-number test of the amount has no unordered-result check only under the fast floating-point recipe.
 // Adapted bodies: none

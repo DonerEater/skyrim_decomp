@@ -1,47 +1,72 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; member names from the CrashLogger PDB table; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Objb3cef0, Objb3cef0::Functionb3cef0, g_unkb3cef0_0, g_unkb3cef0_1, g_unkb3cef0_2, g_unkb3cef0_3, g_unkb3cef0_4, Member0_b3cef0, value, Objb3cef0::unk00, Objb3cef0::unk08, Member1_b3cef0, Objb3cef0::unk10, Member2_b3cef0, Objb3cef0::unk18, Member3_b3cef0, Objb3cef0::unk20, Member4_b3cef0, Objb3cef0::unk28: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpNullCollisionFilter: EXE_RTTI
+// type: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk30, unk3C: GUESS(low); not touched here
+// Slot00, Slot01, Slot02: GUESS(low); pure in the image's tables of the two shape filters, before the destructor
+// The other virtual functions are left out where they follow the destructor, and in the classes derived from these.
+// hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there; stands for hkReferencedObject
+// Objb3cef0: GUESS(low); the unit's name
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct Member0_b3cef0
-{
-};
+#include "../../bshavok/hkReferencedObjectInlineView.h"
 
-struct Member1_b3cef0
-{
-};
-
-struct Member2_b3cef0
-{
-};
-
-struct Member3_b3cef0
-{
-};
-
-struct Member4_b3cef0
-{
-};
-
-extern Member4_b3cef0 g_unkb3cef0_0;
-extern Member3_b3cef0 g_unkb3cef0_1;
-extern Member2_b3cef0 g_unkb3cef0_2;
-extern Member1_b3cef0 g_unkb3cef0_3;
-extern Member0_b3cef0 g_unkb3cef0_4;
-
-// A partial view of the class that owns the function.
-class Objb3cef0
+class hkpCollidableCollidableFilter
 {
 public:
-    Member0_b3cef0* Functionb3cef0();
+    virtual ~hkpCollidableCollidableFilter() {}
+};
 
-    Member0_b3cef0* unk00;  // 00
-    std::uint64_t unk08;  // 08
-    Member1_b3cef0* unk10;  // 10
-    Member2_b3cef0* unk18;  // 18
-    Member3_b3cef0* unk20;  // 20
-    Member4_b3cef0* unk28;  // 28
+class hkpShapeCollectionFilter
+{
+public:
+    virtual void Slot00() = 0;               // 00
+    virtual void Slot01() = 0;               // 01
+    virtual void Slot02() = 0;               // 02
+    virtual ~hkpShapeCollectionFilter() {}  // 03
+};
+
+class hkpRayShapeCollectionFilter
+{
+public:
+    virtual void Slot00() = 0;                  // 00
+    virtual ~hkpRayShapeCollectionFilter() {}  // 01
+};
+
+class hkpRayCollidableFilter
+{
+public:
+    virtual ~hkpRayCollidableFilter() {}
+};
+
+// Answers which pairs of objects may collide, for each kind of query.
+class hkpCollisionFilter :
+    public hkReferencedObjectInlineView,   // 00
+    public hkpCollidableCollidableFilter,  // 10
+    public hkpShapeCollectionFilter,       // 18
+    public hkpRayShapeCollectionFilter,    // 20
+    public hkpRayCollidableFilter          // 28
+{
+public:
+    ~hkpCollisionFilter() override {}
+
+    std::uint32_t unk30[2];  // 30
+    std::uint32_t type;      // 38
+    std::uint32_t unk3C[2];  // 3C
+};
+
+class hkpNullCollisionFilter : public hkpCollisionFilter
+{
+public:
+    ~hkpNullCollisionFilter() override;  // compared: 0xb3cef0
+};
+static_assert(sizeof(hkpNullCollisionFilter) == 0x48, "the size its deleting destructor frees");
+
+// Names the unit; the function is a member of hkpNullCollisionFilter above.
+struct Objb3cef0
+{
 };

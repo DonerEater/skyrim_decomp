@@ -1,18 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; member names from the CrashLogger PDB table through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// 0xb3c0d0 Objb3c0d0::Functionb3c0d0
-// CI hash: 0xb3c0d0 ?Functionb3c0d0@Objb3c0d0@@QEAAPEAUMember0_b3c0d0@@XZ
+// 0xb3c0d0 hkpGroupFilter::~hkpGroupFilter
+// CI hash: 0xb3c0d0 ??1hkpGroupFilter@@UEAA@XZ
 // Adapted bodies: none.
 #include "Objb3c0d0.h"
 
-Member0_b3c0d0* Objb3c0d0::Functionb3c0d0()
-{
-    unk28 = &g_unkb3c0d0_0;
-    unk20 = &g_unkb3c0d0_1;
-    unk18 = &g_unkb3c0d0_2;
-    unk10 = &g_unkb3c0d0_3;
-    const auto value = &g_unkb3c0d0_4;
-    unk00 = value;
-    return value;
-}
+// Destroys the bases; the filter owns nothing itself.
+hkpGroupFilter::~hkpGroupFilter() {}

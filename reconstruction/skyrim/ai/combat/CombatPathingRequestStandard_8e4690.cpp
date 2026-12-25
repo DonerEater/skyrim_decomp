@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x8e4690 BSTDerivedCreator<CombatPathingRequestStandard,BSPathingRequest>::Create
 // CI hash: 0x8e4690 ?Create@?$BSTDerivedCreator@VCombatPathingRequestStandard@@VBSPathingRequest@@@@UEBAPEAVBSPathingRequest@@XZ
-// Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
+// Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h. What the origin check reports in the shared declarations is named in CombatPathT_8e8d90.h.
 #include "CombatPathingRequestStandard_8e4690.h"
 
 // The explicit instance emits the creator's vftable and its functions.

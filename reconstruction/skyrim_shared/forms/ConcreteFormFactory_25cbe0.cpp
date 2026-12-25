@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x25cbe0 ConcreteFormFactory<BGSArtObject, 125>::CreateImpl
 // CI hash: 0x25cbe0 ?CreateImpl@?$ConcreteFormFactory@VBGSArtObject@@$0HN@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_25cbe0.h"
 
 // Creates an art object form without a model on the game's heap; gives null when the heap has no room.

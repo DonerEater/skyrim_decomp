@@ -1,6 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations through the included headers).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fe7e10.cpp:153 resembles BSPathingRequest::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // CombatPath, CombatPathT, CombatPathRequest, CombatPathRequestStandard, CombatPathRequestGeneric, CombatPathDestination, CombatPathDestinationNone, CombatPathDestinationRef: EXE_RTTI; the names, the bases and the offsets of the bases are those of the image's type descriptors
 // CombatPathingRequest, CombatPathingRequestStandard, CombatPathingRequestGeneric, CombatPathingSearchPolicyStandard: EXE_RTTI; same source
 // BSPathingRequest, PathingRequest: EXE_RTTI STANDIN; the base BSIntrusiveRefCounted is left out and its counter declared here

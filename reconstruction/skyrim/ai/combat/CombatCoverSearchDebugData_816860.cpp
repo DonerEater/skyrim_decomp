@@ -7,7 +7,7 @@
 // CI hash: 0x816860 ?Create@?$BSTDerivedCreator@VCombatCoverSearchDebugData@@VCombatObject@@@@UEBAPEAVCombatObject@@XZ
 // 0x8e67f0 BSTDerivedCreator<CombatPathingDebugData,CombatObject>::Create
 // CI hash: 0x8e67f0 ?Create@?$BSTDerivedCreator@VCombatPathingDebugData@@VCombatObject@@@@UEBAPEAVCombatObject@@XZ
-// Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
+// Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h. What the origin check reports in the shared declarations is named in CombatPathT_8e8f40.h.
 #include "CombatCoverSearchDebugData_816860.h"
 
 // The explicit instances emit the creator's vftable and its functions.

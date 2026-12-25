@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3a43e0 ConcreteFormFactory<BGSRelationship, 121>::CreateImpl
 // CI hash: 0x3a43e0 ?CreateImpl@?$ConcreteFormFactory@VBGSRelationship@@$0HJ@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_3a43e0.h"
 
 // Creates a friend-level relationship form without people on the game's heap; gives null when the heap has no room.

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x31d4a0 ConcreteFormFactory<BGSImpactData, 100>::CreateImpl
 // CI hash: 0x31d4a0 ?CreateImpl@?$ConcreteFormFactory@VBGSImpactData@@$0GE@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_31d4a0.h"
 
 // Creates an impact data form on the engine heap.

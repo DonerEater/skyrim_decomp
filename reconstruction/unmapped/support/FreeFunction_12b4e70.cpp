@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x12b4e70 Function12b4e70
+// CI hash: 0x12b4e70 ?Function12b4e70@@YAHXZ
 // Adapted bodies: none.
 #include "FreeFunction_12b4e70.h"
 

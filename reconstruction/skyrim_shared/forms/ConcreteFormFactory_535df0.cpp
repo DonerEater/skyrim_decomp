@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x535df0 ConcreteFormFactory<BGSStoryManagerEventNode, 114>::CreateImpl
 // CI hash: 0x535df0 ?CreateImpl@?$ConcreteFormFactory@VBGSStoryManagerEventNode@@$0HC@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in ConcreteFormFactory_535910.h and TESForm_2636c0.h.
 #include "ConcreteFormFactory_535df0.h"
 
 // Creates a story manager event node without an event on the game's heap; gives null when the heap has no room.

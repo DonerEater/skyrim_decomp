@@ -1,27 +1,60 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the name MsgFormat from the CrashLogger PDB table).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Objd6fc60, Objd6fc60::Objd6fc60, a_arg1, a_arg2, Objd6fc60::unk08, Objd6fc60::unk10, Objd6fc60::unk11, Objd6fc60::unk12, Objd6fc60::unk14, Objd6fc60::unk18, Objd6fc60::unk19, Objd6fc60::unk1A, Objd6fc60::unk1C, Objd6fc60::unk20, Objd6fc60::unk28, Objd6fc60::~Objd6fc60: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// MsgFormat: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the message a formatter writes into
+// Formatterd6fc60, BoolFormatterd6fc60, TextViewd6fc60, format, converted, value, hasSwitchText, result, text, length, a_format, a_value: GUESS(low)
+// The members are named for what the class's other functions do with them: 0xd71020 turns the value into one of two words, 0xd72e60 picks a word from a "sw" switch in the message.
+// The virtual functions other than the destructor are left out.
+// Objd6fc60: GUESS(low); the unit's name
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-// A partial view of the class that owns the constructor.
-class Objd6fc60
+class MsgFormat;
+
+// Text with its length; not terminated.
+struct TextViewd6fc60
+{
+    TextViewd6fc60() :
+        text(nullptr),
+        length(0)
+    {}
+
+    const char* text;    // 00
+    std::size_t length;  // 08
+};
+
+// The base of the objects that write one argument into a message.
+class Formatterd6fc60
 {
 public:
-    Objd6fc60(std::uint64_t a_arg1, std::uint8_t a_arg2);
-    virtual ~Objd6fc60();
+    explicit Formatterd6fc60(MsgFormat& a_format) :
+        format(&a_format),
+        converted(false)
+    {}
+    virtual ~Formatterd6fc60();
 
-    std::uint64_t unk08;  // 08
-    std::uint8_t unk10;  // 10
-    std::uint8_t unk11;  // 11
-    std::uint16_t unk12;  // 12
-    std::uint32_t unk14;  // 14
-    std::uint8_t unk18;  // 18
-    std::uint8_t unk19;  // 19
-    std::uint16_t unk1A;  // 1A
-    std::uint32_t unk1C;  // 1C
-    std::uint64_t unk20;  // 20
-    std::uint64_t unk28;  // 28
+    MsgFormat* format;     // 08
+    bool       converted;  // 10
+};
+static_assert(sizeof(Formatterd6fc60) == 0x18, "Formatterd6fc60 size");
+
+// Writes a bool into a message, as one of two words.
+class BoolFormatterd6fc60 : public Formatterd6fc60
+{
+public:
+    BoolFormatterd6fc60(MsgFormat& a_format, bool a_value);  // compared: 0xd6fc60
+    ~BoolFormatterd6fc60() override;
+
+    bool           value : 1;          // 18, bit 0
+    bool           hasSwitchText : 1;  // 18, bit 1
+    TextViewd6fc60 result;             // 20
+};
+static_assert(offsetof(BoolFormatterd6fc60, result) == 0x20, "BoolFormatterd6fc60::result offset");
+static_assert(sizeof(BoolFormatterd6fc60) == 0x30, "the size its only caller allocates");
+
+// Names the unit; the function is a member of BoolFormatterd6fc60 above.
+struct Objd6fc60
+{
 };

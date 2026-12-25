@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; community declarations; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_3_f4_mbstarray.cpp:32 resembles PackageTarget::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BGSPackageDataLocation, BGSPackageDataTargetSelector, BGSPackageDataRef: EXE_RTTI STANDIN; named by the type descriptors of the creators and of the classes' virtual tables
 // BGSPackageDataPointerTemplate, BGSNamedPackageData, IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, IPackageData: EXE_RTTI STANDIN; the bases and template arguments from the type descriptors, only the destructors are declared
 // kPackageDataLocationTypeName, kPackageDataTargetSelectorTypeName, kPackageDataRef2TypeName, BSFixedString: EXE_RTTI; the type descriptors of the template name them

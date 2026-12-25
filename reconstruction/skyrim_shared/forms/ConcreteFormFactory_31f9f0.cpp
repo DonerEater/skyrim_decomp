@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x31f9f0 ConcreteFormFactory<BGSListForm, 91>::CreateImpl
 // CI hash: 0x31f9f0 ?CreateImpl@?$ConcreteFormFactory@VBGSListForm@@$0FL@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_31f9f0.h"
 
 // Creates an empty form list on the game's heap; gives null when the heap has no room.

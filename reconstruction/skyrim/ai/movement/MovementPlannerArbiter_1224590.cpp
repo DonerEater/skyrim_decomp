@@ -6,7 +6,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1224590 BSTDerivedCreator<MovementPlannerArbiter,MovementArbiter>::Create
 // CI hash: 0x1224590 ?Create@?$BSTDerivedCreator@VMovementPlannerArbiter@@VMovementArbiter@@@@UEBAPEAVMovementArbiter@@XZ
-// Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
+// Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h. What the origin check reports in the shared declarations is named in BSTArray_73c7e0.h.
 #include "MovementPlannerArbiter_1224590.h"
 
 // The explicit instance emits the creator's vftable and its functions.

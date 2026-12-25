@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x264530 ConcreteFormFactory<BGSOutfit, 124>::CreateImpl
 // CI hash: 0x264530 ?CreateImpl@?$ConcreteFormFactory@VBGSOutfit@@$0HM@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_264530.h"
 
 // Creates an empty outfit form on the game's heap; gives null when the heap has no room.

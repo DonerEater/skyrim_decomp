@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3ed690 ConcreteFormFactory<TESTopic, 75>::CreateImpl
 // CI hash: 0x3ed690 ?CreateImpl@?$ConcreteFormFactory@VTESTopic@@$0EL@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_3ed690.h"
 
 // Creates a player dialogue topic without infos on the game's heap; gives null when the heap has no room.

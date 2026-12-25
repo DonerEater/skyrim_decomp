@@ -1,31 +1,40 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; class layouts and names from the CrashLogger PDB table; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj8f5e10, Obj8f5e10::Function8f5e10, g_unk8f5e10_0, g_unk8f5e10_1, Member0_8f5e10, value, Obj8f5e10::unk00, Obj8f5e10::unk08, Obj8f5e10::unk10, Obj8f5e10::unk18, Member1_8f5e10, Obj8f5e10::unk20: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// FreeCameraState: EXE_RTTI
+// TESCameraState, PlayerInputHandler, NiPoint3: declared and labelled in the included header
+// translation, rotation, zUpDown, verticalDirection, useRunSpeed, lockToZPlane, x, y: CRASHLOGGER_PDB(59818@2026.10.24)
+// Point2_8f5e10: GUESS(low) STANDIN; stands for the two-float point type of the CrashLogger layout
+// The virtual functions other than the destructors are left out.
+// Obj8f5e10: GUESS(low); the unit's name
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct Member0_8f5e10
+#include "Obj8f46b0.h"
+
+struct Point2_8f5e10
 {
+    float x;  // 0
+    float y;  // 4
 };
 
-struct Member1_8f5e10
-{
-};
-
-extern Member1_8f5e10 g_unk8f5e10_0;
-extern Member0_8f5e10 g_unk8f5e10_1;
-
-// A partial view of the class that owns the function.
-class Obj8f5e10
+class FreeCameraState : public TESCameraState, public PlayerInputHandler
 {
 public:
-    Member0_8f5e10* Function8f5e10();
+    ~FreeCameraState() override;  // compared: 0x8f5e10
 
-    Member0_8f5e10* unk00;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-    Member1_8f5e10* unk20;  // 20
+    NiPoint3      translation;        // 30
+    Point2_8f5e10 rotation;           // 3C
+    Point2_8f5e10 zUpDown;            // 44
+    std::int16_t  verticalDirection;  // 4C
+    bool          useRunSpeed;        // 4E
+    bool          lockToZPlane;       // 4F
+};
+static_assert(sizeof(FreeCameraState) == 0x50, "the size its deleting destructor passes to the delete");
+
+// Names the unit; the function is a member of FreeCameraState above.
+struct Obj8f5e10
+{
 };

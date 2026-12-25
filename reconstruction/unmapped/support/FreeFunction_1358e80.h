@@ -1,28 +1,35 @@
-// Source exposure: binary-analysis (pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1358e80, Obj1358e80, Function126dfc0, Function126df90, Helper126ee30, Helper1354440, unk00, field59A8, unk59A9, field5F50, unk5F51, fieldA350: GUESS(low)
+// Base1358e80, Base1358e80::~Base1358e80, Object1358e80, Destroy1358e80, a_object: GUESS(low) STANDIN
+// unk0000, buffers, unk5F20, first, unk5F58, second: GUESS(low)
+// Owner126ee30, Obj126df90, Obj126dfc0: GUESS(low); declared in the included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct Obj1358e80
+#include "Obj126df90.h"
+#include "Obj126dfc0.h"
+#include "Owner126ee30_126ee30.h"
+
+// The first and largest part; only its destructor is used here.
+struct Base1358e80
 {
-    std::uint8_t unk00[0x59A8];   // 00
-    std::uint8_t field59A8;       // 59A8
-    std::uint8_t unk59A9[0x5A7];  // 59A9
-    std::uint8_t field5F50;       // 5F50
-    std::uint8_t unk5F51[0x43FF]; // 5F51
-    std::uint8_t fieldA350;       // A350
+    ~Base1358e80();  // callee at 0x1354440
+
+    std::uint8_t unk0000[0x59A8];  // 0000
 };
-static_assert(offsetof(Obj1358e80, field59A8) == 0x59A8, "field59A8 offset");
-static_assert(offsetof(Obj1358e80, field5F50) == 0x5F50, "field5F50 offset");
-static_assert(offsetof(Obj1358e80, fieldA350) == 0xA350, "fieldA350 offset");
 
-void Function126dfc0(void* a_field);   // external: 0x126dfc0
-void Function126df90(void* a_field);   // external: 0x126df90
-void Helper126ee30(void* a_field);     // external: 0x126ee30
-void Helper1354440(Obj1358e80* a_self);  // external: 0x1354440
+// Three members with destructors of their own follow the base. The destructor is the compiler's own.
+struct Object1358e80 : Base1358e80
+{
+    Owner126ee30 buffers;          // 59A8
+    std::uint8_t unk5F20[0x30];    // 5F20
+    Obj126df90   first;            // 5F50
+    std::uint8_t unk5F58[0x43F8];  // 5F58
+    Obj126dfc0   second;           // A350
+};
 
-void Function1358e80(Obj1358e80* a_self);  // compared: 0x1358e80
+// Destroys the object in place, if there is one.
+void Destroy1358e80(Object1358e80* a_object);  // compared: 0x1358e80

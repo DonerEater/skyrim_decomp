@@ -1,44 +1,59 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (function names from the CrashLogger PDB table; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function1305670, View_1305670, view, Lock_1305670, Enter_1305670, Leave_1305670, Guard_1305670, lock, value, storage, Entry_1305670, unknown, mutex, data, context, entry, g_empty_1305670: GUESS(low)
+// SPDX-License-Identifier: CC0-1.0
+// Lock13821d0: GUESS(low) STANDIN; declared in the included header
+// AcquireSRWLockShared_1382200, ReleaseSRWLockShared_1382260: CRASHLOGGER_PDB(59818@2026.10.24); the thunks carry the names of the Windows functions they reach
+// SharedLockGuard_1305670, Entry1305670, View1305670, Function1305670, unk00, lock, unk10, text, entry, g_emptyText_1b58020: GUESS(low) STANDIN; the owner classes are not identified
 #pragma once
 
-struct Lock_1305670;
-void Enter_1305670(Lock_1305670*);
-void Leave_1305670(Lock_1305670*);
+#include <cstddef>
+#include <cstdint>
 
-struct Guard_1305670 {
-    Lock_1305670* lock;
+#include "FreeFunction_13821d0.h"
 
-    explicit Guard_1305670(Lock_1305670* value) : lock(value)
+void AcquireSRWLockShared_1382200(Lock13821d0* a_lock);  // callee at 0x1382200
+void ReleaseSRWLockShared_1382260(Lock13821d0* a_lock);  // callee at 0x1382260
+
+// Holds a lock for reading, if it is given one, until the end of the scope.
+class SharedLockGuard_1305670
+{
+public:
+    explicit SharedLockGuard_1305670(Lock13821d0* a_lock) :
+        lock(a_lock)
     {
-        if (lock)
-            Enter_1305670(lock);
+        if (lock) {
+            AcquireSRWLockShared_1382200(lock);
+        }
     }
 
-    ~Guard_1305670()
+    ~SharedLockGuard_1305670()
     {
-        if (lock)
-            Leave_1305670(lock);
+        if (lock) {
+            ReleaseSRWLockShared_1382260(lock);
+        }
     }
+
+    Lock13821d0* lock;  // 00
 };
 
-struct Lock_1305670 {
-    unsigned char storage[0x40];
+// An entry with a text at its end. Only the text's address is taken, so its length is not known.
+struct Entry1305670
+{
+    void*        unk00;        // 00
+    Lock13821d0  lock;         // 08
+    std::uint8_t unk10[0x38];  // 10
+    char         text[1];      // 48
 };
+static_assert(offsetof(Entry1305670, lock) == 0x8, "Entry1305670::lock offset");
+static_assert(offsetof(Entry1305670, text) == 0x48, "Entry1305670::text offset");
 
-struct Entry_1305670 {
-    void* unknown;
-    Lock_1305670 mutex;
-    char data[1];
+struct View1305670
+{
+    void*         unk00;  // 00
+    Entry1305670* entry;  // 08
 };
+static_assert(offsetof(View1305670, entry) == 0x8, "View1305670::entry offset");
 
-struct View_1305670 {
-    void* context;
-    Entry_1305670* entry;
-};
+extern const char g_emptyText_1b58020[];  // the text given when there is no entry
 
-extern const char g_empty_1305670[];
-
-const char* Function1305670(View_1305670* view);
+const char* Function1305670(View1305670* a_view);  // compared: 0x1305670

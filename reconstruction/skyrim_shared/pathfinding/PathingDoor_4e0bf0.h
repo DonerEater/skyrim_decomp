@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the creator template from the sibling declarations; CrashLogger PDB names and layout; community declarations; sibling-build symbol names).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing and the image's run-time type information.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e503b0.cpp:519 resembles BSPathingLocation::SetFlag (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSPathingDoor, PathingDoor: EXE_RTTI STANDIN; the bases and names from the type descriptors of the creator and of the class's virtual table. The CrashLogger PDB names the function after a CombatPathingRequestGeneric creator, which those descriptors contradict
 // DoorID, hDoor: SYMBOLS(fo4-pdb); the names the merged units PathingDoor_4e0f00.h and PathingDoor_4e0f60.h use
 // BSPathingLocation, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)

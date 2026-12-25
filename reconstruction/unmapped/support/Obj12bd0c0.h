@@ -1,12 +1,16 @@
-// Source exposure: binary-analysis (the matched 0x1284590 was reconstructed from the pinned image listing; for this instance only automated local comparisons with the pinned build, no listing read).
-// Code origin: generated from the matched 0x1284590 (unmapped/support/Obj1284590): a tool copied its source with placeholder names and set payload size, flag offset and object size from operand differences it found in an automated local shape comparison with the pinned build.
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the matched 0x1284590).
+// Code origin: the callable and the holder are those of the matched 0x1284590 (unmapped/support/Obj1284590) under placeholder names; the payload is written from the pinned image listing of its move constructor.
 // SPDX-License-Identifier: CC0-1.0
-// Obj12bd0c0, Base12bd0c0, Callable12bd0c0, Holder12bd0c0, Inner12bd0c0, Payload12bd0c0, Function12bd0c0, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, unk00, a_other, Release12bd0c0: GUESS(low) STANDIN; original owner is unknown
+// Obj12bd0c0, Base12bd0c0, Callable12bd0c0, Holder12bd0c0, Inner12bd0c0, Payload12bd0c0, Function12bd0c0, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, a_other, Release12bd0c0: GUESS(low) STANDIN; original owner is unknown
+// VerifiedCreatorCheckResponse12bd0c0: GUESS(low) STANDIN EXE_RTTI; bnet::Mods::VerifiedCreatorCheckResponse in the type arguments of the table; its one field is what 0x12bbda0 moves at 008
+// bnet::HttpResponseInfo: declared and labelled in the included header
+// requestId, response, result, info, service, unk00: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <cstdint>
 #include <utility>
 #include "Allocator3356368.h"
+#include "Callback.h"
 
 // A pointer and the function that releases it; destroying it releases.
 class Holder12bd0c0
@@ -96,15 +100,30 @@ public:
 };
 static_assert(sizeof(Callable12bd0c0) == 0x70, "Callable12bd0c0 size");
 
+// The reply of a check for a verified creator.
+struct VerifiedCreatorCheckResponse12bd0c0
+{
+    bool unk00;  // 00
+};
+
+// The parameters the callback will be called with: the response and what is known about its HTTP reply.
 class Payload12bd0c0
 {
 public:
     // noexcept: in the matched 0x1284590 the target's exception data has no unwind state for the moved
     // callable while this runs; not separately established for this instance.
-    Payload12bd0c0(Payload12bd0c0&& a_other) noexcept;  // declared only; a callee
-    std::uint8_t unk00[1096];
+    Payload12bd0c0(Payload12bd0c0&& a_other) noexcept;  // callee at 0x12bbda0
+
+    std::uint64_t requestId;                       // 000
+    VerifiedCreatorCheckResponse12bd0c0 response;  // 008
+    std::uint64_t result;                          // 010
+    bnet::HttpResponseInfo info;                   // 018
+    Service_12e8b90* service;                      // 440
 };
-static_assert(sizeof(Payload12bd0c0) == 1096, "payload size");
+static_assert(offsetof(Payload12bd0c0, result) == 0x10, "Payload12bd0c0::result offset");
+static_assert(offsetof(Payload12bd0c0, info) == 0x18, "Payload12bd0c0::info offset");
+static_assert(offsetof(Payload12bd0c0, service) == 0x440, "Payload12bd0c0::service offset");
+static_assert(sizeof(Payload12bd0c0) == 0x448, "payload size");
 
 class Base12bd0c0
 {

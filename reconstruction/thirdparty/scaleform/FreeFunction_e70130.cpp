@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0xe70130 ReleaseLineMeshEntry
+// CI hash: 0xe70130 ?ReleaseLineMeshEntry@@YAXPEAUFunctione70130Cache@@PEAUFunctione70130Entry@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // Adapted bodies: none
 #include "FreeFunction_e70130.h"

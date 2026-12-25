@@ -4,7 +4,7 @@
 // 0x14d8a0 ConcreteFormFactory<EnchantmentItem, 21>::CreateImpl
 // CI hash: 0x14d8a0 ?CreateImpl@?$ConcreteFormFactory@VEnchantmentItem@@$0BF@@@UEAAPEAVTESForm@@XZ
 // Sibling source: fo4-private@1b765c70 src/Shared/Magic/EnchantmentItem.cpp:25
-// Adapted bodies: EnchantmentItem::InitializeData from fo4-private@1b765c70 src/Shared/Magic/EnchantmentItem.cpp:25 (author-permission), through the merged unit for 0x14dba0
+// Adapted bodies: EnchantmentItem::InitializeData from fo4-private@1b765c70 src/Shared/Magic/EnchantmentItem.cpp:25 (author-permission), through the merged unit for 0x14dba0. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_14d8a0.h"
 
 // Creates an enchantment on the engine heap.

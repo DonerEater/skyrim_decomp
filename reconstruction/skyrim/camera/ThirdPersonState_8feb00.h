@@ -1,6 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
+// Resemblance: the origin check reports NiPoint2::operator+= as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp:58 (MIT); that file was not opened for this note, and the unit records no body adapted from it.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14297 resembles NiPoint2::operator+= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405b0000_a_f2.cpp:112 resembles NiPoint2::operator+= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // ThirdPersonState, ThirdPersonState::HandleLookInput: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint2, RefCountBase, CameraActor, CameraActorPtr, PlayerCameraBase, ScaleLookDelta: GUESS(low)
 // g_freeRotationSpeed, g_frameDeltaTime, g_zoomPitchScaleB: GUESS(low)

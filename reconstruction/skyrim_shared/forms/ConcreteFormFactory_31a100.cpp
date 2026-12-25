@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x31a100 ConcreteFormFactory<BGSCollisionLayer, 132>::CreateImpl
 // CI hash: 0x31a100 ?CreateImpl@?$ConcreteFormFactory@VBGSCollisionLayer@@$0IE@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_31a100.h"
 
 // Creates a collision layer form that has no layer index yet on the game's heap; gives null when the heap has no room.

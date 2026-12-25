@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x388910 ConcreteFormFactory<TESWordOfPower, 118>::CreateImpl
 // CI hash: 0x388910 ?CreateImpl@?$ConcreteFormFactory@VTESWordOfPower@@$0HG@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_388910.h"
 
 // Creates a word of power form with empty texts on the game's heap; gives null when the heap has no room.

@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e6fe0 SkyrimVM::LoadWait
+// CI hash: 0x9e6fe0 ?LoadWait@SkyrimVM@@QEAA_NAEBVLoadStorage@@IIAEAVWaitQueue@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e6fe0.h"
 

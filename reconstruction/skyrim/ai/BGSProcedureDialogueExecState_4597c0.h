@@ -1,6 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the image's run-time type information; the creator template and one class name from the sibling declarations; community declarations; sibling-build symbol names through the included shared header).
 // Code origin: adapted (BSTDerivedCreator::Create, through BSTDerivedCreator.h); the class declarations are original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140315e50.cpp:28 resembles BSTArray::BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BGSProcedureDialogueExecState, BGSProcedureTreeSimultaneousExecState, BGSProcedureTreeRandomExecState, BGSProcedureTreeOneChildExecState, IProcedureTreeExecState, BGSTypedItem: EXE_RTTI STANDIN; named by the type descriptors of the creators and of the classes' virtual tables
 // BGSTopicSubtypeUnion: from skyrim/ai/BGSPackageDataTopic_454980.h, labelled there
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, _data, _capacity, _size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x38c900 ConcreteFormFactory<BGSDialogueBranch, 115>::CreateImpl
 // CI hash: 0x38c900 ?CreateImpl@?$ConcreteFormFactory@VBGSDialogueBranch@@$0HD@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_38c900.h"
 
 // Creates a top-level dialogue branch form on the game's heap; gives null when the heap has no room.

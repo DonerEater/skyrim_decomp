@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3233e0 ConcreteFormFactory<BGSMessage, 105>::CreateImpl
 // CI hash: 0x3233e0 ?CreateImpl@?$ConcreteFormFactory@VBGSMessage@@$0GJ@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_3233e0.h"
 
 // Creates a message on the engine heap.

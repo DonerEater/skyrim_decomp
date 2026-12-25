@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2719c0 ConcreteFormFactory<TESLevItem, 53>::CreateImpl
 // CI hash: 0x2719c0 ?CreateImpl@?$ConcreteFormFactory@VTESLevItem@@$0DF@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_2719c0.h"
 
 // Creates an empty leveled item form on the game's heap; gives null when the heap has no room.

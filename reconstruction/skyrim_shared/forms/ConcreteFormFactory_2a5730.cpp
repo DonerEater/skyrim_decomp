@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2a5730 ConcreteFormFactory<TESClimate, 55>::CreateImpl
 // CI hash: 0x2a5730 ?CreateImpl@?$ConcreteFormFactory@VTESClimate@@$0DH@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_2a5730.h"
 
 // Creates a climate form with no weather on the game's heap; gives null when the heap has no room.

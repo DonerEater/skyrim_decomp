@@ -1,15 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; class layout and member names from the CrashLogger PDB table through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// 0xab0950 Objab0950::Functionab0950
-// CI hash: 0xab0950 ?Functionab0950@Objab0950@@QEAAPEAUMember0_ab0950@@XZ
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00980000_o2_3.cpp:697 resembles ~hkStatisticsCollector (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// 0xab0950 hkStatisticsCollector::~hkStatisticsCollector
+// CI hash: 0xab0950 ??1hkStatisticsCollector@@UEAA@XZ
 // Adapted bodies: none.
 #include "Objab0950.h"
 
-Member0_ab0950* Objab0950::Functionab0950()
+// Forgets the client data, which the collector does not own.
+hkStatisticsCollector::~hkStatisticsCollector()
 {
-    const auto value = &g_unkab0950_0;
-    unk10 = 0;
-    unk00 = value;
-    return value;
+    m_clientData = nullptr;
 }

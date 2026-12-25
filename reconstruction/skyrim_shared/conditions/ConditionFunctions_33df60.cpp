@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x33df60 ConditionFunctions::GetLastBumpDirection
+// CI hash: 0x33df60 ?GetLastBumpDirection@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Recipe reason: the below-zero test of the angle wrapping ignores the unordered (not-a-number) case, which matches only under the fast floating-point recipe.
 // Adapted bodies: none

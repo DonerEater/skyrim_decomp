@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x8feb00 ThirdPersonState::HandleLookInput
+// CI hash: 0x8feb00 ?HandleLookInput@ThirdPersonState@@UEAAXAEBUNiPoint2@@@Z
 // Adapted bodies: none
 #include "ThirdPersonState_8feb00.h"
 

@@ -25,5 +25,5 @@ static_assert(offsetof(SpanListE332c0, items) == 0x00, "SpanListE332c0::items of
 static_assert(offsetof(SpanListE332c0, count) == 0x08, "SpanListE332c0::count offset");
 static_assert(offsetof(SpanListE332c0, index) == 0x28, "SpanListE332c0::index offset");
 
-// Returns items[index]->value - items[0]->value when index is nonzero and in range, else 0.
+// Returns how far the value of the item at index lies from the first item's; 0 for index 0, an index that is negative as a signed number, or one past the end.
 std::int32_t Functione332c0(const SpanListE332c0* a_self);  // compared: 0xe332c0

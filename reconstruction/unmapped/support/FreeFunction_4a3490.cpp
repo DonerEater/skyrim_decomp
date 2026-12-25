@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x4a3490 Function4a3490
+// CI hash: 0x4a3490 ?Function4a3490@@YAXPEAUVariant4a3490@@H@Z
 // Adapted bodies: none.
 #include "FreeFunction_4a3490.h"
 

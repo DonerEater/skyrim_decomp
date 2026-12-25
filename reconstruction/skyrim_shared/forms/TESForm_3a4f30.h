@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, CrashLogger PDB names).
 // BaseFormComponent, TESForm, TESForm::ClearData, ::SaveGame, ::LoadGame, ::CopyComponent, ::GetGoldValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::InitializeData, ::AsReference2, ::SetAltered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the other slot names 04 to 3A follow the NG header too and only the slot order matters here
 // TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::pad1B, ::pad1C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,10 +15,12 @@
 // EnchantmentItem, TESEnchantableForm, TESEnchantableForm::formEnchanting, TESValueForm, TESValueForm::value, MagicItem, MagicItem::CalculateCost, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEnchantableForm, TESValueForm, MagicItem, AlchemyItem: EXE_RTTI; the names of the type descriptors the casts use, read from the image RTTI
 // BGSSaveGameBuffer, BGSSaveFormBuffer, BGSSaveGameBuffer::SaveDataEndian, BGSSaveFormBuffer::unk18: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; SaveDataEndian takes more parameters than NG declares
-// BGSSaveFormBuffer::unk1B: GUESS(low); a byte at offset 0x1B whose bit 0 SaveGame tests; NG declares the region only as unk18
+// BGSSaveFormBuffer::changeFlags, BGSSaveFormBuffer::unk1A, BGSSaveFormBuffer::unk1F: GUESS(low); an unaligned dword at 0x1B whose bit 1 SaveGame tests, laid out as in the merged unit skyrim_shared/forms/BGSTalkingActivator_267460.h
+// TESForm::IsCreated, BGSSaveGameBuffer::SaveForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer, BGSLoadFormBuffer, BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormData::changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 enum class FormType : std::uint8_t {
@@ -147,6 +149,7 @@ public:
 
     std::int32_t     GetGoldValue() const;
     EnchantmentItem* GetEnchantment(ExtraDataList* a_extraList);
+    bool             IsCreated() const;  // callee at 0x1e6010
     bool             IsPersistent() const;
     bool             IsTemporaryFormID() const;
 
@@ -186,21 +189,27 @@ class BGSSaveGameBuffer {
 public:
     virtual ~BGSSaveGameBuffer();  // 00
 
-    void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_count, std::uint32_t a_arg4);
+    void SaveForm(TESForm* a_form, bool a_arg2);  // callee at 0x639b00
+    void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_count, std::uint32_t a_arg4);  // callee at 0x639f00
 
     void*         buffer;          // 08
     std::uint32_t size;            // 10
     std::uint32_t bufferPosition;  // 14
 };
 
+#pragma pack(push, 1)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
-    std::uint8_t  unk18[3];  // 18
-    std::uint8_t  unk1B;     // 1B, bit 0 tested by SaveGame (seen in the listing)
-    std::uint32_t unk1C;     // 1C
-    std::uint64_t unk20;  // 20
-    TESForm*      form;   // 28
+    std::uint16_t unk18;        // 18
+    std::uint8_t  unk1A;        // 1A
+    std::uint32_t changeFlags;  // 1B
+    std::uint8_t  unk1F;        // 1F
+    std::uint64_t unk20;        // 20
+    TESForm*      form;         // 28
 };
+#pragma pack(pop)
+static_assert(offsetof(BGSSaveFormBuffer, changeFlags) == 0x1B, "BGSSaveFormBuffer::changeFlags offset");
+static_assert(sizeof(BGSSaveFormBuffer) == 0x30, "BGSSaveFormBuffer size");
 
 class BGSLoadGameBuffer {
 public:

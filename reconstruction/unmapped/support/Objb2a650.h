@@ -1,27 +1,39 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; names from the CrashLogger PDB table; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Objb2a650, Objb2a650::Objb2a650, g_unkb2a650_0, a_arg1, Objb2a650::unk08, Objb2a650::unk0C, Member0_b2a650, Objb2a650::unk10, Objb2a650::unk18, Objb2a650::unk20, Objb2a650::~Objb2a650: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// hkaRaycastInterface, hkbDefaultRaycastInterface: EXE_RTTI
+// hkpWorld: CRASHLOGGER_PDB(59818@2026.10.24)
+// world, a_world, minGroundSlope: GUESS(low); castRay (0xb2a690) casts in the world and drops hits whose surface faces up less than the threshold
+// The virtual functions other than the destructors are left out.
+// hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there; stands for hkReferencedObject
+// Objb2a650: GUESS(low); the unit's name
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct Member0_b2a650
-{
-};
+#include "../../bshavok/hkReferencedObjectInlineView.h"
 
-extern Member0_b2a650 g_unkb2a650_0;
+class hkpWorld;
 
-// A partial view of the class that owns the constructor.
-class Objb2a650
+class hkaRaycastInterface
 {
 public:
-    Objb2a650(std::uint64_t a_arg1);
-    virtual ~Objb2a650();
+    virtual ~hkaRaycastInterface() {}
+};
 
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
-    Member0_b2a650* unk10;  // 10
-    std::uint64_t unk18;  // 18
-    std::uint32_t unk20;  // 20
+class hkbDefaultRaycastInterface : public hkReferencedObjectInlineView, public hkaRaycastInterface
+{
+public:
+    explicit hkbDefaultRaycastInterface(hkpWorld* a_world);  // compared: 0xb2a650
+    ~hkbDefaultRaycastInterface() override;
+
+    hkpWorld*     world;           // 18
+    float         minGroundSlope;  // 20
+};
+static_assert(sizeof(hkbDefaultRaycastInterface) == 0x28, "hkbDefaultRaycastInterface size");
+
+// Names the unit; the function is a member of hkbDefaultRaycastInterface above.
+struct Objb2a650
+{
 };

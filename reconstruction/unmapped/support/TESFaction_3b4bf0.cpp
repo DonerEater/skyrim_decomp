@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x3b4bf0 TESFaction::sub_1403555B0
+// CI hash: 0x3b4bf0 ?sub_1403555B0@TESFaction@@QEBA_NH@Z
 // Adapted bodies: none.
 #include "TESFaction_3b4bf0.h"
 

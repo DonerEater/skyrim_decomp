@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x28f2b0 ConcreteFormFactory<BGSEncounterZone, 103>::CreateImpl
 // CI hash: 0x28f2b0 ?CreateImpl@?$ConcreteFormFactory@VBGSEncounterZone@@$0GH@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_28f2b0.h"
 
 // Creates an empty encounter zone form on the game's heap; gives null when the heap has no room.

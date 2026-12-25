@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x25e870 ConcreteFormFactory<BGSDebris, 88>::CreateImpl
 // CI hash: 0x25e870 ?CreateImpl@?$ConcreteFormFactory@VBGSDebris@@$0FI@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_25e870.h"
 
 // Creates an empty debris form on the game's heap; gives null when the heap has no room.

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x421cc0 Function421cc0
+// CI hash: 0x421cc0 ?Function421cc0@@YAMHH_N@Z
 // Adapted bodies: none
 #include "FreeFunction_421cc0.h"
 

@@ -1,24 +1,17 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below. Stamped as a twin of exemplar 0x85d820 (unmapped/support/Owner_85d820): source copied, names replaced by placeholders.
-// SPDX-License-Identifier: CC0-1.0
-// Labels: v2
-// Function8bef40, Owner_8bef40, Member8bef40, Func8c22c0, unk00, member1E8: GUESS(low)
+// Source exposure: mixed (the pinned image listing and its run-time type information; through the included header, CommonLibSSE-NG declarations and a member name from the sibling decompilation).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// CombatNavmeshSearchT, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard: EXE_RTTI
+// ReturnToCombatAreaSearch: GUESS(low)
+// Owner: GUESS(low); the unit's name
 #pragma once
-#include <cstddef>
-#include <cstdint>
 
-struct Member8bef40
+#include "skyrim/ai/combat/CombatPathingGoalPolicyReturnToCombatArea.h"
+
+// The search for a way back into the combat area.
+using ReturnToCombatAreaSearch = CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea, CombatPathingSearchPolicyStandard>;
+
+// Names the unit; the function is a member of the search class above.
+struct Owner
 {
-    std::uint64_t unk00;
 };
-
-struct Owner_8bef40
-{
-    std::uint32_t Func8c22c0();
-    static Member8bef40* Function8bef40(Owner_8bef40* a_self, std::uint32_t a_id);  // compared: 0x8bef40
-
-    std::uint8_t unk00[0x1E8];
-    Member8bef40 member1E8;
-};
-
-static_assert(offsetof(Owner_8bef40, member1E8) == 0x1E8, "Owner_8bef40::member1E8 offset");

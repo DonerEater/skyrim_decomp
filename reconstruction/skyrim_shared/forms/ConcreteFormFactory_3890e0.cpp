@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3890e0 ConcreteFormFactory<BGSAssociationType, 123>::CreateImpl
 // CI hash: 0x3890e0 ?CreateImpl@?$ConcreteFormFactory@VBGSAssociationType@@$0HL@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_3890e0.h"
 
 // Creates an association type form with empty labels on the game's heap; gives null when the heap has no room.

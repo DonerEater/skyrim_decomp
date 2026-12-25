@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names; 2013 map names and CommonLibSSE-NG@b93280e declarations; sibling symbol-file names).
 // Code origin: original reconstruction using the pinned image and labelled names.
 // 0x9e5840 SkyrimVM::LoadSavedState
+// CI hash: 0x9e5840 ?LoadSavedState@SkyrimVM@@QEAA_NAEAVBSStorage@@PEA_N@Z
 // Adapted bodies: none in this file; the header's BSSpinLock::Unlock is an adapted body (see the header).
 #include "SkyrimVM_9e5840.h"
 

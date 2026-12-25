@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x266870 ConcreteFormFactory<BGSStaticCollection, 35>::CreateImpl
 // CI hash: 0x266870 ?CreateImpl@?$ConcreteFormFactory@VBGSStaticCollection@@$0CD@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_266870.h"
 
 // Creates an empty static collection form on the game's heap; gives null when the heap has no room.

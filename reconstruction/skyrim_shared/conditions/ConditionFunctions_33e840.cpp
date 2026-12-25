@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x33e840 ConditionFunctions::IsLastHostileActor
+// CI hash: 0x33e840 ?IsLastHostileActor@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z
 // Adapted bodies: none
 #include "ConditionFunctions_33e840.h"
 

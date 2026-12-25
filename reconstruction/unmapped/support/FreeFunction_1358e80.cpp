@@ -1,17 +1,14 @@
-// Source exposure: binary-analysis (pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// 0x1358e80 Function1358e80
+// 0x1358e80 Destroy1358e80
+// CI hash: 0x1358e80 ?Destroy1358e80@@YAXPEAUObject1358e80@@@Z
 // Adapted bodies: none
 #include "FreeFunction_1358e80.h"
 
-// Runs cleanup helpers on subobjects A350, 5F50, 59A8, and a_self when non-null.
-void Function1358e80(Obj1358e80* a_self)
+void Destroy1358e80(Object1358e80* a_object)
 {
-    if (a_self) {
-        Function126dfc0(&a_self->fieldA350);
-        Function126df90(&a_self->field5F50);
-        Helper126ee30(&a_self->field59A8);
-        Helper1354440(a_self);
+    if (a_object) {
+        a_object->~Object1358e80();
     }
 }

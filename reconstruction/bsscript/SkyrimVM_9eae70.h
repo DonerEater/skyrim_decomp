@@ -1,6 +1,8 @@
 // Source exposure: mixed (pinned image listing and community declarations; 2013 map names; sibling symbol-file names).
 // Code origin: original reconstruction; declaration views and names as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSStorage, BSStorage::Write, BSStorage::swapBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSStorage::ErrorCode, BSTSmartPointer, Save, SkyrimVM, InventoryFilterSaveFunctor: SYMBOLS(tesv-2013-map)
 // WriteBuffer, start, capacity, cursor, buffer, buffered, ReserveWrite, WriteWord: GUESS(low)

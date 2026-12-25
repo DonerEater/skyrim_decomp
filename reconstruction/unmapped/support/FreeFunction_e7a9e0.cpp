@@ -1,18 +1,26 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0xe7a9e0 Functione7a9e0
-// Adapted bodies: none.
+// SPDX-License-Identifier: CC0-1.0
+// 0xe7a9e0 Array_e7a9e0::Resize
+// CI hash: 0xe7a9e0 ?Resize@Array_e7a9e0@@QEAAX_K@Z
+// Adapted bodies: none
 #include "FreeFunction_e7a9e0.h"
 
-// Resize the array and initialize each newly added item.
-void Functione7a9e0(Arraye7a9e0* array, std::size_t size)
+#include <new>
+
+inline void Array_e7a9e0::ConstructItems(Obje03a20* a_items, std::size_t a_count)
 {
-    const auto oldSize = array->count;
-    resizee7a9e0(array, array, size);
-    if (size > oldSize) {
-        auto* next = array->items + oldSize;
-        for (auto remaining = size - oldSize; remaining; --remaining)
-            constructe7a9e0(next++);
+    for (std::size_t left = a_count; left != 0; --left) {
+        new (a_items) Obje03a20;
+        ++a_items;
+    }
+}
+
+void Array_e7a9e0::Resize(std::size_t a_count)
+{
+    const std::size_t oldCount = count;
+    Reserve_e7aa50(this, this, a_count);
+    if (a_count > oldCount) {
+        ConstructItems(items + oldCount, a_count - oldCount);
     }
 }

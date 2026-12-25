@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x340c20 ConcreteFormFactory<TESLoadScreen, 81>::CreateImpl
 // CI hash: 0x340c20 ?CreateImpl@?$ConcreteFormFactory@VTESLoadScreen@@$0FB@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_340c20.h"
 
 // Creates an empty load screen form on the game's heap; gives null when the heap has no room.

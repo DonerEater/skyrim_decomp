@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x272280 ConcreteFormFactory<TESLevSpell, 82>::CreateImpl
 // CI hash: 0x272280 ?CreateImpl@?$ConcreteFormFactory@VTESLevSpell@@$0FC@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_272280.h"
 
 // Creates an empty leveled spell list on the game's heap; gives null when the heap has no room.

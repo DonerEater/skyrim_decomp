@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x315790 ConcreteFormFactory<BGSAcousticSpace, 16>::CreateImpl
 // CI hash: 0x315790 ?CreateImpl@?$ConcreteFormFactory@VBGSAcousticSpace@@$0BA@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_315790.h"
 
 // Creates an empty acoustic space form on the game's heap; gives null when the heap has no room.

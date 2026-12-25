@@ -1,12 +1,15 @@
-// Source exposure: binary-analysis (the matched 0x1284590 was reconstructed from the pinned image listing; for this instance only automated local comparisons with the pinned build, no listing read).
-// Code origin: generated from the matched 0x1284590 (unmapped/support/Obj1284590): a tool copied its source with placeholder names and set payload size, flag offset and object size from operand differences it found in an automated local shape comparison with the pinned build.
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; the matched 0x1284590).
+// Code origin: the callable and the holder are those of the matched 0x1284590 (unmapped/support/Obj1284590) under placeholder names; the payload is written from the pinned image listing of its move constructor.
 // SPDX-License-Identifier: CC0-1.0
-// Obj12b0ab0, Base12b0ab0, Callable12b0ab0, Holder12b0ab0, Inner12b0ab0, Payload12b0ab0, Function12b0ab0, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, unk00, a_other, Release12b0ab0: GUESS(low) STANDIN; original owner is unknown
+// Obj12b0ab0, Base12b0ab0, Callable12b0ab0, Holder12b0ab0, Inner12b0ab0, Payload12b0ab0, Function12b0ab0, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, a_other, Release12b0ab0: GUESS(low) STANDIN; original owner is unknown
+// requestId, response, result, info, service: GUESS(low); the fields are what 0x12abaf0 moves, and the response type is the bool in the type arguments of the table
+// bnet::HttpResponseInfo: declared and labelled in the included header
 #pragma once
 #include <cstddef>
 #include <cstdint>
 #include <utility>
 #include "Allocator3356368.h"
+#include "Callback.h"
 
 // A pointer and the function that releases it; destroying it releases.
 class Holder12b0ab0
@@ -96,14 +99,23 @@ public:
 };
 static_assert(sizeof(Callable12b0ab0) == 0x70, "Callable12b0ab0 size");
 
+// The parameters the callback will be called with: the answer and what is known about its HTTP reply.
 class Payload12b0ab0
 {
 public:
     // noexcept: in the matched 0x1284590 the target's exception data has no unwind state for the moved
     // callable while this runs; not separately established for this instance.
-    Payload12b0ab0(Payload12b0ab0&& a_other) noexcept;  // declared only; a callee
-    std::uint8_t unk00[1096];
+    Payload12b0ab0(Payload12b0ab0&& a_other) noexcept;  // callee at 0x12abaf0
+
+    std::uint64_t          requestId;  // 000
+    bool                   response;   // 008
+    std::uint64_t          result;     // 010
+    bnet::HttpResponseInfo info;       // 018
+    Service_12e8b90*       service;    // 440
 };
+static_assert(offsetof(Payload12b0ab0, result) == 0x10, "Payload12b0ab0::result offset");
+static_assert(offsetof(Payload12b0ab0, info) == 0x18, "Payload12b0ab0::info offset");
+static_assert(offsetof(Payload12b0ab0, service) == 0x440, "Payload12b0ab0::service offset");
 static_assert(sizeof(Payload12b0ab0) == 1096, "payload size");
 
 class Base12b0ab0

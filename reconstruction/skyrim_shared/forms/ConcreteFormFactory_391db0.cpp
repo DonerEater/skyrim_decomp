@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x391db0 ConcreteFormFactory<BGSKeyword, 4>::CreateImpl
 // CI hash: 0x391db0 ?CreateImpl@?$ConcreteFormFactory@VBGSKeyword@@$03@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_391db0.h"
 
 // Creates a keyword form without an editor id on the game's heap; gives null when the heap has no room.

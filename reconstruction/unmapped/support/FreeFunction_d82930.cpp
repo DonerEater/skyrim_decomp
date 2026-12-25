@@ -1,22 +1,17 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names through ResourceBinding_d93e90.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd82930 Functiond82930
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "FreeFunction_d82930.h"
 
-// Keep a temporary reference while inserting a value into the owner's table.
-bool Functiond82930(Ownerd82930* owner, const Keyd82930* key, void* value)
+// Puts the resource in the item's place of the owner's table; always answers true.
+bool Functiond82930(BindingOwner_d82930* a_owner, const BoundItem_d82930* a_item, GFxResource* a_resource)
 {
-    Bindingd82930 binding{nullptr, &owner->table};
-    if (value) {
-        Retaind82930(value);
-        if (binding.value)
-            Released82930(binding.value);
-    }
-    binding.value = value;
-    Insertd82930(&owner->table, key->id, &binding);
-    if (binding.value)
-        Released82930(binding.value);
+    ResourceHandle handle;
+    handle.binding = &a_owner->binding;
+    handle.SetResource(a_resource);
+    SetResourceData_e154d0(&a_owner->binding, a_item->bindIndex, handle);
     return true;
 }

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x340780 ConcreteFormFactory<TESGlobal, 9>::CreateImpl
 // CI hash: 0x340780 ?CreateImpl@?$ConcreteFormFactory@VTESGlobal@@$08@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_340780.h"
 
 // Creates a global variable form on the game's heap; gives null when the heap has no room.

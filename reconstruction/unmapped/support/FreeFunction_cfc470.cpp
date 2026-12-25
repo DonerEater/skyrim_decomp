@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0xcfc470 Functioncfc470
+// CI hash: 0xcfc470 ?Functioncfc470@@YAGG@Z
 // Adapted bodies: none.
 #include "FreeFunction_cfc470.h"
 

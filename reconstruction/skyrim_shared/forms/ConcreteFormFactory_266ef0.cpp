@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x266ef0 ConcreteFormFactory<BGSTalkingActivator, 25>::CreateImpl
 // CI hash: 0x266ef0 ?CreateImpl@?$ConcreteFormFactory@VBGSTalkingActivator@@$0BJ@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_266ef0.h"
 
 // Creates a talking activator with no voice type on the game's heap; gives null when the heap has no room.

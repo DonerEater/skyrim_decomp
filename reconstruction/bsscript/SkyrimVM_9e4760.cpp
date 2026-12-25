@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e4760 SkyrimVM::SaveGame
+// CI hash: 0x9e4760 ?SaveGame@SkyrimVM@@QEAA_NPEAVBSStorage@@_N@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e4760.h"
 

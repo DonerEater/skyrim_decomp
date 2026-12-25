@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x940f50 Function940f50
+// CI hash: 0x940f50 ?Function940f50@@YA_NPEBURecord940f50@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_940f50.h"
 

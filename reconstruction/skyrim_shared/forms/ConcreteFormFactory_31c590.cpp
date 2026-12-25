@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x31c590 ConcreteFormFactory<BGSFootstep, 110>::CreateImpl
 // CI hash: 0x31c590 ?CreateImpl@?$ConcreteFormFactory@VBGSFootstep@@$0GO@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_31c590.h"
 
 // Creates an empty footstep form on the game's heap; gives null when the heap has no room.

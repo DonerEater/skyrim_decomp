@@ -1,6 +1,11 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Resemblance: the origin check reports GLock::Lock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GAtomic.cpp:29 (MIT); that file was not opened for this note, and the unit records no body adapted from it.
+// Resemblance: the origin check reports GLock::Unlock as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GAtomic.cpp:34 (MIT); that file was not opened for this note, and the unit records no body adapted from it.
+// Resemblance: the origin check reports Locker::Locker as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GAtomic.cpp:8 (MIT); that file was not opened for this note, and the unit records no body adapted from it.
+// Resemblance: the origin check reports Locker::~Locker as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GAtomic.cpp:14 (MIT); that file was not opened for this note, and the unit records no body adapted from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 resembles Locker::~Locker (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // freeSegmentTiny: CRASHLOGGER_PDB(59818@2026.10.24); Scaleform::HeapPT::AllocEngine::freeSegmentTiny
 // Function1195520Seg, Function1195520Root, Function1195520Root: :GetLock, Function1195520Bin, Function1195520Bin::GetTotalFreeSpace, Function1195520Allocator, Function1195520Allocator::GetTotalFreeSpace, Function1195520Engine, Function1195520Engine::FreeSegment, Function1195520Engine::GetUsedSpace, g_unk14333fdf0, CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, useCount, unk28, dataSize, Function1195520Root::lock, freeUnits, alignShift, bin, allocator, unk658, limit, unk708, footprint, overhead, unk728, cachedSeg, section, lockToHold, shift, seg: GUESS(low)
 // GLock, GLock::Lock, GLock::Unlock, GLock::Locker, GLock::Locker::lock, GLock::cs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

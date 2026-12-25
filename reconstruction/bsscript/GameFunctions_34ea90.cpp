@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x34ea90 GameFunctions::RestoreActorValue
+// CI hash: 0x34ea90 ?RestoreActorValue@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Recipe reason: the absolute value of the single-precision amount is taken without widening it to double precision only under the fast floating-point recipe.
 // Adapted bodies: none

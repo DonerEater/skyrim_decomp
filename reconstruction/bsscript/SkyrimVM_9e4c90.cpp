@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e4c90 SkyrimVM::SaveScheduledEvents
+// CI hash: 0x9e4c90 ?SaveScheduledEvents@SkyrimVM@@QEAA_NPEAVSaveFileHandleReaderWriter@@PEAVBSStorage@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e4c90.h"
 

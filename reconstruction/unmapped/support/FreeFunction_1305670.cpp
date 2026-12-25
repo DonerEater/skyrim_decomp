@@ -1,17 +1,18 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (function names from the CrashLogger PDB table through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0x1305670 Function1305670
-// Adapted bodies: none.
+// CI hash: 0x1305670 ?Function1305670@@YAPEBDPEAUView1305670@@@Z
+// Adapted bodies: none
 #include "FreeFunction_1305670.h"
 
-// Synchronize access to the entry and return its data or the shared fallback.
-const char* Function1305670(View_1305670* view)
+// Gives the entry's text, taken under the entry's lock, or an empty text when there is no entry.
+const char* Function1305670(View1305670* a_view)
 {
-    auto* entry = view->entry;
+    Entry1305670* entry = a_view->entry;
     if (entry) {
-        Guard_1305670 guard(&entry->mutex);
-        return entry->data;
+        SharedLockGuard_1305670 guard(&entry->lock);
+        return entry->text;
     }
-    return g_empty_1305670;
+    return g_emptyText_1b58020;
 }

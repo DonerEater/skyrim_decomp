@@ -2,6 +2,7 @@
 // Code origin: original; handwritten reconstruction from target observations
 // SPDX-License-Identifier: CC0-1.0
 // 0xee0fb0 NiAVObject::SavePreviousWorldTransformRecursive
+// CI hash: 0xee0fb0 ?SavePreviousWorldTransformRecursive@NiAVObject@@QEAAXXZ
 // Adapted bodies: none
 #include "NiAVObject_ee0fb0.h"
 

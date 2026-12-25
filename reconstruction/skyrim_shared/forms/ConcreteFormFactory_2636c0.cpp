@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2636c0 ConcreteFormFactory<BGSVolumetricLighting, 137>::CreateImpl
 // CI hash: 0x2636c0 ?CreateImpl@?$ConcreteFormFactory@VBGSVolumetricLighting@@$0IJ@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_2636c0.h.
 #include "ConcreteFormFactory_2636c0.h"
 
 // Creates a volumetric lighting form with default render data on the game's heap; gives null when the heap has no room.

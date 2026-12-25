@@ -1,29 +1,29 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0xe2e650 Functione2e650
-// Adapted bodies: none.
+// SPDX-License-Identifier: CC0-1.0
+// 0xe2e650 Scaleform::WStringBuffer::operator=
+// CI hash: 0xe2e650 ??4WStringBuffer@Scaleform@@QEAAAEAV01@PEB_W@Z
+// Adapted bodies: none
 #include "FreeFunction_e2e650.h"
 
-static inline std::size_t length_e2e650(const wchar_t* cursor)
+namespace Scaleform {
+
+// Counts the wide characters before the terminator.
+static inline std::size_t WideLength(const wchar_t* a_text)
 {
     std::size_t length = 0;
-    while (*cursor) {
+    while (*a_text) {
         ++length;
-        ++cursor;
+        ++a_text;
     }
     return length;
 }
 
-// Resize the wide string and copy nonempty input including its terminator.
-Text_e2e650* Functione2e650(Text_e2e650* text, const wchar_t* source)
+// Takes over a copy of the text.
+WStringBuffer& WStringBuffer::operator=(const wchar_t* a_text)
 {
-    auto length = length_e2e650(source);
-
-    if (length == static_cast<std::size_t>(-1))
-        length = measure_e2e650(source);
-
-    if (resize_e2e650(text, length) && length)
-        std::memcpy(text->data, source, (length + 1) * sizeof(wchar_t));
-    return text;
+    SetString(a_text, WideLength(a_text));
+    return *this;
 }
+
+}  // namespace Scaleform

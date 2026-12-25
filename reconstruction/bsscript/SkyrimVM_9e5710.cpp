@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e5710 SkyrimVM::SaveInventoryEventFilters
+// CI hash: 0x9e5710 ?SaveInventoryEventFilters@SkyrimVM@@QEAA_NPEAVSavePatcher@@PEAVBSStorage@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e5710.h"
 

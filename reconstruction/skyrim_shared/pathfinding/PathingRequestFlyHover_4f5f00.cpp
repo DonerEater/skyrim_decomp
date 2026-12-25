@@ -4,7 +4,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8
 // 0x4f5f00 BSTDerivedCreator<PathingRequestFlyHover,BSPathingRequest>::Create
 // CI hash: 0x4f5f00 ?Create@?$BSTDerivedCreator@VPathingRequestFlyHover@@VBSPathingRequest@@@@UEBAPEAVBSPathingRequest@@XZ
-// Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h
+// Adapted bodies: BSTDerivedCreator::Create from fo4-private@1b765c70 src/BSSystem/BSTCreateFactory.h:8 (author-permission), through BSTDerivedCreator.h. What the origin check reports in the shared declarations is named in BSTArray_73c7e0.h.
 #include "PathingRequestFlyHover_4f5f00.h"
 
 // The explicit instance emits the creator's vftable and its functions.

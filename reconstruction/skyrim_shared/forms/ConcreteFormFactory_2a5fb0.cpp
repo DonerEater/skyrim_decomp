@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2a5fb0 ConcreteFormFactory<TESImageSpace, 89>::CreateImpl
 // CI hash: 0x2a5fb0 ?CreateImpl@?$ConcreteFormFactory@VTESImageSpace@@$0FJ@@@UEAAPEAVTESForm@@XZ
-// Adapted bodies: none
+// Adapted bodies: none. What the origin check reports in the shared declarations is named in TESForm_264530.h.
 #include "ConcreteFormFactory_2a5fb0.h"
 
 // Creates an image space on the engine heap.

@@ -1,24 +1,32 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; class layout and member names from the CrashLogger PDB table; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Objab0950, Objab0950::Functionab0950, g_unkab0950_0, Member0_ab0950, value, Objab0950::unk00, Objab0950::unk08, Objab0950::unk10: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// hkStatisticsCollector: EXE_RTTI
+// hkVtableClassRegistry, m_clientData, m_vtblRegistry, m_includeUnmanagedArrayMemory: CRASHLOGGER_PDB(59818@2026.10.24)
+// The virtual functions other than the destructors are left out.
+// hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there; stands for hkReferencedObject
+// Objab0950: GUESS(low); the unit's name
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
-struct Member0_ab0950
-{
-};
+#include "../../bshavok/hkReferencedObjectInlineView.h"
 
-extern Member0_ab0950 g_unkab0950_0;
+class hkVtableClassRegistry;
 
-// A partial view of the class that owns the function.
-class Objab0950
+class hkStatisticsCollector : public hkReferencedObjectInlineView
 {
 public:
-    Member0_ab0950* Functionab0950();
+    ~hkStatisticsCollector() override;  // compared: 0xab0950
 
-    Member0_ab0950* unk00;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
+    void*                  m_clientData;                   // 10
+    hkVtableClassRegistry* m_vtblRegistry;                 // 18
+    bool                   m_includeUnmanagedArrayMemory;  // 20
+};
+static_assert(sizeof(hkStatisticsCollector) == 0x28, "the size its deleting destructor frees");
+
+// Names the unit; the function is a member of hkStatisticsCollector above.
+struct Objab0950
+{
 };
