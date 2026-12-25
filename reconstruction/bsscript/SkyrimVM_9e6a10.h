@@ -3,8 +3,6 @@
 // BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BSSpinLock::Unlock is similar to CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141610000_c_f4.cpp:192 resembles SpinLockGuard::SpinLockGuard (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_3_f4.cpp:100 resembles SpinLockGuard::~SpinLockGuard (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // SkyrimVM, handlePolicy, BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); Lock and Unlock
 // registeredStatsEventsLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadStatsRegistrations, trackedStatsHandles: GUESS(low); other registration sets and declarations

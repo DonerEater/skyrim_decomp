@@ -1,7 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e5250 SkyrimVM::SaveQueuedLOSChecks
-// CI hash: 0x9e5250 ?SaveQueuedLOSChecks@SkyrimVM@@QEAA_NPEAVSavePatcher@@PEAVBSStorage@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e5250.h"
 

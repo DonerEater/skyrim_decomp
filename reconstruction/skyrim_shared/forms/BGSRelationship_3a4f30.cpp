@@ -18,7 +18,7 @@ namespace
 constexpr std::uint32_t kLevelAndFlagsBit = 1;
 
 // Whether the bit with the given number is set in the word.
-bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
+inline bool TestBit(std::uint32_t a_word, std::uint32_t a_bit)
 {
     return ((a_word >> a_bit) & 1) != 0;
 }

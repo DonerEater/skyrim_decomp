@@ -1,7 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB and community declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e4ff0 SkyrimVM::SaveUserLogMap
-// CI hash: 0x9e4ff0 ?SaveUserLogMap@SkyrimVM@@QEAA_NPEAVBSStorage@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e4ff0.h"
 

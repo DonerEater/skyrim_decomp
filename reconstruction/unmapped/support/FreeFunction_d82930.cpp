@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd82930 Functiond82930
+// CI hash: 0xd82930 ?Functiond82930@@YA_NPEAUBindingOwner_d82930@@PEBUBoundItem_d82930@@PEAVGFxResource@@@Z
 // Adapted bodies: none
 #include "FreeFunction_d82930.h"
 

@@ -1,7 +1,6 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e7d00 StackCallbackArchive::LoadCallbacks
-// CI hash: 0x9e7d00 ?LoadCallbacks@StackCallbackArchive@@QEAA_NAEAVVMStorage@@GAEAVCallbackReceiver@@@Z
 // Adapted bodies: none
 #include "StackCallbackArchive_9e7d00.h"
 

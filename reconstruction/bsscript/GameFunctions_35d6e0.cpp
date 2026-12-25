@@ -26,7 +26,7 @@ bool GameFunctions::SetActorFullName(const SCRIPT_PARAMETER* a_paramInfo, Script
         if (actor) {
             TESNPC* const npc = static_cast<TESNPC*>(actor->data.objectReference);
             npc->Function36dd20(source->GetFullName());
-            // The base is read again from the actor after the name is set; keeping npc here compiles differently.
+            // The change is recorded on the base the actor has now that the name is set.
             actor->data.objectReference->AddChange(TESNPC::ChangeFlags::kFullName);
             return true;
         }

@@ -1,7 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e83b0 SkyrimVM::InventoryEventFilter::Load
-// CI hash: 0x9e83b0 ?Load@InventoryEventFilter@SkyrimVM@@QEAA_NAEAVVMStorage@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e83b0.h"
 

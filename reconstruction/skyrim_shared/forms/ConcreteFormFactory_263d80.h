@@ -5,7 +5,6 @@
 // BGSMovableStatic, soundLoop, data, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSMovableStatic::BGSMovableStatic: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls it BGSMovableStatic::ctor
 // MOVABLE_STATIC_DATA, TESObjectSTAT, TESObjectSTATData, materialThresholdAngle, materialObj: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MOVABLE_STATIC_DATA::MOVABLE_STATIC_DATA: GUESS(low); inlined, clears the flags
 // TESObjectSTAT::TESObjectSTAT: GUESS(low); the callee at 0x287460 that builds the static object base
 // BGSMaterialObject, BGSSoundDescriptorForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
 // unk04, unk14, unkA9, unkAA, unkAC: GUESS(low); the community header treats them as padding
@@ -39,13 +38,7 @@ static_assert(sizeof(TESObjectSTAT) == 0x80, "TESObjectSTAT size");
 
 struct MOVABLE_STATIC_DATA
 {
-    // No flag is set at first.
-    MOVABLE_STATIC_DATA() :
-        flags(0)
-    {
-    }
-
-    std::uint8_t flags;  // 0
+    std::uint8_t flags = 0;  // 0, no flag is set at first
 };
 static_assert(sizeof(MOVABLE_STATIC_DATA) == 0x1, "MOVABLE_STATIC_DATA size");
 

@@ -1,28 +1,27 @@
-// Source exposure: binary-analysis (byte-swap helper for BSStorage serialization, inferred from the pinned image listing).
+// Source exposure: binary-analysis (inferred byte-swap helper for BSStorage serialization).
 // Code origin: original helper replacing corrupted upstream file
 // SPDX-License-Identifier: CC0-1.0
 // BSStorageWord, SwapBytes, a_value: GUESS(low)
 #pragma once
 
 #include <cstdint>
-#include <cstdlib>
 
 class BSStorageWord
 {
 public:
-    // Reverses the byte order of a 16-bit integer in place, in memory.
-    // volatile: the one 16-bit swap of the script save code also reads the word from memory and writes it back.
-    static void SwapBytes(volatile std::uint16_t& a_value)
+    // Reverses the byte order of a 16-bit integer in place.
+    static void SwapBytes(std::uint16_t& a_value)
     {
-        a_value = _byteswap_ushort(a_value);  // the image uses the processor's own swap
+        a_value = static_cast<std::uint16_t>((a_value >> 8) | (a_value << 8));
     }
 
-    // Reverses the byte order of a 32-bit integer in place, in memory.
-    // volatile: in all 21 in-place swaps of the script save code the word is read from and written back to memory, and
-    // other locals whose address was taken are read again after it; an ordinary reference does not reproduce that.
-    static void SwapBytes(volatile std::uint32_t& a_value)
+    // Reverses the byte order of a 32-bit integer in place.
+    static void SwapBytes(std::uint32_t& a_value)
     {
-        a_value = _byteswap_ulong(a_value);  // the image uses the processor's own swap
+        a_value = ((a_value & 0x000000FFu) << 24)
+            | ((a_value & 0x0000FF00u) << 8)
+            | ((a_value & 0x00FF0000u) >> 8)
+            | ((a_value & 0xFF000000u) >> 24);
     }
 
     // Reverses the byte order of a 64-bit integer in place.
@@ -49,7 +48,9 @@ public:
     // Reverses the byte order of a signed 32-bit integer in place.
     static void SwapBytes(std::int32_t& a_value)
     {
-        SwapBytes(reinterpret_cast<std::uint32_t&>(a_value));
+        std::uint32_t tmp = static_cast<std::uint32_t>(a_value);
+        SwapBytes(tmp);
+        a_value = static_cast<std::int32_t>(tmp);
     }
 
     // Reverses the byte order of a signed 64-bit integer in place.

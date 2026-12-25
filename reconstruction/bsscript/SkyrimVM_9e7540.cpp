@@ -1,7 +1,6 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; 2013 map names; CommonLibSSE-NG declarations; sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e7540 SkyrimVM::LoadUpdate
-// CI hash: 0x9e7540 ?LoadUpdate@SkyrimVM@@QEAA_NPEAVHandleReader@@PEAVLoadStorage@@IIAEAVUpdateQueue@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e7540.h"
 

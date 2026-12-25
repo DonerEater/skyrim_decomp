@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Functione332c0, SpanItemE332c0, SpanListE332c0, unk00, value, items, count, unk10, index, a_self: GUESS(low)
+// Functione332c0, SpanItemE332c0, SpanListE332c0, unk00, value, items, count, unk10, index, HasItem, a_index, a_self: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -16,6 +16,12 @@ static_assert(offsetof(SpanItemE332c0, value) == 0x10, "SpanItemE332c0::value of
 
 struct SpanListE332c0
 {
+    // Whether the list has an item at this index, which must not be negative as a signed number.
+    bool HasItem(std::uint32_t a_index) const
+    {
+        return a_index < count && static_cast<std::int32_t>(a_index) >= 0;
+    }
+
     SpanItemE332c0* const* items;  // 00
     std::size_t count;             // 08
     std::uint8_t unk10[0x18];      // 10

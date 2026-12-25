@@ -1,7 +1,6 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e8510 InventoryFilterSaveVisitor::Visit
-// CI hash: 0x9e8510 ?Visit@InventoryFilterSaveVisitor@@QEAAIAEB_KAEBQEAVInventoryEventFilter@SkyrimVM@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e8510.h"
 

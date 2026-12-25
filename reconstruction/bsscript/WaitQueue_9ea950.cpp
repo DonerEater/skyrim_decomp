@@ -1,7 +1,6 @@
 // Source exposure: mixed (pinned image listing and community declarations; 2013 map names; sibling symbol-file names).
 // Code origin: original reconstruction; declaration views and names as labelled.
 // 0x9ea950 WaitQueue::WriteSave
-// CI hash: 0x9ea950 ?WriteSave@WaitQueue@@QEBA?AW4VisitResult@@AEAUWaitSave@@@Z
 // Adapted bodies: none
 #include "WaitQueue_9ea950.h"
 

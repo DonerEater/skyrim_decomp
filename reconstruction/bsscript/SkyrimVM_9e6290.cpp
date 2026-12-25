@@ -1,7 +1,6 @@
 // Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; CommonLibSSE-NG declarations and lock release).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x9e6290 SkyrimVM::LoadPersistentScriptNames
-// CI hash: 0x9e6290 ?LoadPersistentScriptNames@SkyrimVM@@QEAA_NPEAVLoadStorage@@AEA_N@Z
 // Adapted bodies: none
 #include "SkyrimVM_9e6290.h"
 

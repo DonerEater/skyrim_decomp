@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// TESFaction, TESFaction::sub_1403555B0, TESFaction::unk00, TESFaction::flags58, a_flag: GUESS(low)
+// TESFaction, TESFaction::IgnoresCrime, TESFaction::unk00, TESFaction::flags58, a_crimeType: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -10,7 +10,7 @@
 class TESFaction
 {
 public:
-    bool sub_1403555B0(std::int32_t a_flag) const;  // compared: 0x3b4bf0
+    bool IgnoresCrime(std::int32_t a_crimeType) const;  // compared: 0x3b4bf0
 
     std::uint8_t unk00[0x58];  // 00
     std::uint32_t flags58;     // 58

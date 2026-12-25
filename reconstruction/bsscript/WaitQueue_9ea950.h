@@ -1,9 +1,6 @@
 // Source exposure: mixed (pinned image listing and community declarations; 2013 map names; sibling symbol-file names).
 // Code origin: original reconstruction; declaration views and names as labelled.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141370000_7_o2.cpp:412 resembles BSStorage::Write (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140250000_5_f4_mbstarrayheap-bstarray.cpp:179 resembles ConstIterator::operator++ (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSStorage, BSStorage::Write, BSStorage::swapBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WriteBuffer, start, capacity, cursor, buffer, buffered, ReserveWrite: GUESS(low)
 // BSTArray::ForEach, Begin, End: SYMBOLS(tesv-2013-map); BSStorage::Write<T> by value

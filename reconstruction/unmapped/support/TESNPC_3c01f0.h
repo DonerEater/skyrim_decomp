@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // TESNPC, TESNPC::UpdateMorphs: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESNPCMorphData, TESNPCPreset, TESNPCSlider, TESNPCMorphName, ~TESNPCMorphName, TESNPCMorphManager, TESNPCMorphRace, weights, selections, name, count, first, second, entry, presetTail, beforeRace, beforeMorphs, race, morphs, TESNPCFormatMorph, TESNPCUseSpecialMorph, TESNPCApplyMorph, g_TESNPCDefaultMorph, g_TESNPCMorphFormat, g_TESNPCPresets, g_TESNPCSliders, g_TESNPCMorphManager: GUESS(low)
+// TESNPC::ApplyMorphPreset, TESNPC::ApplyMorphSlider, TESNPCMorphData, TESNPCPreset, TESNPCSlider, TESNPCMorphName, ~TESNPCMorphName, TESNPCMorphManager, TESNPCMorphRace, weights, selections, name, count, first, second, entry, presetTail, beforeRace, beforeMorphs, race, morphs, TESNPCFormatMorph, TESNPCUseSpecialMorph, TESNPCApplyMorph, g_TESNPCDefaultMorph, g_TESNPCMorphFormat, g_TESNPCPresets, g_TESNPCSliders, g_TESNPCMorphManager: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -42,7 +42,9 @@ struct TESNPCMorphRace;
 class TESNPC
 {
 public:
-    void UpdateMorphs(void* model, void* face);
+    void UpdateMorphs(void* model, void* face);  // compared: 0x3c01f0
+    void ApplyMorphPreset(void* model, void* face, int part);
+    void ApplyMorphSlider(void* model, void* face, int index);
 
     std::uint8_t beforeRace[0x158];
     TESNPCMorphRace* race;

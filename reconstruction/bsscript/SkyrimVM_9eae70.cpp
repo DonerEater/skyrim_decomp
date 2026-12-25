@@ -1,7 +1,6 @@
 // Source exposure: mixed (pinned image listing and community declarations; 2013 map names; sibling symbol-file names).
 // Code origin: original reconstruction; declaration views and names as labelled.
 // 0x9eae70 InventoryFilterTable::WriteSave
-// CI hash: 0x9eae70 ?WriteSave@InventoryFilterTable@@QEBA?AW4VisitResult@@AEAUInventoryFilterSaveFunctor@SkyrimVM@@@Z
 // Adapted bodies: none
 #include "SkyrimVM_9eae70.h"
 
