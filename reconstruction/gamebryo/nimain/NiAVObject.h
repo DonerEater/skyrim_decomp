@@ -1,6 +1,10 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers, Fallout 3 sibling, CrashLogger PDB names).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, Fallout 3 sibling, CrashLogger PDB names; a sibling body named below, found by the origin check after drafting).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction with the cited Fallout 3 sibling helpers.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (similar body: TestBit, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_o2.cpp:135 (similar body: NiPointer::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402e0000_d_f4.cpp:283 (similar body: NiCloningProcess::~NiCloningProcess, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: TestBit, NiPoint3::operator=.
 // TestBit, NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
@@ -15,9 +19,7 @@
 // EnableRigidConstraints: GUESS; callee of UpdateRigidConstraints enable path, bound by hint to 0x105c1b0
 // DisableRigidConstraints: GUESS; callee of UpdateRigidConstraints disable path, bound by hint to 0x105c290
 // a_arg2, a_arg3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); purpose unknown
-// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pointer
-// _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Copy, HasValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); HasValue returns an int in the image
+// BSFixedString: declared and labelled in the included bscore/BSFixedString.h
 // NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the pointer and assignment
 // pointer: GUESS(low); NG names the pointer differently
 // NiPoint3, NiMatrix3, NiTransform, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layouts from the image
@@ -58,11 +60,16 @@
 // SetSelectiveUpdateFlags, UpdateDownwardPass, UpdateSelectedDownwardPass, UpdateRigidDownwardPass, UpdateWorldBound, UpdateWorldData, UpdateTransformAndBounds, PreAttachUpdate, PostAttachUpdate, OnVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::AttachChild, NiNode::InsertChildAt, NiNode::DetachChild1, NiNode::DetachChild2, NiNode::DetachChildAt1, NiNode::DetachChildAt2, NiNode::SetAt1, NiNode::SetAt2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards, NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject::~NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24); out of line at 0xee0890
 // NiAVObject::FindCollisionObjectRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
+// SetEulerAnglesXYZ, ToEulerAnglesXYZ: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_x, a_y, a_z: GUESS(low)
 // NiNode::children, NiNode::childrenSize, NiNode::unk110, NiNode::unk120: GUESS(low)
+// NiNode::NiNode (NG declares it as NiNode::Ctor), a_arrBufLen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "NiObject.h"
+#include "../../bscore/BSFixedString.h"
 
 #include <intrin.h>
 #include <cstdint>
@@ -92,14 +99,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
 	return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class BSFixedString {
-public:
-	void Copy(const BSFixedString& a_other);
-	std::int32_t HasValue() const;
-
-	const char* _data{ nullptr };  // 00
-};
 
 template <class T>
 class NiPointer {
@@ -144,6 +143,9 @@ public:
 
 class NiMatrix3 {
 public:
+	void SetEulerAnglesXYZ(float a_x, float a_y, float a_z);  // external: 0xede280
+	bool ToEulerAnglesXYZ(float& a_x, float& a_y, float& a_z) const;  // external: 0xeddc30
+
 	float entry[3][3];  // 00
 };
 
@@ -202,6 +204,7 @@ public:
 
 class NiAVObject : public NiObjectNET {
 public:
+	~NiAVObject() override;  // 00
 	bool RegisterStreamables(NiStream& a_stream) override;  // 1A
 
 	virtual void UpdateControllers(NiUpdateData& a_data);               // 25
@@ -260,6 +263,8 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 class NiNode : public NiAVObject {
 public:
+    explicit NiNode(std::uint16_t a_arrBufLen);
+
     virtual void AttachChild(NiAVObject* a_child, bool a_firstAvailable);  // 35
     virtual void InsertChildAt(std::uint32_t a_index, NiAVObject* a_child);  // 36
     virtual void DetachChild1(NiAVObject* a_child, NiPointer<NiAVObject>& a_out);  // 37

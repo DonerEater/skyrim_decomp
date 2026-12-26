@@ -10,6 +10,10 @@
 class Function_293160
 {
 public:
+    // Starts without any storage; defined in skyrim/interface/ConstructibleObjectMenu_9194a0.h, whose menu holds such a table.
+    Function_293160();
+    ~Function_293160();  // callee at 0x293b10
+
     struct BSCRC32
     {
         explicit BSCRC32(std::uint32_t a_key);

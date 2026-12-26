@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd170b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a second call object for super, then the reset of the alternative prototype"
+      ],
+      "still_differs": "the original reads all arguments of the second call object before it fills the object; the rest agrees",
+      "suspected_cause": "guess: the constructor takes its arguments in another way",
+      "best_similarity": 35.94,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

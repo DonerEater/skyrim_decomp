@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x783ae0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a full draft and a few forms of the counted pointer around the handle lookup"
+      ],
+      "still_differs": "when the lookup finds nothing the original goes on with the cleared pointer, the drafts read and test it again",
+      "suspected_cause": "a guess: the counted pointer is cleared by its constructor and filled by assignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

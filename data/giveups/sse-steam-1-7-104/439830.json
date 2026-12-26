@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x439830",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "if/else and inverted condition",
+        "single call with a selected argument",
+        "different receiver types per branch",
+        "19.00 compiler"
+      ],
+      "still_differs": "two virtual name lookups are merged into one call",
+      "suspected_cause": "the two calls go through different classes or slots than modelled; needs a shared NiExtraData model",
+      "best_similarity": 80.39,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "a conditional expression",
+        "split branches",
+        "helper",
+        "lambda"
+      ],
+      "still_differs": "Our compiler merges the two bone lookups by name into one virtual call, the target keeps two. Best: 301 of 311 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

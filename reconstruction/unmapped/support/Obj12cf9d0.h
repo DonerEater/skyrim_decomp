@@ -1,12 +1,17 @@
-// Source exposure: binary-analysis (the matched 0x127e210 was reconstructed from the pinned image listing; for this instance only automated local comparisons with the pinned build, no listing read).
-// Code origin: generated from the matched 0x127e210 (unmapped/support/Obj127e210): a tool copied its source with placeholder names and set payload size, flag offset and object size from operand differences it found in an automated local shape comparison with the pinned build.
+// Source exposure: mixed (the matched 0x127e210 was reconstructed from the pinned image listing; for this instance automated local comparisons with the pinned build, and the pinned listing of the payload's move constructor; names from the included unmapped/support/Allocator3356368.h, unmapped/support/Callback.h, unmapped/buffers/InlineText12716a0.h).
+// Code origin: generated from the matched 0x127e210 (unmapped/support/Obj127e210): a tool copied its source with placeholder names and set payload size, flag offset and object size from operand differences it found in an automated local shape comparison with the pinned build. The payload's fields were then written from the pinned listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj12cf9d0, Base12cf9d0, Callable12cf9d0, Holder12cf9d0, Inner12cf9d0, Payload12cf9d0, Function12cf9d0, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, unk00, a_other, Release12cf9d0: GUESS(low) STANDIN; original owner is unknown
+// Obj12cf9d0, Base12cf9d0, Callable12cf9d0, Holder12cf9d0, Inner12cf9d0, Payload12cf9d0, Function12cf9d0, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, unk00, a_other, Release12cf9d0, unk08, unk828, unk830, unkC58, a_buffer, a_data, a_release, a_size, a_source, a_object, memory: GUESS(low) STANDIN; original owner is unknown
+// g_allocator3356368, acquire: from unmapped/support/Allocator3356368.h, labelled there
+// bnet::HttpResponseInfo: from unmapped/support/Callback.h, labelled there
+// InlineText12716a0: from unmapped/buffers/InlineText12716a0.h, labelled there
 #pragma once
 #include <cstddef>
 #include <cstdint>
 #include <utility>
 #include "Allocator3356368.h"
+#include "Callback.h"
+#include "../buffers/InlineText12716a0.h"
 
 // A pointer and the function that releases it; destroying it releases.
 class Holder12cf9d0
@@ -14,16 +19,19 @@ class Holder12cf9d0
 public:
     using Release = void (*)(void*);
 
+    // An empty holder.
     Holder12cf9d0() :
         data(nullptr),
         release(nullptr)
     {}
 
+    // Holds a_data and the function that releases it.
     Holder12cf9d0(void* a_data, Release a_release) :
         data(a_data),
         release(a_release)
     {}
 
+    // Takes the other holder's pointer and function and leaves it empty.
     Holder12cf9d0(Holder12cf9d0&& a_other)
     {
         release = a_other.release;
@@ -32,16 +40,15 @@ public:
         a_other.data = nullptr;
     }
 
+    // Releases what is held.
     ~Holder12cf9d0() { Reset(); }
 
-    // noexcept: in the matched 0x127e210 it is declared as on the matched holder
-    // assignment 0x1282540 (unmapped/support/Obj1282540.h); not separately established for this instance.
+    // noexcept: declared as on the matched holder assignment at 0x1282540; this function's exception data has
+    // only the terminate states 0 and 1, none that destroys an object if the assignment throws.
     Holder12cf9d0& operator=(Holder12cf9d0&& a_other) noexcept;  // declared only; a callee
 
-    // noexcept: in the matched 0x127e210 the target's exception data has a terminate state covering the
-    // release call; not separately established for this instance.
-    // Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more,
-    // with nullptr.
+    // noexcept: this function's exception data has terminate states (0 and 1) where the release call is inlined.
+    // NOTE: original Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more, with nullptr.
     void Reset() noexcept
     {
         if (release) {
@@ -68,12 +75,12 @@ public:
 class Callable12cf9d0
 {
 public:
-    // noexcept: in the matched 0x127e210 the target's exception data has no unwind state for the holder
-    // while this runs; not separately established for this instance.
+    // noexcept: the exception data has only the terminate states 0 and 1, no state that destroys the holder if
+    // this throws.
     Callable12cf9d0(Callable12cf9d0&& a_other) noexcept { *this = std::move(a_other); }
 
-    // noexcept: in the matched 0x127e210 the target's exception data has a terminate state covering the
-    // virtual move and the holder assignment; not separately established for this instance.
+    // noexcept: a terminate state (0 and 1 in the exception data) covers the virtual move and the holder
+    // assignment.
     Callable12cf9d0& operator=(Callable12cf9d0&& a_other) noexcept
     {
         if (this != &a_other) {
@@ -96,13 +103,18 @@ public:
 };
 static_assert(sizeof(Callable12cf9d0) == 0x70, "Callable12cf9d0 size");
 
+// The part of the object that follows the callable.
 class Payload12cf9d0
 {
 public:
-    // noexcept: in the matched 0x127e210 the target's exception data has no unwind state for the moved
-    // callable while this runs; not separately established for this instance.
+    // noexcept: the exception data has no state that destroys the moved callable if this
+    // throws, only the terminate states 0 and 1.
     Payload12cf9d0(Payload12cf9d0&& a_other) noexcept;  // declared only; a callee
-    std::uint8_t unk00[3168];
+    std::uint64_t          unk00;   // 000
+    InlineText12716a0      unk08;   // 008
+    std::uint64_t          unk828;  // 828
+    bnet::HttpResponseInfo unk830;  // 830
+    std::uint64_t          unkC58;  // C58
 };
 static_assert(sizeof(Payload12cf9d0) == 3168, "payload size");
 

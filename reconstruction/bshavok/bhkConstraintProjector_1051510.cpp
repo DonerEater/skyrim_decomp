@@ -7,6 +7,16 @@
 // Adapted bodies: none
 #include "bhkConstraintProjector_1051510.h"
 
+#include "bshavok/hkSizedBlock.h"
+
+// Gives the listener back to the Havok allocator with its size.
+inline void hkpConstraintListener_1051510::operator delete(void* a_ptr)
+{
+    if (a_ptr) {
+        hkSizedBlock::Free(a_ptr, sizeof(hkpConstraintListener_1051510));
+    }
+}
+
 // Emission helper, not compared (docs/declaration-kit.md): without a constructor the compiler leaves out this
 // class's vftable and, with it, the compared deleting destructor.
 bhkConstraintProjector::bhkConstraintProjector()

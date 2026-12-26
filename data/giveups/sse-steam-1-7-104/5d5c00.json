@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d5c00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "24 spellings in 6 measured drafts"
+      ],
+      "still_differs": "the path of a refused cast returns the result of the call as it is; the draft clears it and shares another exit",
+      "suspected_cause": "the return type of the cast helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

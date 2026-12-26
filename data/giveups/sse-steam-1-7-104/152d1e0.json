@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x152d1e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "no variants were built"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. A clamp to seven sits in a loop that ends at seven, so it never acts",
+      "suspected_cause": "the target has the clamp, probably from a general helper",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "inline low-technique helper that clamps its kind (matches)",
+        "the same helper without the clamp (loses the match)"
+      ],
+      "still_differs": "matches only with a clamp that can never act, since every caller passes a kind below the limit; refused as steering",
+      "suspected_cause": "the original builds the low techniques through a general helper or a table whose shape is not known",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

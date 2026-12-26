@@ -81,10 +81,12 @@ private:
 
     T* Items() const { return static_cast<T*>(this->pBuffer); }
 
+protected:
     // The ends of the array; both are null when it is empty.
     const T* FirstItem() const { return this->iSize == 0 ? nullptr : Items(); }
     const T* LastItem() const { return this->iSize == 0 ? nullptr : Items() + this->iSize; }
 
+private:
     Iterator Begin() const
     {
         if (this->iSize == 0) {

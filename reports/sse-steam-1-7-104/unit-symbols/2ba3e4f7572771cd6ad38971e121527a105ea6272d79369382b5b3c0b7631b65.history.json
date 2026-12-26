@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ba3e4f7572771cd6ad38971e121527a105ea6272d79369382b5b3c0b7631b65.json",
+  "versions": [
+    {
+      "sha256": "2ba3e4f7572771cd6ad38971e121527a105ea6272d79369382b5b3c0b7631b65",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$GetPathToNode@VBSScrapArrayAllocator@@@?$AStarSearch@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@$0M@@@QEAAXPEBV?$AStarNode@UBSPathSmootherPOVNode@@UBSPathSmootherPOVLink@@@@AEAV?$BSTArray@UBSPathSmootherPOVNode@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@UBSPathSmootherPOVLink@@VBSScrapArrayAllocator@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?SetAllocSize@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@III@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?ConstructItems@?$BSTArray@UBSPathSmootherPOVLink@@VBSScrapArrayAllocator@@@@QEAAXIIAEBUBSPathSmootherPOVLink@@@Z",
+        "?Add@?$BSTArray@UBSPathSmootherPOVNode@@VBSScrapArrayAllocator@@@@QEAAIAEBUBSPathSmootherPOVNode@@@Z",
+        "?SwapItems@@YAXPEAX00I@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

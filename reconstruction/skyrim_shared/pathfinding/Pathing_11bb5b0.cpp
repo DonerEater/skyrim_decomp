@@ -1,14 +1,16 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, whose function cited in Pathing.h counts as read; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: drafted from the pinned image listing, except that the local-then-call shape follows the unit skyrim_shared/pathfinding/Pathing_4db8d0; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11bb5b0 Pathing::Function11bb5b0
-// Adapted bodies: the local-then-call shape follows the unit skyrim_shared/pathfinding/Pathing_4db8d0 (pull request 3944, not yet on main); BSTSmartPointer release in the header follows the unit skyrim_shared/pathfinding/Pathing_4d71a0 (same pull request)
+// Adapted bodies: none from a community or sibling source; the shape follows the unit skyrim_shared/pathfinding/Pathing_4db8d0
 #include "Pathing_11bb5b0.h"
 
-// guess: runs the query for callers that do not need the location it fills in; only its result is returned.
-bool Pathing::Function11bb5b0(void* a_arg1, void* a_arg2, float a_arg3, void* a_arg4, void* a_arg5)
+// guess: checks the line of sight for a mover of some width, for callers that do not need the location where it ended.
+bool Pathing::Function11bb5b0(BSPathingLocation& a_from, BSPathingLocation& a_to, float a_radius, CheckLineOfSightFilter* a_centerFilter,
+    CheckLineOfSightFilter* a_sideFilter)
 {
     BSPathingLocation location;
-    return Function11bb220(a_arg1, a_arg2, a_arg3, location, a_arg4, a_arg5);
+    return Function11bb220(a_from, a_to, a_radius, location, a_centerFilter, a_sideFilter);
 }

@@ -29,8 +29,9 @@ def stacks():
 class Watchdog:
     """`post(part, since)` says in public which part stalled and since when (a time.time() value)."""
 
-    def __init__(self, post=None, clock=time.monotonic, wall=time.time):
+    def __init__(self, post=None, clock=time.monotonic, wall=time.time, slept=None):
         self.post, self.clock, self.wall = post, clock, wall
+        self.slept = slept  # told the seconds of each time the machine slept or the process was frozen
         self.parts = {}
         self.lock = threading.Lock()
         self.stopped = threading.Event()
@@ -63,6 +64,8 @@ class Watchdog:
         self.looked = now, wall
         if slept > ASLEEP_AFTER:
             print(f'stall watchdog: the host was asleep for about {round(slept / 60)} min', file=sys.stderr, flush=True)
+        if self.slept is not None and (frozen or slept > ASLEEP_AFTER):
+            self.slept(passed + slept - LOOK_EVERY)
         stalled = []
         with self.lock:
             for part, seen in self.parts.items():

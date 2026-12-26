@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe13130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "signed loop counter",
+        "split early returns",
+        "memcpy instead of struct assignment"
+      ],
+      "still_differs": "placement of saved-register spills around the state copy and the device-state call",
+      "suspected_cause": "the shared input-device headers conflict (two BSDirectInputManager models, device pointer typed differently from the matched GetDeviceState)",
+      "best_similarity": 91.51,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "about 40 plain spellings (all 30 bytes or more off)",
+        "an assignment operator for the input struct"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The previous mouse state must be written through a local reference that has no other purpose",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

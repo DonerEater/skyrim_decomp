@@ -22,20 +22,20 @@ import copy
 from datetime import datetime, timezone
 import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bounded_run  # noqa: E402
 import build_index  # noqa: E402
 import claimable  # noqa: E402
 import giveup  # noqa: E402
 import progress_io  # noqa: E402
 from claims import ClaimIntervals  # noqa: E402
 import record_store  # noqa: E402
-from scoped_memo import memo_scope  # noqa: E402
+from scoped_memo import memo_scope, memoized  # noqa: E402
 from check_source_digest import source_digest_cache  # noqa: E402
 import symbol_map  # noqa: E402
 from check import _json_or_none  # noqa: E402
@@ -126,18 +126,20 @@ def build_match_record(root, task_dir, ci_run, out):
     ci = ci_confirmation.pr_check_evidence(root, ci_run['run'], ci_run['report'], ci_run['row'],
                                            ci_run['map_status'], unit['first_host'])
     record = assemble_record(root, task, unit, fn, json.loads(Path(reports[fn['rva']]).read_text()), build, ci)
-    inventory = {f['rva']: f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == task['build_id']}
-    if fn['rva'] not in inventory:
+    # The batch writes only reports. Keep its inventory read-only, including when validating a new claim.
+    inventory = memoized(('record_inventory', root, task['build_id']), lambda: {
+        f['rva']: f for f in _load(root, PROGRESS)['functions'] if f['build_id'] == task['build_id']})
+    entry = inventory.get(fn['rva'])
+    if entry is None:
         # A function claimed without an inventory entry is validated as the entry record.apply will add.
-        fresh = claimable.resolve(root, task['build_id'], fn['rva'], set(inventory), private_table(root, [fn['rva']]))
-        ci_confirmation.require(fresh is not None, 'function is in neither the inventory nor the published target list')
-        inventory[fn['rva']] = fresh
+        entry = claimable.resolve(root, task['build_id'], fn['rva'], inventory)
+        ci_confirmation.require(entry is not None, 'function is in neither the inventory nor the published target list')
     dest = Path(out) / task['build_id'] / f'0x{fn["rva"]:x}.json'
     scratch = root / 'reports' / task['build_id'] / f'.pr-{fn["rva"]:x}.json'
     scratch.parent.mkdir(parents=True, exist_ok=True)
     try:
         scratch.write_text(json.dumps(record, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
-        validate_match(dict(inventory[fn['rva']], report=scratch.relative_to(root).as_posix()), target, root)
+        validate_match(dict(entry, report=scratch.relative_to(root).as_posix()), target, root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         scratch.replace(dest)
     finally:
@@ -194,12 +196,6 @@ def build_carried_record(root, build_id, rva, out, note):
     return dest
 
 
-def private_table(root, rvas):
-    """The private function table's rows of `rvas` when this host has one; None means the published bounds alone."""
-    import claimable
-    return claimable.load_table(os.environ.get('SR_FUNCTION_TABLE') or Path(root) / '.local/analysis/functions.jsonl', rvas)
-
-
 def _write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
@@ -211,9 +207,17 @@ def _patch_index(root, fns):
     if not path.is_file():
         return False
     lines = path.read_text(encoding='utf-8').splitlines(keepends=True)
-    for fn in fns:
-        key = f'| `{fn["build_id"]}` / `0x{fn["rva"]:x}` / {fn["size"]} |'
-        hits = [i for i, line in enumerate(lines) if key in line]
+    entries = [(fn, f'| `{fn["build_id"]}` / `0x{fn["rva"]:x}` / {fn["size"]} |') for fn in fns]
+    # Index the requested cells once. Keep every line number so duplicate rows still refuse the patch.
+    positions = {key: set() for _, key in entries}
+    for i, line in enumerate(lines):
+        start = 0
+        while cell := build_index.ROW_KEY.search(line, start):
+            if cell[0] in positions:
+                positions[cell[0]].add(i)
+            start = cell.end() - 1  # adjacent cells share the separator
+    for fn, key in entries:
+        hits = [i for i in positions[key] if key in lines[i]]
         if len(hits) != 1:
             raise ValueError(f'INDEX.md has {len(hits)} lines for {fn["id"]}')
         lines[hits[0]] = build_index.row(fn, Path(root))
@@ -280,7 +284,7 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             # Published bounds make a function claimable without bulk mapping; its entry is made here,
             # and only if the validator then accepts the match.
             if published is None:
-                published = claimable.resolve_many(root, build_id, set(rvas) - set(by_rva), private_table(root, rvas))
+                published = claimable.resolve_many(root, build_id, set(rvas) - set(by_rva))
             fn = published.get(rva)
             if fn is None:
                 out['refused'][rva] = 'not in inventory'
@@ -367,14 +371,13 @@ def apply(root, build_id, rvas, review_blob, *, model, task_id, author=None, rec
             out['files'].append(build_index.INDEX)
         out['files'].append(PROGRESS)
         # check.py renders the class overview's pictures from the data; a record that moves the counts must move them.
-        import build_progress_svg
-        with memo_scope():  # both pictures read the same records
-            for name, render in (('docs/progress.svg', build_progress_svg.render),
-                                 ('docs/progress-map.svg', build_progress_svg.render_map)):
-                if (root / 'data/scope.json').is_file():
-                    (root / name).write_text(render(root), encoding='utf-8', newline='\n')
-                    out['files'].append(name)
-    # Records are committed as shards; the loose files written above were only the working copy.
+        if (root / 'data/scope.json').is_file():
+            import build_progress_svg
+            svg, class_map = build_progress_svg.render_both(root)
+            for name, text in (('docs/progress.svg', svg), ('docs/progress-map.svg', class_map)):
+                (root / name).write_text(text, encoding='utf-8', newline='\n')
+                out['files'].append(name)
+    # Records stay loose until enough have piled up, then all go into the shards at once.
     out['files'] = record_store.fold(root, out['files'])
     # Untracked files can vanish under a shared tree (a reset and clean by another run); folding then packs nothing
     # while progress.json still says matched. Refuse to hand such a result to a commit.
@@ -399,6 +402,12 @@ def git_failure(action, done):
     return f'git {action} exited {done.returncode}: {detail}'
 
 
+def add(root, files):
+    """`git add` in batches: a fold lists more paths than one command line holds."""
+    for batch in bounded_run.batches(files):
+        git(root, 'add', '--', *batch)
+
+
 def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwargs):
     """Apply, commit and push; each retry after a lost race starts from the fetched main."""
     last = None
@@ -412,7 +421,7 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
                 last = apply(root, build_id, rvas, review_blob, **kwargs)
                 if not last['recorded']:
                     return last
-                git(root, 'add', '--', *last['files'])
+                add(root, last['files'])
                 git(root, 'commit', '-q', '-m', message)
             else:
                 retired = [name for rva in last['recorded'] for name in giveup.retire(root, build_id, rva)]
@@ -424,7 +433,7 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
             last = apply(root, build_id, rvas, review_blob, **kwargs)
             if not last['recorded']:
                 return last
-            git(root, 'add', '--', *last['files'])
+            add(root, last['files'])
             git(root, 'commit', '-q', '-m', message)
         if not push:
             return last
@@ -432,7 +441,8 @@ def record_and_push(root, build_id, rvas, review_blob, message, push=True, **kwa
         if pushed.returncode == 0:
             last['pushed'] = True
             return last
-        if '\t[remote rejected]' in pushed.stdout:
+        # Two pushes at the same moment: the later one is refused for the lock of the ref, and that is a lost race too.
+        if '\t[remote rejected]' in pushed.stdout and 'cannot lock ref' not in pushed.stdout:
             break
     raise RuntimeError(git_failure('push', pushed))
 

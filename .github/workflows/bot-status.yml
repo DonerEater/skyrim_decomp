@@ -21,9 +21,15 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: tools
+          sparse-checkout: |
+            /tools/
+            /data/progress.json
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - run: python3 tools/bot_status.py check --post
       # A stopped bot cannot give its PRs back either (tools/pr_claims.py, IDLE_LIMIT).
       - if: always()
         run: python3 tools/pr_claims.py remove-idle
+      # Here too, so that the label goes even when no PR bot is polling (tools/unfixed_label.py).
+      - if: always()
+        run: python3 tools/unfixed_label.py

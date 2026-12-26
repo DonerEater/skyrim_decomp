@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x20f6e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "instantiated the twin lookup for a twelve byte leaf entry",
+        "twin with the inner key search moved into a helper",
+        "twin with the plain if and else leaf bounds"
+      ],
+      "still_differs": "the draft is 33 bytes longer; the search inside a node keeps its key and bounds in another way",
+      "suspected_cause": "the search helper used in each node",
+      "best_similarity": 43.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/20f6e0/1"
+      }
+    }
+  ]
+}

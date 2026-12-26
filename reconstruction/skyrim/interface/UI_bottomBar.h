@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_bottomBar: EXE_RTTI
-// Hint, kHint_0, kHint_2, kHint_3, Draw, HitTest, ClearSelection, Arrange, ShowHint, a_hint, HideHint, SetHintText, SetPage, a_page, RemoveButton, a_label, SetButtonText, SetButtonActive, Group, groups, unk68, sizer: GUESS(low)
+// Hint, kHint_0, kHint_2, kHint_3, Draw, HitTest, ClearSelection, Arrange, ShowHint, a_hint, HideHint, SetHintText, SetPage, a_page, RemoveButton, a_label, SetButtonText, SetButtonActive, HideButton, ShowButton, FindButtonItem, Group, groups, unk68, sizer: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -39,6 +39,11 @@ public:
     bool RemoveButton(const char* a_label);
     void SetButtonText(const char* a_label, const char* a_text);
     void SetButtonActive(const char* a_label, bool a_active);
+    bool HideButton(const char* a_label);
+    bool ShowButton(const char* a_label);
+
+    // Returns the layout item of the first button with this label; null when there is none.
+    Sizing::SizerItem* FindButtonItem(const char* a_label) const;
 
     Sizing::mpSizer* Group(std::uint32_t a_index) const
     {

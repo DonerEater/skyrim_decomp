@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4b5de0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "walked the table with a per slot call and then cleared it",
+        "walked the table with the same iterator spelling as the reference walk",
+        "set the walk result after building the iterators",
+        "called the per slot function directly inside the walk",
+        "wrote the walk loop in the function body itself",
+        "went back to the closest walk to read its remaining differences",
+        "stored both free counters in one chained assignment"
+      ],
+      "still_differs": "the draft is 34 bytes longer; the capacity and the end of the table use swapped registers",
+      "suspected_cause": "the clear step after the walk",
+      "best_similarity": 49.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4b5de0/1"
+      }
+    }
+  ]
+}

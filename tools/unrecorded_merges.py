@@ -43,7 +43,8 @@ REFUSED = re.compile(r'^- (0x[0-9a-f]+(?:, 0x[0-9a-f]+)*):(.*)', re.M)
 # The form for several functions with one reason (pr_bot.grouped_lines).
 REFUSED_TOGETHER = re.compile(r'^- (.*) \(\d+ functions\): (0x[0-9a-f]+(?:, 0x[0-9a-f]+)*)$', re.M)
 # Lines of the same form that report a fault on the bot's side (pr_bot.REASONS): the function was lost, not refused.
-BOT_FAULTS = ('its record could not be written', 'a host or the review gave no result', '(missing)')
+BOT_FAULTS = ('its record could not be written', 'a host or the review gave no result', '(missing)',
+              'did not recognise a header the compiler opened')
 CUT = '(comment cut at the GitHub size limit'
 TRUSTED = ('OWNER', 'MEMBER', 'COLLABORATOR')
 Commit = collections.namedtuple('Commit', 'sha time pr subject')

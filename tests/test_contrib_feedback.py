@@ -356,7 +356,7 @@ class GhTests(unittest.TestCase):
         runner = self.run_gh
 
         def moved(argv, **kw):
-            if argv[1:] == ['api', 'repos/example/project/pulls/1']:
+            if argv[1:3] == ['api', 'repos/example/project/pulls/1']:
                 value = pr()
                 value['head']['sha'] = OLD
                 return subprocess.CompletedProcess(argv, 0, json.dumps(value), '')
@@ -654,6 +654,63 @@ class GhTests(unittest.TestCase):
         self.assertEqual(code, contrib.USAGE)
         self.assertIn('invalid self-review format', data['error'])
         self.assertEqual(self.calls, [])
+
+    def test_an_invalid_self_review_names_the_wrong_line_and_not_its_text(self):
+        checks = [f'- {label}: none found' for label in self_review.CHECKS]
+        good = [f'Model: test-model · {self_review.CONTEXT} · Head: {HEAD}', 'Verdict: ready', 'Checked', *checks,
+                'Findings', '- None.']
+        self_review.build_comment('\n'.join(good))
+        secret, coverage = 'FUN_12345678', '- reconstruction/a/B.cpp: 0x10 ok'
+        for changes, error in (
+                ({0: secret}, 'the first line must read'),
+                ({0: good[0].replace(HEAD, HEAD[:8])}, 'full 40-character head'),
+                ({0: good[0].replace('test-model', 'unknown')}, 'non-placeholder model ID'),
+                ({1: 'Verdict: ' + secret}, 'the second line must be'),
+                ({2: secret}, 'a line `Checked`'),
+                ({4: f'{checks[1]} {secret}'}, f'Checked item 2 must be `- {self_review.CHECKS[1]}: none found`'),
+                ({9: secret}, 'a line `Findings`'),
+                ({10: '- Advisory: fine\n' + secret}, 'Findings line 2 must be'),
+                ({1: 'Verdict: not-ready'}, 'needs a `- Blocking: <text>` finding'),
+                ({10: '- None.\nCoverage\n' + coverage + '\n- ' + secret}, 'Coverage line 2 must read'),
+                ({10: secret + '\nCoverage\n' + secret}, 'Findings line 1 must be'),
+                ({10: '- None.\nCoverage\n' + coverage + '\n' + coverage}, 'Coverage line 2 must read'),
+                ({10: '- None.\nCoverage\n' + coverage.replace('ok', 'blocking')}, 'the verdict cannot be ready')):
+            text = '\n'.join(changes.get(at, line) for at, line in enumerate(good))
+            with self.subTest(error=error), self.assertRaises(self_review.FormatError) as caught:
+                self_review.build_comment(text)
+            self.assertIn('invalid self-review format: ', str(caught.exception))
+            self.assertIn(error, str(caught.exception))
+            self.assertNotIn(secret, str(caught.exception))
+        for short in range(len(good)):
+            with self.subTest(short=short), self.assertRaises(self_review.FormatError):
+                self_review.build_comment('\n'.join(good[:short]))
+
+    def test_no_brief_for_a_head_older_than_the_checked_out_branch(self):
+        ahead, branch = 'd' * 40, 'contrib/toy'
+
+        def fake_git(argv, **kw):
+            text = {'symbolic-ref': self.local_branch, 'rev-parse': self.local_head}.get(argv[1])
+            code = 0 if text or argv[1] == 'merge-base' and argv[-2:] == [HEAD, ahead] else 1
+            return subprocess.CompletedProcess(argv, code, (text or '') if kw.get('text') else b'', '')
+
+        self.git_handler = fake_git
+        real = feedback.Reader.read
+
+        def read(reader, path):
+            value = real(reader, path)
+            return dict(value, head=dict(value['head'], ref=branch)) if path.endswith('/pulls/1') else value
+
+        with patch.object(feedback.Reader, 'read', read):
+            # In turn: ahead of GitHub, up to date, on another branch, and behind or beside the PR's head.
+            for self.local_branch, self.local_head, code in (
+                    (branch, ahead, contrib.FAILED), (branch, HEAD, contrib.OK), ('main', ahead, contrib.OK),
+                    (branch, OLD, contrib.OK)):
+                with self.subTest(branch=self.local_branch, head=self.local_head):
+                    got, data = self.invoke(('self-review', '1', '--json'))
+                    self.assertEqual(got, code, data)
+                    self.assertEqual('brief' in data, code == contrib.OK)
+                    self.assertEqual('this branch is ahead at' in (data.get('error') or ''), code == contrib.FAILED)
+                    self.assertEqual(f'git checkout --detach {HEAD}' in json.dumps(data), code == contrib.FAILED)
 
     def test_self_review_post_head_mismatch_stops_before_files_or_blobs(self):
         path = Path(self.tmp.name) / 'self-review.txt'

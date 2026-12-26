@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5e12f0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "implicit, empty and declared destructor",
+        "a class-level delete",
+        "a release helper"
+      ],
+      "still_differs": "Only the final delete of the shader data differs: the target calls the compiler-made deleting destructor 0x5e1e20, ours calls destructor and delete separately. Best: 329 of 318 bytes long, no score",
+      "suspected_cause": "the call form appeared in a small test once several functions deleted that type, so a shared unit may solve it",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

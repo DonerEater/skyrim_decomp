@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x200010",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "the iterator comparison with a reference argument (no match)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The iterator comparison must take its argument by value; the name is only an analogy; the exact reason for holding it back is not recorded",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

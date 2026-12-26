@@ -12,6 +12,16 @@
 // CI hash: 0x1335270 ??0?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@QEAA@AEBV01@@Z
 // 0x1335350 std::vector<Entry_1335350*, ContainerAllocator_126cb90>::vector
 // CI hash: 0x1335350 ??0?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@QEAA@AEBV01@@Z
+// 0x126f950 std::vector<Entry_126cb90*, ContainerAllocator_126cb90>::operator=
+// CI hash: 0x126f950 ??4?$vector@PEAVEntry_126cb90@@U?$ContainerAllocator_126cb90@PEAVEntry_126cb90@@@@@std@@QEAAAEAV01@AEBV01@@Z
+// 0x1337440 std::vector<Entry_1334ff0*, ContainerAllocator_126cb90>::operator=
+// CI hash: 0x1337440 ??4?$vector@PEAVEntry_1334ff0@@U?$ContainerAllocator_126cb90@PEAVEntry_1334ff0@@@@@std@@QEAAAEAV01@AEBV01@@Z
+// 0x13375d0 std::vector<Entry_1335190*, ContainerAllocator_126cb90>::operator=
+// CI hash: 0x13375d0 ??4?$vector@PEAVEntry_1335190@@U?$ContainerAllocator_126cb90@PEAVEntry_1335190@@@@@std@@QEAAAEAV01@AEBV01@@Z
+// 0x1337760 std::vector<Entry_1335270*, ContainerAllocator_126cb90>::operator=
+// CI hash: 0x1337760 ??4?$vector@PEAVEntry_1335270@@U?$ContainerAllocator_126cb90@PEAVEntry_1335270@@@@@std@@QEAAAEAV01@AEBV01@@Z
+// 0x13378f0 std::vector<Entry_1335350*, ContainerAllocator_126cb90>::operator=
+// CI hash: 0x13378f0 ??4?$vector@PEAVEntry_1335350@@U?$ContainerAllocator_126cb90@PEAVEntry_1335350@@@@@std@@QEAAAEAV01@AEBV01@@Z
 // 0x1402e10 std::vector<Record_1402e10, ContainerAllocator_126cb90>::_Reallocate_exactly
 // CI hash: 0x1402e10 ?_Reallocate_exactly@?$vector@URecord_1402e10@@U?$ContainerAllocator_126cb90@URecord_1402e10@@@@@std@@AEAAX_K@Z
 // 0x14034f0 std::vector<Record_14034f0, ContainerAllocator_126cb90>::_Reallocate_exactly
@@ -45,6 +55,13 @@ template std::vector<Entry_1334ff0*, ContainerAllocator_126cb90<Entry_1334ff0*>>
 template std::vector<Entry_1335190*, ContainerAllocator_126cb90<Entry_1335190*>>::vector(const std::vector<Entry_1335190*, ContainerAllocator_126cb90<Entry_1335190*>>&);
 template std::vector<Entry_1335270*, ContainerAllocator_126cb90<Entry_1335270*>>::vector(const std::vector<Entry_1335270*, ContainerAllocator_126cb90<Entry_1335270*>>&);
 template std::vector<Entry_1335350*, ContainerAllocator_126cb90<Entry_1335350*>>::vector(const std::vector<Entry_1335350*, ContainerAllocator_126cb90<Entry_1335350*>>&);
+
+// Assigns a vector of pointers to another.
+template std::vector<Entry_126cb90*, ContainerAllocator_126cb90<Entry_126cb90*>>& std::vector<Entry_126cb90*, ContainerAllocator_126cb90<Entry_126cb90*>>::operator=(const std::vector<Entry_126cb90*, ContainerAllocator_126cb90<Entry_126cb90*>>&);
+template std::vector<Entry_1334ff0*, ContainerAllocator_126cb90<Entry_1334ff0*>>& std::vector<Entry_1334ff0*, ContainerAllocator_126cb90<Entry_1334ff0*>>::operator=(const std::vector<Entry_1334ff0*, ContainerAllocator_126cb90<Entry_1334ff0*>>&);
+template std::vector<Entry_1335190*, ContainerAllocator_126cb90<Entry_1335190*>>& std::vector<Entry_1335190*, ContainerAllocator_126cb90<Entry_1335190*>>::operator=(const std::vector<Entry_1335190*, ContainerAllocator_126cb90<Entry_1335190*>>&);
+template std::vector<Entry_1335270*, ContainerAllocator_126cb90<Entry_1335270*>>& std::vector<Entry_1335270*, ContainerAllocator_126cb90<Entry_1335270*>>::operator=(const std::vector<Entry_1335270*, ContainerAllocator_126cb90<Entry_1335270*>>&);
+template std::vector<Entry_1335350*, ContainerAllocator_126cb90<Entry_1335350*>>& std::vector<Entry_1335350*, ContainerAllocator_126cb90<Entry_1335350*>>::operator=(const std::vector<Entry_1335350*, ContainerAllocator_126cb90<Entry_1335350*>>&);
 
 // The whole vectors; the compared functions move the elements to a block of another size.
 template class std::vector<Record_1402e10, ContainerAllocator_126cb90<Record_1402e10>>;

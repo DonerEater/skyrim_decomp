@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf68a10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reference to the item versus indexing",
+        "private stand-in views only"
+      ],
+      "still_differs": "inside the inlined blend loop the target keeps the item array pointer and the weight in registers and a second null test of the item interpolator",
+      "suspected_cause": "the shared NiBlendInterpolator_f72bc0.h hides the item array pointer in filler; the single-interpolator path is the matched 0xf68c40 body, so it likely belongs in NiBlendFloatInterpolator_f689d0.cpp",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x100c4d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "25 spellings in 4 rounds"
+      ],
+      "still_differs": "the original stores the last two null pointers at run time, the draft puts them in static data",
+      "suspected_cause": "a constructor of the buffer class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

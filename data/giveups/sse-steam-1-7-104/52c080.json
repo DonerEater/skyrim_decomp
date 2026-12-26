@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x52c080",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Seven comparison shapes and four null store shapes of the smart pointer",
+        "Release count spellings and increment order in assignment",
+        "Local scopes, references to the object array and a template helper for the twin loops",
+        "All flag recipes; the default is best"
+      ],
+      "still_differs": "Three long lived values (the object, the array address with zero and the minus one constant) are permuted between callee saved registers, and one load pair is in another order.",
+      "suspected_cause": "Register allocation tie; calls, blocks, constants, exception states and frame slots agree.",
+      "best_similarity": 68.15,
+      "similarity_basis": "aligned matching bytes 672/986 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/52c080.cpp"
+      }
+    }
+  ]
+}

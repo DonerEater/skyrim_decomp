@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x117d4c0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the lock taken through a guard, through a pointer, through a reference and directly",
+        "the recipe with the stack check, which adds an exception frame for the guard"
+      ],
+      "still_differs": "with a guard there is an exception frame that the target does not have; without one the lock, this and the loop have each other's saved register",
+      "suspected_cause": "the original is compiled with the stack check and without exception handling, and no recipe has both",
+      "best_similarity": 0.64,
+      "similarity_basis": "aligned instruction sequence similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

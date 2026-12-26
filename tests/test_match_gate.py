@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 TOOLS = Path(__file__).resolve().parents[1] / 'tools'
 sys.path.insert(0, str(TOOLS))
@@ -307,6 +308,24 @@ class MatchGateTests(GateFixture, unittest.TestCase):
         self.record['toolchain_pin']['sha256'] = sha256((self.root / PIN).read_bytes())
         self.save_record()
         self.assertGateRejects('not the pinned cl.exe')
+
+    def test_vs2005_record_outside_the_xapobase_range_rejected(self):
+        # The compiler decides, not the recipe's name: VS 2005 is admitted for one range only.
+        compiler = json.loads(self.recipe_bytes)['compiler']['binary_sha256']
+        self.write(PIN, f'{"c" * 64}  cl.exe\n')
+        self.write(check.VS2005_PIN, f'{compiler}  cl.exe\n')
+        self.record['toolchain_pin'] = {'path': check.VS2005_PIN,
+                                        'sha256': sha256((self.root / check.VS2005_PIN).read_bytes())}
+        self.save_record()
+        self.check()  # the synthetic function at 0x1010 lies inside the range
+        with mock.patch.object(check, 'XAPOBASE_RANGE', range(0x2000, 0x3000)):
+            self.assertGateRejects('XAPOBase range only')
+        end = self.fn['rva'] + self.fn['size']
+        with mock.patch.object(check, 'XAPOBASE_RANGE', range(0x1000, end)):
+            self.check()
+        # the start is inside and the last byte is not
+        with mock.patch.object(check, 'XAPOBASE_RANGE', range(0x1000, end - 1)):
+            self.assertGateRejects('XAPOBase range only')
 
     def test_stale_toolchain_pin_rejected(self):
         self.write(PIN, (self.root / PIN).read_text() + f'{"d" * 64}  link.exe\n')

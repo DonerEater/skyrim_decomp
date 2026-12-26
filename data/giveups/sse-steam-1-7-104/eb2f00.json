@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeb2f00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "45 spellings in 5 rounds"
+      ],
+      "still_differs": "the original also steps a byte offset in the loop that counts down",
+      "suspected_cause": "a delete loop over an array member",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

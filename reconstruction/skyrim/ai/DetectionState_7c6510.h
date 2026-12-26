@@ -1,6 +1,8 @@
-// Source exposure: mixed (names and layout from the community PDB table; the pinned image listing).
+// Source exposure: mixed (names and layout from the community PDB table; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original; written from the listing and community PDB layout.
-// DetectionState, DetectionState::level, DetectionState::hasLOS, DetectionState::unk15, DetectionState::unk16, DetectionState::unk18, DetectionState::unk1C, DetectionState::unk28, DetectionState::unk2C, DetectionState::unk38, DetectionState::unk3C, NiPoint3, NiRefObject: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 (similar body: NiRefObject::NiRefObject, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
+// DetectionState, DetectionState::level, DetectionState::hasLOS, DetectionState::unk15, DetectionState::unk16, DetectionState::unk18, DetectionState::unk1C, DetectionState::unk28, DetectionState::unk2C, DetectionState::unk38, DetectionState::unk3C, DetectionState::Set, NiPoint3, NiRefObject: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_level, a_hasLOS, a_unk15, a_losLocation, a_detected, a_visible, a_rhs: GUESS(low)
 // gNiPoint3Zero, gNiRefObjectCount: GUESS
 #pragma once
 
@@ -39,6 +41,8 @@ class DetectionState : public NiRefObject
   public:
     DetectionState();
     ~DetectionState() override;
+
+    void Set(std::int32_t a_level, bool a_hasLOS, bool a_unk15, std::int32_t a_losLocation, const NiPoint3& a_detected, const NiPoint3& a_visible);  // callee at 0x7c6600
 
     std::int32_t level;
     bool hasLOS;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation through the included headers; pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xaad430 hkStringBuf::hkStringBuf

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d7fdce8dd756911619592d887df37aa462e2e5d9ca7bc25f95e9bb31e80c6a2d.json",
+  "versions": [
+    {
+      "sha256": "d7fdce8dd756911619592d887df37aa462e2e5d9ca7bc25f95e9bb31e80c6a2d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$GetPathToNode@VBSScrapArrayAllocator@@@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAAXPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AEAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@UBSFastNavmeshEdgeHandle@@VBSScrapArrayAllocator@@@@@Z",
+        "??$GetPathToNode@VBSTArrayHeapAllocator@@@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAAXPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AEAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSTArrayHeapAllocator@@@@AEAV?$BSTArray@UBSFastNavmeshEdgeHandle@@VBSTArrayHeapAllocator@@@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?SetAllocSize@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@III@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?Add@?$BSTArray@UBSFastNavmeshTriLocation@@VBSScrapArrayAllocator@@@@QEAAIAEBUBSFastNavmeshTriLocation@@@Z",
+        "?SwapItems@@YAXPEAX00I@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?Add@?$BSTArray@UBSFastNavmeshTriLocation@@VBSTArrayHeapAllocator@@@@QEAAIAEBUBSFastNavmeshTriLocation@@@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

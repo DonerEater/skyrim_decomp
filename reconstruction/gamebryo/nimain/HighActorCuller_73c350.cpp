@@ -1,43 +1,30 @@
-// Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: reconstructed from the contributor-owned image with adapted sibling helpers below and in header.
-// Adapted bodies: AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext, NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount (declared here and in header).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through MemoryManager.h, community declarations and symbol-file names; through NiNode_ee1330.h, community declarations, CrashLogger PDB names, sibling sources and symbol-file names; through NiPointer.h, community declarations and sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386 (allocation-context restore)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x73c350 HighActorCuller::Initialize
-// CI hash: 0x73c350 ?Initialize@HighActorCuller@@QEAAXPEAUNiCamera@@@Z
+// CI hash: 0x73c350 ?Initialize@HighActorCuller@@QEAAXPEAVNiCamera@@@Z
+// Adapted bodies: none
 #include "HighActorCuller_73c350.h"
 
-namespace {
-class AutoMemContext {
-public:
-    // Saves the current thread allocation context and installs the requested context.
-    explicit AutoMemContext(std::uint32_t context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = context;
-    }
+#include "../../bscore/AutoMemContext.h"
 
-    // Restores the previous thread allocation context.
-    ~AutoMemContext()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
-}  // namespace
-
-// Configures the fade-node culler with the camera frustum and allocates the multi-bound sphere, bound, and node hierarchy.
-void HighActorCuller::Initialize(NiCamera* camera)
+namespace
 {
-    AutoMemContext memContext(0x70);
-    culler.camera = camera;
-    culler.SetFrustum(&camera->viewFrustum);
+    // The allocation context the actor culler uses here.
+    constexpr std::uint32_t kActorCullerContext = 0x70;
+}
+
+// Points the culler at the camera and builds the bounding node, its bound and the bound's sphere.
+void HighActorCuller::Initialize(NiCamera* a_camera)
+{
+    AutoMemContext context(kActorCullerContext);
+    culler.camera = a_camera;
+    culler.SetFrustum(a_camera->viewFrustum);
     multiBoundSphere = new BSMultiBoundSphere();
     multiBound = new BSMultiBound();
     multiBoundNode = new BSMultiBoundNode();
-    multiBound.ptr->data = multiBoundSphere.ptr;
-    multiBoundNode.ptr->multiBound = multiBound.ptr;
+    multiBound->data = multiBoundSphere.get();
+    multiBoundNode->multiBound = multiBound.get();
 }

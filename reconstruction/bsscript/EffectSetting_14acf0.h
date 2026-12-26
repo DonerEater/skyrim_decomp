@@ -6,6 +6,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:81 (BSSimpleList::AddHead, first line of the function, body ends at line 93; adapted; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:24464 (BSSimpleList::AddHead resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_o2.cpp:466 resembles BSSimpleList::AddHead (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, EffectSetting, TESFullName, BGSMenuDisplayObject, BGSKeywordForm: EXE_RTTI
 // TESForm::Copy, TESForm::SetFormID, TESForm::formFlags, TESForm::formID, EffectSetting::Copy, EffectSetting::data, EffectSetting::counterEffects, EffectSetting::effectSounds, EffectSetting::magicItemDescription, EffectSetting::conditions, EffectSetting::filterValidationFunction, EffectSetting::filterValidationItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

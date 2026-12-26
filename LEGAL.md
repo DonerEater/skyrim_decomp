@@ -40,6 +40,10 @@ prohibited material itself.
 
 ## Research publication and source reconstruction
 
+A reconstructed unit declares the game's texts as `extern` symbols and does not copy them. The one narrow exception,
+for short functional text the compiled code itself needs and for recorded open-source libraries' own text, is
+`docs/authorizations.md`, "String literals in units".
+
 Original tooling, factual metadata, reviewed explanations and synthetic fixtures are public
 outputs.
 
@@ -158,6 +162,8 @@ licenses, and disclose relevant source exposure and AI assistance. Human operato
 for agent submissions. Tool output and AI-generated text need review; neither proves provenance,
 correctness or legal compliance. Do not send proprietary inputs to cloud services merely because
 an agent has network access. Follow `PROVENANCE.md` and `docs/clean-room.md`.
+
+Running c2scope locally is the contributor's own licence decision; terms: `docs/authorizations.md`, "c2scope and MSVC decompilations".
 
 ## Concerns and reports
 

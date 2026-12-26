@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x42a830",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "11 measured runs of the two loops and the table destructor"
+      ],
+      "still_differs": "only one load: the original keeps the pointer to the entries across the end of the first loop",
+      "suspected_cause": "another iterator class of the table",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

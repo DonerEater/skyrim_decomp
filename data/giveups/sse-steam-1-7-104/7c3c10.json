@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c3c10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 33 builds: smart pointer constructor and release forms",
+        "named counts",
+        "volatile count",
+        "time stamp constructor",
+        "static form",
+        "find as a member",
+        "four recipes"
+      ],
+      "still_differs": "The target keeps null tests of the object, ends in a tail call and has a plain index loop; ours drops the tests, calls normally and steps a pointer. Best: 404 of 411 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

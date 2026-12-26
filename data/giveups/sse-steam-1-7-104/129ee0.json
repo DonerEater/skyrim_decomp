@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x129ee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an index loop over a global array of list heads, then a walk along the list",
+        "the same with the first loop in a helper that returns the head, with a cached count, with accessors, and with while and for spellings"
+      ],
+      "still_differs": "the target keeps the index in the element access and the count in a register; the candidate walks a pointer beside the index",
+      "suspected_cause": "the array is reached through an accessor whose index the compiler cannot reduce, or the index is still needed after the loop",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

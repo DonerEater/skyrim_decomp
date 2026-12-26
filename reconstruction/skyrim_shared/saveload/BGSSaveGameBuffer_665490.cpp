@@ -1,7 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x665490 BGSSaveGameBuffer::Function665490
+// CI hash: 0x665490 ?Function665490@BGSSaveGameBuffer@@QEAAXXZ
 // Adapted bodies: none.
 #include "BGSSaveGameBuffer_665490.h"
 
@@ -10,30 +12,31 @@ struct StaticDataReaders
 	static std::uint32_t ReadStatic24a670();
 };
 
-namespace
+// StaticDataReaders, ReadStatic24a670, StaticDataVisitor, StaticDataSaver, Visit, VisitStaticData24a510: GUESS(low)
+// Receives the entries of the static data one by one.
+struct StaticDataVisitor
 {
-// SaveScope: GUESS(low); local helper shape inferred from the stack layout.
-struct SaveScope
-{
-	const void* vtbl;
-	BGSSaveGameBuffer* buffer;
+	virtual std::uint32_t Visit(const std::uint64_t& a_key, const std::uint64_t& a_value, std::uint32_t a_unk10, std::uint32_t a_unk14, std::uint8_t a_unk18) = 0;  // 00
 };
-}
 
-// Function24a510, g_data1914aa8: GUESS(low)
-// no public name, RVA 0x24a510 (size 0x85)
-extern "C" void Function24a510(void* a_scope);
-// no public name, data RVA 0x1914aa8
-extern "C" char g_data1914aa8[];
+// Saves every entry to a buffer. Its table is at 0x1914aa8.
+struct StaticDataSaver : StaticDataVisitor
+{
+	explicit StaticDataSaver(BGSSaveGameBuffer* a_buffer) : buffer(a_buffer) {}
+	std::uint32_t Visit(const std::uint64_t& a_key, const std::uint64_t& a_value, std::uint32_t a_unk10, std::uint32_t a_unk14, std::uint8_t a_unk18) override;  // 00
 
-// Reads a static uint32, saves it, then runs a scoped save helper.
+	BGSSaveGameBuffer* buffer;  // 08
+};
+
+// Passes the entries to the visitor until it asks to stop.
+void VisitStaticData24a510(StaticDataVisitor& a_visitor);  // callee at 0x24a510
+
+// Saves the number of entries, then the entries.
 void BGSSaveGameBuffer::Function665490()
 {
-	std::uint32_t value = StaticDataReaders::ReadStatic24a670();
-	SaveDataEndian(&value, 4, 4, 0);
+	const std::uint32_t count = StaticDataReaders::ReadStatic24a670();
+	SaveDataEndian(&count, 4, 4, 0);
 
-	SaveScope scope;
-	scope.vtbl = g_data1914aa8;
-	scope.buffer = this;
-	Function24a510(&scope);
+	StaticDataSaver saver(this);
+	VisitStaticData24a510(saver);
 }

@@ -1,9 +1,10 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; names from the address library; through CombatBehaviorThread.h, CombatBehaviorTreeNode.h and BGSSaveGameBuffer.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; community declarations).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; names from the address library; through CombatBehaviorThread.h, CombatBehaviorTreeNode.h and BGSSaveGameBuffer.h, GPL-3.0 CommonLibSSE fork declarations, CommonLibSSE-NG declarations and sibling decompilation code; the Fallout 4 sibling, named by the origin check only; community declarations).
 // Code origin: original; the classes are the template arguments of the image's node classes, with the members their nodes' bodies use; the bodies are written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp:35 resembles BSPointerHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:539 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140375120.cpp:301 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403559b0.cpp:62 resembles BSTArray::Clear (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_7_f4.cpp:196 resembles CombatBehaviorDynamicSelector::CombatBehaviorDynamicSelector (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141130000_f_o2.cpp:729 resembles CombatBehaviorHide::CombatBehaviorHide (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSFixedString, CombatBlackboardFlag, Actor, CombatGroup, CombatInventory, CombatState, CombatController, CombatAimController, PRIORITY, AITimeStamp, CombatBehaviorContextCloseMovement, CombatBehaviorAdvance, CombatBehaviorReposition, CombatBehaviorFlank, CombatBehaviorChase, CombatBehaviorBackoff, CombatBehaviorCircle, CombatBehaviorCheckUnreachableTarget, CombatBehaviorMaintainOptimalRange, CombatBehaviorFallback, CombatBehaviorFallbackToRanged, CombatBehaviorOrbit, CombatBehaviorFlankDistant, CombatBehaviorReturnToCombatArea, CombatBehaviorStalk, CombatBehaviorFleeToCover, CombatBehaviorGroundAttack, CombatBehaviorHover, CombatBehaviorPerchAttack, CombatBehaviorAttackFromCover, CombatBehaviorFindCover, CombatBehaviorWaitBehindCover, CombatBehaviorAcquireResource, FLAG, CombatBehaviorContextDodgeThreat, CombatBehaviorContextFindAttackLocation, CombatBehaviorContextRanged, CombatBehaviorDisableAim, CombatBehaviorDodgeThreat, CombatBehaviorDynamicConditionalNode, CombatBehaviorDynamicSelector, CombatBehaviorEnableBlackboardFlag, CombatBehaviorEquipContext, CombatBehaviorFaceAngle, NextChildSelector: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
@@ -33,7 +34,12 @@
 // AITimeStamp::SaveGame, CombatBehaviorSavedData::Exit, CombatBehaviorSavedData::LoadGame, CombatBehaviorContextCloseMovement::Enter, CombatBehaviorContextCloseMovement::LoadGame, CombatBehaviorContextCloseMovement::Exit, CombatBehaviorFlyingAttack::Enter, CombatBehaviorFlyingAttack::LoadGame, CombatBehaviorFlyingAttack::SaveGame, CombatBehaviorFlyingAttack::Update, CombatBehaviorFlyingAttack::Exit, CombatCasterData::Exit, CombatCasterData::LoadGame, CombatBehaviorContextDodgeThreat::LoadGame, CombatBehaviorContextDodgeThreat::Exit, CombatBehaviorContextFindAttackLocation::LoadGame, CombatBehaviorContextFindAttackLocation::Exit: GUESS(low); named after the node slots that call them
 // CombatBehaviorContextRanged::Enter, CombatBehaviorContextRanged::LoadGame, CombatBehaviorContextRanged::Exit, CombatBehaviorEquipContext::Enter, CombatBehaviorEquipContext::LoadGame, CombatBehaviorEquipContext::Exit: GUESS(low); named after the node slots that call them
 // ConditionalChildSelector, ValueChildSelector, CombatTrackTargetAimController, CombatBehaviorFlyingAttack, CombatProjectileAimController: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
-// CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatState::unk00, CombatState::unk06, CombatState::unk09, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTArray::push_back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayHeapAllocator::Free, BSTArray::Clear, BSTArrayBase::AppendSlot: GUESS(low)
+// CombatBehaviorContextCloseMovement::Function882350, CombatBehaviorContextCloseMovement::Function882580: GUESS(low)
+// CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged: CRASHLOGGER_PDB(59818@2026.10.24)
+// CombatBehaviorEquipContext::Function88ccf0, CombatBehaviorEquipContext::Function88cde0, CombatBehaviorEquipContext::Function88ce80: GUESS(low)
+// CombatBehaviorEquipContext::EquipItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Adapted bodies: BSPointerHandle::BSPointerHandle and BSPointerHandle::operator=, treated as adapted from the converting versions in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 and :146 (MIT)
 // PathingStreamLoadGame: EXE_RTTI STANDIN
@@ -283,6 +289,7 @@ class BSTArrayHeapAllocator
 public:
     BSTArrayHeapAllocator();   // callee at 0xce0cb0
     ~BSTArrayHeapAllocator();  // callee at 0xce0f30
+    void Free();               // callee at 0xce0ed0
 
     void*         data;      // 00
     std::uint32_t capacity;  // 08
@@ -294,6 +301,9 @@ public:
     BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
+    struct IAllocatorFunctor;
+    std::uint32_t AppendSlot(IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // callee at 0xce0a20
+
     std::uint32_t size;  // 00
 };
 
@@ -303,6 +313,16 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     T&       operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
     const T& operator[](std::uint32_t a_index) const { return static_cast<const T*>(data)[a_index]; }
+    void     push_back(const T& a_value);
+
+    // Gives the storage back and leaves the array empty.
+    void Clear()
+    {
+        if (data) {
+            Free();
+            size = 0;
+        }
+    }
 };
 static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 
@@ -392,6 +412,10 @@ public:
 
     NiPointer<CombatMovement887d80> object00;  // 00
     NiPointer<CombatObject> object08;  // 08
+
+    bool Function882350() const;  // callee at 0x882350, declared only
+    bool Function882580() const;  // callee at 0x882580, declared only
+    bool CheckShouldFallbackToRanged() const;  // callee at 0x882920, declared only
 };
 
 class CombatBehaviorAdvance
@@ -1145,6 +1169,11 @@ public:
     void LoadGame(BGSLoadGameBuffer* a_buffer);
     void Exit() {}
     void SaveGame(BGSSaveGameBuffer* a_buffer);
+
+    bool                      Function88ccf0();        // callee at 0x88ccf0, declared only
+    bool                      Function88cde0() const;  // callee at 0x88cde0, declared only
+    bool                      EquipItem();             // callee at 0x88ce20, declared only
+    CombatInventoryItem::TYPE Function88ce80() const;  // callee at 0x88ce80, declared only
 
     std::uint64_t           unk00;     // 00
     NiPointer<CombatObject> object08;  // 08

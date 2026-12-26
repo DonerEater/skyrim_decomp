@@ -1,24 +1,42 @@
-// Source exposure: binary-analysis
-// Code origin: original; pinned-image observations, inferred ownership
-// Adapted bodies: none
-// TESFaction: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
-// Function3b49f0: GUESS(low); provisional member name
+// Source exposure: mixed (community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSFixedString.h, community declarations and Address Library names; through BSSimpleList.h, community declarations, Fallout 4 symbol-file names and sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESFaction, TESFaction::rankData, RANK_DATA, RANK_DATA::maleRankTitle, ::femaleRankTitle, ::textureInsignia, TESTexture, TESTexture::textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFaction::Function3b49f0, a_rank, a_name, TESTexture::unk00, TESFaction::unk00, kFormContext, context, index, found, node: GUESS(low); the owner is the class of the merged functions around it
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
-#include <cstdint>
-#include <cstddef>
 
-// Name3b49f0, Entry3b49f0, Node3b49f0, Scope3b49f0, allocationTag3b49f0: GUESS(low) STANDIN; tagged rank naming
-struct Name3b49f0 { void Assign(const char*); };
-struct Entry3b49f0 { std::uint8_t unknown00[0x18]; Name3b49f0 name; };
-struct Node3b49f0 { Entry3b49f0* value; Node3b49f0* next; };
-extern __declspec(thread) unsigned allocationTag3b49f0;
-struct Scope3b49f0 { unsigned saved; Scope3b49f0(unsigned value):saved(allocationTag3b49f0) { allocationTag3b49f0=value; } ~Scope3b49f0() { allocationTag3b49f0=saved; } };
+#include <cstddef>
+#include <cstdint>
+
+#include "bscore/AutoMemContext.h"
+#include "bscore/BSFixedString.h"
+#include "bscore/BSSimpleList.h"
+
+// The table pointer is kept as a word; nothing here calls through it.
+class TESTexture
+{
+public:
+    std::uint64_t unk00;        // 00
+    BSFixedString textureName;  // 08
+};
+static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
+
+struct RANK_DATA
+{
+    BSFixedString maleRankTitle;    // 00
+    BSFixedString femaleRankTitle;  // 08
+    TESTexture textureInsignia;     // 10
+};
+static_assert(offsetof(RANK_DATA, textureInsignia) == 0x10, "RANK_DATA::textureInsignia offset");
 
 class TESFaction
 {
 public:
-    std::uint8_t unknown00[0xe0];
-    Node3b49f0 head;
+    // Sets the picture name of one rank.
+    void Function3b49f0(std::uint32_t a_rank, const char* a_name);
 
-    void Function3b49f0(unsigned index, const char* name);
+    std::uint8_t unk00[0xE0];           // 00
+    BSSimpleList<RANK_DATA*> rankData;  // E0
 };
+static_assert(offsetof(TESFaction, rankData) == 0xE0, "TESFaction::rankData offset");

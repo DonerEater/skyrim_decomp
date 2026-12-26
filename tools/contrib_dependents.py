@@ -1,7 +1,10 @@
 """Recheck accepted functions in units that include edited reconstruction source."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+import os
 from pathlib import Path
+import posixpath
+import re
 import shutil
 import subprocess
 import tarfile
@@ -77,6 +80,35 @@ def source_tree(ctx, head, work):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target, follow_symlinks=False)
     yield root
+
+
+INCLUDE = re.compile(rb'#\s*include\s*(?:"([^"]+)"|<([^>]+)>)')
+
+
+def unused_additions(ctx, head, changes):
+    """True when every change is a new file and no file outside the change names one of them in an include.
+
+    No accepted unit can then see the change, and that is the usual batch of new functions. Loading every accepted
+    record and copying the whole source tree out, which the full recheck needs, would take minutes to say so.
+    `affected_units` matches includes by file name as well, so a name that is not found here has no user there.
+    """
+    if not all(status == 'A' for status in changes.values()):
+        return False
+    added = {posixpath.basename(name).encode() for name in changes}
+    # A file outside `changes` is the same in the working tree as in the commit it is read from here.
+    found = subprocess.run(['git', 'grep', '-z', '-I', '-E', r'^[[:space:]]*#[[:space:]]*include', head or 'HEAD',
+                            '--', 'reconstruction'], cwd=ctx.repo, capture_output=True)
+    if found.returncode > 1:
+        return False
+    for line in found.stdout.splitlines():
+        where, _, text = line.partition(b'\0')
+        include = INCLUDE.search(text)
+        if not include:  # an include spelled through a macro or a continued line: let the full recheck resolve it
+            return False
+        name = posixpath.basename(posixpath.normpath(include[1] or include[2]))
+        if name in added and os.fsdecode(where.partition(b':')[2]) not in changes:
+            return False
+    return True
 
 
 def affected_units(root, records, changes):
@@ -551,7 +583,7 @@ def recheck(ctx, files, head):
                and Path(name).suffix in ('.h', '.hpp', '.inl', '.inc', '.cpp')}
     started = time.monotonic()
     units, rows = [], []
-    if changes:
+    if changes and not unused_additions(ctx, head, changes):
         records = accepted_records(ctx.repo)
         if records:
             ctx.private.mkdir(parents=True, exist_ok=True)

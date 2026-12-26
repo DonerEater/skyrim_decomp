@@ -16,7 +16,8 @@ more that are free right now, never waiting for them, so two callers can never h
 A job that has to wait prints one line saying so. Holding is re-entrant: a block nested inside a held
 block in the same thread, or in a child process that inherits SR_LOCAL_HEAVY_HELD, takes no further
 slot, so a heavy tool calling another heavy tool cannot deadlock itself.
-Foreground jobs waiting for a slot are admitted before background checks.
+Foreground jobs waiting for a slot are admitted before background checks, and background checks never
+take the last slot of a cap above one: a full check runs for minutes, and a compile would wait for all of it.
 
 Callers that can run on a remote runner should prefer it (`runners.choose_attempt` does when a cap is
 set); the cap only bounds what still has to run here.
@@ -44,8 +45,8 @@ class LoadGuardError(Exception):
 
 
 def compile_jobs(cores=None):
-    """Compiles a local host takes at once: half the logical cores, from 2 to 8, so the machine stays usable."""
-    return max(2, min(8, (cores or os.cpu_count() or 1) // 2))
+    """Compiles a local host takes at once: half the logical cores, from 2 to 16, so the machine stays usable."""
+    return max(2, min(16, (cores or os.cpu_count() or 1) // 2))
 
 
 def parse(value, where=KEY):
@@ -200,6 +201,7 @@ def heavy(label, want=1, log=None, wait=DEFAULT_WAIT, directory=None, cap=UNSET,
 
     The first slot is waited for, up to `wait` seconds (LoadGuardError after that); the others up to
     `want` are taken only if free now. With no cap in force this yields `want` and holds nothing.
+    A background job (`foreground=False`) leaves one slot of a larger cap to foreground jobs.
     """
     cap = limit() if cap is UNSET else cap
     if cap is None:
@@ -214,7 +216,9 @@ def heavy(label, want=1, log=None, wait=DEFAULT_WAIT, directory=None, cap=UNSET,
         yield max(1, min(want, int(inherited)))
         return
     log = log or _say
-    want = max(1, min(want, cap))
+    # Always the same slot stays out of reach, so several background jobs together leave it free as well.
+    usable = cap if foreground else max(1, cap - 1)
+    want = max(1, min(want, usable))
     directory = Path(directory) if directory else slot_dir()
     directory.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
@@ -228,7 +232,7 @@ def heavy(label, want=1, log=None, wait=DEFAULT_WAIT, directory=None, cap=UNSET,
         while True:
             handles = []
             if foreground:
-                handles = _available(directory, cap, want)
+                handles = _available(directory, usable, want)
             else:
                 try:
                     file_lock.flock(queue, file_lock.LOCK_EX | file_lock.LOCK_NB)
@@ -236,17 +240,17 @@ def heavy(label, want=1, log=None, wait=DEFAULT_WAIT, directory=None, cap=UNSET,
                     pass
                 else:
                     try:
-                        handles = _available(directory, cap, want)
+                        handles = _available(directory, usable, want)
                     finally:
                         file_lock.flock(queue, file_lock.LOCK_UN)
             if handles:
                 break
             if time.monotonic() - started > wait:
-                raise LoadGuardError(f'{label}: all {cap} heavy local slots stayed busy for {wait} s')
+                raise LoadGuardError(f'{label}: all {usable} heavy local slots stayed busy for {wait} s')
             if not said:
                 detail = f'{busy(cap, directory)} of {cap} heavy local slots busy'
                 if not foreground:
-                    detail += ' or foreground work is queued'
+                    detail += ' or kept for foreground work'
                 log(f'local load guard: {label} waits for a free slot ({detail})')
                 said = True
             time.sleep(poll)

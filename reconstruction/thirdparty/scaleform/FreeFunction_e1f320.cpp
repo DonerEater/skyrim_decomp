@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // 0xe1f320 VisitTextureGlyphs
+// CI hash: 0xe1f320 ?VisitTextureGlyphs@@YAXPEAUTextureGlyphData@@PEAVGlyphVisitor@@@Z
 // Adapted bodies: none
 #include "FreeFunction_e1f320.h"
 

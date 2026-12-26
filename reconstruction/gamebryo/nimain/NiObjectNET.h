@@ -1,7 +1,8 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; an F4 sibling body the origin check flagged as similar, not opened).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Bodies adapted from community sources are listed above (none); tools/check_origin.py reports none other above its threshold at the pinned checkouts.
 // NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_4_o2.cpp:135 resembles NiPointer::operator= (found by a similarity scan; that file was not opened for this header's changes and nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "NiObject.h"
@@ -130,7 +131,7 @@ public:
 static_assert(sizeof(NiTimeController) == 0x48, "NiTimeController size");
 
 // NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// GetRTTI, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject, AddExtraData, SetExtraDataSize, name, controllers, extra, extraDataSize, maxSize, pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetRTTI, LoadBinary, LinkObject, RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject, AddExtraData, SetExtraDataSize, DeleteExtraData, a_extraDataIndex, name, controllers, extra, extraDataSize, maxSize, pad2C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class NiObjectNET : public NiObject
 {
 public:
@@ -148,6 +149,7 @@ public:
 
 	bool AddExtraData(NiExtraData* a_extra);
 	bool SetExtraDataSize(std::uint16_t a_size);
+	void DeleteExtraData(std::uint16_t a_extraDataIndex);
 
 	BSFixedString               name;           // 10
 	NiPointer<NiTimeController> controllers;    // 18

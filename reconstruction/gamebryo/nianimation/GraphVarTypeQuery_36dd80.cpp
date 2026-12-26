@@ -2,7 +2,7 @@
 // Code origin: the method is written from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x36dd80 GraphVarTypeQuery::Function36dd80
-// CI hash: 0x36dd80 ?Function36dd80@GraphVarTypeQuery@@UEAAHPEAUhkbBehaviorGraph@@@Z
+// CI hash: 0x36dd80 ?Function36dd80@GraphVarTypeQuery@@UEAAHPEAVhkbBehaviorGraph@@@Z
 // Adapted bodies: none
 #include "GraphVarTypeQuery_36dd80.h"
 

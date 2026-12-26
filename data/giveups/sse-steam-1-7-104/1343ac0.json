@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1343ac0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 25 spellings in 5 runs"
+      ],
+      "still_differs": "the original returns right after the first test of the stored error, the draft uses a shared return",
+      "suspected_cause": "an inlined test of the error",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

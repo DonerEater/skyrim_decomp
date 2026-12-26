@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc46bc0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "5 measured runs with several compilers and vector types"
+      ],
+      "still_differs": "the draft folds a vector load into the operation, the original loads first",
+      "suspected_cause": "another vector class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

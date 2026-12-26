@@ -49,10 +49,12 @@ def duplicates(root=ROOT):
     return {rva: units for rva, units in marked(root).items() if len(units) > 1}
 
 
-def revision_markers(root, rev):
-    """{rva: {unit path}} for the markers of every .cpp unit at one revision, read with git only."""
+def revision_markers(root, rev, paths=('reconstruction/*.cpp',)):
+    """{rva: {unit path}} for the selected units at one revision, read with git only."""
+    if not paths:
+        return {}
     out = subprocess.run(
-        ['git', 'grep', '-I', '-E', '--no-color', '-e', r'^// 0x[0-9a-fA-F]+ ', rev, '--', 'reconstruction/*.cpp'],
+        ['git', 'grep', '-I', '-E', '--no-color', '-e', r'^// 0x[0-9a-fA-F]+ ', rev, '--', *paths],
         cwd=root, capture_output=True, check=False)
     if out.returncode not in (0, 1):
         raise SystemExit(f'duplicate_rva: git grep failed at {rev[:12]}')
@@ -92,12 +94,25 @@ def against_main(root, main, head, *, incoming_only=False):
     that the PR introduces for each colliding RVA, leaving main's copies out of the result.
     """
     base = git_lines(root, 'merge-base', main, head)[0]
-    paths = ('--', 'reconstruction/*.cpp')
-    added = set(git_lines(root, 'diff', '--no-renames', '--name-only', '--diff-filter=AM', base, head, *paths))
-    gone = set(git_lines(root, 'diff', '--no-renames', '--name-only', '--diff-filter=D', base, head, *paths))
+    changes = git_lines(root, 'diff', '--no-renames', '--name-status', base, head, '--', 'reconstruction/*.cpp')
+    files = [line.split('\t', 1) for line in changes]
+    added = {path for status, path in files if status in ('A', 'M')}
+    gone = {path for status, path in files if status == 'D'}
+    if not added:
+        return {}
     on_main = revision_markers(root, main)
-    at_base = revision_markers(root, base)
-    at_head = revision_markers(root, head)
+    # Only added or modified units can introduce a marker. Only modified or type-changed
+    # units can release one without being in gone, which is already subtracted below.
+    edited = [path for status, path in files if status in ('M', 'T')]
+    present = [path for status, path in files if status != 'D']
+    # Keep the full scans for quoted names, pathspec metacharacters and long command lines.
+    if sum(len(path) + 3 for path in present) < 24000 and all(
+            re.fullmatch(r'reconstruction/[-a-zA-Z0-9_./+ ]+\.cpp', path) for path in present):
+        at_base = revision_markers(root, base, edited)
+        at_head = revision_markers(root, head, present)
+    else:
+        at_base = revision_markers(root, base)
+        at_head = revision_markers(root, head)
     found = {}
     for rva, units in at_head.items():
         mine = {u for u in units if u in added and u not in on_main.get(rva, ())}

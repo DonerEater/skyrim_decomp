@@ -1,17 +1,20 @@
-// Source exposure: mixed (community-headers, binary-analysis of the pinned image).
+// Source exposure: mixed (community-headers, binary-analysis of the pinned image; the Fallout 3 sibling, named by the origin check only).
 // Licence: the class chain and slot names derive from CharmedBaryon/CommonLibSSE-NG (MIT) and
 // powerof3/CommonLibSSE (GPL-3.0, docs/authorizations.md); this header is GPL-3.0 as a result.
 // Adapted code: the NiBinaryStream WriteFn alias and the write and binary_write bodies are adapted from CharmedBaryon/CommonLibSSE-NG b93280e include/RE/N/NiBinaryStream.h and src/RE/N/NiBinaryStream.cpp under its MIT licence (assert dropped, binary_write defined inline). NG's licence notice is the SPDX line below, with its full text in licenses/CommonLibSSE-NG.txt.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-only (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_007a0000_o2.cpp:35965 resembles NiMatrix3::GetCol (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTObjectArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream, NiBinaryStream, NiUpdateData, NiBound, NiTimeController, NiCullingProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream, NiBinaryStream, NiUpdateData, NiBound, NiTimeController, NiCullingProcess, NiCamera, NiVisibleArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data, _capacity, _freeIdx, _size, _growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiTArray members at NG's offsets
 // center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiBound members
 // _writeFn, oStr, _absoluteCurrentPos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetArraySize: GUESS; non-virtual array resize called by LinkObject, bound by hint to 0x2d6180
 // radiusBits: GUESS; integer view of the radius, the image tests it as an integer against zero
 // NiStream::ReadLinkIDCount, NiStream::ReadLinkID, NiStream::SkipLinkIDs: GUESS; stream helpers bound by hint
+// NiCullingProcess::GetRTTI, NiCullingProcess::GetAsNiNode, NiCullingProcess::GetAsNiSwitchNode, NiCullingProcess::GetAsBSFadeNode, NiCullingProcess::GetAsBSMultiBoundNode, NiCullingProcess::GetAsBSGeometry, NiCullingProcess::GetAsNiTriStrips, NiCullingProcess::GetAsBSTriShape, NiCullingProcess::GetAsBSSegmentedTriShape, NiCullingProcess::GetAsBSSubIndexTriShape, NiCullingProcess::GetAsBSDynamicTriShape, NiCullingProcess::GetAsNiGeometry, NiCullingProcess::GetAsNiTriBasedGeom, NiCullingProcess::GetAsNiTriShape, NiCullingProcess::GetAsNiParticles, NiCullingProcess::GetAsBSLines, NiCullingProcess::GetAsBhkNiCollisionObject, NiCullingProcess::GetAsBhkBlendCollisionObject, NiCullingProcess::GetAsBhkAttachmentCollisionObject, NiCullingProcess::GetAsBhkRigidBody, NiCullingProcess::GetAsBhkLimitedHingeConstraint, NiCullingProcess::~NiCullingProcess, NiCullingProcess::Process1, NiCullingProcess::Process2, NiCullingProcess::AppendVirtual, NiCullingProcess::unk008, NiCullingProcess::unk00C, NiCullingProcess::visibleSet, NiCullingProcess::camera, NiCullingProcess::unk020: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as labelled in gamebryo/nimain/BSFadeNodeCuller.h
 #pragma once
 
 #include <cstdint>
@@ -54,6 +57,32 @@ public:
 	float y;  // 4
 	float z;  // 8
 };
+
+// NiMatrix3, NiMatrix3::entry, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3::GetCol: from gamebryo/nimain/NiNode_ee1330.h, labelled there
+// a_col, result: GUESS(low)
+struct NiMatrix3
+{
+	// Returns one column of the matrix as a point.
+	NiPoint3 GetCol(std::uint32_t a_col) const
+	{
+		NiPoint3 result;
+		result.x = entry[0][a_col];
+		result.y = entry[1][a_col];
+		result.z = entry[2][a_col];
+		return result;
+	}
+
+	float entry[3][3];  // 00
+};
+
+struct NiTransform
+{
+	NiMatrix3 rotate;     // 00
+	NiPoint3  translate;  // 24
+	float     scale;      // 30
+};
+static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value. The image tests
 // node flags as a load, a shift by the bit index and a test of the low bit, which this recipe keeps
@@ -334,8 +363,11 @@ public:
 	// parent, parentIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 	NiNode*       parent;       // 30
 	std::uint32_t parentIndex;  // 38
-	// unk3C: GUESS(low); members not recovered yet, sized so the static_assert holds
-	std::uint8_t unk3C[0xA8];  // 3C
+	// unk3C, unkB0: GUESS(low); members not recovered yet, sized so the static_assert holds
+	std::uint8_t unk3C[0x40];  // 3C
+	// world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+	NiTransform  world;        // 7C
+	std::uint8_t unkB0[0x34];  // B0
 	// worldBound, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 	// kHidden, kAlwaysDraw, kFixedBound, kNoDismemberValidity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's NiAVObject::Flag enumerators at the same bits, declared here as one-bit fields
 	// unk1, unk12, unk14, unk22: GUESS(low); placeholders for bits no compared function uses; NG names them in NiAVObject::Flag
@@ -519,3 +551,65 @@ public:
 	NiBinaryStream* iStr;          // 298
 	NiBinaryStream* oStr;          // 2A0
 };
+
+// NiCullingProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); every slot, the members up to the camera and the size,
+// as declared in gamebryo/nimain/BSFadeNodeCuller.h; the frustum and the planes behind the camera are left as bytes here.
+class NiRTTI;
+class NiSwitchNode;
+class BSFadeNode;
+class BSMultiBoundNode;
+class BSGeometry;
+class NiTriStrips;
+class BSTriShape;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSDynamicTriShape;
+class NiGeometry;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiParticles;
+class BSLines;
+class bhkNiCollisionObject;
+class bhkBlendCollisionObject;
+class bhkAttachmentCollisionObject;
+class bhkRigidBody;
+class bhkLimitedHingeConstraint;
+class NiCamera;
+class NiVisibleArray;
+
+class NiCullingProcess
+{
+public:
+	virtual const NiRTTI* GetRTTI() const;  // 00
+	virtual NiNode* GetAsNiNode();  // 01
+	virtual NiSwitchNode* GetAsNiSwitchNode();  // 02
+	virtual BSFadeNode* GetAsBSFadeNode();  // 03
+	virtual BSMultiBoundNode* GetAsBSMultiBoundNode();  // 04
+	virtual BSGeometry* GetAsBSGeometry();  // 05
+	virtual NiTriStrips* GetAsNiTriStrips();  // 06
+	virtual BSTriShape* GetAsBSTriShape();  // 07
+	virtual BSSegmentedTriShape* GetAsBSSegmentedTriShape();  // 08
+	virtual BSSubIndexTriShape* GetAsBSSubIndexTriShape();  // 09
+	virtual BSDynamicTriShape* GetAsBSDynamicTriShape();  // 0A
+	virtual NiGeometry* GetAsNiGeometry();  // 0B
+	virtual NiTriBasedGeom* GetAsNiTriBasedGeom();  // 0C
+	virtual NiTriShape* GetAsNiTriShape();  // 0D
+	virtual NiParticles* GetAsNiParticles();  // 0E
+	virtual BSLines* GetAsBSLines();  // 0F
+	virtual bhkNiCollisionObject* GetAsBhkNiCollisionObject();  // 10
+	virtual bhkBlendCollisionObject* GetAsBhkBlendCollisionObject();  // 11
+	virtual bhkAttachmentCollisionObject* GetAsBhkAttachmentCollisionObject();  // 12
+	virtual bhkRigidBody* GetAsBhkRigidBody();  // 13
+	virtual bhkLimitedHingeConstraint* GetAsBhkLimitedHingeConstraint();  // 14
+	virtual ~NiCullingProcess();  // 15
+	virtual void Process1(NiAVObject* a_object, std::uint32_t a_arg2);  // 16
+	virtual void Process2(const NiCamera* a_camera, NiAVObject* a_scene, NiVisibleArray* a_visibleSet);  // 17
+	virtual void AppendVirtual(BSGeometry& a_visible, std::uint32_t a_arg2);  // 18
+
+	std::uint32_t   unk008;               // 008
+	std::uint32_t   unk00C;               // 00C
+	NiVisibleArray* visibleSet;           // 010
+	NiCamera*       camera;               // 018
+	std::uint8_t    unk020[0x128 - 0x20];  // 020
+};
+static_assert(sizeof(NiCullingProcess) == 0x128, "NiCullingProcess size");

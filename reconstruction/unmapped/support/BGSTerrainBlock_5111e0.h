@@ -2,7 +2,9 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // BGSTerrainBlock, BGSTerrainBlock::Attach: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSTerrainBlock_Tag_tls_0x768, BGSTerrainBlock_Scope, BGSTerrainBlock_Update, BGSTerrainBlock_Node, BGSTerrainBlock_Ops, BGSTerrainBlock_Vector, BGSTerrainBlock_UpdateNode, BGSTerrainBlock_World, BGSTerrainBlock_Tile, BGSTerrainBlock_LandRoot, BGSTerrainBlock_PrepareProperty, BGSTerrainBlock_Manager, BGSTerrainBlock_Resources, BGSTerrainBlock_Register, BGSTerrainBlock_Prepare, BGSTerrainBlock_Scope::~BGSTerrainBlock_Scope, saved, time, flags, unknown00, getGeometry, unknown50, getProperty, unknown60, attachChild, unknown1B0, linkNode, x, y, z, ops, unknown08, position, unknown78, children, unknown120, count, context, BGSTerrainBlock_Context, world, packedLevel, tile, terrain, detail, root, ready, attached, registered: GUESS(low)
+// BGSTerrainBlock::Detach, asGeometry, unknown40: GUESS(low)
+// NiAVObject: EXE_RTTI STANDIN; the type name only
+// BGSTerrainBlock_Tag_tls_0x768, BGSTerrainBlock_Scope, BGSTerrainBlock_Update, BGSTerrainBlock_Node, BGSTerrainBlock_Ops, BGSTerrainBlock_Vector, BGSTerrainBlock_UpdateNode, BGSTerrainBlock_World, BGSTerrainBlock_Tile, BGSTerrainBlock_LandRoot, BGSTerrainBlock_PrepareProperty, BGSTerrainBlock_Manager, BGSTerrainBlock_Resources, BGSTerrainBlock_Register, BGSTerrainBlock_Prepare, BGSTerrainBlock_Scope::~BGSTerrainBlock_Scope, saved, time, flags, unknown00, getGeometry, unknown50, getProperty, unknown60, attachChild, unknown1B0, detachChild, x, y, z, ops, unknown08, position, unknown78, children, unknown120, count, context, BGSTerrainBlock_Context, world, packedLevel, tile, terrain, detail, root, ready, attached, registered: GUESS(low)
 #pragma once
 
 extern __declspec(thread) unsigned BGSTerrainBlock_Tag_tls_0x768;
@@ -27,16 +29,19 @@ struct BGSTerrainBlock_Update
 };
 
 struct BGSTerrainBlock_Node;
+class NiAVObject;
 struct BGSTerrainBlock_Ops
 {
-    void* unknown00[9];
+    void* unknown00[7];
+    NiAVObject* (*asGeometry)(BGSTerrainBlock_Node*);
+    void* unknown40;
     void* (*getGeometry)(BGSTerrainBlock_Node*);
     void* unknown50;
     void* (*getProperty)(BGSTerrainBlock_Node*);
     void* unknown60[41];
     void (*attachChild)(BGSTerrainBlock_Node*, BGSTerrainBlock_Node*, bool);
     void* unknown1B0[2];
-    void (*linkNode)(BGSTerrainBlock_Node*, BGSTerrainBlock_Node*);
+    void (*detachChild)(BGSTerrainBlock_Node*, BGSTerrainBlock_Node*);
 };
 
 struct BGSTerrainBlock_Vector
@@ -82,6 +87,7 @@ class BGSTerrainBlock
 {
 public:
     void Attach();
+    void Detach();  // compared: 0x511400
     void BGSTerrainBlock_Prepare();
 
     BGSTerrainBlock_Tile* tile;

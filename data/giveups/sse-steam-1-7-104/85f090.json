@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x85f090",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ring-of-arcs removal as a shared template with an inline angle normalise",
+        "removal written out in the function, inline angle normalise",
+        "choose the edge values themselves by neighbour occupancy, size test as at most two",
+        "fast floating-point recipe",
+        "neighbour indices assigned then corrected at the ends of the ring",
+        "erase the higher of two empty neighbours first in separate branches",
+        "neighbour indices wrapped by assignment; half taken from a copy of the width scaled in place"
+      ],
+      "still_differs": "the draft holds the array in another register and saves its registers differently",
+      "suspected_cause": "the erase step of the array",
+      "best_similarity": 27.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/85f090/1"
+      }
+    }
+  ]
+}

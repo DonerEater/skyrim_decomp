@@ -1,0 +1,9 @@
+// Source exposure: mixed (the executable's RTTI; the Fallout 4 sibling decompilation; the pinned image listing; through AutoMemContext.h, sibling decompilation code and sibling symbol-file names).
+// Code origin: the function body is adapted from the Fallout 4 decompilation, with types, constants and calls from the pinned image listing.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141422950.cpp:125
+// SPDX-License-Identifier: CC0-1.0
+// Function names and types are explained in NativeFunction_a29ca0.h.
+// BSScript::NativeFunction: GUESS(low) STANDIN; the constructor this unit compares belongs to it
+#pragma once
+
+#include "NativeFunction_a29ca0.h"

@@ -1,0 +1,192 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "188da27ac8ed018227060e4d3b5cc8cc403e9a573f02a20726e67811e0782f2b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim/magic/hkbBlendingTransitionEffect_b002f0.cpp",
+          "reconstruction/skyrim/magic/hkbBlendingTransitionEffect_b002f0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "e943b6e49946ad087e7842d97608e100e444b551",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "a5a94a2ada3052c90941375833af4905408ac281",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "b193cf4ce680bd854622312936facba47c4fe29c20e33cfecd9d1714c8d7e7f0",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "9d0b10053e80d61dbab01f291761d2fc30d0fa3119dc8e718dae0d5f3b282560",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51992310519,
+    "rva": "0xb002f0",
+    "schema": 2,
+    "source_sha256": "c55dbdab25cd3c36a49b5be1a98f24eee733f69031c7a1f06827365eff554e87",
+    "status": "pass",
+    "symbols": [
+      "?sub_140A24350@hkbBlendingTransitionEffect@@QEBAHXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "b193cf4ce680bd854622312936facba47c4fe29c20e33cfecd9d1714c8d7e7f0",
+      "normalized_sha256": "9d0b10053e80d61dbab01f291761d2fc30d0fa3119dc8e718dae0d5f3b282560",
+      "rva": 11535088,
+      "size": 17
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/magic/hkbBlendingTransitionEffect_b002f0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0xb002f0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "244c766cdea066dcbdc1b977580b8a7d02b0896cfe7c4b2d31c4124aa41ff065",
+          "code_sections": 1,
+          "object_sha256": "188da27ac8ed018227060e4d3b5cc8cc403e9a573f02a20726e67811e0782f2b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 0,
+          "code_bytes_exact": 17,
+          "code_bytes_total": 17,
+          "eh": {
+            "bytes": 0,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {},
+          "self_rva_fields": 0,
+          "unwind": "none-in-range",
+          "unwind_bytes_exact": 0,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 0
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 11535088,
+          "size": 17,
+          "symbol": "?sub_140A24350@hkbBlendingTransitionEffect@@QEBAHXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/magic/hkbBlendingTransitionEffect_b002f0.cpp",
+          "source_revision": "c55dbdab25cd3c36a49b5be1a98f24eee733f69031c7a1f06827365eff554e87"
+        },
+        "symbol_map_sha256": "e13382e9638e7f8ff51d646915fe4116bc2398e9f4f5f63a4dca01a544782131",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xb002f0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/magic/hkbBlendingTransitionEffect_b002f0.cpp",
+    "digest": "c55dbdab25cd3c36a49b5be1a98f24eee733f69031c7a1f06827365eff554e87",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim/magic/hkbBlendingTransitionEffect_b002f0.cpp",
+      "reconstruction/skyrim/magic/hkbBlendingTransitionEffect_b002f0.h"
+    ]
+  },
+  "submitter": "staff-member",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/e13382e9638e7f8ff51d646915fe4116bc2398e9f4f5f63a4dca01a544782131.json",
+    "sha256": "e13382e9638e7f8ff51d646915fe4116bc2398e9f4f5f63a4dca01a544782131"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

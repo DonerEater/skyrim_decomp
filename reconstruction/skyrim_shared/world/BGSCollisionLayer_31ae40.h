@@ -1,87 +1,54 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through BSFixedString.h, community declarations and Address Library names; through BSTArray.h, BaseFormComponent.h and TESForm.h, community declarations)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSCollisionLayer, BGSCollisionLayer::~BGSCollisionLayer, ::collisionIdx, ::debugColor, ::flags, ::pad3C, ::name, ::collidesWith, TESDescription, TESDescription::fileOffset, TESDescription::chunkOffset, BSFixedString, BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray, BSTArray::clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, ::capacity, BSTArrayBase, BSTArrayBase::size, BaseFormComponent, BaseFormComponent::~BaseFormComponent, TESForm, TESForm::~TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, ::pad0C, BSTArrayBase::pad04, BSTArray::~BSTArray, TESForm::unk08: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 resembles BSTArray::~BSTArray (found by the origin check after drafting; nothing was adapted from it; MIT)
+// BGSCollisionLayer, TESDescription: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSCollisionLayer::~BGSCollisionLayer, ::collisionIdx, ::debugColor, ::flags, ::name, ::collidesWith: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESDescription::~TESDescription, ::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent, ::fileOffset, ::descriptionText, BGSLocalizedStringDL, BGSLocalizedStringDL::id, a_rhs, BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSCollisionLayer::unk3C: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 
-struct BSTArrayHeapAllocator
-{
-    ~BSTArrayHeapAllocator();  // out of line
-    void Free();
+#include "bscore/BSFixedString.h"
+#include "bscore/BSTArray.h"
+#include "declarations/TESForm.h"
 
-    void* data;              // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-};
+// Destroys inline here because the compared function contains it.
+inline BaseFormComponent::~BaseFormComponent() {}
 
-struct BSTArrayBase
-{
-    ~BSTArrayBase();  // out of line
-
-    std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
-};
-
-template <class T>
-struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-    ~BSTArray() { clear(); }
-
-    void clear()
-    {
-        if (data) {
-            Free();
-            size = 0;
-        }
-    }
-};
-static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
-
-class BaseFormComponent
+// The number of a text in the string tables.
+class BGSLocalizedStringDL
 {
 public:
-    virtual ~BaseFormComponent() {}
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;  // out of line
-
-    std::uint8_t unk08[0x18];  // 08
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // out of line
-
-    const char* data;  // 00
+    std::uint32_t id;  // 0
 };
 
 class TESDescription : public BaseFormComponent
 {
 public:
-    std::uint32_t fileOffset;   // 08
-    std::uint32_t chunkOffset;  // 0C
+    ~TESDescription() override {}                          // 00
+    void InitializeDataComponent() override;               // 01
+    void ClearDataComponent() override;                    // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+
+    std::uint32_t fileOffset;              // 08
+    BGSLocalizedStringDL descriptionText;  // 0C
 };
+static_assert(sizeof(TESDescription) == 0x10, "TESDescription size");
 
 class BGSCollisionLayer : public TESForm, public TESDescription
 {
 public:
     ~BGSCollisionLayer() override;
 
-    std::uint32_t collisionIdx;                  // 30
-    std::uint32_t debugColor;                    // 34
-    std::uint32_t flags;                         // 38
-    std::uint32_t pad3C;                         // 3C
-    BSFixedString name;                          // 40
-    BSTArray<BGSCollisionLayer*> collidesWith;   // 48
+    std::uint32_t collisionIdx;                 // 30
+    std::uint32_t debugColor;                   // 34
+    std::uint32_t flags;                        // 38
+    std::uint32_t unk3C;                        // 3C
+    BSFixedString name;                         // 40
+    BSTArray<BGSCollisionLayer*> collidesWith;  // 48
 };
+static_assert(offsetof(BGSCollisionLayer, name) == 0x40, "BGSCollisionLayer::name offset");
 static_assert(sizeof(BGSCollisionLayer) == 0x60, "BGSCollisionLayer size");

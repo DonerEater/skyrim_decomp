@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x86b740",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft: two normalized directions, the arc cosine of their dot product, mirrored past a right angle",
+        "the direction to the second point built first; two returns for the two sides of a right angle",
+        "each direction built and normalized in turn; the unmirrored case returns first",
+        "angle computed by a helper taking both directions by value",
+        "dot product of two directions taken in one expression through a helper that returns the normalized vector",
+        "second direction built first, dot taken from the first direction",
+        "second direction built first, dot taken from the second direction, mirrored case tested first"
+      ],
+      "still_differs": "the draft scales the first direction before it subtracts for the second point",
+      "suspected_cause": "the order of the two direction steps",
+      "best_similarity": 65.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/86b740/1"
+      }
+    }
+  ]
+}

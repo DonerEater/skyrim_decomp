@@ -23,6 +23,13 @@ Use `findings/TEMPLATE.md` and `specs/TEMPLATE.md`. Public evidence contains sum
 metadata, never byte dumps or raw game-derived exports. Keep the originals locally and disclose
 when a reviewer could not independently reproduce a claim. Preserve failed experiments.
 
+## Compiler of the XAPOBase range
+
+The x64 VS 2005 compiler admitted for 0x1000-0x7870 (`docs/authorizations.md`, #5084) is read by
+`tools/verifier/vs2005_sdk.py` from Microsoft's own download of the Windows SDK Update for Windows Vista, with every
+cabinet and compiler binary pinned by SHA-256. It is a tool, not a source: nothing of that image, and no XAPOBase
+header, sample or library of any Microsoft SDK, is committed or adapted from.
+
 ## External sources
 
 `SOURCES.md` records references used during bootstrap. Before importing anything, pin its

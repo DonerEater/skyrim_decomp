@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe7740 Obje7740::g_unk331f278 (initializer)
-// CI hash: 0xe7740 ??__E?g_unk331f278@Obje7740@@2VObjef2640@@A@@YAXXZ
+// 0xe7740 Obje7740::rttiNiPSysBoxEmitter (initializer)
+// CI hash: 0xe7740 ??__E?rttiNiPSysBoxEmitter@Obje7740@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje7740.h"
 
-static char g_arg1_e7740 = 0;
-static char g_arg2_e7740 = 0;
-Objef2640 Obje7740::g_unk331f278(&g_arg1_e7740, &g_arg2_e7740);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje7740::rttiNiPSysBoxEmitter(s_NiPSysBoxEmitter, &g_baseRTTI331f510);

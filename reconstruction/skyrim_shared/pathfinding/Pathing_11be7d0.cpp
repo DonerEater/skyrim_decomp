@@ -1,17 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the short array accessors, which follow CommonLibSSE-NG; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: drafted from the pinned image listing, with the functor of the sibling that the header cites; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11be7d0 Pathing::Function11be7d0
-// Adapted bodies: BSTSmartPointer release follows the unit skyrim_shared/pathfinding/Pathing_4d71a0 (pull request 3944, not yet on main); BSScrapArray::~BSScrapArray follows the solved unit bscore/BSScrapArray_9c5200.h; BSTArray::data, size, operator[] and back as in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT)
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11be7d0.h"
 
-// guess: runs a pass over the nodes of a solution, without the last one when that is flagged.
-void Pathing::Function11be7d0(BSPathingSolution* a_solution, float a_arg2)
+// guess: works out the tangents of the nodes of a solution, without the last one when that is flagged.
+void Pathing::Function11be7d0(BSPathingSolution& a_solution, float a_radius)
 {
-    BSScrapArray<BSTSmartPointer<Element11be7d0>> array;
-    // the work object keeps the address of this pointer, so the pointer has to outlive its constructor call
-    BSScrapArray<BSTSmartPointer<Element11be7d0>>* const arrayPointer = &array;
-    Work11c7210 work(arrayPointer, a_solution, a_arg2);
-    work.Function11c7210();
+    BSScrapArray<BSTSmartPointer<BSNavmesh>> navMeshes;
+    FindMatchingEdgeFunctorKeepSmartPointers edgeFunctor(navMeshes);
+    PathTangentPass11c7210 pass(edgeFunctor, a_solution, a_radius);
+    pass.Function11c7210();
 }

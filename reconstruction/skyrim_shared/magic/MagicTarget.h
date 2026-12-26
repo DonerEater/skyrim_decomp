@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // MagicTarget::GetTargetStatsObject, MagicTarget::IsInvulnerable, MagicTarget::MagicTargetIsActor, MagicTarget::GetActiveEffectList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TargetEffect::spell, MagicItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member is ActiveEffect::spell there
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TargetEffect::Dispel, MagicTarget::DispelEffectsFromItem_1405527C0: CRASHLOGGER_PDB(59818@2026.10.24); the suffix is part of the recorded name, not an address in this build
 // TargetEffect, TargetEffectNode, EffectVisitor, Sub140552840Visitor, MagicTarget::unk08, MagicTarget::unk10, field58, field7C: GUESS(low); TargetEffect is a partial view of ActiveEffect
-// MagicTarget::Function5d1930, TargetEffect::Function5bb090, TargetEffect::Function5bb0a0: GUESS(low)
+// MagicTarget::Function5d1930, TargetEffect::Function5bb090, TargetEffect::Function5bb0a0, unknown48, TargetEffect::unknown00: GUESS(low)
 // MagicTarget::ForEachActiveEffectVisitor: EXE_RTTI
 // MagicTarget::ForEachActiveEffectVisitor::Accept: CRASHLOGGER_PDB(59818@2026.10.24); the return type is a guess
 #pragma once
@@ -15,6 +16,7 @@
 #include <cstdint>
 #include <cstddef>
 
+class MagicItem;
 class TESObjectREFR;
 
 // Partial layout: only the members the reconstructed bodies read.
@@ -25,11 +27,14 @@ public:
     void* Function5bb090();
     float Function5bb0a0();
 
-    std::uint8_t unknown00[0x58]; // 00
+    std::uint8_t unknown00[0x40]; // 00
+    MagicItem* spell;            // 40
+    std::uint8_t unknown48[0x10]; // 48
     void* field58;               // 58
     std::uint8_t unknown60[0x1C]; // 60
     std::uint32_t field7C;       // 7C
 };
+static_assert(offsetof(TargetEffect, spell) == 0x40, "TargetEffect spell offset");
 static_assert(offsetof(TargetEffect, field7C) == 0x7C, "TargetEffect flags offset");
 
 struct TargetEffectNode

@@ -2,11 +2,20 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // ModManagerMenu, ModManagerMenu::AdvanceMovie: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPlatform::BNetResult: EXE_RTTI; name and enum kind read from the RTTI type name of the std::function that holds the callback; that the underlying type is int is a guess
+// ModManagerMenuSchedule: GUESS(low); own name and signature
 // ModManagerMenuState, ModManagerMenuCallback, ModManagerMenuValue, ModManagerMenuRoute, ModManagerMenuTarget, ModManagerMenuBase, ModManagerMenuQueue, ModManagerMenuDelay, ModManagerMenuDispatch, ModManagerMenuSource, ModManagerMenuDestination, ModManagerMenuMode, ModManagerMenuRefresh, ModManagerMenuData, ModManagerMenuRequireReady, ModManagerMenuReady, ModManagerMenuTable, ModManagerMenuAction, ModManagerMenuBusy, ModManagerMenuUpdate, ModManagerMenuLoad, g_ModManagerMenuEmpty, ModManagerMenuText, g_ModManagerMenuMethod, ModManagerMenuMovie, ModManagerMenuRoot, ModManagerMenuInvoke, ModManagerMenuRelease, ModManagerMenuPoll, ModManagerMenuHas, ModManagerMenuClear, ModManagerMenuReset, ModManagerMenuSchedule, table, action, storage, self, owner, type, text, unknown00, route, callback, value, interval, time, input, ModManagerMenuManaged, ~ModManagerMenuValue, ModManagerMenuBase::AdvanceMovie: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include <functional>
+
+namespace BSPlatform
+{
+    // Declared only; int is what an unscoped enum has by default, no evidence of another type.
+    enum BNetResult : int;
+}
 
 struct ModManagerMenuCallback
 {
@@ -23,6 +32,8 @@ struct ModManagerMenuState
     void ModManagerMenuClear(unsigned);
     void ModManagerMenuReset();
     void ModManagerMenuSchedule(ModManagerMenuCallback&);
+    // guess: takes the callback as a std::function of the answer.
+    void ModManagerMenuSchedule(std::function<void(BSPlatform::BNetResult)>);  // callee at 0x56ffd0, declared only
 };
 
 struct ModManagerMenuRoute;

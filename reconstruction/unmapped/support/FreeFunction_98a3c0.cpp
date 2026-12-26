@@ -1,78 +1,16 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the lock bodies follow the community spin lock
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; bsshader/ShadowSceneNode_R5B.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; the lock bodies in the header are adapted, see there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x98a3c0 RenderVolumetricLightingShadowMaps
-// CI hash: 0x98a3c0 ?RenderVolumetricLightingShadowMaps@@YAXPEAX@Z
-// Adapted bodies: BSSpinLock::Lock, BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined
+// CI hash: 0x98a3c0 ?RenderVolumetricLightingShadowMaps@@YAXPEAVUI3DSceneManager@@@Z
+// Adapted bodies: none in this file; BSSpinLock::Lock and BSSpinLock::Unlock in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
+// The pass numbers 0x800000, 0x400000, 0x1000000, 0x2002, 0x2B, 0xFF, 0x12 and 3: OBSERVED; the values the image uses; the names given to them are guesses
 #include "FreeFunction_98a3c0.h"
 
-void BSSpinLock::Unlock()
-{
-    _mm_lfence();  // ordering: serialise earlier loads before reading the owner
-    std::uint32_t myThreadID = GetCurrentThreadId();
-
-    if (owningThread == myThreadID) {
-        if (lockCount == 1) {
-            owningThread = 0;
-            _mm_mfence();  // ordering: publish the cleared owner before releasing the count
-            // atomic release: other threads spin on this count
-            _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 0, 1);
-        } else {
-            // atomic release: other threads spin on this count
-            _InterlockedDecrement(reinterpret_cast<volatile long*>(&lockCount));
-        }
-    }
-}
-
-// BSSpinLock::Lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inlined into the guard with the default of no pause attempts
-RenderContextGuard::RenderContextGuard(BSSpinLock* a_lock) : lock(a_lock)
-{
-    const std::uint32_t pauseAttempts = 0;
-    std::uint32_t myThreadID = GetCurrentThreadId();
-
-    _mm_lfence();  // ordering: read the owner only after the thread id is known
-    if (lock->owningThread == myThreadID) {
-        _InterlockedIncrement(reinterpret_cast<volatile long*>(&lock->lockCount));  // atomic increment: the owner re-enters the lock
-    } else {
-        std::uint32_t attempts = 0;
-        std::uint32_t spinCount = 0;
-        bool acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lock->lockCount), 1, 0) == 0;  // atomic acquire: take the count from zero to one
-        if (!acquired) {
-            do {
-                ++attempts;
-                _mm_pause();  // back off once before sleeping
-                acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lock->lockCount), 1, 0) == 0;  // atomic acquire: retry after the pause
-            } while (!acquired && attempts < pauseAttempts);
-            while (!acquired) {
-                if (spinCount < 10000) {
-                    ++spinCount;
-                    Sleep(0);
-                } else {
-                    Sleep(1);
-                }
-                acquired = _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lock->lockCount), 1, 0) == 0;  // atomic acquire: retry after each sleep
-            }
-            _mm_lfence();  // ordering: later loads see the previous owner writes
-        }
-
-        lock->owningThread = myThreadID;
-        _mm_sfence();  // ordering: publish the owner
-    }
-}
-
-// SetRenderStateValue: GUESS(low); a cached state value whose change marks the render state dirty
-static void SetRenderStateValue(std::uint32_t a_value)
-{
-    if (g_renderStateValue != a_value) {
-        g_renderStateValue = a_value;
-        g_renderDirtyFlags |= 0x80;
-    }
-}
-
-// RenderVolumetricLightingShadowMaps: CRASHLOGGER_PDB(59818@2026.10.24)
-// the argument: GUESS(low); never read, but its reserved home slot decides where the frame keeps the saved register and the locals
-void RenderVolumetricLightingShadowMaps(void*)
+// Draws the shadow map of every shadow light of the scene for volumetric lighting. The argument is not read;
+// guess: it is the scene manager.
+void RenderVolumetricLightingShadowMaps(UI3DSceneManager*)
 {
     ClearBSShaders(0);
     g_renderTargetManager.SetDepthStencilRenderTarget(-1, 3, 0, false);
@@ -86,7 +24,9 @@ void RenderVolumetricLightingShadowMaps(void*)
         } else if (light->Unk_08()) {
             passFlags = 0x1000000;
         }
-        g_shadowmapSize = static_cast<float>(static_cast<std::int32_t>(light->shadowmapDescriptors[0].shadowmapIndex));
+        // NOTE: ShadowSceneNode_R5B.h declares shadowmapIndex unsigned; the original converts it as a signed number.
+        const std::int32_t shadowmapIndex = light->shadowmapDescriptors[0].shadowmapIndex;
+        g_shadowmapSize = static_cast<float>(shadowmapIndex);
         {
             RenderContextGuard guard(GetThreadRenderContextLock());
             BSShaderProperty* property = g_renderSingleton->unk48;

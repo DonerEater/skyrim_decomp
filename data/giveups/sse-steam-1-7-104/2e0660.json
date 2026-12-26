@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e0660",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "read only, not drafted"
+      ],
+      "still_differs": "in the else branch of the actor test the image tests the same form type again, so the code behind it can never run",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

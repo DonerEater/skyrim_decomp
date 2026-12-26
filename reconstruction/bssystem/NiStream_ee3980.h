@@ -18,12 +18,21 @@
 // NiStream::GetVersionFromString, ::CreateObjectByRTTI, ::ResetLastErrorInfo, ::ResetSearchPath, AutoScrapBuffer::QPtr, BSTArrayBase::InitialReserve, BSTArrayAllocatorFunctor, NiTStringTemplateMap, NiTStringPointerMap, NiMalloc, NiFree: SYMBOLS(fo4-pdb)
 // AutoScrapBuffer, BSStreamHeader: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiBinaryStream::Read, ::Write, NiSearchPath, NiMemStream, NiMemObject, BSScrapArray: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::LoadFixedStrings, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8: GUESS(low)
+// NiBinaryStream::ReadValue, ::WriteValue, ::WriteCString, NiStream::saveLittleEndian, ::sourceIsLittleEndian, ::searchPath, ::GetStringID, NiStreamBackgroundTask, NiStreamCreateObjectFn, NiStreamPostProcessFn, NormalizePath, BSCriticalSectionStorage, g_pendingCount, g_semaphore, g_objectLoaders, g_postProcessFunctions, g_sdmInitialized, gLinkIdList_tls_0x9b8: GUESS(low)
 // NiRefObject::IncRefCount, NiPointer::~NiPointer, NiTNewInterface::Allocate, NiTNewInterface::Deallocate, NiTLargeArray::SetAtGrow, NiTLargeArray::Add, NiTMapBase::~NiTMapBase, NiTMapBase::GetFirstPos, NiTPointerMap::~NiTPointerMap: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiRefObject::IncRefCount, NiPointer::~NiPointer, NiTMapBase::~NiTMapBase, NiTPointerMap::~NiTPointerMap: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // NiPointer::operator*, NiTMallocInterface::Allocate, NiTMallocInterface::Deallocate, NiTLargeArray::~NiTLargeArray, NiTArray::~NiTArray, BSTSmallArrayHeapAllocator::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAVObject, NiCloningProcess, NiControllerManager, NiGeometry, NiNode, NiParticles, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody, _absoluteCurrentPos, _capacity, _data, _freeIdx, _growthSize, _ptr, _refCount, _size, _readFn, _writeFn, author, exportScript, filePath, fixedStrings, groups, header, iStr, inputFilePath, lastError, lastErrorMessage, lastLoadedRTTI, linkBlockIndex, linkIndex, niAVObjectFlags, niPropertyFlags, niTimeControllerFlags, nifMaxUserDefinedVersion, nifMaxVersion, oStr, objectSizes, objects, postLink, processScript, registerMap, topObjects, version, _copy, first, item, next, second, link, load, read, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // _base, _buffer, _children, _flags, _logicalSize, _name, _raw, _vtable, debugInfo, lockCount, lockSemaphore, owningThread, recursionCount, spinCount, unk2D6, unk2DD, unk2EC, unk61C, unkC4, _unk04, _unk08, _unk0C, _unk10, _unk14, _unk1C, _unk20, _unk21, _unk2C, _unk30, _unkF8, _allocator: GUESS(low)
+// NiThreadProcedure, NiStream::BackgroundLoadProcedure: EXE_RTTI
+// NiThreadProcedure::ThreadProcedure: GUESS(low); the name that the accepted unit gamebryo/nimain/NiStream_ee4a50 gives the function
+// kPlatformIsLittleEndian, GetVersion, a_major, a_minor, a_patch, a_internal, PauseIfAsked: GUESS(low)
+// ThreadProcessors, preferred, mask, GetPreferred, SetPreferred, GetMask, SetMask: GUESS(low)
+// LoadError, kNotLoaded, kNotOurFile, kTooOld, kTooNew, kWrongByteOrder, BackgroundState, kIdle, kLoading, kCancelled, kPauseAsked, kPaused: GUESS(low); named after the messages and the uses
+// NiObject::IsKindOf, NiStream::LoadFixedStringTable: SYMBOLS(tesv-2013-map)
+// _threadId, _affinity, _unk14, g_shortThreadName1a47078: GUESS(low)
+// NiStreamBackgroundTask::Create, ::SetPriority, ::Resume, ::ApplyAffinity, ::SetAffinity, ::SetName: GUESS(low); callees at 0xeafeb0, 0xeaffa0, 0xeaffc0 and 0xeaeea0, the last two are inline
+// NiBinaryStream::GetLine: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only, the callee is at 0xeae1b0
 // NiTPointerAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Method names written as Function<rva> are address placeholders: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 (adapted: NiRefObject::IncRefCount; CC0-1.0)
@@ -45,6 +54,34 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2_2.cpp:1509 (adapted: NiTPointerMap::~NiTPointerMap; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:88 (adapted: NiTMapBase::RemoveAt; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshaderaccumulator.cpp:849 (adapted: NiTPointerMap::~NiTPointerMap; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:3285; NiObject::IsKindOf resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:45; NiPointer::operator* resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:33; BSScrapArray::BSScrapArray resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400fc840.cpp:37; BSScrapArray::~BSScrapArray resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146; NiPointer::operator= resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d00920.cpp:457; NiTMapBase::GetFirstPos resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e6a160.cpp:89; BSTSmallArray::~BSTSmallArray resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29; NiRefObject::IncRefCount resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c8d700.cpp:436; NiTLargeArray::GetAt resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140080000_d_o2.cpp:188; NiPointer::operator= resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626; NiRefObject::DecRefCount resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_e_f4.cpp:308; NiTMallocInterface::Deallocate resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_e_f4.cpp:314; NiTArray::~NiTArray resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_3_f4.cpp:138; NiTMallocInterface::Allocate resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_1_o2.cpp:1097; NiTLargeArray::SetAt resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_1_o2.cpp:1118; NiTLargeArray::SetAtGrow resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963; NiPointer::~NiPointer resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_0_f4.cpp:604; NiTMapBase::~NiTMapBase resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:361; NiMemObject::operator new (operatornew) resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_d_o2.cpp:157; NiTPointerMap::~NiTPointerMap resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_a_f4.cpp:377; NiPointer::NiPointer resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_8_f4.cpp:74; BSStreamHeader::BSStreamHeader resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_b_f4.cpp:181; NiTLargeArray::Add resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_b_f4.cpp:675; NiTMapBase::GetAt resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_d_o2.cpp:189; NiTMapBase::NiTMapBase resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_f_f4.cpp:54; NiTNewInterface::Deallocate resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_e_o2.cpp:986; NiObject::IsKindOf resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_c_f4.cpp:125; BSTSmallArray::operator[] resembles it (found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it)
 #pragma once
 
 #include <cstddef>
@@ -55,6 +92,7 @@
 #include <new>
 
 #include "bscore/MemoryManager.h"
+#include "bssystem/FreeFunction_eaed40.h"
 
 class BSFixedString;
 class NiCloningProcess;
@@ -109,12 +147,86 @@ extern "C" __declspec(dllimport) std::uint32_t __stdcall WaitForSingleObject(voi
 extern long g_pendingCount;
 extern void* g_semaphore;
 
+// Which processors a thread may run on.
+class ThreadProcessors
+{
+public:
+    ThreadProcessors(std::uint32_t a_preferred, std::uint32_t a_mask) :
+        preferred(a_preferred), mask(a_mask)
+    {
+    }
+
+    std::uint32_t GetPreferred() const { return preferred; }
+    void SetPreferred(std::uint32_t a_preferred) { preferred = a_preferred; }
+    std::uint32_t GetMask() const { return mask; }
+    void SetMask(std::uint32_t a_mask) { mask = a_mask; }
+
+    std::uint32_t preferred;  // 00
+    std::uint32_t mask;       // 04
+};
+
+// The work a thread does.
+class NiThreadProcedure
+{
+public:
+    // guess: declared in this class; the work of NiStream is allocated on the game's heap.
+    static void* operator new(std::size_t a_size)
+    {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
+    }
+
+    NiThreadProcedure();
+    virtual ~NiThreadProcedure();                             // 00
+    virtual std::uint32_t ThreadProcedure();                  // 01; what the thread runs
+};
+
+extern const char g_shortThreadName1a47078[];
+
+// The thread that loads a file in the background.
 class NiStreamBackgroundTask
 {
 public:
     virtual ~NiStreamBackgroundTask();
+
+    static NiStreamBackgroundTask* Create(NiThreadProcedure* a_procedure, std::uint32_t a_stackSize);
     void Suspend();
     void* Forward();
+    bool SetPriority(std::int32_t a_priority);
+    std::int32_t Resume();
+    bool ApplyAffinity(const ThreadProcessors& a_affinity);
+
+    // Moves the thread to other processors.
+    void SetAffinity(const ThreadProcessors& a_affinity)
+    {
+        if (ApplyAffinity(a_affinity)) {
+            _affinity.SetMask(a_affinity.GetMask());
+            _affinity.SetPreferred(a_affinity.GetPreferred());
+        }
+    }
+
+    // Keeps a copy of a name and shows it to debuggers.
+    // NOTE: original keeps the old pointer after freeing it when the new name is empty.
+    void SetName(const char* a_name)
+    {
+        NiFree(_name);
+        if (a_name && a_name[0]) {
+            const std::size_t length = strlen(a_name);
+            _name = static_cast<char*>(NiMalloc(length + 1));
+            strncpy_s(_name, length + 1, a_name, length);
+            _name[length] = 0;
+            // A very short name is replaced by a text of the game.
+            if (length > 4) {
+                Functioneaed40(_threadId, _name);
+            } else {
+                Functioneaed40(_threadId, g_shortThreadName1a47078);
+            }
+        }
+    }
+
+    std::uint32_t _threadId;        // 08
+    ThreadProcessors _affinity;  // 0C
+    std::uint8_t _unk14[0x24];      // 14
+    char* _name;                    // 38
 };
 
 // RULE-EXCEPTION: R1, partial view of the class: this unit declares only the members it uses; other units declare other parts.
@@ -228,6 +340,17 @@ public:
     virtual NiObjectGroup* GetGroup() const;                       // 22
     virtual void SetGroup(NiObjectGroup* a_group);                 // 23
     virtual NiControllerManager* AsNiControllerManager();          // 24
+
+    // Tells whether the object is of a class or of one derived from it.
+    bool IsKindOf(const NiRTTI& a_class) const
+    {
+        for (const NiRTTI* rtti = GetRTTI(); rtti; rtti = rtti->_base) {
+            if (rtti == &a_class) {
+                return true;
+            }
+        }
+        return false;
+    }
 };
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
@@ -925,11 +1048,8 @@ public:
 
     ~BSTSmallArray()
     {
-        void* p = this->data();
-        if (!this->local()) {
-            if (p) {
-                this->Deallocate();
-            }
+        if (this->data()) {
+            this->Deallocate();
             this->_size = 0;
         }
     }
@@ -978,6 +1098,7 @@ public:
     virtual void SetEndianSwap(bool a_swap);
 
     std::uint32_t WriteCString(const char* a_string);
+    std::uint32_t GetLine(char* a_buffer, std::uint32_t a_maxChars);
 
     std::uint32_t Read(void* a_buffer, std::uint32_t a_bytes, std::uint32_t a_componentSize = 1)
     {
@@ -1003,7 +1124,7 @@ public:
     }
 
     template <class T>
-    void WriteValue(T a_value)
+    void WriteValue(const T& a_value)
     {
         std::uint32_t componentSize = sizeof(T);
         _absoluteCurrentPos += _writeFn(this, &a_value, sizeof(T), &componentSize, 1);
@@ -1051,6 +1172,31 @@ void NormalizePath(char* a_path);
 class NiStream
 {
 public:
+    class BackgroundLoadProcedure;
+
+    // Why the last file could not be loaded, for lastError.
+    enum LoadError
+    {
+        kNotLoaded = 1,
+        kNotOurFile = 2,
+        kTooOld = 3,
+        kTooNew = 4,
+        kWrongByteOrder = 6
+    };
+
+    // What the background thread does, for unk2D8.
+    enum BackgroundState
+    {
+        kIdle,
+        kLoading,
+        kCancelled,
+        kPauseAsked,
+        kPaused
+    };
+
+    // The byte order of the platform, for sourceIsLittleEndian.
+    static constexpr bool kPlatformIsLittleEndian = true;
+
     NiStream();
     virtual ~NiStream();  // 00
 
@@ -1095,9 +1241,10 @@ public:
     static NiObject* CreateObjectByRTTI(const char* a_className);
     void FreeLoadData();
     void LoadRTTIString(char* a_out);
+    void Functionee8320();
     bool LoadRTTI();
     void SaveRTTI();
-    bool LoadFixedStrings();
+    bool LoadFixedStringTable();
     void LoadObjectGroups();
     void UpdateObjectGroups();
     std::uint32_t GetStringID(const BSFixedString& a_string) const noexcept
@@ -1111,6 +1258,23 @@ public:
             }
         }
         return 0xFFFFFFFFu;
+    }
+    // The number of a file version from its four parts.
+    static constexpr std::uint32_t GetVersion(
+        std::uint32_t a_major,
+        std::uint32_t a_minor,
+        std::uint32_t a_patch,
+        std::uint32_t a_internal)
+    {
+        return (a_major << 24) | (a_minor << 16) | (a_patch << 8) | a_internal;
+    }
+    // Stops the background thread when another one asked for a pause.
+    void PauseIfAsked()
+    {
+        if (unk2D8 == kPauseAsked) {
+            unk2D8 = kPaused;
+            unk2F0->Suspend();
+        }
     }
     void ResetLastErrorInfo() noexcept
     {
@@ -1159,7 +1323,7 @@ public:
     std::uint32_t postLink;                               // 2E8
     std::uint32_t unk2EC;                                 // 2EC
     NiStreamBackgroundTask* unk2F0;                       // 2F0
-    NiObject* unk2F8;                                     // 2F8
+    NiThreadProcedure* unk2F8;                            // 2F8
     std::uint32_t unk300;                                 // 300
     std::uint32_t unk304;                                 // 304
     std::int32_t unk308;                                  // 308

@@ -1,4 +1,4 @@
-// Source exposure: mixed (local binary analysis; public declarations; CommonLibSSE-NG declarations).
+// Source exposure: mixed (local binary analysis; public declarations; CommonLibSSE-NG declarations; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing,
 // with the class layout from the header beside this file. Names are from CharmedBaryon/CommonLibSSE-NG b93280e (MIT) unless labelled in the header.
 // 0x1de5e0 TESActorBaseData::Unk_07
@@ -9,6 +9,7 @@
 // 0x1dc5e0 TESActorBaseData::InitializeDataComponent
 // 0x1dd650 TESActorBaseData::Function1dd650
 // CI hash: 0x1dd650 ?Function1dd650@TESActorBaseData@@QEBACPEBVTESFaction@@_N@Z
+// a_flags, a_bit: GUESS(low); parameter names
 #include "TESActorBaseData.h"
 
 // gDefaultBaseDisposition: GUESS(low); a byte global at 0x20780f8 copied into baseDisposition

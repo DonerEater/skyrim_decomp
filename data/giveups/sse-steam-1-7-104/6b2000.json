@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6b2000",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "reading the count directly (1 byte longer)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The reference count getter must cast the volatile away only for the bytes",
+      "suspected_cause": "the volatile count member is in a merged shared header",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

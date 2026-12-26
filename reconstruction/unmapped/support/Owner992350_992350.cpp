@@ -6,7 +6,8 @@
 // CI hash: 0x992350 ?FilterValue992350@Owner992350@@SAHH@Z
 #include "Owner992350_992350.h"
 
-// Returns the value itself when it is one of twenty listed values, and 2 for any other value.
+// Returns the value itself when it is one of twenty listed values, and 2 for any other value. The value 2 is
+// itself in the list, so it comes back unchanged as well.
 int Owner992350::FilterValue992350(int a_value)
 {
     int result = a_value;

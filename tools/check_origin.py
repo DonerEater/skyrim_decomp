@@ -49,6 +49,7 @@ import argparse
 import difflib
 import hashlib
 import json
+from line_numbers import line_numbers
 from local_paths import local_dir, local_path
 from pathlib import Path
 import re
@@ -174,6 +175,7 @@ def functions(text, with_heads=False):
     """[{class, name, line, params, body}] for every function body in a cleaned text. `class` is
     the innermost class around an inline body or the qualifier of an out-of-line name."""
     pairs = brace_pairs(text)
+    line_of = line_numbers(text)
     out = []
 
     def walk(lo, hi, cls):
@@ -205,7 +207,7 @@ def functions(text, with_heads=False):
                     name = re.sub(r'operator_([0-9a-f]+)', lambda o: 'operator' + bytes.fromhex(o.group(1)).decode(), name)
                     parts = name.split('::')
                     owner = parts[-2] if len(parts) > 1 else cls
-                    out.append({'class': owner, 'name': parts[-1], 'line': text.count('\n', 0, pos) + 1,
+                    out.append({'class': owner, 'name': parts[-1], 'line': line_of(pos),
                                 'params': parameters(params), 'body': text[pos + 1:close]})
                     if with_heads:
                         out[-1]['head'] = ACCESS.sub(' ', head)
@@ -460,12 +462,21 @@ def leading_comment(text):
     return '\n'.join(lines)
 
 
+def name_pattern(method):
+    """A regular expression for a method's plain name in header prose. The parser drops the space of
+    `operator new` and `operator delete`; a header writes it. The array forms are other functions."""
+    name = method.lstrip('~')
+    if name in ('operatornew', 'operatordelete'):
+        return rf'operator\s*{name[len("operator"):]}(?!\s*\[)'
+    return re.escape(name)
+
+
 def declared(header, repo, rel, method, text=None):
     """Whether a unit's leading comment names both the method and the upstream file of a hit (for
     the FNV clone, a `Sibling source:` line with that path). Lexical: it does not check that the
     two mentions belong to one sentence. `text` is the whole unit, where labels may stand further down."""
     flat = re.sub(r'\s*\n//\s*', ' ', header)
-    if not re.search(rf'(?<![\w~]){re.escape(method.lstrip("~"))}(?!\w)', flat):
+    if not re.search(rf'(?<![\w~]){name_pattern(method)}(?!\w)', flat):
         return False
     if repo in SIBLINGS:
         if outside_cc0(repo, rel):  # the lint refuses a `Sibling source:` line here, so none counts
@@ -490,9 +501,8 @@ def declared_not_opened(header, rel, method):
     says the upstream body was not opened, copied or adapted. Lexical, like `declared`: it records
     the header's own claim, which a Reviewer judges, and proves nothing about the drafting."""
     base = rel.rsplit('/', 1)[-1]
-    short = method.lstrip('~')
     for sentence in sentences(header):
-        names = re.search(rf'(?<![\w~]){re.escape(short)}(?!\w)', sentence) or base in sentence
+        names = re.search(rf'(?<![\w~]){name_pattern(method)}(?!\w)', sentence) or base in sentence
         if names and NOT_OPENED.search(sentence):
             return True
     return False
@@ -501,7 +511,7 @@ def declared_not_opened(header, rel, method):
 def library_label(text, method):
     """Whether a label line of `text` gives `method` the COMMUNITY label of a library that
     PROVENANCE.md records (`LIBRARY_NOTICES`). Every other repository is a source of names, or needs its record first."""
-    word = re.compile(rf'(?<!\w){re.escape(method.lstrip("~"))}(?!\w)')
+    word = re.compile(rf'(?<!\w){name_pattern(method)}(?!\w)')
     lines = (LABEL_LINE.match(line) for line in text.splitlines() if 'COMMUNITY(' in line)
     return any(m and word.search(m.group('names'))
                and any(label.group(1) in LIBRARY_NOTICES for label in COMMUNITY_LABEL.finditer(m.group('labels')))
@@ -515,7 +525,7 @@ def library_copy_declared(header, repo, rel, method, text):
     the method, the repository at its pin and the path with its line and says that the file was not opened, and the
     method carries a recorded library's COMMUNITY label. No other path is accepted this way. Lexical: whether the
     sentence is true, and whether the label names the library this file holds, a Reviewer judges."""
-    parts = [re.compile(rf'(?<![\w~]){re.escape(method.lstrip("~"))}(?!\w)'),
+    parts = [re.compile(rf'(?<![\w~]){name_pattern(method)}(?!\w)'),
              re.compile(rf'(?<![\w./-]){re.escape(repo)}@{SIBLING_SOURCES[repo][0]}[0-9a-f]*\b'),
              re.compile(rf'(?<![\w./]){re.escape(rel)}:\d+'), FILE_NOT_OPENED] if outside_cc0(repo, rel) else []
     # An empty line, a list item and a line such as `// Resemblance: ...` start afresh.

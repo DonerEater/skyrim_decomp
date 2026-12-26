@@ -1,65 +1,49 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; sibling names through NiFormArray.h; the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESIdleForm, NiFormArray: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// TESIdleForm: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm: from declarations/TESForm.h; NiFormArray and its members: from gamebryo/nimain/NiFormArray.h, labelled there
 // TESIdleForm::RemoveChildAtIndex, TESIdleForm::childIdles, TESIdleForm::parentIdle: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESIdleForm::previousIdle, NiFormArray::data, NiFormArray::sparseCount, NiFormArray::actualCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiFormArray::GetAt, NiFormArray::RemoveAt, NiFormArray::Compact, TESIdleForm::GetChild: GUESS(low)
-// unknown00, unknown10, unknown1C: GUESS(low)
+// TESIdleForm::previousIdle: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESIdleForm::GetChild, GetChildIndex, InsertChild, unknown20, index, result, a_index, a_after, a_child: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class TESIdleForm;
+#include "declarations/TESForm.h"
+#include "gamebryo/nimain/NiFormArray.h"
 
-class NiFormArray
-{
-public:
-    TESIdleForm* GetAt(std::uint32_t a_index) const;  // external
-    void         Compact();                           // external
-
-    void RemoveAt(std::uint32_t a_index)
-    {
-        if (a_index < sparseCount) {
-            TESIdleForm* item = data[a_index];
-            data[a_index] = nullptr;
-            if (item) {
-                --actualCount;
-            }
-            if (a_index == sparseCount - 1) {
-                --sparseCount;
-            }
-        }
-    }
-
-    std::uint8_t  unknown00[0x08];  // 00
-    TESIdleForm** data;             // 08
-    std::uint32_t unknown10;        // 10
-    std::uint32_t sparseCount;      // 14
-    std::uint32_t actualCount;      // 18
-    std::uint32_t unknown1C;        // 1C
-};
-static_assert(offsetof(NiFormArray, data) == 0x08, "NiFormArray::data offset");
-static_assert(offsetof(NiFormArray, sparseCount) == 0x14, "NiFormArray::sparseCount offset");
-static_assert(offsetof(NiFormArray, actualCount) == 0x18, "NiFormArray::actualCount offset");
-static_assert(sizeof(NiFormArray) == 0x20, "NiFormArray size");
-
-class TESIdleForm
+class TESIdleForm : public TESForm
 {
 public:
     TESIdleForm* GetChild(std::uint32_t a_index) const
     {
         TESIdleForm* result = nullptr;
         if (childIdles) {
-            result = childIdles->GetAt(a_index);
+            result = static_cast<TESIdleForm*>(childIdles->GetFormAt(a_index));
         }
         return result;
     }
 
     void RemoveChildAtIndex(std::uint32_t a_index);  // compared: 0x3b7e00
 
-    std::uint8_t unknown00[0x30];  // 00
+    // Gives the place of a child, or kNoIndex.
+    std::uint32_t GetChildIndex(TESIdleForm* a_child) const
+    {
+        std::uint32_t index = NiFormArray::kNoIndex;
+        if (childIdles) {
+            index = childIdles->GetIndexForForm(a_child);
+        }
+        return index;
+    }
+
+    // Puts a child behind a_after, or in front of all when a_after is null, and links it with its neighbours.
+    // NOTE: if a_after is given but not found, also because there is no list yet, the child goes one place past the used
+    // ones. The place before it stays empty, so the child has no previous one. The original does it too.
+    void InsertChild(TESIdleForm* a_after, TESIdleForm* a_child);  // compared: 0x3b7cd0
+
+    std::uint8_t unknown20[0x10];  // 20
     NiFormArray* childIdles;       // 30
     TESIdleForm* parentIdle;       // 38
     TESIdleForm* previousIdle;     // 40

@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // TESFaction: CRASHLOGGER_PDB(59818@2026.10.24)
-// FactionFormBase, FactionComponentBase, FactionNameString, FactionFullNameBase, FactionReactionBase, FactionRankHead, FactionTimerF0, formType1A, crime50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, flag90, flag91, unk92, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, unkDC, ranksE0, timerF0, unkF0, unkF8, unkFC: GUESS(low)
+// FactionFormBase, FactionComponentBase, FactionNameString, FactionFullNameBase, FactionReactionBase, FactionRankHead, FactionTimerF0, formType1A, crime50, unk58, unk5C, FactionCrimeData, FactionVendorData, crime60, vendorA8, unk00, unk08, unk1B, unk30, unk32, unk34, unk38, flag30, flag31, data, item, next, name08, ranksE0, timerF0, unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -60,8 +60,10 @@ public:
 };
 static_assert(sizeof(FactionReactionBase) == 0x20, "FactionReactionBase size");
 
+// Head node of the rank list, empty on construction.
 struct FactionRankHead
 {
+    // Built empty.
     FactionRankHead()
         : item(nullptr)
         , next(nullptr)
@@ -73,19 +75,41 @@ struct FactionRankHead
 };
 static_assert(sizeof(FactionRankHead) == 0x10, "FactionRankHead size");
 
+// Three members at the end of the faction.
 struct FactionTimerF0
 {
+    // Built empty.
     FactionTimerF0()
     {
-        unkF8 = -3.4028234663852886e+38f;
-        unkF0 = 0u;
+        unk08 = -3.4028234663852886e+38f;
+        unk00 = 0u;
     }
 
-    std::uint64_t unkF0;  // 00
-    float         unkF8;  // 08
-    float         unkFC;  // 0C
+    std::uint64_t unk00;  // 00
+    float         unk08;  // 08
+    float         unk0C;  // 0C
 };
 static_assert(sizeof(FactionTimerF0) == 0x10, "FactionTimerF0 size");
+
+// A block that the constructor clears as one.
+struct FactionCrimeData
+{
+    void*         unk00[6];  // 00
+    std::uint8_t  flag30;    // 30
+    std::uint8_t  flag31;    // 31
+    std::uint8_t  unk32[6];  // 32
+    std::uint64_t unk38[2];  // 38
+};
+static_assert(sizeof(FactionCrimeData) == 0x48, "FactionCrimeData size");
+
+// A second block that the constructor clears as one.
+struct FactionVendorData
+{
+    std::uint64_t unk00[6];  // 00
+    std::int32_t  unk30;     // 30
+    std::uint32_t unk34;     // 34
+};
+static_assert(sizeof(FactionVendorData) == 0x38, "FactionVendorData size");
 
 class TESFaction
     : public FactionFormBase
@@ -98,30 +122,13 @@ public:
     void*           crime50;   // 50
     std::uint32_t   unk58;     // 58
     std::uint32_t   unk5C;     // 5C
-    std::uint64_t   unk60;     // 60
-    std::uint64_t   unk68;     // 68
-    std::uint64_t   unk70;     // 70
-    std::uint64_t   unk78;     // 78
-    std::uint64_t   unk80;     // 80
-    std::uint64_t   unk88;     // 88
-    std::uint8_t    flag90;    // 90
-    std::uint8_t    flag91;    // 91
-    std::uint8_t    unk92[6];  // 92
-    std::uint64_t   unk98;     // 98
-    std::uint64_t   unkA0;     // A0
-    std::uint64_t   unkA8;     // A8
-    std::uint64_t   unkB0;     // B0
-    std::uint64_t   unkB8;     // B8
-    std::uint64_t   unkC0;     // C0
-    std::uint64_t   unkC8;     // C8
-    std::uint64_t   unkD0;     // D0
-    std::int32_t    unkD8;     // D8
-    std::uint32_t   unkDC;     // DC
+    FactionCrimeData crime60;  // 60
+    FactionVendorData vendorA8; // A8
     FactionRankHead ranksE0;   // E0
     FactionTimerF0  timerF0;   // F0
 };
 static_assert(offsetof(TESFaction, crime50) == 0x50, "crime50 offset");
-static_assert(offsetof(TESFaction, flag90) == 0x90, "flag90 offset");
-static_assert(offsetof(TESFaction, unkD8) == 0xD8, "unkD8 offset");
+static_assert(offsetof(TESFaction, crime60) == 0x60, "crime60 offset");
+static_assert(offsetof(TESFaction, vendorA8) == 0xA8, "vendorA8 offset");
 static_assert(offsetof(TESFaction, ranksE0) == 0xE0, "ranksE0 offset");
 static_assert(offsetof(TESFaction, timerF0) == 0xF0, "timerF0 offset");

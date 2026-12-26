@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x383310",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "variable walk with a user flag bit cursor and two recursive calls",
+        "variable walk held in a cursor object that advances after the append",
+        "cursor advances before the append"
+      ],
+      "still_differs": "the draft drops a counter that its result does not need",
+      "suspected_cause": "what the user flag counter is for",
+      "best_similarity": 50.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/383310/1"
+      }
+    }
+  ]
+}

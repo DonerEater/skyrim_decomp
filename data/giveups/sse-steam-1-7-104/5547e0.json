@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5547e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loop as for and while, with a continue, and with a signed index",
+        "the add as a member, a free function and with pointer arguments"
+      ],
+      "still_differs": "which value is kept where; every operation and call is the same",
+      "suspected_cause": "the length of the file name may come from another inline member",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

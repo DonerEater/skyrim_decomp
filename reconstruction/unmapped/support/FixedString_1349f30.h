@@ -1,9 +1,14 @@
-// Source exposure: mixed (type names in the pinned image; the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; the sibling momusdigital/f4_decomp@ac7151ed only through the origin check, which reports a resemblance to three files of it; none was opened for this change).
+// Code origin: original reconstruction written from the pinned image listing; nothing was adapted from the sibling files named below.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426a0000_d_gs.cpp:638 resembles FixedString, and line 631 resembles clear (not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142620000_f_o2.cpp:181 resembles operator= (not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426d0000_8_gs.cpp:320 resembles data (not opened for this change; nothing was adapted from it; CC0-1.0)
 // bnet::impl::FixedString: EXE_RTTI; the type information names the narrow string
 // WideString1349f30: GUESS(low)
 // Char, Unknown1, Unknown2, heap, length, local, append, clear, data, size: GUESS(low); so is the character type
+// std::move, std::size_t, std::vector: the standard library's own names
+// Adapted bodies: none known. The origin check reports FixedString, operator=, data and clear as similar to the places of momusdigital/f4_decomp@ac7151ed in the Sibling source lines (CC0-1.0).
 #pragma once
 
 #include <cstddef>
@@ -23,6 +28,12 @@ class FixedString
 {
 public:
     using Char = typename Allocator::value_type;
+
+    // Starts empty.
+    FixedString() { clear(); }
+
+    // Not reconstructed here; guess: starts with a copy of count characters of text.
+    FixedString(const Char* text, std::size_t count);  // callee: 0x1446420 (N 6000)
 
     // Takes the other string's text and leaves it empty.
     // noexcept: the function's exception data in the image carries the noexcept flag, and a terminate state covers its calls,

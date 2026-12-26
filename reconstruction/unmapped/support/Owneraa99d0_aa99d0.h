@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included hkMultiThreadCheck_aa96a0.h, which draws on the CrashLogger PDB).
+// Source exposure: mixed (the pinned image listing; the included hkMultiThreadCheck_aa96a0.h, which draws on the CrashLogger PDB and a sibling declaration).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Owneraa99d0, RemoveMark, a_check, lock, kChecksOffBit, kNoThread, a_criticalSection: GUESS(low) STANDIN; named for what they do or hold here

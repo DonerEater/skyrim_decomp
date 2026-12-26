@@ -1,16 +1,14 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the short array and smart pointer accessors, which follow CommonLibSSE-NG; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x11be3c0 Pathing::Function11be3c0
-// Adapted bodies: BSTSmartPointer::operator bool and operator-> as in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT); BSTSmartPointer::operator= follows NiPointer::operator= in the solved unit bscore/BSPointerHandleManagerInterface.h; BSTSmallArray::size, operator[], front and back as in BSTArray in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT)
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_11be3c0.h"
 
 namespace
 {
-    // guess: an allocation context, named after its value; what it stands for is not known
-    constexpr std::uint32_t kMemContext4E = 0x4E;
-
     // guess: marks a request made from a solution
     constexpr std::uint32_t kRequestFlag100 = 1 << 8;
 }
@@ -25,7 +23,7 @@ bool Pathing::Function11be3c0(const BSTSmartPointer<BSPathingSolution>& a_soluti
         a_requestOut = new BSPathingRequest();
         a_requestOut->start.location = a_solution->virtualPathingNodes.front().location;
         a_requestOut->goal.SetLocation(a_solution->virtualPathingNodes.back().location);
-        a_requestOut->data |= kRequestFlag100;
+        a_requestOut->actorAttributes.data |= kRequestFlag100;
         made = true;
     }
     return made;

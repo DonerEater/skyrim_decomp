@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb4aff0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "one honest first draft, never built with the right compiler"
+      ],
+      "still_differs": "not measured: the build used the wrong compiler",
+      "suspected_cause": "its solved neighbour 0xb4b1a0 uses the older VS2015 toolchain, which was not installed here",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "msvc 19.00.23918 noeh recipe (the older-compiler wall of the earlier record is gone)",
+        "a 160 s permuter run; its best state was translated back by hand"
+      ],
+      "still_differs": "one shift in the last frame-selection step is emitted 16-bit instead of 32-bit; one byte longer, three branch displacements follow",
+      "suspected_cause": "needs a simulation island view with a bool bitfield mark and the world's solver deactivation fields; no shared model of either",
+      "best_similarity": 97.9,
+      "similarity_basis": "instructions identical in the side-by-side (184 of 188)",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/b4aff0/1"
+      }
+    }
+  ]
+}

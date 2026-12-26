@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe8f30",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "about 45 builds",
+        "without the no-throw marks only the exception data differs"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. Two heap helpers need a no-throw mark without a terminate state to prove it",
+      "suspected_cause": "merged 0x9d96a0 marks the same template methods",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

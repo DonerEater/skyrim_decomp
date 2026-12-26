@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe9bbb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "8 measured drafts of the search in the paged array"
+      ],
+      "still_differs": "the result of the comparison stays in another register and one saved register is missing",
+      "suspected_cause": "a comparison functor of the library",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

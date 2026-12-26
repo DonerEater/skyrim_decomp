@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/52677f80c41a05968288f65607d5c1699e60de3b8bf1ca4f6cef2f3aee60de92.json",
+  "versions": [
+    {
+      "sha256": "52677f80c41a05968288f65607d5c1699e60de3b8bf1ca4f6cef2f3aee60de92",
+      "base": null,
+      "added": [
+        "local-bo5xwybd-lksfshlf-3yq3f22z-lrf5zix7-fthpqen4-s34wxcsy-vhqa",
+        "?ms_registered_331f0a9@NiTCBPosKey_e7220@@2_NA",
+        "?NiTCBPosKeyautoloaderresult@@3HA",
+        "?CreateFromStream_f94a20@NiTCBPosKey_e7220@@SAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
+        "?ms_loaders_331de00@NiAnimationKeyTables_e67e0@@2PAP6APEAVNiAnimationKey@@AEAVNiStream@@I@ZA",
+        "?SaveToStream_f94c60@NiTCBPosKey_e7220@@SAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
+        "?ms_saves_331e940@NiAnimationKeyTables_e67e0@@2PAP6AXAEAVNiStream@@PEAVNiAnimationKey@@I@ZA",
+        "?Copy_f94e20@NiTCBPosKey_e7220@@SAXPEAVNiAnimationKey@@PEBV2@@Z",
+        "?ms_copies_331e4c0@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@PEBV2@@ZA",
+        "?CreateArray_f94ea0@NiTCBPosKey_e7220@@SAPEAVNiAnimationKey@@I@Z",
+        "?ms_arrays_331e5e0@NiAnimationKeyTables_e67e0@@2PAP6APEAVNiAnimationKey@@I@ZA",
+        "?DeleteArray_f94f60@NiTCBPosKey_e7220@@SAXPEAVNiAnimationKey@@@Z",
+        "?ms_deletes_331e700@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@@ZA",
+        "?ComputeMaxCurvature_f951a0@NiTCBPosKey_e7220@@SAMPEAVNiAnimationKey@@I@Z",
+        "?ms_curves_331df20@NiAnimationKeyTables_e67e0@@2PAP6AMPEAVNiAnimationKey@@I@ZA",
+        "?Interpolate_f953c0@NiTCBPosKey_e7220@@SAXMPEBVNiAnimationKey@@0PEAX@Z",
+        "?ms_interps_331e040@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA",
+        "?InterpolateD1_f95440@NiTCBPosKey_e7220@@SAXMPEBVNiAnimationKey@@0PEAX@Z",
+        "?ms_interpd1s_331e160@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA",
+        "?InterpolateD2_f954d0@NiTCBPosKey_e7220@@SAXMPEBVNiAnimationKey@@0PEAX@Z",
+        "?ms_interpd2s_331e280@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA",
+        "?Equal_f95530@NiTCBPosKey_e7220@@SA_NAEBVNiAnimationKey@@0@Z",
+        "?ms_equals_331e3a0@NiAnimationKeyTables_e67e0@@2PAP6A_NAEBVNiAnimationKey@@0@ZA",
+        "?FillDerivedVals_f95630@NiTCBPosKey_e7220@@SAXPEAVNiAnimationKey@@IE@Z",
+        "?ms_fillderived_331ea60@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@IE@ZA",
+        "?Insert_f94fb0@NiTCBPosKey_e7220@@SA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
+        "?ms_inserts_331e820@NiAnimationKeyTables_e67e0@@2PAP6A_NMAEAPEAVNiAnimationKey@@AEAI@ZA",
+        "?ms_keysizes_331eb80@NiAnimationKeyTables_e67e0@@2PAEA"
+      ]
+    }
+  ]
+}

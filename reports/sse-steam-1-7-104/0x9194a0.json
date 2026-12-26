@@ -1,0 +1,286 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "f0eb95c19943f5e03787e08358e42c68dd53d3995f55eb61b60b1d712039baa3",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSTArray_73c7e0.h",
+          "reconstruction/bsinput/BSWin32SystemUtility_1598ef0.h",
+          "reconstruction/bsinput/Owner1c8530.h",
+          "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+          "reconstruction/bsmain/SettingT.h",
+          "reconstruction/bsscaleform/GFxValue.h",
+          "reconstruction/bsscript/ConsoleFunctions_372510.h",
+          "reconstruction/skyrim/interface/ConstructibleObjectMenu_9194a0.cpp",
+          "reconstruction/skyrim/interface/ConstructibleObjectMenu_9194a0.h",
+          "reconstruction/unmapped/support/Function_293160.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "a4dbf010a5aee8ed467c3b1c20350dea43ec788d",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "4b3c3dbf5a6f238e984815e91da035e0ad42b9ee",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "54dbdef1bb44856c901db8d20e4827024b4f4e4f7dd47422f8e36fa918e5e0b0",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "413a28510fb336d173f53ba831ba1445f9bb053a9b8a1f2314140ad3e2896bed",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51998314989,
+    "rva": "0x9194a0",
+    "schema": 2,
+    "source_sha256": "1dd9e90eaa9cb64fe5fd78329d67228f8fd9e21209ea9eb7d5f3c7ebe741fd6e",
+    "status": "pass",
+    "symbols": [
+      "??0ConstructibleObjectMenu@CraftingSubMenus@@QEAA@PEAVGFxMovieView@@PEAVTESFurniture@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "54dbdef1bb44856c901db8d20e4827024b4f4e4f7dd47422f8e36fa918e5e0b0",
+      "normalized_sha256": "413a28510fb336d173f53ba831ba1445f9bb053a9b8a1f2314140ad3e2896bed",
+      "rva": 9540768,
+      "size": 5904
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/ConstructibleObjectMenu_9194a0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x9194a0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d8e6319f2a10b1f5e2bc1632d93d4164d1daae71a9944fc1d09cf721492c2b05",
+          "code_sections": 14,
+          "object_sha256": "f0eb95c19943f5e03787e08358e42c68dd53d3995f55eb61b60b1d712039baa3"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 960,
+          "code_bytes_exact": 4944,
+          "code_bytes_total": 5904,
+          "eh": {
+            "bytes": 444,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 51,
+            "ref_fields": 51,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 27,
+              "unwind_map_entry": 18
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 56,
+          "funclet_bytes_exact": 147,
+          "funclet_bytes_total": 203,
+          "funclet_end_evidence": {
+            "int3-padding": 12,
+            "pdata-end": 1
+          },
+          "funclet_ranges": [
+            [
+              23838672,
+              12
+            ],
+            [
+              23838688,
+              12
+            ],
+            [
+              23838928,
+              12
+            ],
+            [
+              23838704,
+              19
+            ],
+            [
+              23838736,
+              19
+            ],
+            [
+              23838768,
+              12
+            ],
+            [
+              23838784,
+              12
+            ],
+            [
+              23838800,
+              12
+            ],
+            [
+              23838816,
+              12
+            ],
+            [
+              23838832,
+              45
+            ],
+            [
+              23838880,
+              12
+            ],
+            [
+              23838896,
+              12
+            ],
+            [
+              23838912,
+              12
+            ]
+          ],
+          "funclet_sections": 13,
+          "relocations_by_type": {
+            "REL32": 254
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 36,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9540768,
+          "size": 5904,
+          "symbol": "??0ConstructibleObjectMenu@CraftingSubMenus@@QEAA@PEAVGFxMovieView@@PEAVTESFurniture@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/ConstructibleObjectMenu_9194a0.cpp",
+          "source_revision": "1dd9e90eaa9cb64fe5fd78329d67228f8fd9e21209ea9eb7d5f3c7ebe741fd6e"
+        },
+        "symbol_map_sha256": "57c6a42673a276accd09a5650e19ea795d387d9a112d6b563603ffe18fb2c42f",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x9194a0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/ConstructibleObjectMenu_9194a0.cpp",
+    "digest": "1dd9e90eaa9cb64fe5fd78329d67228f8fd9e21209ea9eb7d5f3c7ebe741fd6e",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSTArray_73c7e0.h",
+      "reconstruction/bsinput/BSWin32SystemUtility_1598ef0.h",
+      "reconstruction/bsinput/Owner1c8530.h",
+      "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
+      "reconstruction/bsmain/SettingT.h",
+      "reconstruction/bsscaleform/GFxValue.h",
+      "reconstruction/bsscript/ConsoleFunctions_372510.h",
+      "reconstruction/skyrim/interface/ConstructibleObjectMenu_9194a0.cpp",
+      "reconstruction/skyrim/interface/ConstructibleObjectMenu_9194a0.h",
+      "reconstruction/unmapped/support/Function_293160.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/57c6a42673a276accd09a5650e19ea795d387d9a112d6b563603ffe18fb2c42f.json",
+    "sha256": "57c6a42673a276accd09a5650e19ea795d387d9a112d6b563603ffe18fb2c42f"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

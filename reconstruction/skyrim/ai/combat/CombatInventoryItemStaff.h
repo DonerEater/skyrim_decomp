@@ -10,18 +10,10 @@
 #include "CombatInventoryItemMagic.h"
 #include <cstdint>
 // GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function82f150, owner, OwnerView: GUESS(low); names invented, offsets read from the listing.
-struct OwnerView
-{
-    std::uint8_t unknown00[0x90];  // 00
-    std::uint64_t value;           // 90
-};
-
+// Function82f150, form, StaffForm82f150, unk20, value: GUESS(low) STANDIN; names invented, offsets read from the listing.
 class CombatInventoryItemStaff : public CombatInventoryItemMagic
 {
 public:
     std::uint32_t GetType() const override;
     std::uint64_t Function82f150();  // compared: 0x82f150
-
-    // The object at 0x10 is the inherited member10, read here as an OwnerView.
 };

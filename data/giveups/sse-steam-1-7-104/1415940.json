@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1415940",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "function that calls the destructor of the list and then gives the memory back through the allocator pair"
+      ],
+      "still_differs": "The code is the same, but the exception data refers to another function than in the target. (Compared in the same run as 0x14158e0, whose record has the measured value.)",
+      "suspected_cause": "The original has another form of delete, or the list is of another type.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

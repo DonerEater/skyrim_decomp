@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis.
+// Source exposure: mixed (the pinned image listing; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -6,12 +6,10 @@
 // Adapted bodies: none
 #include "FreeFunction_12f46f0.h"
 
-// Cleans up sub50 and sub28 for each 0x78-byte Elem12f46f0 in [a_begin, a_end).
-void Function12f46f0(void* a_unused, Elem12f46f0* a_begin, Elem12f46f0* a_end)
+// Destroys the records of the range.
+void Function12f46f0(void*, Record12f46f0* a_begin, Record12f46f0* a_end)
 {
-    (void)a_unused;
-    for (Elem12f46f0* it = a_begin; it != a_end; ++it) {
-        Function128a250(&it->sub50);
-        Function10d6a0(&it->sub28);
+    for (; a_begin != a_end; ++a_begin) {
+        a_begin->~Record12f46f0();
     }
 }

@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image's RTTI and listing; MagicCaster declarations of MagicCaster.h; the public Fallout 4 sibling, named by the origin check only).
-// Code origin: the constructor is written from the pinned image listing.
+// Source exposure: mixed (the pinned image's RTTI and listing; community headers; the sibling source, through the included NiPointer.h; the public Fallout 4 sibling, named by the origin check only).
+// Code origin: the constructor is written from the pinned image listing; the name of the class's virtual method comes from a community header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // MagicTarget: STANDIN EXE_RTTI; only its nested interface is declared
 // MagicTarget::IPostCreationModification, MagicCaster::PostCreationCallback: EXE_RTTI
-// caster, casterActor, unk10, unk18, unk28, unk30, unk38, unk40, unk41, unk42: GUESS(low)
+// MagicTarget::IPostCreationModification::ModifyActiveEffect, MagicCaster::PostCreationCallback::ModifyActiveEffect, a_effect: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// Owner5cfcc0, caster, casterActor, unk10, unk18, unk28, unk30, unk38, unk40, unk41, unk42: GUESS(low)
 // a_caster, a_arg2, a_arg3, a_arg4, a_arg5, a_arg6, a_arg7, a_arg8, a_arg9: GUESS(low)
 #pragma once
 
@@ -12,6 +14,9 @@
 
 #include "MagicCaster.h"
 
+// Has the dual casting flag that a callback with such an object gives its effects; defined in MagicCaster_5cfcc0.h.
+struct Owner5cfcc0;
+
 // Only the interface that the callback implements is declared.
 class MagicTarget
 {
@@ -19,6 +24,7 @@ public:
     struct IPostCreationModification
     {
         virtual ~IPostCreationModification();
+        virtual void ModifyActiveEffect(ActiveEffect* a_effect) = 0;  // 01
     };
 };
 
@@ -28,14 +34,15 @@ struct MagicCaster::PostCreationCallback : public MagicTarget::IPostCreationModi
     PostCreationCallback(MagicCaster* a_caster, bool a_arg2, void* a_arg3, void* a_arg4, float a_arg5, bool a_arg6, bool a_arg7,
         void* a_arg8, void* a_arg9);  // compared: 0x5cfc30
     virtual ~PostCreationCallback();
+    void ModifyActiveEffect(ActiveEffect* a_effect) override;  // compared: 0x5cfcc0
 
     MagicCaster* caster;       // 08
     void*        unk10;        // 10
     void*        unk18;        // 18
     Actor*       casterActor;  // 20
-    void*        unk28;        // 28
+    Owner5cfcc0* unk28;        // 28
     float        unk30;        // 30
-    void*        unk38;        // 38
+    const NiPoint3* unk38;     // 38
     bool         unk40;        // 40
     bool         unk41;        // 41
     bool         unk42;        // 42

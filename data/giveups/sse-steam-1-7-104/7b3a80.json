@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7b3a80",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "a by-value getter",
+        "a by-value handle getter with the shared smart pointer",
+        "three more variants"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. It needs a second smart pointer local that is never filled",
+      "suspected_cause": "the target does show a second zeroed pointer slot",
+      "best_similarity": 100.0,
+      "similarity_basis": "bytes of an earlier passing compare, from the report",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

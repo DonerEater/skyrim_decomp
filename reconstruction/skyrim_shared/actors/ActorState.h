@@ -1,9 +1,10 @@
-// Source exposure: mixed (pinned image listing and community declarations).
+// Source exposure: mixed (pinned image listing, community declarations and the executable's run-time type information).
 // Code origin: original reconstruction; existing Transition preserved.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // PlayerReceiver, SetValue, Transition, Function6e1ab0, stateWord, stateWord2, Unknown00: STANDIN GUESS(medium); omitted virtual identities unknown.
+// Function11d6760, Function11d67b0, Function11d6c80, values, unk28, arg, a_val, p, count: GUESS(low)
 #pragma once
 #include <cstdint>
 #include "skyrim_shared/actors/ActorTargetPrefix.h"
@@ -42,6 +43,7 @@ public:
     virtual bool Transition(std::uint32_t state);
     void Function6e1ab0();
     float Function11d6760();
+    float Function11d67b0();
     float Function11d6c80(float);
     std::uint32_t stateWord;
     struct StateWord2 {

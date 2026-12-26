@@ -8,23 +8,6 @@
 
 namespace BSResource
 {
-    // Translates a result of the operating-system file into a stream error.
-    inline ErrorCode_ed62b0 ToErrorCode(std::uint32_t a_result)
-    {
-        switch (a_result) {
-        case 0:
-            return ErrorCode_ed62b0::kNone;
-        case 2:
-            return ErrorCode_ed62b0::kNotExist;
-        case 4:
-            return ErrorCode_ed62b0::kInvalidPath;
-        case 1:
-            return ErrorCode_ed62b0::kFileError;
-        default:
-            return ErrorCode_ed62b0::kFileError;
-        }
-    }
-
     // Ends the file at the current position; on success that position becomes the size of the stream.
     ErrorCode_ed62b0 LooseFileStream_ed62b0::DoSetEndOfStream()
     {

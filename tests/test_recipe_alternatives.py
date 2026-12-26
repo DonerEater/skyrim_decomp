@@ -71,6 +71,16 @@ class Registry(unittest.TestCase):
                     self.assertEqual(recipe_flag_problem(recipe['flags']), None)
                     self.assertEqual((recipe['compiler'], recipe['sdk']), (base['compiler'], base['sdk']))
 
+    def test_the_gs_noeh_recipes_are_the_gs_ones_without_the_eh_flag(self):
+        for variant in alts.VARIANTS:
+            with self.subTest(variant=variant):
+                base = json.loads((ROOT / f'reconstruction/recipes/msvc-19.16.27054-o2-gs{variant}.json').read_text())
+                recipe = json.loads(
+                    (ROOT / f'reconstruction/recipes/msvc-19.16.27054-o2-gs-noeh{variant}.json').read_text())
+                self.assertEqual(recipe, alts.derived(base, ['/EHsc'], []))
+                self.assertIn('/EHsc', base['flags'])
+                self.assertEqual(recipe_flag_problem(recipe['flags']), None)
+
     def test_alternatives_are_approved_for_the_ci_hash_job(self):
         manifest = json.loads((ROOT / 'data/target-hashes/sse-steam-1-7-104.json').read_text())
         for entry in alts.load(ROOT)['alternatives'].values():

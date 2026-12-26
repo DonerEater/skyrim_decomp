@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1cbaf0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "locals declared in several orders and scopes",
+        "early return and a shared result for a file without masters"
+      ],
+      "still_differs": "the placement of the not found case and one extra stored value",
+      "suspected_cause": "the list walk is probably an inlined iterator",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

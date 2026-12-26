@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; sibling declarations).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xaa96a0 hkMultiThreadCheck::enableChecks

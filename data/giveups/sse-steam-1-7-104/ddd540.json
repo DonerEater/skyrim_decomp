@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xddd540",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "filter settings as a member class with initialisers; about 330 variants of types and orders measured"
+      ],
+      "still_differs": "the place of one store of a zero among the defaults",
+      "suspected_cause": "guess: the zero belongs to another member type",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

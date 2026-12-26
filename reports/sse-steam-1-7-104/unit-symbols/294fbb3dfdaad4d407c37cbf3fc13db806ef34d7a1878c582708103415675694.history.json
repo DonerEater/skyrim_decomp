@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/294fbb3dfdaad4d407c37cbf3fc13db806ef34d7a1878c582708103415675694.json",
+  "versions": [
+    {
+      "sha256": "294fbb3dfdaad4d407c37cbf3fc13db806ef34d7a1878c582708103415675694",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Functionb687d0@Ownerb687d0@@SAXPEAUhkpEntity@@PEAUhkpCollisionEvent@@@Z",
+        "?g_timerEnd@@3QBDB",
+        "?g_timerName19f56f0@@3QBDB",
+        "?g_hkMonitorStreamTlsIndex@@3IA"
+      ]
+    }
+  ]
+}

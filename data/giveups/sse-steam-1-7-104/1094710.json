@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1094710",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fused loop pretest; value-first declaration; template write calls"
+      ],
+      "still_differs": "value shares size1 slot vs own slot; frame 0x30 vs 0x40; r11 vs rsp bases; bswap ecx vs eax",
+      "suspected_cause": "MSVC stack-slot allocator internals; source shape equivalent",
+      "best_similarity": 55.87,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "The first component size as a variable of the function",
+        "Twelve element types and four forms of the swap"
+      ],
+      "still_differs": "One value is read a second time; the candidate reuses it",
+      "suspected_cause": "The same open question as for the byte order readers in pull request 1956 of this repository",
+      "best_similarity": 83.2,
+      "similarity_basis": "aligned shape similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

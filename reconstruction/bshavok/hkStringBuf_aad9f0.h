@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation through the included headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Name: CRASHLOGGER_PDB(59818@2026.10.24)

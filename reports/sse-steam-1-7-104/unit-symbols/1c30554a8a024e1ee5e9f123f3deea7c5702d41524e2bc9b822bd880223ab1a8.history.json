@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c30554a8a024e1ee5e9f123f3deea7c5702d41524e2bc9b822bd880223ab1a8.json",
+  "versions": [
+    {
+      "sha256": "1c30554a8a024e1ee5e9f123f3deea7c5702d41524e2bc9b822bd880223ab1a8",
+      "base": null,
+      "added": [
+        "?Function7544b0@PlayerCharacter@@SAXE@Z",
+        "?g_flag3244d00@@3_NA",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?Function624de0@BGSSaveLoadManager@@QEAA_NXZ",
+        "?singleton@Main@@2PEAV1@EA"
+      ]
+    }
+  ]
+}

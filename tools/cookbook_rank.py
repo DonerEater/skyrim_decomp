@@ -154,11 +154,18 @@ def attempt_hits(path):
 def files_with_hits(root):
     """The source files that may hold a `Cookbook:` line; without Git's answer, every source file."""
     folder = Path(root) / 'reconstruction'
-    done = subprocess.run(['git', 'grep', '-l', '-z', '--untracked', '--no-exclude-standard', '-F', 'Cookbook:', '--',
-                           'reconstruction'], cwd=root, capture_output=True)
-    if done.returncode not in (0, 1):  # 1: no file has one
+    # Git's stored copies are searched, not the files on disk, which takes seconds for this many small ones. A file
+    # that differs from its stored copy, or has none, is listed too, and the caller reads what is on disk.
+    stored = subprocess.run(['git', 'grep', '--cached', '-l', '-z', '-F', 'Cookbook:', '--', 'reconstruction'],
+                            cwd=root, capture_output=True)
+    # `ls-files --modified` would name them all at once but takes ten times as long as these two together.
+    changed = subprocess.run(['git', 'diff-files', '-z', '--name-only', '--relative', '--', 'reconstruction'],
+                             cwd=root, capture_output=True)
+    added = subprocess.run(['git', 'ls-files', '-z', '--others', '--', 'reconstruction'], cwd=root, capture_output=True)
+    if stored.returncode not in (0, 1) or changed.returncode or added.returncode:  # 1: no file has one
         return sorted(folder.rglob('*'))
-    return sorted(Path(root) / name for name in done.stdout.decode(errors='surrogateescape').split('\0') if name)
+    names = (stored.stdout + changed.stdout + added.stdout).decode(errors='surrogateescape').split('\0')
+    return sorted({Path(root) / name for name in names if name})
 
 
 def header_hits(root):

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc24300",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "about two hundred orders of the statements with cl 19.00.23918",
+        "helpers, constructors, a union for the tag byte, and one local for the first number"
+      ],
+      "still_differs": "The order of the two vector copies and the addition differs for every natural spelling.",
+      "suspected_cause": "The original probably reaches the second vector through an inlined helper that is not known yet.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

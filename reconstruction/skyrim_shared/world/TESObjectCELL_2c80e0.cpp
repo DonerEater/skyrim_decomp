@@ -1,10 +1,11 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing; TESObjectCELL_2c80e0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // CI hash: 0x2c80e0 ?LoadGame@TESObjectCELL@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 // 0x2c80e0 TESObjectCELL::LoadGame
 // Adapted bodies: none
+// a_buf, context, nameContext, flagWord, seen, name, owner, ownerID: GUESS(low)
 #include "TESObjectCELL_2c80e0.h"
 
 // Loads the cell's saved state: the flag word, the seen data, the full name and the owner, each

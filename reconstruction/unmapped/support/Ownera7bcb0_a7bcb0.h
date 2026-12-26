@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Calla83e70: from unmapped/support/FreeFunction_a7bdc0.h, labelled there
-// Ownera7bcb0, Ownera7bcb0::Ownera7bcb0, ptr00, byte08, flags08, unk10, unk18, unk20: GUESS(low) STANDIN; only what the code uses is declared
+// Ownera7bcb0, Ownera7bcb0::Ownera7bcb0, ptr00, kind, managed, unk10, unk18, unk20: GUESS(low) STANDIN; only what the code uses is declared
 // a_text: GUESS(low); placeholder name
 #pragma once
 
@@ -19,11 +19,8 @@ public:
     explicit Ownera7bcb0(const std::string& a_text);
 
     void* ptr00;                  // 00
-    union
-    {
-        std::uint8_t byte08;      // 08
-        std::uint32_t flags08;    // 08
-    };
+    std::uint32_t kind : 8;       // 08
+    std::uint32_t managed : 1;    // 08, bit 8
     std::uint64_t unk10;          // 10
     std::uint64_t unk18;          // 18
     std::uint64_t unk20;          // 20

@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information of the two allocators; CommonLibSSE-NG declarations through the included headers).
 // Code origin: adapted from the merged twin unmapped/support/Objbd87a0.cpp (0xbd87a0); names, types and the rest are an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkOwnedArraybd85e0, FreeElements, a_data, a_count: GUESS(low); an array that owns its storage; the merged hkArray has no destructor
+// hkOwnedArraybd85e0, Clear, DestroyElements, FreeElements, i, a_data, a_count, a_free: GUESS(low); an array that owns its storage; the merged hkArray has no destructor
 // hkContainerTempAllocator, hkContainerTempAllocator::Allocator: EXE_RTTI; the type information of the object at 0x20bce00
 // s_alloc, getAllocator: GUESS(low); as in hkContainerHeapAllocator.h
 // Elementbd85e0, Elementbd88b0, TempBytesbe34a0, Release, a_allocator, ByteBufferbe34a0, ByteBufferbe36e0, unk00, unk08, unk10, unk18, unk20, unk28: GUESS(low) STANDIN; only the element sizes are known
@@ -30,15 +30,33 @@ template <class T, class A>
 class hkOwnedArraybd85e0 : public hkArray<T>
 {
 public:
-    // Leaves the array empty; the storage goes back unless the top bit of the capacity marks it as not owned.
-    ~hkOwnedArraybd85e0()
+    ~hkOwnedArraybd85e0() { Clear(true); }
+
+    // Destroys the elements. With a_free the storage goes back too, unless the top bit of the capacity marks it as not
+    // owned. The second unwind state of 0xbd8810 is what the loop without the release leaves behind, as in
+    // HavokArray2d1050 (bscore/HavokPtr2d1050.h).
+    void Clear(bool a_free)
     {
-        this->_size = 0;
-        if (this->_capacityAndFlags >= 0) {
-            FreeElements(this->_data, this->_capacityAndFlags & hkArrayUtil::kCapacityMask);
+        if (a_free) {
+            DestroyElements(this->_data, this->_size);
+            this->_size = 0;
+            if (this->_capacityAndFlags >= 0) {
+                FreeElements(this->_data, this->_capacityAndFlags & hkArrayUtil::kCapacityMask);
+            }
+            this->_data = nullptr;
+            this->_capacityAndFlags = static_cast<std::int32_t>(0x80000000);
+        } else {
+            DestroyElements(this->_data, this->_size);
+            this->_size = 0;
         }
-        this->_data = nullptr;
-        this->_capacityAndFlags = static_cast<std::int32_t>(0x80000000);
+    }
+
+    // Destroys a number of elements, the last one first.
+    static void DestroyElements(T* a_data, std::int32_t a_count)
+    {
+        for (std::int32_t i = a_count - 1; i >= 0; --i) {
+            a_data[i].~T();
+        }
     }
 
     // Gives back the storage of a number of elements.

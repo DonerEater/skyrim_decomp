@@ -1,12 +1,19 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Obje7800, g_unk331f2d8, g_arg1_e7800, g_arg2_e7800: GUESS(low) STANDIN; owner class and pointed-to globals are unknown (stand-ins for the two Objef2640 constructor arguments)
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original declarations using the existing NiRTTI header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiRTTI: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysEmitterCtlrData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); class name in Offsets_NiRTTI.h.
+// Obje7800: STANDIN GUESS(medium); only the type descriptor of NiPSysEmitterCtlrData is represented.
+// s_NiPSysEmitterCtlrData, rttiNiPSysEmitterCtlrData: GUESS(medium); named for the class identified by the constructor argument.
+// g_rttiNiObject: GUESS(medium); the base type follows the public NiObject hierarchy.
 #pragma once
-#include "Objef2640.h"
+
+#include "../../gamebryo/nimain/NiRTTI_805e0.h"
+
+extern const char s_NiPSysEmitterCtlrData[];
 
 class Obje7800
 {
 public:
-    static Objef2640 g_unk331f2d8;
+    static NiRTTI rttiNiPSysEmitterCtlrData;
 };

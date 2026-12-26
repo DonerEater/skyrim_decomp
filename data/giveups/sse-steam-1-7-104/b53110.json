@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb53110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "19.00.23918 recipes with and without fast float",
+        "a 150 s permuter run, flat"
+      ],
+      "still_differs": "only vector register choices in the second body's cross product",
+      "suspected_cause": "register allocation of the cross product; also needs a shared contact point model and a method declaration on hkpRigidBody",
+      "best_similarity": 64.9,
+      "similarity_basis": "instructions identical in the side-by-side (24 of 37)",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/b53110/1"
+      }
+    }
+  ]
+}

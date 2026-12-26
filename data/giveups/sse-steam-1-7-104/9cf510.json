@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9cf510",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the listing; mapped the release loop and the following vtable/external calls"
+      ],
+      "still_differs": "no draft compiled; the external callee and the vtable slot owners unattributed",
+      "suspected_cause": "449-byte multi-phase teardown; faithful draft not reachable in budget",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

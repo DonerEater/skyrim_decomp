@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x81ca00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on its sibling 0x81c850 only",
+        "12 runs of measured spellings of the loops over the axes"
+      ],
+      "still_differs": "the order of two loop steps in the loop that resets the box",
+      "suspected_cause": "a box type with its own reset function",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

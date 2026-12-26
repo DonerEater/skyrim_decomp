@@ -6,8 +6,9 @@
 // CI hash: 0x1028d40 ?Function1028d40@Owner1028d40@@SAIH@Z
 #include "Owner1028d40_1028d40.h"
 
-// Static member function: maps a number from 70 to 99 to one of the values 0x1c, 0x1d, 0x3d, 0x3f, 0x31, 0x33 or 2;
-// every other number, and the numbers 85 to 93, give 0.
+// Static member function: maps a number from 70 to 99 to one of the values 0x1c, 0x1d, 0x3d, 0x3f, 0x31, 0x33 or
+// 2; every other number, and the numbers 85 to 93, give 0. The first group, 0x1c, is for 70, 71, 73, 74, 76, 77,
+// 97 and 98; 0x1d is for 72, 75, 78 and 99.
 std::uint32_t Owner1028d40::Function1028d40(std::int32_t a_id)
 {
     switch (a_id) {

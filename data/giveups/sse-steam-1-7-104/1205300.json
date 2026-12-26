@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1205300",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 26 variants: smart pointer shapes",
+        "accessors",
+        "loop forms",
+        "flag order",
+        "bit member",
+        "parameter types"
+      ],
+      "still_differs": "Two saved registers are swapped, for the object and the first output parameter. Best: 396 of 396 bytes long, no usable score (code-byte-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "signed and unsigned parameters",
+        "pointer versus reference",
+        "init order",
+        "found and done flag forms",
+        "while loop, early return",
+        "permuter 150 s"
+      ],
+      "still_differs": "size, calls and branches agree; this and the first out-parameter sit in swapped callee-saved registers",
+      "suspected_cause": "unknown; also BSPathBuilder has no shared model and the teleport-door check needs a declaration on BSPathingLocation.h",
+      "best_similarity": 92.68,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

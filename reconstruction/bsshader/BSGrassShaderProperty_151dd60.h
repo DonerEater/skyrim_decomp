@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's RTTI; CrashLogger PDB names; the contributor-owned pack).
+// Source exposure: mixed (community declarations; the executable's RTTI; CrashLogger PDB names; the contributor-owned pack; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
 // Code origin: original; the listing, the executable's RTTI and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGrassShaderProperty: EXE_RTTI
@@ -7,6 +7,8 @@
 // BSTArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::pad0C, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayBase::pad04, BSTArrayBase::~BSTArrayBase, BSTArray::~BSTArray: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
 // BSShaderProperty::unk08, BSLightingShaderProperty::unk88, BSFixedString::data, RenderPassArray::~RenderPassArray, RenderPassArray::passList, BSGrassShaderProperty::unk160, BSGrassShaderProperty::unk178, BSGrassShaderProperty::unk180, BSGrassShaderProperty::unk198, BSGrassShaderProperty::unk1B0, BSGrassShaderProperty::unk1C0, BSGrassShaderProperty::unk1C8: GUESS(low)
+// Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x34f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "plain cast with cl 19.16 and 19.00.23918, about ten flag sets",
+        "/favor:ATOM with 19.00.23918: matches this",
+        "but six larger functions of this library do not match with it",
+        "a conversion intrinsic gives the bytes: not plausible source"
+      ],
+      "still_differs": "With the plain cast, the integer is converted to a float in another way than in the target; the rest is the same.",
+      "suspected_cause": "Probably an older compiler for the audio library at the start of the code section.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

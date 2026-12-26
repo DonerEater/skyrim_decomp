@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4396a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "single call form of the skin fix-up",
+        "if/else call form (fixes the call layout, rotates other registers, longer)"
+      ],
+      "still_differs": "one byte short; the skeleton argument is spilled across the outer loop where the target keeps it in a register",
+      "suspected_cause": "face-gen extra data, skin instance and skin data modelled locally; real member types may change register choice",
+      "best_similarity": 47.8,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4396a0/1"
+      }
+    }
+  ]
+}

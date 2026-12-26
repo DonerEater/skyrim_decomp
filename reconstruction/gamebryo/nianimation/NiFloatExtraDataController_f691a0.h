@@ -1,8 +1,17 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI; locations in the Fallout siblings reported by the origin check, not opened).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// NiFloatExtraDataController, NiFloatExtraDataController::Update, NiFloatExtraData, NiTimeController, NiInterpolator, NiObjectNET, NiObject, NiRefObject, NiUpdateData: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiTimeController::ShouldSkipUpdate, HasFlagBit, g_invalidTime, Slot01..Slot36, ComputeScaledTime, AlwaysUpdate, fields: GUESS(low)
+// NiFloatExtraDataController::Update: CRASHLOGGER_PDB(59818@2026.10.24); its prototype lists no parameter, the compared function takes the update data and reads its time
+// NiFloatExtraDataController, NiFloatExtraData, NiTimeController, NiInterpolator, NiObjectNET, NiObject, NiRefObject, NiUpdateData: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTimeController::ShouldSkipUpdate, HasFlagBit, g_invalidTime, Slot01..Slot36: GUESS(low)
+// NiTimeController::ComputeScaledTime, NiInterpolator::AlwaysUpdate, time, lastTime, flags, scaledTime, target, value, a_time, a_interpTarget, a_value: GUESS(low)
+// IncRefCount, DecRefCount, DeleteThis, refCount, unk0C, unk12, unk2C, unk34, unk40, interpolator, unk50, extraData, unk10, unk1C, a_data, a_flags, a_bit, currentFlags, computed: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_8_o2.cpp:120 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:31 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:25 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_f_f4_mbsfixedstring.cpp:599 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -22,12 +31,14 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Takes one reference, atomically.
     void IncRefCount()
     {
         // Atomic reference count increment.
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));
     }
 
+    // Drops one reference and deletes the object when none is left.
     void DecRefCount()
     {
         // Atomic reference count decrement.
@@ -137,11 +148,13 @@ public:
     virtual void  Slot2A();                           // 2A
     virtual float ComputeScaledTime(float a_time);    // 2B (+0x158)
 
+    // Whether the flag at the given bit index is set.
     static bool HasFlagBit(std::uint16_t a_flags, unsigned int a_bit)
     {
         return ((a_flags >> a_bit) & 1u) != 0;
     }
 
+    // Decides from the flags and the time whether this update is skipped, and records the scaled time.
     bool ShouldSkipUpdate(const NiUpdateData& a_data)
     {
         std::uint16_t currentFlags = flags;

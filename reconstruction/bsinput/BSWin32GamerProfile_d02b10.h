@@ -1,15 +1,19 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the base class through unmapped/leaves/ReturnLeaf1599440.h, labelled there).
+// Code origin: original reconstruction from the pinned image listing; the base class ReturnLeaf1599440 comes from the header named above.
 // SPDX-License-Identifier: CC0-1.0
 // BSWin32GamerProfile, BSWin32GamerProfile::sub_140C17690: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSWin32SystemUtility::Function1598ef0, BSWin32SystemUtility::Function15993d0, Functioncfac30: CRASHLOGGER_PDB(59818@2026.10.24)
+// ReturnLeaf1599440: from unmapped/leaves/ReturnLeaf1599440.h, labelled there
 // ProfileEntryd02b10, ProfileSinkd02b10, profile, Functiond03100: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class BSWin32SystemUtility
+#include "../unmapped/leaves/ReturnLeaf1599440.h"
+
+// guess: the base answers a question that the game asks of this object.
+class BSWin32SystemUtility : public ReturnLeaf1599440
 {
 public:
     static BSWin32SystemUtility* Function1598ef0();

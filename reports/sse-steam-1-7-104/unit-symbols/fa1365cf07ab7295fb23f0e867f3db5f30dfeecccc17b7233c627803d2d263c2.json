@@ -1,0 +1,859 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PopulateGlobals@GASGlobalContext@@QEAAXPEAVGFxMovieRoot@@@Z": {
+      "rva": 13798752,
+      "size": 8847
+    },
+    "??0GASGlobalObject@@QEAA@PEAVGASGlobalContext@@@Z": {
+      "rva": 13747152,
+      "size": null
+    },
+    "?ReleaseNodecf6c80@CollectedBase@@QEAAXXZ": {
+      "rva": 13593728,
+      "size": null
+    },
+    "??0GASObjectCtorFunction@@QEAA@PEAVGASStringContext@@@Z": {
+      "rva": 13701536,
+      "size": null
+    },
+    "??0GASFunctionCtorFunction@@QEAA@PEAVGASStringContext@@@Z": {
+      "rva": 13721968,
+      "size": null
+    },
+    "??0GASObjectProto@@QEAA@PEAVGASStringContext@@AEBUFunctionRef@@@Z": {
+      "rva": 13701664,
+      "size": null
+    },
+    "??0GASFunctionProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@_N@Z": {
+      "rva": 13722192,
+      "size": null
+    },
+    "?Insertd1bc20@PrototypeTable@@AEAAXPEAXAEBUEntry@1@_K@Z": {
+      "rva": 13745184,
+      "size": null
+    },
+    "?Functiond62970@@YAXXZ": {
+      "rva": 14035312,
+      "size": null
+    },
+    "??0GASCFunctionObject@@QEAA@PEAVGASStringContext@@P6AXXZ@Z": {
+      "rva": 13721728,
+      "size": null
+    },
+    "??_7GASMovieClipCtorFunction@@6BCollectedBase@@@": {
+      "rva": 27430232,
+      "size": null
+    },
+    "??_7GASMovieClipCtorFunction@@6BGASObjectInterface@@@": {
+      "rva": 27430368,
+      "size": null
+    },
+    "??0GASKeyCtorFunction@@QEAA@PEAVGASStringContext@@PEAVGFxMovieRoot@@@Z": {
+      "rva": 14410896,
+      "size": null
+    },
+    "??0GASKeyProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z": {
+      "rva": 14413168,
+      "size": null
+    },
+    "??0GASMovieClipProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z": {
+      "rva": 13999904,
+      "size": null
+    },
+    "?g_functions20cceb0@@3QBUNameFunction@@B": {
+      "rva": 34393776,
+      "size": null
+    },
+    "?AddConstMembersd1d920@@YAXPEAVGASObjectInterface@@PEAVGASStringContext@@PEBUNameFunction@@UMemberFlags@@@Z": {
+      "rva": 13752608,
+      "size": null
+    },
+    "?Functiond199d0@@YAXXZ": {
+      "rva": 13736400,
+      "size": null
+    },
+    "??0FunctionValued0bc20@@QEAA@PEAVGASStringContext@@P6AXXZ@Z": {
+      "rva": 13679648,
+      "size": null
+    },
+    "?g_text1a28bd0@@3QBDB": {
+      "rva": 27429840,
+      "size": null
+    },
+    "?StringBased09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z": {
+      "rva": 13671200,
+      "size": null
+    },
+    "?ReleaseNode@GASStringNode@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "??1GASValue@@QEAA@XZ": {
+      "rva": 13680176,
+      "size": null
+    },
+    "?Functiond19af0@@YAXXZ": {
+      "rva": 13736688,
+      "size": null
+    },
+    "?g_text1a28be0@@3QBDB": {
+      "rva": 27429856,
+      "size": null
+    },
+    "?Functiond1a800@@YAXXZ": {
+      "rva": 13740032,
+      "size": null
+    },
+    "?g_text1a28c00@@3QBDB": {
+      "rva": 27429888,
+      "size": null
+    },
+    "?Functiond1a140@@YAXXZ": {
+      "rva": 13738304,
+      "size": null
+    },
+    "?g_text1a28c18@@3QBDB": {
+      "rva": 27429912,
+      "size": null
+    },
+    "?Functiond26240@@YAXXZ": {
+      "rva": 13787712,
+      "size": null
+    },
+    "?g_text1a291d8@@3QBDB": {
+      "rva": 27431384,
+      "size": null
+    },
+    "??0GASValue@@QEAA@AEBUFunctionRef@@@Z": {
+      "rva": 13679264,
+      "size": null
+    },
+    "?FindValue@?$GHash@UGASString@@UClassEntry@@UHashF@1@U?$AutoHashAllocator@$0BED@@@U?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@V?$GHashsetEntry@U?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@UNodeHashF@1@@@@@QEAAPEAUClassEntry@@AEBUGASString@@@Z": {
+      "rva": 13792048,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASMathCtorFunction@@VMathPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14384816,
+      "size": null
+    },
+    "??$Add@UNodeRef@?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@@?$GHashSetBase@U?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@UNodeHashF@1@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@U?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@UNodeHashF@1@@@@@QEAAXPEAXAEBUNodeRef@?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@_K@Z": {
+      "rva": 13743744,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASArrayCtorFunction@@V?$BuiltinPrototype@VGASArrayObject@@$1?g_functions1a2c4f0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14077600,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASNumberCtorFunction@@V?$BuiltinPrototype@VGASNumberObject@@$1?g_functions1a33720@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14373744,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASStringCtorFunction@@VStringPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14367088,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASBooleanCtorFunction@@V?$BuiltinPrototype@VBooleanObject@@$1?g_functions1a33c10@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14378736,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASColorCtorFunction@@V?$BuiltinPrototype@VColorObject@@$1?g_functions1a307e0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14288768,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASButtonCtorFunction@@VButtonPrototypedd63a0@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14527760,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASMovieClipLoaderCtorFunction@@V?$BuiltinPrototype@VMovieClipLoaderObject@@$1?g_functions1a2e300@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14181168,
+      "size": null
+    },
+    "?RegisterLoadVarsd884e0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14189792,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASStageCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0BC@@@$1?g_functions1a32c10@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14356704,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASSelectionCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0BF@@@$1?g_functions1a36660@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14441952,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASAsBroadcasterCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0BD@@@$1?g_functions1a34660@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14391472,
+      "size": null
+    },
+    "?RegisterMousedc1600@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14423552,
+      "size": null
+    },
+    "?RegisterTextFieldd989c0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14256576,
+      "size": null
+    },
+    "?RegisterTextFormatdc92d0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14455504,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASTextSnapshotCtorFunction@@VTextSnapshotPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14486864,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASDateCtorFunction@@V?$BuiltinPrototype@VGASDate@@$1?g_functions1a34b00@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14407360,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASSharedObjectCtorFunction@@V?$BuiltinPrototype@VGASSharedObject@@$1?g_functions1a376c0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14474928,
+      "size": null
+    },
+    "?Register@?$ScriptClassSetup@VGASAmpMarkerCtorFunction@@VAmpMarkerPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14446224,
+      "size": null
+    },
+    "?g_text1a291e8@@3QBDB": {
+      "rva": 27431400,
+      "size": null
+    },
+    "?AddPackaged1dc00@@YAPEAVGASObject@@PEAVGASStringContext@@PEAV1@1PEBD@Z": {
+      "rva": 13753344,
+      "size": null
+    },
+    "?RegisterTransformdab1b0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14332336,
+      "size": null
+    },
+    "?Register@?$PackageClassSetup@VGASMatrixCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0N@@@$1?g_functions1a30c90@@3QBUNameFunction@@B@@$0FCI@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14300576,
+      "size": null
+    },
+    "?RegisterPointdaf5c0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14349760,
+      "size": null
+    },
+    "?RegisterRectangleda9250@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14324304,
+      "size": null
+    },
+    "?RegisterColorTransformda58b0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14309552,
+      "size": null
+    },
+    "?g_text1a291f4@@3QBDB": {
+      "rva": 27431412,
+      "size": null
+    },
+    "?Register@GASCapabilitiesCtorFunction@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14536784,
+      "size": null
+    },
+    "?Register@?$PackageClassSetup@VGASImeCtorFunction@@V?$BuiltinPrototype@VImeObject@@$1?g_functions1a38250@@3QBUNameFunction@@B@@$0FDA@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14496096,
+      "size": null
+    },
+    "?g_text1a29200@@3QBDB": {
+      "rva": 27431424,
+      "size": null
+    },
+    "?Register@?$PackageClassSetup@VGASExternalInterfaceCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0BM@@@$1?g_functions1a36170@@3QBUNameFunction@@B@@$0FDI@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14429632,
+      "size": null
+    },
+    "?g_text1a29210@@3QBDB": {
+      "rva": 27431440,
+      "size": null
+    },
+    "?Register@?$PackageClassSetup@VGASBitmapDataCtorFunction@@V?$BuiltinPrototype@VBitmapDataObject@@$1?g_functions1a32240@@3QBUNameFunction@@B@@$0FEA@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14338944,
+      "size": null
+    },
+    "?g_text1a29220@@3QBDB": {
+      "rva": 27431456,
+      "size": null
+    },
+    "?RegisterBitmapFilterdddd70@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14540144,
+      "size": null
+    },
+    "?Register@?$FilterClassSetup@VGASDropShadowFilterCtorFunction@@V?$FilterPrototype@VDropShadowFilterObject@@$1?g_functions1a39db8@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14547056,
+      "size": null
+    },
+    "?Register@?$FilterClassSetup@VGASGlowFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CH@@@$1?g_functions1a3a228@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14553984,
+      "size": null
+    },
+    "?Register@?$FilterClassSetup@VGASBlurFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CI@@@$1?g_functions1a3a658@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14559264,
+      "size": null
+    },
+    "?Register@?$FilterClassSetup@VGASBevelFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CJ@@@$1?g_functions1a3aa88@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14566544,
+      "size": null
+    },
+    "?Register@?$FilterClassSetup@VGASColorMatrixFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CK@@@$1?g_functions1a3aee0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z": {
+      "rva": 14572928,
+      "size": null
+    },
+    "?Functiond35bc0@GASGlobalContext@@QEAAXXZ": {
+      "rva": 13851584,
+      "size": null
+    },
+    "??_7MemberHiderd28d60@@6B@": {
+      "rva": 27431368,
+      "size": null
+    },
+    "??_7MemberVisitor@@6B@": {
+      "rva": 27407768,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PopulateGlobals@GASGlobalContext@@QEAAXPEAVGFxMovieRoot@@@Z",
+        "rva": "0xd28d60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASGlobalObject@@QEAA@PEAVGASGlobalContext@@@Z",
+        "rva": "0xd1c3d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNodecf6c80@CollectedBase@@QEAAXXZ",
+        "rva": "0xcf6c80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASObjectCtorFunction@@QEAA@PEAVGASStringContext@@@Z",
+        "rva": "0xd111a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASFunctionCtorFunction@@QEAA@PEAVGASStringContext@@@Z",
+        "rva": "0xd16170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASObjectProto@@QEAA@PEAVGASStringContext@@AEBUFunctionRef@@@Z",
+        "rva": "0xd11220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASFunctionProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@_N@Z",
+        "rva": "0xd16250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insertd1bc20@PrototypeTable@@AEAAXPEAXAEBUEntry@1@_K@Z",
+        "rva": "0xd1bc20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond62970@@YAXXZ",
+        "rva": "0xd62970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASCFunctionObject@@QEAA@PEAVGASStringContext@@P6AXXZ@Z",
+        "rva": "0xd16080",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GASMovieClipCtorFunction@@6BCollectedBase@@@",
+        "rva": "0x1a28d58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7GASMovieClipCtorFunction@@6BGASObjectInterface@@@",
+        "rva": "0x1a28de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASKeyCtorFunction@@QEAA@PEAVGASStringContext@@PEAVGFxMovieRoot@@@Z",
+        "rva": "0xdbe490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASKeyProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z",
+        "rva": "0xdbed70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASMovieClipProto@@QEAA@PEAVGASStringContext@@PEAVGASObject@@AEBUFunctionRef@@@Z",
+        "rva": "0xd59f20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_functions20cceb0@@3QBUNameFunction@@B",
+        "rva": "0x20cceb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddConstMembersd1d920@@YAXPEAVGASObjectInterface@@PEAVGASStringContext@@PEBUNameFunction@@UMemberFlags@@@Z",
+        "rva": "0xd1d920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond199d0@@YAXXZ",
+        "rva": "0xd199d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0FunctionValued0bc20@@QEAA@PEAVGASStringContext@@P6AXXZ@Z",
+        "rva": "0xd0bc20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a28bd0@@3QBDB",
+        "rva": "0x1a28bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StringBased09b20@GASStringManager@@QEAAPEAUGASStringNode@@PEBD_KI@Z",
+        "rva": "0xd09b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GASValue@@QEAA@XZ",
+        "rva": "0xd0be30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond19af0@@YAXXZ",
+        "rva": "0xd19af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a28be0@@3QBDB",
+        "rva": "0x1a28be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond1a800@@YAXXZ",
+        "rva": "0xd1a800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a28c00@@3QBDB",
+        "rva": "0x1a28c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond1a140@@YAXXZ",
+        "rva": "0xd1a140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a28c18@@3QBDB",
+        "rva": "0x1a28c18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond26240@@YAXXZ",
+        "rva": "0xd26240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a291d8@@3QBDB",
+        "rva": "0x1a291d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GASValue@@QEAA@AEBUFunctionRef@@@Z",
+        "rva": "0xd0baa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindValue@?$GHash@UGASString@@UClassEntry@@UHashF@1@U?$AutoHashAllocator@$0BED@@@U?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@V?$GHashsetEntry@U?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@UNodeHashF@1@@@@@QEAAPEAUClassEntry@@AEBUGASString@@@Z",
+        "rva": "0xd27330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASMathCtorFunction@@VMathPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdb7eb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$Add@UNodeRef@?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@@?$GHashSetBase@U?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@UNodeHashF@1@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@U?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@UNodeHashF@1@@@@@QEAAXPEAXAEBUNodeRef@?$GHashNode@UGASString@@UClassEntry@@UHashF@1@@@_K@Z",
+        "rva": "0xd1b680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASArrayCtorFunction@@V?$BuiltinPrototype@VGASArrayObject@@$1?g_functions1a2c4f0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xd6cea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASNumberCtorFunction@@V?$BuiltinPrototype@VGASNumberObject@@$1?g_functions1a33720@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdb5370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASStringCtorFunction@@VStringPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdb3970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASBooleanCtorFunction@@V?$BuiltinPrototype@VBooleanObject@@$1?g_functions1a33c10@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdb66f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASColorCtorFunction@@V?$BuiltinPrototype@VColorObject@@$1?g_functions1a307e0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xda0780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASButtonCtorFunction@@VButtonPrototypedd63a0@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xddad10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASMovieClipLoaderCtorFunction@@V?$BuiltinPrototype@VMovieClipLoaderObject@@$1?g_functions1a2e300@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xd86330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterLoadVarsd884e0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xd884e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASStageCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0BC@@@$1?g_functions1a32c10@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdb10e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASSelectionCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0BF@@@$1?g_functions1a36660@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdc5de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASAsBroadcasterCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0BD@@@$1?g_functions1a34660@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdb98b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterMousedc1600@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdc1600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterTextFieldd989c0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xd989c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterTextFormatdc92d0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdc92d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASTextSnapshotCtorFunction@@VTextSnapshotPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdd0d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASDateCtorFunction@@V?$BuiltinPrototype@VGASDate@@$1?g_functions1a34b00@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdbd6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASSharedObjectCtorFunction@@V?$BuiltinPrototype@VGASSharedObject@@$1?g_functions1a376c0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdcdeb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$ScriptClassSetup@VGASAmpMarkerCtorFunction@@VAmpMarkerPrototype@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdc6e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a291e8@@3QBDB",
+        "rva": "0x1a291e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddPackaged1dc00@@YAPEAVGASObject@@PEAVGASStringContext@@PEAV1@1PEBD@Z",
+        "rva": "0xd1dc00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterTransformdab1b0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdab1b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$PackageClassSetup@VGASMatrixCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0N@@@$1?g_functions1a30c90@@3QBUNameFunction@@B@@$0FCI@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xda35a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterPointdaf5c0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdaf5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterRectangleda9250@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xda9250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterColorTransformda58b0@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xda58b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a291f4@@3QBDB",
+        "rva": "0x1a291f4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@GASCapabilitiesCtorFunction@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xddd050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$PackageClassSetup@VGASImeCtorFunction@@V?$BuiltinPrototype@VImeObject@@$1?g_functions1a38250@@3QBUNameFunction@@B@@$0FDA@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdd3160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a29200@@3QBDB",
+        "rva": "0x1a29200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$PackageClassSetup@VGASExternalInterfaceCtorFunction@@V?$BuiltinPrototype@V?$BuiltinObject@$0BM@@@$1?g_functions1a36170@@3QBUNameFunction@@B@@$0FDI@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdc2dc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a29210@@3QBDB",
+        "rva": "0x1a29210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$PackageClassSetup@VGASBitmapDataCtorFunction@@V?$BuiltinPrototype@VBitmapDataObject@@$1?g_functions1a32240@@3QBUNameFunction@@B@@$0FEA@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdacb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a29220@@3QBDB",
+        "rva": "0x1a29220",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterBitmapFilterdddd70@@YA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xdddd70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$FilterClassSetup@VGASDropShadowFilterCtorFunction@@V?$FilterPrototype@VDropShadowFilterObject@@$1?g_functions1a39db8@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xddf870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$FilterClassSetup@VGASGlowFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CH@@@$1?g_functions1a3a228@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xde1380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$FilterClassSetup@VGASBlurFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CI@@@$1?g_functions1a3a658@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xde2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$FilterClassSetup@VGASBevelFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CJ@@@$1?g_functions1a3aa88@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xde4490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Register@?$FilterClassSetup@VGASColorMatrixFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CK@@@$1?g_functions1a3aee0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z",
+        "rva": "0xde5d80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiond35bc0@GASGlobalContext@@QEAAXXZ",
+        "rva": "0xd35bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7MemberHiderd28d60@@6B@",
+        "rva": "0x1a291c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7MemberVisitor@@6B@",
+        "rva": "0x1a23598",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

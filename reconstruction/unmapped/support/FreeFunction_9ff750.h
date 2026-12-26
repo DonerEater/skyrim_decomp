@@ -1,24 +1,27 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Function9ff750, Sink_9ff750, TargetVtbl_9ff750, g_data_9ff750: GUESS(low)
+// Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names through the included headers; names from the image's run-time type information).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Actor, BGSPerk, Actor::AddPerk: declared and labelled in the included header
+// BSScript, IVirtualMachine: EXE_RTTI
+// IVirtualMachine::TraceStack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function9ff750, IVirtualMachine::Slot01, kInvalidPerk1994fe8: GUESS(low); the function is registered as the script function Actor.AddPerk
 #pragma once
+
+#include "../../bsscript/GameFunctions_360010.h"
 
 #include <cstdint>
 
-struct Sink_9ff750
+namespace BSScript
 {
-    virtual void Slot00() = 0;                                                                   // 0x00
-    virtual void Slot01() = 0;                                                                   // 0x08
-    virtual void Slot02(const char* a_label, std::uint32_t a_value, std::uint32_t a_count) = 0;  // 0x10
-};
+    class IVirtualMachine
+    {
+    public:
+        virtual ~IVirtualMachine();
+        virtual void Slot01();
+        virtual bool TraceStack(const char* a_text, std::uint32_t a_stackId, std::uint32_t a_severity);  // 02
+    };
+}
 
-struct TargetVtbl_9ff750
-{
-    void (*slots[251])();                                                                 // 0x000..0x7D0
-    void (*slot251)(TargetVtbl_9ff750* const* a_self, void* a_ptr, std::uint32_t a_flag); // 0x7D8
-};
+extern const char kInvalidPerk1994fe8[];  // rva: 0x1994fe8
 
-extern const char g_data_9ff750[];  // rva: 0x1994fe8
-
-void Function9ff750(Sink_9ff750* a_sink, std::uint32_t a_value, TargetVtbl_9ff750* const* a_target, void* a_ptr);  // compared: 0x9ff750
+void Function9ff750(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_actor, BGSPerk* a_perk);  // compared: 0x9ff750

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x78a590",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the walk over the references as an iterator pair and as a loop that stops on the result of the call"
+      ],
+      "still_differs": "the first step to a used entry and the test of the result have another order",
+      "suspected_cause": "a guess: another iterator class of the reference set",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xffbf90",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the listing and the class layout; checked community header"
+      ],
+      "still_differs": "the element type and compare schedule are not recovered",
+      "suspected_cause": "anonymous 616B sort function, function-size-mismatch wall",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

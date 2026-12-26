@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1576db0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the listing and the class layout; checked community header"
+      ],
+      "still_differs": "the float schedule and the light-data type are not recovered",
+      "suspected_cause": "anonymous 670B float function, function-size-mismatch wall",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read the listing and class layouts; checked community header"
+      ],
+      "still_differs": "the float schedule and helper types are not recovered",
+      "suspected_cause": "anonymous complex body, function-size-mismatch wall",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

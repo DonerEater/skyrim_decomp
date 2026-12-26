@@ -1,10 +1,10 @@
-// Source exposure: mixed (local pinned-image analysis and labelled declarations).
+// Source exposure: mixed (local pinned-image analysis, community declarations, CrashLogger PDB names).
 // Code origin: reconstructed from the local listing and the sources named below.
 // Adapted bodies: BSSpinLock::Lock, BSSpinLock::Unlock (defined in BSShaderAccumulator_15215b0.cpp; CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShaderAccumulator, BSBatchRenderer, BSShader, BSShaderProperty, BSRenderPass, BSGeometry, BSSpinLock, DrawCollectedLodLandscapeGeometry, ClearBSShaders, MakeRenderPass, SetupAndDrawPass, ClearRenderPass, BSGraphics::GetThreadRenderContextLock, shaderProperty, passEnum, itemsList, numItems, items, currItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // Lock, Unlock, next, item: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount, RenderLockGuard, GeometryList, Node, prev, head, tail, count, RemoveAll, RemoveHead, unrecovered000, unrecovered034, unrecovered040: GUESS(low)
+// owningThread, lockCount, RenderLockGuard, GeometryList, Node, prev, head, tail, count, RemoveAll, RemoveHead, unrecovered000, unrecovered034, unrecovered040, lock, pauseAttempts, spinLock, pass, shader, prop, geometry, numLights, lights, technique, alpha, flags, clearAll, milliseconds, node, result, geom, myThreadID, attempts, spinCount, acquired: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -62,7 +62,7 @@ static_assert(offsetof(BSRenderPass, passEnum) == 0x18, "passEnum offset");
 
 struct BSShader
 {
-    BSRenderPass* MakeRenderPass(BSShaderProperty* prop, BSGeometry* geometry, unsigned int passEnum, unsigned char numLights, void** lights);
+    static BSRenderPass* MakeRenderPass(BSShader* shader, BSShaderProperty* prop, BSGeometry* geometry, unsigned int passEnum, unsigned char numLights, void** lights);
 };
 
 struct BSBatchRenderer
@@ -83,6 +83,7 @@ struct GeometryList
     Node* tail;
     unsigned int count;
 
+    // Unlinks and frees the first node and returns its geometry.
     BSGeometry* RemoveHead()
     {
         Node* node = head;
@@ -99,6 +100,7 @@ struct GeometryList
         return result;
     }
 
+    // Empties the list.
     void RemoveAll()
     {
         while (count) {

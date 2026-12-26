@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetVtable@hkbCharacterStringData@@SAPEBXXZ": {
+      "rva": 11427360,
+      "size": 92
+    },
+    "??_7hkbCharacterStringData@@6B@": {
+      "rva": 27122120,
+      "size": null
+    },
+    "??0hkStringPtr@@QEAA@UhkFinishLoadedObjectFlag@@@Z": {
+      "rva": 11171776,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetVtable@hkbCharacterStringData@@SAPEBXXZ",
+        "rva": "0xae5e20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkbCharacterStringData@@6B@",
+        "rva": "0x19dd9c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkStringPtr@@QEAA@UhkFinishLoadedObjectFlag@@@Z",
+        "rva": "0xaa77c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

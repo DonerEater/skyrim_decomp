@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf57ed0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the loop inline and in a member function",
+        "the recipe with fast floating point, which drops the check for values that cannot be compared"
+      ],
+      "still_differs": "all instructions are there; this and the loop counter have each other's saved register, and the float registers are one off",
+      "suspected_cause": "an inlined function takes this and the ease time before the first test",
+      "best_similarity": 0.66,
+      "similarity_basis": "aligned instruction sequence similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

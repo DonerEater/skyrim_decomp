@@ -1,12 +1,12 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0x133e400 Function133e400
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "FreeFunction_133e400.h"
 
-// Initialize the embedded state and reset the cursor to the empty range.
-State133e400* Function133e400(State133e400* state, void* owner, void* source, void* target)
+// Builds a task in a_place.
+Task133e400* Function133e400(Task133e400* a_place, void* a_owner, void* a_source, void* a_target)
 {
-    return new (state) State133e400(owner, source, target);
+    return new (a_place) Task133e400(a_owner, a_source, a_target);
 }

@@ -30,6 +30,7 @@ sys.path.insert(0, str(HERE))
 import pipeline  # noqa: E402
 import record_store  # noqa: E402
 import runners  # noqa: E402
+import toolsets  # noqa: E402
 from digest_v2 import tu_digest  # noqa: E402  (pipeline puts tools/ on the path)
 import progress_io  # noqa: E402
 
@@ -76,7 +77,8 @@ def units(recs, target, matched, root):
             local.parent.mkdir(parents=True, exist_ok=True)
             local.write_bytes(record_store.read_bytes(REPO / symbols))
         task = {'dir': Path(root) / tid, 'task_id': tid, 'build_id': target['build_id'], 'compiled': compiled,
-                'recipe': recipe, 'symbols_local': local, 'symbols_repo': symbols,
+                'recipe': recipe, 'toolset': toolsets.toolset_of_recipe(REPO, recipe),
+                'symbols_local': local, 'symbols_repo': symbols,
                 'functions': sorted(functions, key=lambda f: f['rva']), 'max_attempts': None, 'record_notes': []}
         out.append((task, by_rva))
     return out

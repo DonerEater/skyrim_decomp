@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xc77fa0 PointerMap_c77fa0::FindKey
 // CI hash: 0xc77fa0 ?FindKey@PointerMap_c77fa0@@QEBA_J_K@Z
+// 0xc78320 PointerMap_c77fa0::GetValue
 // Adapted bodies: none
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 #include "PointerMap_c77fa0.h"
@@ -18,4 +19,17 @@ std::int64_t PointerMap_c77fa0::FindKey(std::uint64_t a_key) const
         }
     }
     return hashMod + 1;
+}
+
+// Reads the low half of the value stored for a key, or gives a_default when the key is missing.
+std::uint32_t PointerMap_c77fa0::GetValue(std::uint64_t a_key, std::uint32_t a_default) const
+{
+    if (hashMod > 0) {
+        for (std::uint32_t i = Hash(a_key, hashMod); IsValid(entries[i].key); i = (i + 1) & hashMod) {
+            if (entries[i].key == a_key) {
+                return static_cast<std::uint32_t>(entries[i].value);
+            }
+        }
+    }
+    return a_default;
 }

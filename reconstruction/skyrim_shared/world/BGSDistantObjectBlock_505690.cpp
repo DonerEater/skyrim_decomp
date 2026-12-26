@@ -1,6 +1,6 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; community headers and the sibling parts of the included NiPointer.h).
 // Code origin: original, from the pinned image listing; names from the CrashLogger PDB.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x505690 BGSDistantObjectBlock::GetMesh
 // Adapted bodies: none
 #include "BGSDistantObjectBlock_505690.h"

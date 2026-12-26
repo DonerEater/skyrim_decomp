@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xee2e30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "declaration order and placement",
+        "condition forms",
+        "local copy of the parameter",
+        "two flag-helper forms",
+        "permuter 200 s"
+      ],
+      "still_differs": "the transforms flag and the update accumulator swap registers",
+      "suspected_cause": "a flag helper or member access shape of NiAVObject not yet modelled",
+      "best_similarity": 86.32,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

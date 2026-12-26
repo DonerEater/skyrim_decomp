@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0xfba4c0 NiPSysSphericalCollider::NiPSysSphericalCollider
 // Adapted bodies: none
+// CI hash: 0xfba4c0 ??0NiPSysSphericalCollider@@QEAA@M_N0PEAX1M@Z
 #include "NiPSysSphericalCollider_fba4c0.h"
 
 #include <cfloat>
@@ -22,6 +23,7 @@ NiPSysSphericalCollider::NiPSysSphericalCollider(
     , scaledRadius50(1.0f)
     , lastPos54()
 {
+    // NOTE: original zeroes worldPos84 and the x of invWorldPosB8 here and overwrites them below unread.
     worldPos84.x = 0.0f;
     worldPos84.y = 0.0f;
     worldPos84.z = 0.0f;

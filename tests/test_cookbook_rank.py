@@ -115,6 +115,15 @@ class RankTest(unittest.TestCase):
             subprocess.run(['git', 'init', '-q', str(root)], check=True, capture_output=True)
             self.assertEqual([p.name for p in cookbook_rank.files_with_hits(root)], ['A.cpp', 'B.h', 'notes.md'])
             self.assertEqual((every, cookbook_rank.header_hits(root)), ({'0x50': {1, 2}},) * 2)
+            # What is on disk counts, not the copy Git holds of it.
+            subprocess.run(['git', '-C', str(root), 'add', '-A'], check=True, capture_output=True)
+            self.assertEqual([p.name for p in cookbook_rank.files_with_hits(root)], ['A.cpp', 'B.h', 'notes.md'])
+            self.assertEqual(cookbook_rank.header_hits(root), {'0x50': {1, 2}})
+            (root / 'reconstruction' / 'a' / 'A.cpp').write_text('// a unit without the line now\n\nint x;\n')
+            (root / 'reconstruction' / 'a' / 'B.h').write_text('// Cookbook: 0x60 1\n\nint y;\n')
+            self.assertEqual(cookbook_rank.header_hits(root), {'0x60': {1}})
+            (root / 'reconstruction' / 'a' / 'B.h').unlink()
+            self.assertEqual(cookbook_rank.header_hits(root), {})
 
     def test_header_line_is_free_of_the_header_budget(self):
         from lint_reconstruction import counted_header_lines

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcdbb60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "the names and order of the two extensions checked (compressed sound first, voice files second), the sister body compared",
+        "(there the second extension has a limit of its own)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: no form without the test can match: the image compares with the second extension only after it has found the first one",
+      "suspected_cause": "a needless test of the authors",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -294,10 +294,28 @@ class MultiTaskSubmitTests(unittest.TestCase):
         task = json.loads(path.read_text())
         task['contrib']['submitted'] = 'branch'
         path.write_text(json.dumps(task))
-        with self.assertRaises(contrib.Stop):
+        with self.assertRaisesRegex(contrib.Stop, 'submitted before') as caught:
             self.names('--all-dirty')
+        self.assertTrue(caught.exception.next_action.endswith(' submit contrib-a'))
+        (self.repo / 'reconstruction/forms/B.cpp').write_text('// changed\n')
+        self.assertEqual(self.names('--all-dirty'), ['contrib-b'])
+        self.assertTrue(any('leaves out 1 changed task(s)' in line and line.endswith(': contrib-a') for line in self.ctx.log))
         with self.assertRaises(contrib.Stop):
             self.names('--all-dirty', 'contrib-b')
+
+    def test_a_changed_header_that_no_selected_task_holds_is_named(self):
+        shared = self.repo / 'reconstruction/forms/Shared.h'
+        (self.repo / 'reconstruction/forms/A.cpp').write_text('#include "Shared.h"\n')
+        shared.write_text('#pragma once\n')
+        picked = [(None, {'compiled': 'reconstruction/forms/A.cpp'})]
+        [line] = contrib.left_out_headers(self.ctx, picked, ['reconstruction/forms/A.cpp'])
+        self.assertTrue(line.startswith('reconstruction/forms/Shared.h is included by a submitted unit'))
+        # Not when a task holds it, when no submitted unit includes it, or when it is committed.
+        self.assertEqual(contrib.left_out_headers(self.ctx, picked, ['reconstruction/forms/Shared.h']), [])
+        self.assertEqual(contrib.left_out_headers(self.ctx, [(None, {'compiled': 'reconstruction/forms/B.cpp'})], []), [])
+        git(self.repo, 'add', '.')
+        git(self.repo, 'commit', '-q', '-m', 'shared')
+        self.assertEqual(contrib.left_out_headers(self.ctx, picked, []), [])
 
     def test_pr_body_carries_every_tasks_functions_and_report(self):
         (self.repo / '.github/PULL_REQUEST_TEMPLATE').mkdir(parents=True)

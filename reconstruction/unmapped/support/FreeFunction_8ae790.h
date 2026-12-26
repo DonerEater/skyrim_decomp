@@ -1,25 +1,27 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing
-// SPDX-License-Identifier: CC0-1.0
-// Function8ae790, Obj_8ae790, Vec_8ae790, Function2f0b70, Function563180: GUESS(low)
+// Source exposure: mixed (community declarations and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESObjectREFR, ReferencePositionInSpace: declared and labelled in the included header
+// Function8ae790, FlightAction_8ae790, target, Function563180, FlightTarget_8ae790, unk000: GUESS(low)
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2f0b70.h"
 
 #include <cstddef>
 #include <cstdint>
 
-struct Vec_8ae790
+// The merged Unk563180 is the same object. Its function ignores both arguments that this caller passes.
+struct FlightTarget_8ae790
 {
-    std::uint8_t unk00[0x18];  // 00
+    bool Function563180(const ReferencePositionInSpace& a_position, float a_amount);  // callee at 0x563180
 };
-static_assert(sizeof(Vec_8ae790) == 0x18, "Vec_8ae790 size");
 
-struct Obj_8ae790
+// The part of the flight action that this function reads.
+struct FlightAction_8ae790
 {
-    std::uint8_t unk000[0x160];  // 000
-    void* ptr160;                // 160
+    std::uint8_t          unk000[0x160];  // 000
+    FlightTarget_8ae790*  target;         // 160
 };
-static_assert(offsetof(Obj_8ae790, ptr160) == 0x160, "ptr160 offset");
+static_assert(offsetof(FlightAction_8ae790, target) == 0x160, "FlightAction_8ae790::target offset");
 
-Vec_8ae790* Function2f0b70(void* a_source, Vec_8ae790* a_out);
-void Function563180(void* a_target, const Vec_8ae790* a_vec, float a_amount);
-void Function8ae790(Obj_8ae790* a_self, void* a_source);  // compared: 0x8ae790
+void Function8ae790(FlightAction_8ae790* a_action, const TESObjectREFR* a_ref);  // compared: 0x8ae790

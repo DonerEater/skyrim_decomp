@@ -9,10 +9,12 @@
 #include <cstdint>
 #include <vector>
 
-#include "CreationsRequest.h"
+#include "CreationInfo.h"
 #include "InfiniteList.h"
 #include "UI_Manager.h"
 #include "UI_Text.h"
+
+class CreationsRequest;
 
 // The page with the tiles that answer a search.
 class SearchResultsPage : public UI_page

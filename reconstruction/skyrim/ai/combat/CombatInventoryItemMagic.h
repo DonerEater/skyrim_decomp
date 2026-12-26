@@ -7,6 +7,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include "CombatInventoryItem.h"
+#include <cstddef>
 #include <cstdint>
 // GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 class CombatInventoryItemMagic : public CombatInventoryItem
@@ -16,10 +17,11 @@ public:
     // CombatInventoryItemMagic::Function82ed80: GUESS(low); true when both pointers are set
     bool Function82ed80() const;
 
-    // members, unk18, unk3C: GUESS(low); storage at the offsets the compared test reads; 0x08 is NiRefObject's
-    void* member10;           // 10
-    std::uint8_t unk18[0x20]; // 18
+    // unk30, unk3C, member48: GUESS(low); storage up to the offset the compared test reads
+    std::uint8_t unk30[0x8];  // 30
     float tacticalDuration;   // 38
     std::uint8_t unk3C[0xC];  // 3C
     void* member48;           // 48
 };
+static_assert(offsetof(CombatInventoryItemMagic, tacticalDuration) == 0x38, "CombatInventoryItemMagic::tacticalDuration offset");
+static_assert(offsetof(CombatInventoryItemMagic, member48) == 0x48, "CombatInventoryItemMagic::member48 offset");

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x167990",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one full draft: a range loop with a smart pointer local, the loop shape that also fails in 0x167c20",
+        "the loop variants of 0x167c20 were compared there only, not in this function"
+      ],
+      "still_differs": "in the second loop the smart pointer and the walking pointer trade places",
+      "suspected_cause": "guess: the array walk goes through a helper whose shape was not found",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

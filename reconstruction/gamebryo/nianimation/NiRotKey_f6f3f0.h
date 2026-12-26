@@ -4,6 +4,7 @@
 // RegisterLoader, CreateFromStream, SaveToStream, Copy, CreateArray, DeleteArray, Interpolate, Equal, FillDerivedVals: SYMBOLS(tesv-2013-map); the map has these names on NiRotKey, identity with these functions unproven
 // NiAnimationKey::RegisterSupportedFunctions: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name from include/NiAnimationKey.h, where the base class has it
 // NiRotKey_f6f3f0: GUESS(low); the class behind it is told by the equality function the unit registers, 0xf6f600, which NiFloatKey_f6eb80.h gives to NiRotKey
+// NiRotKeyautoloader, NiRotKeyautoloaderresult, theNiRotKeyautoloader: SYMBOLS(tesv-2013-map); as in the merged NiBezPosKey_e67e0.h
 // stream, count, keys, destination, source, time, key0, key1, result, keySize, content, type: GUESS(low)
 #pragma once
 
@@ -26,3 +27,13 @@ protected:
     static bool Equal(const void* key0, const void* key1);  // callee at 0xf6f600, declared only
     static void FillDerivedVals(NiAnimationKey* keys, unsigned int count, unsigned char keySize);  // callee at 0xf6f670, declared only
 };
+
+// The result of the registration.
+extern int NiRotKeyautoloaderresult;  // 0x331ecf8
+
+// Registers the loader while the program starts.
+struct NiRotKeyautoloader
+{
+    NiRotKeyautoloader() { NiRotKeyautoloaderresult = NiRotKey_f6f3f0::RegisterLoader(); }
+};
+extern NiRotKeyautoloader theNiRotKeyautoloader;  // compared initializer: 0xe5f60

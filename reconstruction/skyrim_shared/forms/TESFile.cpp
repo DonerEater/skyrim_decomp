@@ -1,7 +1,9 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: brown-room reconstruction from disassembly (ReadFormHeader); other bodies as labelled below (OpenTES is adapted from the fo4-private sibling)
 // 0x1cf0f0 TESFile::ReadFormHeader
 // 0x1cdf30 TESFile::Function1cdf30
+// 0x1ce670 TESFile::GetReadPart
+// CI hash: 0x1ce670 ?GetReadPart@TESFile@@QEAAMXZ
 // Function1cdf30, Function1cdd10Stub: GUESS(low)
 // Adapted bodies: TESFile::OpenTES (Sibling source line below)
 // Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
@@ -9,6 +11,7 @@
 // TESFile::OpenTES: SIBLING(fo4-private@1b765c70, author-permission); adapted to target observations.
 // Sibling source: fo4-private@1b765c70 src/Shared/FileIO/TESFile.cpp:252
 // GetCurrentThreadId, GetLastError, FormatMessageA, LocalFree: STANDIN OBSERVED; Win32 imports of the image, declared locally
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_e_f4.cpp:343 resembles TESFile::GetFormType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "TESFile.h"
 
 #include <cstddef>
@@ -221,6 +224,15 @@ std::uint32_t TESFile::QueryFilePosition()
         position = file->trueFilePos;
     }
     return position;
+}
+
+// A file that is not open counts as unread.
+float TESFile::GetReadPart()
+{
+    if (!IsOpen()) {
+        return 0.0f;
+    }
+    return static_cast<float>(QueryFilePosition()) / static_cast<float>(filesize);
 }
 
 void TESFile::Function1cdf30(std::uint32_t a_arg)

@@ -1,5 +1,5 @@
 // Code origin: names, bases, virtual slots and member offsets from CharmedBaryon/CommonLibSSE-NG b93280e (MIT); the two bodies are written from the listing of the pinned image
-// Source exposure: mixed (community declarations and the contributor-owned pack;
+// Source exposure: mixed (community declarations; the 2013 linker map and the FO4 PDB for one name; the contributor-owned pack;
 // bases, sizes and slots are community hypotheses).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDynamicTriShape, BSDynamicTriShape::IsEqual, ::AsDynamicTriShape, ::GetRTTI, ::CreateClone, ::LoadBinary, ::LinkObject, ::RegisterStreamables, ::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,8 +7,12 @@
 // BSGeometry, BSGeometry::properties, ::skinInstance, ::rendererData, ::unk20, ::vertexDesc, ::modelBound, ::type, ::pad31, ::pad32, ::pad34 and its virtual overrides: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTriShape, BSTriShape::triangleCount, ::vertexCount, ::pad15C and its virtual overrides: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiIndexTriShape, BSSkinnedDecalTriShape, NiProperty, NiSkinInstance, BSGraphics::TriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
-// NiBound, NiPointer, BSGraphics::VertexDesc, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to their size and fields
+// NiBound, NiPointer, BSGraphics::VertexDesc, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to their size and fields, and NiBound besides to the one function labelled below
 // BSGeometry::Unk_37: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(low)
+// NiBound::ComputeFromData: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb)
+// BSDynamicTriShape::Functionefd7c0, a_positions, a_updateBound: GUESS(low)
+// NiBound::ComputeFromData::a_count, ::a_points: GUESS(low)
+// std::int32_t, std::uint16_t, std::uint32_t, std::uint64_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstdint>
@@ -40,6 +44,9 @@ struct NiPoint3
 
 struct NiBound
 {
+    // Not reconstructed here; guess: makes the bound enclose a_count points.
+    void ComputeFromData(std::int32_t a_count, const NiPoint3* a_points);  // callee: 0xefe640
+
     NiPoint3 center;  // 00
     float    radius;  // 0C
 };
@@ -127,6 +134,9 @@ public:
     bool RegisterStreamables(NiStream& a_stream) override;  // 1A
     void SaveBinary(NiStream& a_stream) override;  // 1B
     bool IsEqual(NiObject* a_object) override;  // 1C - compared: 0xefd460
+
+    // guess: gives the vertices new positions, and with a_updateBound also a new bound.
+    void Functionefd7c0(const NiPoint3* a_positions, bool a_updateBound);  // compared: 0xefd7c0
 
     void*         dynamicData;  // 160
     BSSpinLock    lock;         // 168

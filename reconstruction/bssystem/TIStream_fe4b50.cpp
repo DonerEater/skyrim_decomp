@@ -1,6 +1,6 @@
-// Source exposure: mixed (image RTTI; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (image RTTI; CrashLogger PDB names; the pinned image listing; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the class layout follows the matched 0xfe48a0 (reconstruction/bssystem/BSIStream_fe48a0.h).
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xfe4b50 BSTIOStream::TIStream<BSIOStreamTraits>::TIStream<BSIOStreamTraits>
 // Adapted bodies: none
 // CI hash: 0xfe4b50 ??0?$TIStream@UBSIOStreamTraits@@@BSTIOStream@@QEAA@AEBUBSIOStreamTraits@@@Z

@@ -23,6 +23,7 @@ WORKFLOW = '.github/workflows/ci-confirm.yml'
 PR_WORKFLOW = '.github/workflows/pr-check.yml'
 PR_JOB = 'hash'
 CI_HOST = dict(host_id='github-windows-native', machine='github-hosted-windows', loader='native', os='windows')
+# Stored records carry a digest of these files at their base revision: a change to this list invalidates them.
 TOOLS = (WORKFLOW, 'tools/ci_confirm_batch.py', 'tools/ci_confirmation.py',
          'tools/ci_toolchain.py', 'tools/ci_hash_check.py', 'tools/lint_reconstruction.py',
          'tools/target_hashes.py', 'tools/pecoff.py', 'tools/contrib.py', 'tools/source_digest.py',

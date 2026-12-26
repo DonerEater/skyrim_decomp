@@ -1,0 +1,211 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "9a42142ab0d2e762169081d402337cb46fbf0043f21ba9d821672a98303551ed",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorCastImmediateSpell_8b5230.cpp",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorCastImmediateSpell_8b5230.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorContextMagic.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorSavedData.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+          "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+          "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "26b475c5d8c43afe1ae2e2e283b0f7d90b0998e6",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "21d155d7541eafbf9c5e72f19bcaa382dc4414f3",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "4e367b4bb7194881409895572bf287f8bd6e8deb19cb9fb9995cb66156ef93d8",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "385044414d04dae6c3eba768a9e8b38071c3fc3b457d5fef2ebf565c341dd30b",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51994616575,
+    "rva": "0x8b5230",
+    "schema": 2,
+    "source_sha256": "8535f10169d60db9b382e6d1d18378890ba38ff9ff070e83adc66b6d33d75098",
+    "status": "pass",
+    "symbols": [
+      "?Update@CombatBehaviorCastImmediateSpell_8b5230@@QEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "4e367b4bb7194881409895572bf287f8bd6e8deb19cb9fb9995cb66156ef93d8",
+      "normalized_sha256": "385044414d04dae6c3eba768a9e8b38071c3fc3b457d5fef2ebf565c341dd30b",
+      "rva": 9130544,
+      "size": 355
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/combat/CombatBehaviorCastImmediateSpell_8b5230.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x8b5230",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "039ff7e6acf285b40994d98349205e98ed2939c7a228a391782e76f1fb982f62",
+          "code_sections": 1,
+          "object_sha256": "9a42142ab0d2e762169081d402337cb46fbf0043f21ba9d821672a98303551ed"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 56,
+          "code_bytes_exact": 299,
+          "code_bytes_total": 355,
+          "eh": {
+            "bytes": 20,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 13,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9130544,
+          "size": 355,
+          "symbol": "?Update@CombatBehaviorCastImmediateSpell_8b5230@@QEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/combat/CombatBehaviorCastImmediateSpell_8b5230.cpp",
+          "source_revision": "8535f10169d60db9b382e6d1d18378890ba38ff9ff070e83adc66b6d33d75098"
+        },
+        "symbol_map_sha256": "6c73804f87eb6d81591b095a2e1c4ba9d51eaada2b85344d64da8ec84e1063e3",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8b5230"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorCastImmediateSpell_8b5230.cpp",
+    "digest": "8535f10169d60db9b382e6d1d18378890ba38ff9ff070e83adc66b6d33d75098",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorCastImmediateSpell_8b5230.cpp",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorCastImmediateSpell_8b5230.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorContextMagic.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorSavedData.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+      "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+      "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/6c73804f87eb6d81591b095a2e1c4ba9d51eaada2b85344d64da8ec84e1063e3.json",
+    "sha256": "6c73804f87eb6d81591b095a2e1c4ba9d51eaada2b85344d64da8ec84e1063e3"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

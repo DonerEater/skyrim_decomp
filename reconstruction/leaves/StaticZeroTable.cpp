@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (pinned-image analysis and community boundary metadata).
-// Code origin: original reconstruction from pinned-image patterns. Adapted bodies: none.
+// Source exposure: mixed (pinned-image analysis and community boundary metadata; bscore/BSTScatterTableKernel_12b7770.h, labelled there).
+// Code origin: original reconstruction from pinned-image patterns.
+// Adapted bodies: none
 // Callee targets, offsets, sizes and static addresses are observed in the pinned image.
 // Boundary source: CRASHLOGGER_PDB(59818@2026.10.24)
-// StaticZeroTable: GUESS(low) STANDIN; stand-in helper shard
 // 0x3276e0 StaticZeroTable::Op3276e0
 // CI hash: 0x3276e0 ?Op3276e0@StaticZeroTable@@SAPEAUTable_3276e0@@XZ
 // 0x32ac90 StaticZeroTable::Op32ac90

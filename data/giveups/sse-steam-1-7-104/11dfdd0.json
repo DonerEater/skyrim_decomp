@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11dfdd0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "ternary versus if-return lookup",
+        "signed and unsigned edge range check",
+        "triangle predicate",
+        "shift-and-mask form"
+      ],
+      "still_differs": "the target drops the portal-edge flag test inside the extra-info helper after the caller's own test; ours keeps it",
+      "suspected_cause": "helper shape not found; also the navmesh arrays and info map slots are missing from the shared pathing header",
+      "best_similarity": 48.21,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

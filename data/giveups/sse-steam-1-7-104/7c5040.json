@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7c5040",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "pointers to pointers",
+        "references",
+        "smart pointers",
+        "the flipped compare"
+      ],
+      "still_differs": "the two reads use other registers",
+      "suspected_cause": "the element type of a sort comparator",
+      "best_similarity": 21.05,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

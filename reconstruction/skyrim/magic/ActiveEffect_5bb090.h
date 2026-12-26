@@ -65,6 +65,7 @@ public:
 private:
     void Function5bac30();
 
+protected:
     std::uint8_t padding08[0x38];
     MagicItem* spell;
     Effect* effect;

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5363e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "one call for both cases, index at least zero, calls inside the branches, early return (7 forms)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: 378 of 400 bytes with one call",
+      "suspected_cause": "the original calls one function in two branches with the same meaning, and asks whether the form is a default one without using the answer",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

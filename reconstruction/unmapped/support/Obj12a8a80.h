@@ -1,7 +1,9 @@
-// Source exposure: binary-analysis (the matched 0x127e210 was reconstructed from the pinned image listing; for this instance only automated local comparisons with the pinned build, no listing read).
-// Code origin: generated from the matched 0x127e210 (unmapped/support/Obj127e210): a tool copied its source with placeholder names and set payload size, flag offset and object size from operand differences it found in an automated local shape comparison with the pinned build.
+// Source exposure: mixed (binary-analysis: the matched 0x127e210 was reconstructed from the pinned image listing; for this instance automated local comparisons with the pinned build, its exception data and the listing of the payload move constructor at 0x12abaf0; unmapped/support/Allocator3356368.h, labelled there).
+// Code origin: generated from the matched 0x127e210 (unmapped/support/Obj127e210): a tool copied its source with placeholder names and set the payload size, flag offset and object size of this function from an automated local comparison with the pinned build.
 // SPDX-License-Identifier: CC0-1.0
-// Obj12a8a80, Base12a8a80, Callable12a8a80, Holder12a8a80, Inner12a8a80, Payload12a8a80, Function12a8a80, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, unk00, a_other, Release12a8a80: GUESS(low) STANDIN; original owner is unknown
+// Obj12a8a80, Base12a8a80, Callable12a8a80, Holder12a8a80, Inner12a8a80, Payload12a8a80, Function12a8a80, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, Text12a8a80, length, text, unk000, unk008, unk010, unk018, unk01C, first, second, unk440, a_other, Release12a8a80: GUESS(low) STANDIN; original owner is unknown
+// acquire, g_allocator3356368, Allocator3356368: from unmapped/support/Allocator3356368.h, labelled there
+// a_buffer, a_data, a_object, a_release, a_size, a_source, memory, move, moved: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -14,16 +16,19 @@ class Holder12a8a80
 public:
     using Release = void (*)(void*);
 
+    // Holds nothing.
     Holder12a8a80() :
         data(nullptr),
         release(nullptr)
     {}
 
+    // Takes the pointer and the function that releases it.
     Holder12a8a80(void* a_data, Release a_release) :
         data(a_data),
         release(a_release)
     {}
 
+    // Takes over what another holder holds.
     Holder12a8a80(Holder12a8a80&& a_other)
     {
         release = a_other.release;
@@ -32,16 +37,15 @@ public:
         a_other.data = nullptr;
     }
 
+    // Releases what it holds.
     ~Holder12a8a80() { Reset(); }
 
-    // noexcept: in the matched 0x127e210 it is declared as on the matched holder
-    // assignment 0x1282540 (unmapped/support/Obj1282540.h); not separately established for this instance.
+    // noexcept: the exception data of Function12a8a80 has a terminate state that covers both calls of this.
     Holder12a8a80& operator=(Holder12a8a80&& a_other) noexcept;  // declared only; a callee
 
-    // noexcept: in the matched 0x127e210 the target's exception data has a terminate state covering the
-    // release call; not separately established for this instance.
-    // Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more,
+    // NOTE: original Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more,
     // with nullptr.
+    // noexcept: the exception data of Function12a8a80 has an inner terminate state that covers the release calls.
     void Reset() noexcept
     {
         if (release) {
@@ -68,12 +72,10 @@ public:
 class Callable12a8a80
 {
 public:
-    // noexcept: in the matched 0x127e210 the target's exception data has no unwind state for the holder
-    // while this runs; not separately established for this instance.
+    // noexcept: the exception data of Function12a8a80 has a terminate state here and none that destroys the holder.
     Callable12a8a80(Callable12a8a80&& a_other) noexcept { *this = std::move(a_other); }
 
-    // noexcept: in the matched 0x127e210 the target's exception data has a terminate state covering the
-    // virtual move and the holder assignment; not separately established for this instance.
+    // noexcept: the exception data of Function12a8a80 has a terminate state that covers the virtual move and the assignment.
     Callable12a8a80& operator=(Callable12a8a80&& a_other) noexcept
     {
         if (this != &a_other) {
@@ -96,15 +98,38 @@ public:
 };
 static_assert(sizeof(Callable12a8a80) == 0x70, "Callable12a8a80 size");
 
+// Text held in a fixed buffer of 0x200 characters, with its length.
+struct Text12a8a80
+{
+    std::uint64_t unk000;       // 000
+    std::uint64_t length;       // 008
+    char          text[0x200];  // 010
+};
+static_assert(sizeof(Text12a8a80) == 0x210, "Text12a8a80 size");
+
+// The payload.
 class Payload12a8a80
 {
 public:
-    // noexcept: in the matched 0x127e210 the target's exception data has no unwind state for the moved
-    // callable while this runs; not separately established for this instance.
+    // noexcept: the exception data of Function12a8a80 has a terminate state here and none that destroys the callable.
     Payload12a8a80(Payload12a8a80&& a_other) noexcept;  // declared only; a callee
-    std::uint8_t unk00[1096];
+    std::uint64_t unk000;  // 000
+    std::uint8_t unk008;  // 008
+    std::uint64_t unk010;  // 010
+    std::uint32_t unk018;  // 018
+    std::uint32_t unk01C;  // 01C
+    Text12a8a80 first;  // 020
+    Text12a8a80 second;  // 230
+    std::uint64_t unk440;  // 440
 };
 static_assert(sizeof(Payload12a8a80) == 1096, "payload size");
+static_assert(offsetof(Payload12a8a80, unk008) == 0x8, "Payload12a8a80::unk008 offset");
+static_assert(offsetof(Payload12a8a80, unk010) == 0x10, "Payload12a8a80::unk010 offset");
+static_assert(offsetof(Payload12a8a80, unk018) == 0x18, "Payload12a8a80::unk018 offset");
+static_assert(offsetof(Payload12a8a80, unk01C) == 0x1c, "Payload12a8a80::unk01C offset");
+static_assert(offsetof(Payload12a8a80, first) == 0x20, "Payload12a8a80::first offset");
+static_assert(offsetof(Payload12a8a80, second) == 0x230, "Payload12a8a80::second offset");
+static_assert(offsetof(Payload12a8a80, unk440) == 0x440, "Payload12a8a80::unk440 offset");
 
 class Base12a8a80
 {

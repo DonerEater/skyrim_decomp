@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ebd0c0cc1d33d280371ab116e1774d2bf7101c6f9d60035afa98db0351b203e5.json",
+  "versions": [
+    {
+      "sha256": "ebd0c0cc1d33d280371ab116e1774d2bf7101c6f9d60035afa98db0351b203e5",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3eaaaa9f",
+        "??$Cast@VFindMatchingEdgeFunctorUseHandles@@V?$WeightedCrossing120b9c0@VSharedCrossingFilter120b9c0@@$$CBVPreferredTriangleTest120b9c0@@@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEAV?$WeightedCrossing120b9c0@VSharedCrossingFilter120b9c0@@$$CBVPreferredTriangleTest120b9c0@@@@AEAUBSFastNavmeshEdgeLocation@@@Z",
+        "?FindExitEdge@BSNavmesh@@QEBAHGHAEBUNiPoint3@@0AEAU2@PEA_N2@Z",
+        "?fEpsilonSC@BSNavmeshRaycast@@2MB",
+        "?Function11e0100@BSNavmesh@@SA_NPEBUBSFastNavmeshEdgeHandle@@PEAU2@@Z",
+        "?Function11df7f0@BSNavmesh@@QEBA_NGHAEAUNiPoint3@@0@Z",
+        "?Function11fb290@@YA_NAEBUNiPoint3@@000AEAM@Z",
+        "?ComputeTriangleZForLocation@BSNavmesh@@QEBA_NGAEBUNiPoint3@@AEAM@Z"
+      ]
+    }
+  ]
+}

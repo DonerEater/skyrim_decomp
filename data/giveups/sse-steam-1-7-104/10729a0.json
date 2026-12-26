@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10729a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an inlined table lookup that hands out a counted value",
+        "the key as text and as a small class",
+        "the value copied in the lookup and by the caller"
+      ],
+      "still_differs": "the order of two neighbouring reads in the lookup",
+      "suspected_cause": "guess: another shape of the table lookup",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

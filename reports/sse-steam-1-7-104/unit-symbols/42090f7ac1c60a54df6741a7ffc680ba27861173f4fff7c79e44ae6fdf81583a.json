@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@34000000": {
+      "rva": 25334784,
+      "size": null
+    },
+    "?Functionb1b750@hkbBlendingTransitionEffect@@UEAAXAEBVhkbContext_b01df0@@@Z": {
+      "rva": 11646800,
+      "size": 92
+    },
+    "?Functionb00310@hkbBlendingTransitionEffect@@QEAA_NAEBVhkbContext_b01df0@@PEAVhkbGenerator@@@Z": {
+      "rva": 11535120,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@34000000",
+        "rva": "0x1829400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb1b750@hkbBlendingTransitionEffect@@UEAAXAEBVhkbContext_b01df0@@@Z",
+        "rva": "0xb1b750",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb00310@hkbBlendingTransitionEffect@@QEAA_NAEBVhkbContext_b01df0@@PEAVhkbGenerator@@@Z",
+        "rva": "0xb00310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

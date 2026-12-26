@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xef37e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "about 33 variants",
+        "a cast to a const type (gives the temporary, still no match)"
+      ],
+      "still_differs": "The target has a third temporary smart pointer. Best: 294 of 400 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

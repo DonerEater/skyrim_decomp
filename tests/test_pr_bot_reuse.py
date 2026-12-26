@@ -19,6 +19,7 @@ import pr_bot  # noqa: E402
 import compare_batch  # noqa: E402
 import pipeline  # noqa: E402
 import reuse_confirms  # noqa: E402
+import wine_confirm  # noqa: E402
 
 A = 'reconstruction/x/A.cpp'
 RECIPE = 'reconstruction/recipes/msvc-19.16.27054-o2.json'
@@ -55,6 +56,26 @@ class BotTests(unittest.TestCase):
         for answer in (b'', b'ERROR\n', b'null\n'):  # a tool that fails leaves every one to the ordinary run
             self.bot.run = lambda argv, **kw: subprocess.CompletedProcess(argv, 1, answer, b'')
             self.assertEqual(self.bot.reuse_confirms(dests), set())
+
+    def test_only_an_all_pass_unit_can_skip_the_individual_runs(self):
+        dirs = [self.bot.tree / 'prbot-7-aaaaaaaa-0' / f'confirm-{n}' for n in range(2)]
+        self.bot.config['compare_workers'] = 1
+        for code in (0, 1, 3, -9, None):
+            calls, checked = [], set()
+
+            def run(argv, **kw):
+                calls.append(argv[2])
+                if argv[2] == '--unit':
+                    self.assertEqual(json.loads(kw['input']), list(map(str, dirs)))
+                    if code is None:
+                        raise subprocess.TimeoutExpired('python', 1)
+                    return subprocess.CompletedProcess(argv, code)
+                return subprocess.CompletedProcess(argv, 1 if argv[2] == dirs[0] else 0)
+
+            self.bot.run = run
+            self.bot.confirm_all(dirs, checked)
+            self.assertEqual(calls, ['--unit'] if code == 0 else ['--unit', *dirs])
+            self.assertEqual(checked, set(dirs))
 
     def test_donors_are_other_heads_of_the_same_pr_and_other_slots(self):
         def add(tree, name):
@@ -103,11 +124,93 @@ class ConfirmTests(unittest.TestCase):
             (path / 'confirm/first/candidate.obj').write_bytes(b'object')
             (path / 'confirm/first/result.json').write_text(json.dumps(dict(
                 head=head, object_sha256=hashlib.sha256(b'object').hexdigest())))
-            (path / f'confirm/first/0x{rva:x}').mkdir()
-            (path / f'confirm/first/0x{rva:x}/report.json').write_text(json.dumps(dict(result='fail' if code else 'pass')))
+            self.write_report(path / 'confirm/first', rva, code)
             task = self.load(path)
             compare_batch.mark_confirm(path, task, self.files(), 'first', code)
         return path
+
+    def write_report(self, source, rva, code=0, obj=b'object'):
+        folder = source / hex(rva)
+        folder.mkdir(exist_ok=True)
+        report = dict(result='fail' if code else 'pass', candidate=dict(object_sha256=hashlib.sha256(obj).hexdigest()),
+                      function=dict(build_id='b', rva=rva, size=8, symbol='?F@@YAXXZ'))
+        (folder / 'report.json').write_text(json.dumps(report))
+
+    def test_unit_run_keeps_each_report_and_the_exact_object_under_its_own_key(self):
+        dirs = [self.confirm('a', rva) for rva in (0x10, 0x20)]
+        host = dict(host_id=self.host, backend='local', loader='native' if sys.platform == 'win32' else 'wine')
+        worker = mock.Mock()
+        worker.run.return_value = (0, '')
+        source = self.confirm('b', code=0) / 'confirm/first'
+        self.write_report(source, 0x20)
+        worker.fetch.side_effect = lambda dest: shutil.copytree(source, dest)
+        with mock.patch.object(wine_confirm.runners, 'first_confirm_host', return_value=host), \
+                mock.patch.object(wine_confirm.runners, 'AgentHost', return_value=worker) as agent:
+            self.assertEqual(wine_confirm.run_unit(dirs), 0)
+        self.assertTrue(agent.call_args.kwargs['fresh_prep'])
+        self.assertEqual([fn['rva'] for fn in agent.call_args.args[1]['functions']], [0x10, 0x20])
+        worker.run.assert_called_once()
+        for dest, rva in zip(dirs, (0x10, 0x20)):
+            kept = dest / 'confirm/first'
+            self.assertEqual((kept / 'candidate.obj').read_bytes(), b'object')
+            self.assertTrue((kept / hex(rva) / 'report.json').is_file())
+            self.assertFalse((kept / hex(0x30 - rva)).exists())
+            self.assertEqual(compare_batch.confirm_done(dest, self.load(dest), self.files(), self.host), 0)
+        self.assertEqual(reuse_confirms.reuse({str(d): [] for d in dirs}), list(map(str, dirs)))
+
+    def test_a_failed_or_incomplete_unit_run_marks_no_sibling(self):
+        dirs = [self.confirm('a', rva) for rva in (0x10, 0x20)]
+        source = self.confirm('b', code=0) / 'confirm/first'
+        with mock.patch.object(wine_confirm, 'worker_for') as factory:
+            worker = factory.return_value
+            worker.fetch.side_effect = lambda dest: shutil.copytree(source, dest)
+            for code in (1, 3, 0):  # sibling failed, compile timeout, missing second report
+                worker.run.return_value = (code, '')
+                self.assertNotEqual(wine_confirm.run_unit(dirs), 0)
+                self.assertFalse(any((d / compare_batch.CONFIRM_MARK).exists() for d in dirs))
+            shutil.copytree(source / '0x10', source / '0x20')
+            # A pass for the other sibling under the right directory is still the wrong report.
+            self.assertNotEqual(wine_confirm.run_unit(dirs), 0)
+            self.assertFalse(any((d / compare_batch.CONFIRM_MARK).exists() for d in dirs))
+            self.write_report(source, 0x20)
+
+            def edit_during_compile(*args):
+                self.symbols.write_text('changed')
+                return 0, ''
+
+            worker.run.side_effect = edit_during_compile
+            self.assertNotEqual(wine_confirm.run_unit(dirs), 0)
+            self.assertFalse(any((d / compare_batch.CONFIRM_MARK).exists() for d in dirs))
+
+    def test_a_map_edit_during_copy_cannot_give_an_old_pass_a_new_restart_key(self):
+        dirs = [self.confirm('a', rva) for rva in (0x10, 0x20)]
+        source = self.confirm('b', code=0) / 'confirm/first'
+        self.write_report(source, 0x20)
+        adopt = reuse_confirms.adopt
+
+        def edit(*args, **kwargs):
+            self.symbols.write_text('changed after the last group check')
+            return adopt(*args, **kwargs)
+
+        with mock.patch.object(wine_confirm, 'worker_for') as factory, \
+                mock.patch.object(reuse_confirms, 'adopt', edit):
+            factory.return_value.run.return_value = (0, '')
+            factory.return_value.fetch.side_effect = lambda dest: shutil.copytree(source, dest)
+            with self.assertRaisesRegex(pipeline.PipelineError, 'changed'):
+                wine_confirm.run_unit(dirs)
+        self.assertFalse(any((d / compare_batch.CONFIRM_MARK).exists() for d in dirs))
+
+    def test_different_unit_inputs_and_prior_verdicts_are_left_to_individual_runs(self):
+        dirs = [self.confirm('a', rva) for rva in (0x10, 0x20)]
+        other = self.root / 'other.json'
+        other.write_text('different')
+        with mock.patch.object(wine_confirm, 'worker_for') as factory:
+            with mock.patch.object(pipeline, 'unit_manifest', side_effect=[
+                    (self.files(), []), ({**self.files(), 'reports/b/unit-symbols/x.json': other}, [])]):
+                self.assertNotEqual(wine_confirm.run_unit(dirs), 0)
+            (dirs[1] / compare_batch.CONFIRM_MARK).write_text('{}')
+            self.assertNotEqual(wine_confirm.run_unit(dirs), 0)
+            factory.assert_not_called()
 
     def test_a_pass_from_the_same_inputs_is_copied_and_marked_as_the_new_tasks_own(self):
         old, new = self.confirm('a', code=0), self.confirm('b')
@@ -161,7 +264,8 @@ class ConfirmTests(unittest.TestCase):
     def test_an_incomplete_result_is_not_reused(self):
         for name, change in dict(object=lambda kept: (kept / 'candidate.obj').unlink(),
                                  other_object=lambda kept: (kept / 'candidate.obj').write_bytes(b'x'),
-                                 report=lambda kept: (kept / '0x10/report.json').unlink()).items():
+                                 report=lambda kept: (kept / '0x10/report.json').unlink(),
+                                 wrong_report=lambda kept: self.write_report(kept, 0x10, obj=b'other')).items():
             with self.subTest(name):
                 old, new = self.confirm('a', code=0), self.confirm('b')
                 change(old / 'confirm/first')

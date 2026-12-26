@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe7760 Obje7760::g_unk331f288 (initializer)
-// CI hash: 0xe7760 ??__E?g_unk331f288@Obje7760@@2VObjef2640@@A@@YAXXZ
+// 0xe7760 Obje7760::rttiNiPSysColliderManager (initializer)
+// CI hash: 0xe7760 ??__E?rttiNiPSysColliderManager@Obje7760@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje7760.h"
 
-static char g_arg1_e7760 = 0;
-static char g_arg2_e7760 = 0;
-Objef2640 Obje7760::g_unk331f288(&g_arg1_e7760, &g_arg2_e7760);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje7760::rttiNiPSysColliderManager(s_NiPSysColliderManager, &Obje75e0::rttiNiPSysModifier);

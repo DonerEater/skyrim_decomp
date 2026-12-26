@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Labels: v2
-// Function_132b230, Item_132b230, Array_132b230, Service_132b230: GUESS(low)
+// Function_132b230, Item_132b230, Array_132b230, Service_132b230, Response_132b230, CopyTo: GUESS(low)
+// a_cb, a_free, a_out, a_response, a_status, Check, Destroy, Dispatch, Function132b230, Handle_132b230, Release, V00, Wait, count, cur, data, result, service, size, unk08: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -26,6 +27,12 @@ struct Array_132b230
 };
 static_assert(offsetof(Array_132b230, size) == 0x10, "size offset");
 
+// guess: what the service hands to the completion callback.
+struct Response_132b230
+{
+    void CopyTo(Array_132b230* a_out) const;  // external: 0x12c1b50
+};
+
 struct Service_132b230
 {
     bool Check();  // external: 0x1252f90
@@ -40,7 +47,7 @@ class Function_132b230
 {
 public:
     virtual void V00();
-    virtual Handle_132b230* Dispatch(std::function<void()> a_cb);  // +0x08
+    virtual Handle_132b230* Dispatch(std::function<void(std::int32_t, std::uint32_t, const Response_132b230&)> a_cb);  // +0x08
 
     std::int32_t Function132b230(Array_132b230* a_out);  // compared: 0x132b230
 

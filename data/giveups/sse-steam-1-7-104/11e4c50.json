@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11e4c50",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "about 10 variants",
+        "a memory fence (right size in scratch, not kept)"
+      ],
+      "still_differs": "The target keeps one final store when the temporary allocator object of the array is destroyed, ours drops it. Best: 374 of 387 bytes long, no score",
+      "suspected_cause": "the lesson note for 0x157ed80 describes the same wall",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

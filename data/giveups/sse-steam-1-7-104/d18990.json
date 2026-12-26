@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd18990",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "The test for texts that start with 0x as ifs, as a switch and with one or two reads of the letter",
+        "The text read through the holder, the node and a named pointer"
+      ],
+      "still_differs": "The original reads the text length earlier, before it tests the base argument.",
+      "suspected_cause": "Guess: a helper that wraps the text was inlined here.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

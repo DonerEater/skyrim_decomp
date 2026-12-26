@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?GetArmorValue@PlayerCharacter@@QEAAMPEAVInventoryEntryData@@@Z": {
+      "rva": 7575056,
+      "size": 310
+    },
+    "??_7ArmorRatingVisitorBase@@6B@": {
+      "rva": 26361400,
+      "size": null
+    },
+    "?GetArmorRatingSkillMultiplier@ActorValueOwner@@SAMPEBV1@M@Z": {
+      "rva": 4322384,
+      "size": null
+    },
+    "?GetSkill@TESObjectARMO@@QEBAHXZ": {
+      "rva": 2616816,
+      "size": null
+    },
+    "?GetArmorFinalRating@@YAMPEAVInventoryEntryData@@MM@Z": {
+      "rva": 2266592,
+      "size": null
+    },
+    "?HandleEntryPoint@@YAXIPEAVActor@@PEAVTESObjectARMO@@PEAM@Z": {
+      "rva": 3723248,
+      "size": null
+    },
+    "??1ArmorRatingVisitorBase@@UEAA@XZ": {
+      "rva": 7580288,
+      "size": null
+    },
+    "??1IItemChangeVisitor@@UEAA@XZ": {
+      "rva": 2359968,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetArmorValue@PlayerCharacter@@QEAAMPEAVInventoryEntryData@@@Z",
+        "rva": "0x739610",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ArmorRatingVisitorBase@@6B@",
+        "rva": "0x1923e38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetArmorRatingSkillMultiplier@ActorValueOwner@@SAMPEBV1@M@Z",
+        "rva": "0x41f450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSkill@TESObjectARMO@@QEBAHXZ",
+        "rva": "0x27edf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetArmorFinalRating@@YAMPEAVInventoryEntryData@@MM@Z",
+        "rva": "0x2295e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleEntryPoint@@YAXIPEAVActor@@PEAVTESObjectARMO@@PEAM@Z",
+        "rva": "0x38cff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ArmorRatingVisitorBase@@UEAA@XZ",
+        "rva": "0x73aa80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1IItemChangeVisitor@@UEAA@XZ",
+        "rva": "0x2402a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

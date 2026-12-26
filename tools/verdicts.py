@@ -50,9 +50,11 @@ KINDS = {
         'none',
         'Read the notes under the function, fix the ground they name and push.'),
     'debt': (
-        'The function already failed to match before this PR; it never blocks, is not recorded and is not named in the comment.',
+        'The function already failed to match before this PR; it does not block, is not recorded and is not named in '
+        'the comment. An accepted function of a unit or header the PR changes is the exception: it holds the PR, '
+        'named by the PR or not, and the comment lists it.',
         'none',
-        'Nothing is asked of this PR.'),
+        'Nothing is asked of this PR, unless the comment lists the function as holding it.'),
     'held': (
         'The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged.',
         'none',
@@ -110,11 +112,12 @@ def classify(decision, rva):
         category = host_category(decision, rva, code)
         if category in NOTHING_COMPARED:
             return 'compile_error'
-        if category in ('missing', 'layout'):
+        if category in ('missing', 'layout', 'host-include'):
+            # `host-include`: the host's own include check refused a toolchain header.
             # `layout`: the CI hash job could not compare the relocation shape and host 2 matched; ours (#2778).
             return 'needs_review'
-        if category == 'layout-or-source' and not host_category(decision, rva, 'host2'):
-            # Nothing was compared on host 1 and host 2 did not fail: no byte difference is shown yet.
+        if category in ('layout-or-source', 'not-in-run') and host_category(decision, rva, 'host2') in (None, 'host-include'):
+            # Neither host compared it and found a difference: no byte difference is shown yet.
             return 'needs_review'
         return 'mismatch'
     return 'needs_review'

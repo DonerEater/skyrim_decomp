@@ -140,6 +140,15 @@ class FindTests(unittest.TestCase):
         self.assertEqual(self.find({5: pull(comments=[status(pr_bot.comment_body('a' * 40, decision))])}),
                          [(5, 'someone', [0x1000, 0x2000, 0x3000])])
 
+    def test_a_header_the_host_did_not_recognise_is_not_a_refusal(self):
+        # `layout` stays out: offering it again cannot work until the target extraction is extended.
+        self.land('Three (#5)', {f'a/F{n}.cpp': f'// 0x{n}000 F{n}\n' for n in (1, 2, 3)})
+        decision = dict(blocked=None, merge=True, verdicts={
+            0x1000: 'fail:host1', 0x2000: 'fail:host2', 0x3000: 'fail:host2'}, host_why={
+            0x1000: {'host1': 'layout'}, 0x2000: {'host2': 'host-include'}, 0x3000: {'host2': 'include'}})
+        self.assertEqual(self.find({5: pull(comments=[status(pr_bot.comment_body('a' * 40, decision))])}),
+                         [(5, 'someone', [0x2000])])
+
     def test_one_line_can_refuse_several_functions(self):
         self.land('Two (#5)', {'a/A.cpp': '// 0x1000 A::F\n', 'a/B.cpp': '// 0x2000 B::F\n'})
         self.assertEqual(self.find({5: pull(comments=[status('- 0x1000, 0x2000: refused')])}), [])

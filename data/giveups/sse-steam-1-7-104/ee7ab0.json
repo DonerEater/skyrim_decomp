@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xee7ab0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "The maximum as a branch, a conditional and a library call",
+        "The strings through an accessor, a pointer and a reference",
+        "The length as 32 and 64 bits"
+      ],
+      "still_differs": "Which of two values gets which register in the first loop",
+      "suspected_cause": "Unknown; the second loop of the same function agrees",
+      "best_similarity": 95.2,
+      "similarity_basis": "aligned shape similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

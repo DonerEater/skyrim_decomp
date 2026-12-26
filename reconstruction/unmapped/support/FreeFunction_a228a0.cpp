@@ -1,13 +1,13 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (class names in the pinned image; community declarations through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// 0xa228a0 Functiona228a0
-// Adapted bodies: none.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xa228a0 GetTeleportHelper
+// Adapted bodies: none
 #include "FreeFunction_a228a0.h"
 
-// Register the descriptor once before returning its address.
-const unsigned char* Functiona228a0()
+// Returns the only object of the class, which is built on the first call.
+SkyrimScript::LatentPlayerMover* GetTeleportHelper()
 {
-    static Registration_a228a0 registration;
-    return registration.first.storage;
+    static SkyrimScript::LatentPlayerMover mover;
+    return &mover;
 }

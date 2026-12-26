@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1519430",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the listing; the function tests and sets shader flags across many branches"
+      ],
+      "still_differs": "no draft compiled; the flag bit names and the external call prototypes unattributed",
+      "suspected_cause": "faithful draft needs the flag enum and callees recovered; not reachable in budget",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

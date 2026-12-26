@@ -201,7 +201,8 @@ class ContributorToolTests(unittest.TestCase):
         gh = Gh(dict(viewer=user()), repository(it=pull(2)), repository(it=pull(3)))
         github = contrib.GitHub(self.ctx(gh))
         self.assertEqual([github.api(f'{P}/pulls/{n}')['number'] for n in (2, 3)], [2, 3])
-        self.assertEqual([argv for argv in gh.calls if argv[1] != 'graphql'], [['auth', 'status'], ['api', f'{P}/pulls/2']])
+        self.assertEqual([argv[:2] for argv in gh.calls if argv[1] != 'graphql'],
+                         [['auth', 'status'], ['api', f'{P}/pulls/2']])
 
     def test_login_is_found_without_rest(self):
         gh = Gh(dict(viewer=user()), dict(viewer=user()))

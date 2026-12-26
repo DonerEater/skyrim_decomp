@@ -1,15 +1,18 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layouts; community headers; Fallout 4 sibling bodies named for their resemblance only, not opened; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: adapted from the cited CommonLibSSE-NG bodies (the growable array and its policy); the rest is original reconstruction from the pinned image listing; names as labelled below
 // GFxMovieRoot, GFxFocusGroupDescr, GFxMouseState, GMatrix3D: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxMovieRoot::GetMouseState, GFxMovieRoot::RemovePrePassCharacter, GFxMovieRoot::SetPause, GFxMovieRoot::Invoke, GFxMovieRoot::InvokeArgs, GFxMovieRoot::CreateString, GFxMovieRoot::CreateArray, GFxMovieRoot::CreateStringW, GFxMovieRoot::SetModalClip, GFxMovieRoot::GetVariableArraySize, GFxMovieRoot::GotoLabeledFrame, GFxMovieRoot::GotoFrame, GFxMovieRoot::focusGroups, GFxMovieRoot::controllerGroups, GFxMovieRoot::movieDef, GFxMovieRoot::flags, GFxFocusGroupDescr::lastFocused, GFxFocusGroupDescr::modalClip, GFxFocusGroupDescr::focusRectShown: CRASHLOGGER_PDB(59818@2026.10.24)
-// GASStringCtx, GASValue, GFxMovieLevel, GFxMovieLevelArray, GFxPauseListener, GASStringNode, GASStringManager, GASGlobalData, GASGlobalContext, GASArrayObject, GFxValue, GFxKeyEvent, GFxFocusKeyInfo, GFxASCharacter, GFxCharacterHandle, GFxWeakCharProxy, GASObjectIface, GASObject, GFxMoviePlaylist, GFxMovieDefData, GFxMovieDef, GFxLogInner, GFxLog, GFxLogBase, GASString, GASArrayPtr: STANDIN GUESS(low)
+// GFxMovieRoot::GetMouseState, GFxMovieRoot::RemovePrePassCharacter, GFxMovieRoot::SetPause, GFxMovieRoot::Invoke, GFxMovieRoot::InvokeArgs, GFxMovieRoot::CreateString, GFxMovieRoot::CreateArray, GFxMovieRoot::CreateStringW, GFxMovieRoot::SetModalClip, GFxMovieRoot::GetVariableArraySize, GFxMovieRoot::GotoLabeledFrame, GFxMovieRoot::GotoFrame, GFxMovieRoot::focusGroups, GFxMovieRoot::controllerGroups, GFxMovieRoot::movieDef, GFxMovieRoot::flags, GFxFocusGroupDescr::lastFocused, GFxFocusGroupDescr::modalClip, GFxFocusGroupDescr::focusRectShown, GFxMovieRoot::HideFocusRect, GFxMouseState::SetTopmostEntity, GFxMouseState::topmost, GFxMouseState::previousTopmost, GFxMouseState::buttons, GFxMouseState::prevButtons, GFxMouseState::cursorType, GFxCharacterHandle::~GFxCharacterHandle: CRASHLOGGER_PDB(59818@2026.10.24)
+// GASStringCtx, GASValue, GFxMovieLevel, GFxMovieLevelArray, GFxPauseListener, GASStringNode, GASStringManager, GASGlobalData, GASGlobalContext, GASArrayObject, GFxValue, GFxKeyEvent, GFxFocusKeyInfo, GFxASCharacter, GFxCharacterHandle, GFxWeakCharProxy, GASObjectIface, GASObject, GFxMoviePlaylist, GFxMovieDefData, GFxMovieDef, GFxLogInner, GFxLog, GFxLogBase, GASString, GASArrayPtr, GFxASCharacterPtr, GFxWeakCharPtr: STANDIN GUESS(low)
+// Destroy, other, result, newProxy: GUESS(low); GASValue::Destroy at 0xd0be30 is the destructor in the accepted GASValue_d0be30.cpp
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot30, Slot31, Slot32, Slot33, Slot34, Slot35, Slot36, Slot37, Slot38, Slot39, Slot40, Slot41, Slot42, Slot43, Slot44, Slot45, Slot46, Slot47, Slot48, Slot49, Slot50, Slot51, Slot52, Slot53, Slot54, Slot55, Slot56, Slot57, Slot58, Slot59, Slot60, Slot61, Slot62, RootSlot00, RootSlot01, RootSlot02, RootSlot03, PlSlot00, PlSlot01, PlSlot02, PlSlot03, PlSlot04, PlSlot05, PlSlot06, PlSlot07, PlSlot08, PlSlot09, PlSlot10, PlSlot11, PlSlot12, IfaceSlot00, IfaceSlot01, LogSlot00, LogSlot01, LogSlot02, CharSlot00, CharSlot01, CharSlot02, CharSlot03, CharSlot04, CharSlot05, CharSlot06, CharSlot07, CharSlot08, CharSlot09, CharSlot10, CharSlot11, CharSlot12, CharSlot13, CharSlot14, CharSlot15, CharSlot16, CharSlot17, CharSlot18, CharSlot19, CharSlot20, CharSlot21, CharSlot22, CharSlot23, CharSlot24, CharSlot25, CharSlot26, CharSlot27, CharSlot28, CharSlot29, CharSlot30, CharSlot31, CharSlot32, CharSlot33, CharSlot34, CharSlot35, CharSlot36, CharSlot37, CharSlot38, CharSlot39, CharSlot40, CharSlot41, CharSlot42, CharSlot43, CharSlot44, CharSlot45, CharSlot46, CharSlot47, CharSlot48, CharSlot49, CharSlot50, CharSlot51, CharSlot52, CharSlot53, CharSlot54, CharSlot55, CharSlot56, CharSlot57, CharSlot58, CharSlot59: GUESS(low)
-// Construct, GetContext, SetDirty, OnPause, gGlobalHeap, gLogGotoLabeledFrameFmt, GetTimerTicks, TestBit, CreateArrayObject, CreateStringNode, CreateStringNodeW, ReleaseNode, InitObject, ToObject, Destroy, ClearValue, Release, CreateHandle, OnHideFocusRect, GetObjectType, GetLabeledFrame, GetLog, LogMessage, inner, ProcessFocusKey, FinalizeFocusKey, FindVariable, FindInvokeTarget, InvokeInternal, InvokeHelper, ConvertValue, unk00, unk04, unk08, unk10, unk14, unk18, unk20, unk26, unk28, unk29, unk30, unk38, unk40, unk50, unk68, unkA50, unkA6C, unk24D8, unk25E4Gap, unk2628, unk2B48, unk2B5C, unkC0, unk110, unk4D, GFxMovieLevelArray::data, GFxMovieLevelArray::size, GFxMovieDef::data, entry, x, y, buttons, next, m, type, strNode, refCount, stringManager, gc, arrayProto, global, keyCodeVal, unk27, shift, handle, character, parent, iface, arraySize, playlist, logBase, pHeap, pLevels, pContext, viewportWidth, viewportHeight, viewportX, viewportY, pPerspective3D, pView3D, mouseStates, mouseStateCount, pModal, prePassChars, pausedTime, pauseStartTime, pPauseList, GetStringManager, GetArrayProto, AddRef, ReleaseInternal, node, object, TwipsToPixels, GetLastPosition, GetButtonsState, lastPosition: GUESS(low)
+// Construct, GetContext, SetDirty, OnPause, gGlobalHeap, gLogGotoLabeledFrameFmt, GetTimerTicks, TestBit, CreateArrayObject, CreateStringNode, CreateStringNodeW, ReleaseNode, InitObject, ToObject, GetWeakProxy, Get, proxy, topmostIsNull, previousTopmostIsNull, ClearValue, Release, CreateHandle, OnHideFocusRect, GetObjectType, GetLabeledFrame, GetLog, LogMessage, inner, ProcessFocusKey, FinalizeFocusKey, FindVariable, FindInvokeTarget, InvokeInternal, InvokeHelper, ConvertValue, unk00, unk04, unk08, unk10, unk14, unk18, unk20, unk26, unk28, unk29, unk30, unk38, unk40, unk50, unk68, unkA6C, unk24D8, unk25E4Gap, unk2628, unk2B48, unk2B5C, unkC0, unk110, unk4D, GFxMovieLevelArray::data, GFxMovieLevelArray::size, GFxMovieDef::data, entry, x, y, buttons, next, m, type, strNode, refCount, stringManager, gc, arrayProto, global, keyCodeVal, unk27, shift, handle, character, parent, iface, arraySize, playlist, logBase, pHeap, pLevels, pContext, viewportWidth, viewportHeight, viewportX, viewportY, pPerspective3D, pView3D, mouseStates, mouseStateCount, pModal, prePassChars, pausedTime, pauseStartTime, pPauseList, GetStringManager, GetArrayProto, AddRef, ReleaseInternal, node, object, TwipsToPixels, GetLastPosition, GetButtonsState, lastPosition: GUESS(low)
 // GMemoryHeap, GArrayDefaultPolicy, GConstructorMov, GArrayDataBase, GArrayBase, GPointF: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Alloc, Realloc, Free, AllocAutoHeap, GetMinCapacity, GetGranularity, NeverShrinking, GetCapacity, SetCapacity, capacity, CopyArrayForward, IsMovable, Reserve, ResizeNoConstruct, GetSize, Clear, RemoveAt, GArrayDataBase::data, GArrayDataBase::size, GArrayBase::data, policy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: Reserve, ResizeNoConstruct, Clear, RemoveAt, CopyArrayForward and the policy accessors are adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 94, GArrayBase.h:281 to 304 and 410 to 424, GConstructorMov.h:62 to 75 and GArrayDefaultPolicy.h:16 to 21 (MIT), with the template arguments reduced to the element type.
 // Adapted body: GArrayBase::operator[] from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayBase.h:337 (MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_a_o2.cpp:61 resembles the assignment of the weak character pointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -240,18 +243,6 @@ struct GPointF {
     float y;
 };
 
-struct GFxMouseState {
-    GPointF       GetLastPosition() const { return lastPosition; }
-    std::uint32_t GetButtonsState() const { return buttons; }
-
-    std::uint32_t buttons;
-    std::uint32_t unk04;
-    GPointF       lastPosition;
-    std::uint8_t  unk10[0x20];
-};
-static_assert(sizeof(GFxMouseState) == 0x30, "GFxMouseState is 0x30 bytes");
-static_assert(offsetof(GFxMouseState, lastPosition) == 0x08, "lastPosition sits at 0x08");
-
 struct GArrayDefaultPolicy {
     std::size_t GetMinCapacity() const { return 0; }
     std::size_t GetGranularity() const { return 4; }
@@ -350,11 +341,23 @@ struct GArrayBase {
     GArrayDataBase<T> data;
 };
 
-struct GFxCharacterHandle {
-    std::int32_t refCount;
+struct GFxASCharacter;
 
-    void Destroy();
+// Names a character of the movie, so that it can be found again after it was unloaded.
+struct GFxCharacterHandle {
+    ~GFxCharacterHandle();  // compared: 0xd30920
+
+    std::int32_t    refCount;
+    std::uint32_t   unk04;
+    GFxASCharacter* character;
+    GASString       unk10;
+    GASString       unk18;
+    GASString       unk20;
 };
+static_assert(offsetof(GFxCharacterHandle, unk10) == 0x10, "unk10 sits at 0x10");
+static_assert(sizeof(GFxCharacterHandle) == 0x28, "GFxCharacterHandle is 0x28 bytes");
+
+struct GFxWeakCharProxy;
 
 struct GFxASCharacter {
     virtual void CharSlot00();
@@ -427,22 +430,137 @@ struct GFxASCharacter {
     GFxCharacterHandle*   handle;
 
     void                Release();
+    void                AddRef() { ++refCount; }
+    GFxWeakCharProxy*   GetWeakProxy();
     GFxCharacterHandle* CreateHandle();
 };
 static_assert(offsetof(GFxASCharacter, refCount) == 0x08, "refCount sits at 0x08");
 static_assert(offsetof(GFxASCharacter, parent) == 0x30, "parent sits at 0x30");
 static_assert(offsetof(GFxASCharacter, handle) == 0xD0, "handle sits at 0xD0");
 
+// Counted pointer to a character.
+struct GFxASCharacterPtr {
+    GFxASCharacterPtr() : object(nullptr) {}
+    explicit GFxASCharacterPtr(GFxASCharacter* character) : object(character) { object->AddRef(); }
+    GFxASCharacterPtr(const GFxASCharacterPtr& other) : object(other.object)
+    {
+        if (object) {
+            object->AddRef();
+        }
+    }
+    ~GFxASCharacterPtr()
+    {
+        if (object) {
+            object->Release();
+        }
+    }
+    GFxASCharacterPtr& operator=(const GFxASCharacterPtr& other)
+    {
+        if (other.object) {
+            other.object->AddRef();
+        }
+        if (object) {
+            object->Release();
+        }
+        object = other.object;
+        return *this;
+    }
+
+    GFxASCharacter* object;
+};
+
+// Outlives its character, which clears the pointer when it goes away.
 struct GFxWeakCharProxy {
+    void AddRef() { ++refCount; }
+    void Release()
+    {
+        if (--refCount == 0) {
+            gGlobalHeap->Free(this);
+        }
+    }
+
     std::int32_t    refCount;
     std::uint32_t   unk04;
     GFxASCharacter* character;
 };
 static_assert(offsetof(GFxWeakCharProxy, character) == 0x08, "character sits at 0x08");
 
+// Pointer to a character that does not keep it alive.
+struct GFxWeakCharPtr {
+    // Gives the character while it lives; drops the proxy of one that is gone.
+    GFxASCharacterPtr Get()
+    {
+        GFxASCharacterPtr result;
+        if (proxy) {
+            GFxASCharacter* character = proxy->character;
+            if (character) {
+                result = GFxASCharacterPtr(character);
+            } else {
+                proxy->Release();
+                proxy = nullptr;
+            }
+        }
+        return result;
+    }
+
+    GFxWeakCharPtr& operator=(const GFxWeakCharPtr& other)
+    {
+        if (other.proxy) {
+            other.proxy->AddRef();
+        }
+        if (proxy) {
+            proxy->Release();
+        }
+        proxy = other.proxy;
+        return *this;
+    }
+
+    GFxWeakCharPtr& operator=(GFxASCharacter* character)
+    {
+        if (character) {
+            GFxWeakCharProxy* newProxy = character->GetWeakProxy();
+            if (proxy) {
+                proxy->Release();
+            }
+            proxy = newProxy;
+        } else {
+            if (proxy) {
+                proxy->Release();
+            }
+            proxy = nullptr;
+        }
+        return *this;
+    }
+
+    GFxWeakCharProxy* proxy;
+};
+static_assert(sizeof(GFxWeakCharPtr) == 0x08, "GFxWeakCharPtr is 0x08 bytes");
+
+// What one mouse points at and how its buttons stand, now and before the last change.
+struct GFxMouseState {
+    // Makes entity (or nothing) the topmost one under the mouse and remembers the one before it.
+    void SetTopmostEntity(GFxASCharacter* entity);  // compared: 0xd52920
+
+    GPointF       GetLastPosition() const { return lastPosition; }
+    std::uint32_t GetButtonsState() const { return buttons; }
+
+    GFxWeakCharPtr topmost;
+    GFxWeakCharPtr previousTopmost;
+    std::uint8_t   unk10[0x08];
+    std::uint32_t  buttons;
+    std::uint32_t  prevButtons;
+    GPointF        lastPosition;
+    std::uint32_t  cursorType;
+    std::uint8_t   topmostIsNull : 1;
+    std::uint8_t   previousTopmostIsNull : 1;
+};
+static_assert(sizeof(GFxMouseState) == 0x30, "GFxMouseState is 0x30 bytes");
+static_assert(offsetof(GFxMouseState, buttons) == 0x18, "buttons sits at 0x18");
+static_assert(offsetof(GFxMouseState, lastPosition) == 0x20, "lastPosition sits at 0x20");
+
 struct GFxFocusGroupDescr {
     std::uint8_t        unk00[0x28];
-    GFxWeakCharProxy*   lastFocused;
+    GFxWeakCharPtr      lastFocused;
     GFxCharacterHandle* modalClip;
     std::uint8_t        unk38[0x14];
     bool                focusRectShown;
@@ -633,6 +751,9 @@ public:
     // Sets or clears the modal clip handle for the controller's focus group.
     void SetModalClip(GFxASCharacter* clip, std::uint32_t controllerIdx);  // compared: 0xd52310
 
+    // Hides the focus rectangle of the controller's focus group, unless the focused character refuses.
+    void HideFocusRect(std::uint32_t controllerIdx);  // compared: 0xd4a270
+
     // Returns the element count of an ActionScript array variable by path.
     std::uint32_t GetVariableArraySize(const char* path);  // compared: 0xd49780
 
@@ -661,9 +782,8 @@ public:
     std::uint8_t       unkC0[0x40];
     GMatrix3D*         pPerspective3D;
     GMatrix3D*         pView3D;
-    std::uint8_t       unk110[0x8B0];
-    GFxMouseState      mouseStates[3];
-    std::uint8_t       unkA50[0x18];
+    std::uint8_t       unk110[0x898];
+    GFxMouseState      mouseStates[4];
     std::uint32_t      mouseStateCount;
     std::uint8_t       unkA6C[0x1A64];
     void*              pModal;
@@ -691,7 +811,7 @@ static_assert(offsetof(GFxMovieRoot, viewportX) == 0xB8, "viewportX sits at 0xB8
 static_assert(offsetof(GFxMovieRoot, viewportY) == 0xBC, "viewportY sits at 0xBC");
 static_assert(offsetof(GFxMovieRoot, pPerspective3D) == 0x100, "pPerspective3D sits at 0x100");
 static_assert(offsetof(GFxMovieRoot, pView3D) == 0x108, "pView3D sits at 0x108");
-static_assert(offsetof(GFxMovieRoot, mouseStates) == 0x9C0, "mouseStates sits at 0x9C0");
+static_assert(offsetof(GFxMovieRoot, mouseStates) == 0x9A8, "mouseStates sits at 0x9A8");
 static_assert(offsetof(GFxMovieRoot, mouseStateCount) == 0xA68, "mouseStateCount sits at 0xA68");
 static_assert(offsetof(GFxMovieRoot, pModal) == 0x24D0, "pModal sits at 0x24D0");
 static_assert(offsetof(GFxMovieRoot, prePassChars) == 0x25C8, "prePassChars sits at 0x25C8");

@@ -7,23 +7,32 @@ byte, so every hash that binds a record or a symbol map still holds.
 
 A loose file with the same name overrides the packed copy. Writers keep writing loose files and
 `pack` folds them into the shards, so a tree is valid before and after packing and an unpacked
-fixture tree in a test needs no pack at all. Every reader goes through `read_bytes`, `read_text`,
+fixture tree in a test needs no pack at all.
+
+New records stay loose until FOLD_AT of them have piled up, then all are folded at once. Git cannot
+delta compressed shards, so every shard rewrite adds a whole new copy of it to the history; a loose
+record adds only itself. Every reader goes through `read_bytes`, `read_text`,
 `is_file` and `names`; nothing outside this module should open a record path directly.
 
     python3 tools/record_store.py pack [--root DIR]      fold loose records into shards
+                                  [--at-least N]        only in a build with N or more of them
     python3 tools/record_store.py unpack [--root DIR]    write every record out as a loose file
-    python3 tools/record_store.py verify [--root DIR]    shards are canonical, no loose duplicates
+    python3 tools/record_store.py verify [--root DIR]    shards are readable, entries in the right shard, LF text
     python3 tools/record_store.py dump NAME [--root DIR] print one record
 """
 import argparse
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import lzma
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
+import zlib
 
 PACKS = 'packs'
 MATCH = re.compile(r'0x([0-9a-f]+)\.json')
@@ -32,6 +41,9 @@ SYMBOLS = re.compile(r'unit-symbols/([0-9a-f]{64})(\.history)?\.json')
 # 0x10000 RVA ranges for the per-function kinds. Symbol maps are named by digest, so the first
 # two hex digits spread them over 256 shards of a few hundred entries.
 CACHE_SHARDS = 64
+# Loose record files a build may hold before `fold` packs them all (issue #4888). Higher means a smaller history
+# and more files in a checkout.
+FOLD_AT = 20000
 # A function's match and review records are read together, so a few shards at a time are enough
 # when entries are visited shard by shard. A unit symbol map is named by digest, so consecutive
 # entries land in unrelated shards: they get a cache that holds every one of the 256 (about 130 MB
@@ -156,11 +168,69 @@ def is_file(path):
 exists = is_file
 
 
-def read_many(root, paths):
+def _unit_text(text):
+    """Keep the whole source (including the include closure) and the exporter's first-run bindings.
+
+    A change to what is kept needs a new version in the folder name `_unit_shard` uses: the cached shards are checked
+    against the records they were made from, not against this function.
+    """
+    try:
+        record = json.loads(text)
+        run = (record.get('runs') or [{}])[0].get('report', {})
+        report = {'source': run.get('source'), 'function': {'symbol': run.get('function', {}).get('symbol')}}
+        return json.dumps({'source': record.get('source'), 'runs': [{'report': report}],
+                           'symbol_map': record.get('symbol_map', {})}, separators=(',', ':'))
+    except (ValueError, AttributeError, TypeError, LookupError, RecursionError):
+        # The bot skips invalid JSON, while export reports the error. Leave this to the caller,
+        # and don't fail on an unrequested entry (including one hidden by a loose override).
+        return text
+
+
+def _unit_shard(root, pack):
+    """Disposable index of one complete shard, independent of the inventory and loose overrides.
+
+    The filename only bounds disk use. Bind the cached bytes to the exact compressed input we
+    would decode, even after a checkout that preserves file stamps or a concurrent replacement.
+    """
+    try:
+        raw = pack.read_bytes()
+    except FileNotFoundError:
+        return {}
+    key = hashlib.sha256(raw).digest()
+    path = root / '.local' / 'record-units-v1' / pack.name
+    try:
+        cached = path.read_bytes()
+        body = cached[32:]
+        if hashlib.sha256(key + body).digest() == cached[:32]:
+            return json.loads(zlib.decompress(body))
+    except (OSError, ValueError, zlib.error):
+        pass
+
+    entries = json.loads(lzma.decompress(raw).decode())
+    if not isinstance(entries, dict):
+        return entries  # Leave a malformed shard to the same membership and lookup checks as read_many.
+    units = {name: _unit_text(text) for name, text in entries.items()}
+    try:
+        body = zlib.compress(json.dumps(units).encode(), level=1)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent)
+        try:
+            with os.fdopen(fd, 'wb') as f:
+                f.write(hashlib.sha256(key + body).digest() + body)
+            os.replace(tmp, path)
+        finally:
+            Path(tmp).unlink(missing_ok=True)
+    except OSError:
+        pass  # A full or read-only disk only costs another decode next time.
+    return units
+
+
+def read_many(root, paths, *, unit_fields=False):
     """Yield (path, text) for each of the root-relative record `paths` that exists, shard by shard, not in input order.
 
     The same answers as `is_file` and `read_text` one at a time. For a large part of the store that way costs
     several file-system calls per record, and unpacks a shard again whenever the order comes back to it.
+    With unit_fields, packed matches may be reduced to source, first-run source and symbol, and symbol_map.
     """
     root = Path(root)
     packed, loose = {}, {}
@@ -180,10 +250,16 @@ def read_many(root, paths):
     with ThreadPoolExecutor(WORKERS) as pool:
         for start in range(0, len(shards), WORKERS):  # a few at a time: the unpacked store is large
             some = shards[start:start + WORKERS]
-            texts = {pack: pool.submit(_unpack, pack) for pack, _ in some if pack not in _cache_of(pack)[0]}
+            if unit_fields:
+                texts = {pack: pool.submit(_unit_shard, root, pack) for pack, _ in some}
+            else:
+                texts = {pack: pool.submit(_unpack, pack) for pack, _ in some if pack not in _cache_of(pack)[0]}
             for pack, members in some:
                 ahead = texts.get(pack)
-                entries = load_shard(pack, (lambda _, ahead=ahead: ahead.result()) if ahead else _unpack)
+                if unit_fields:
+                    entries = ahead.result()
+                else:
+                    entries = load_shard(pack, (lambda _, ahead=ahead: ahead.result()) if ahead else _unpack)
                 for path, name in members:
                     if name in entries:
                         yield path, entries[name]
@@ -258,8 +334,8 @@ def _write_pack(pack, entries):
     _cache_of(pack)[0].pop(pack, None)
 
 
-def pack_build(build_dir, keep_loose=False):
-    """Fold the loose records of one build into its shards; returns (records, shards touched)."""
+def loose_records(build_dir):
+    """{record name: path} of the loose record files of one build."""
     build_dir = Path(build_dir)
     loose = {}
     for entry in build_dir.iterdir() if build_dir.is_dir() else []:
@@ -270,6 +346,14 @@ def pack_build(build_dir, keep_loose=False):
         name = f'unit-symbols/{entry.name}'
         if shard_of(name) and entry.is_file():
             loose[name] = entry
+    return loose
+
+
+def pack_build(build_dir, keep_loose=False):
+    """Fold the loose records of one build into its shards; returns (records, shards touched)."""
+    build_dir = Path(build_dir)
+    loose = loose_records(build_dir)
+    symbols = build_dir / 'unit-symbols'
     groups = {}
     for name, entry in loose.items():
         groups.setdefault(pack_path(build_dir, name), {})[name] = entry
@@ -304,12 +388,21 @@ def _fold_pack(build, pack, group):
         loose.unlink()
 
 
-def fold(root, rel_names):
-    """Fold the loose files among repo-relative `rel_names` into their shards.
+def tracked_reports(root):
+    """Repo-relative paths under reports/ that git has in its index, or None outside a git checkout."""
+    done = subprocess.run(['git', '-C', str(root), 'ls-files', '-z', '--', 'reports'], capture_output=True)
+    return None if done.returncode else set(done.stdout.decode().split('\0'))
 
-    Returns the repo-relative paths to commit in place of those files: the shards they went into
-    plus every name that is not a record. A loose file that equals its packed copy is dropped
-    without touching the shard, so re-recording identical evidence leaves the tree unchanged.
+
+def fold(root, rel_names):
+    """Settle the record files among repo-relative `rel_names` for a commit.
+
+    While a build holds fewer than FOLD_AT loose records they are committed as they are. At FOLD_AT every
+    loose record of that build goes into its shard. In a git checkout only the named and the tracked
+    records count and are folded: an untracked stray that nothing recorded stays where it is. Returns the paths to commit: names that are not
+    records, loose files that stay, shards, and tracked loose files that were removed. A loose file that
+    equals its packed copy is dropped without touching the shard, so re-recording identical evidence
+    leaves the tree unchanged.
     """
     root = Path(root)
     out, groups = [], {}
@@ -318,18 +411,45 @@ def fold(root, rel_names):
         if found is None:
             out.append(rel)
         else:
-            groups.setdefault(found[0], []).append(found[1])
-    for build, names_ in groups.items():
+            groups.setdefault(found[0], {})[found[1]] = rel
+    index = tracked_reports(root) if groups else None
+    tracked = index or set()
+    for build, named in groups.items():
+        loose = loose_records(build)
+        ours = {n: p.relative_to(root).as_posix() for n, p in loose.items()}
+        if index is not None:
+            ours = {n: rel for n, rel in ours.items() if n in named or rel in index}
+        flush = len(ours) >= FOLD_AT
+        folded = {**named, **(ours if flush else {})}
         by_pack = {}
-        for name in names_:
+        for name in folded:
             by_pack.setdefault(pack_path(build, name), []).append(name)
-        with ThreadPoolExecutor(WORKERS) as pool:
-            jobs = [pool.submit(_fold_pack, build, pack, group) for pack, group in by_pack.items()]
-        for pack in by_pack:
-            _cache_of(pack)[0].pop(pack, None)
-            out.append(pack.relative_to(root).as_posix())
-        for job in jobs:
-            job.result()  # raises what went wrong
+        if flush:
+            with ThreadPoolExecutor(WORKERS) as pool:
+                jobs = [pool.submit(_fold_pack, build, pack, group) for pack, group in by_pack.items()]
+            for pack in by_pack:
+                _cache_of(pack)[0].pop(pack, None)
+            for job in jobs:
+                job.result()  # raises what went wrong
+        else:
+            for pack, group in by_pack.items():
+                packed = load_shard(pack)
+                for name in group:
+                    path = build / name
+                    if not path.is_file():
+                        continue
+                    text = loose_text(path)
+                    if packed.get(name) == text:
+                        path.unlink()
+                    else:
+                        path.write_bytes(text.encode())  # the hashes that bind a record are of LF text
+        for pack, group in by_pack.items():
+            left = [name for name in group if (build / name).is_file()]
+            out.extend(folded[name] for name in left)
+            gone = [name for name in group if name not in left]
+            out.extend(folded[name] for name in gone if folded[name] in tracked)
+            if gone and pack.is_file():
+                out.append(pack.relative_to(root).as_posix())
     return list(dict.fromkeys(out))
 
 
@@ -347,7 +467,7 @@ def unpack_build(build_dir):
 
 
 def verify_build(build_dir):
-    """Problems: non-canonical shards, entries in the wrong shard, loose copies that differ."""
+    """Problems: unreadable shards, entries in the wrong shard, entries that are not LF text."""
     build_dir = Path(build_dir)
     problems = []
     for pack in sorted((build_dir / PACKS).glob('*.xz')):
@@ -363,9 +483,6 @@ def verify_build(build_dir):
                 problems.append(f'{pack.name}: {name} is not text')
             elif '\r' in text:
                 problems.append(f'{pack.name}: {name} has Windows line ends')
-            loose = build_dir / name
-            if loose.is_file() and loose_text(loose) != text:
-                problems.append(f'{name}: loose file overrides a different packed copy; run pack')
     return problems
 
 
@@ -373,6 +490,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('command', choices=['pack', 'unpack', 'verify', 'dump'])
     ap.add_argument('name', nargs='?')
+    ap.add_argument('--at-least', type=int, default=0)
     ap.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
     args = ap.parse_args(argv)
     if args.command == 'dump':
@@ -383,7 +501,8 @@ def main(argv=None):
     bad = False
     for build in build_dirs(args.root):
         if args.command == 'pack':
-            print(f'{build.name}: packed {pack_build(build)[0]} loose records')
+            if len(loose_records(build)) >= args.at_least:
+                print(f'{build.name}: packed {pack_build(build)[0]} loose records')
         elif args.command == 'unpack':
             print(f'{build.name}: unpacked {unpack_build(build)} records')
         else:

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8159b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: path point raised along up, then the aim point for each case",
+        "root include recipe for the scene node point type",
+        "offset along the velocity held in a local before the half-way test; aim written as point plus lift",
+        "path point kept in a local and the raised position assigned from it",
+        "raised position written as lift plus the path point",
+        "aim point chosen with a conditional expression and added to lift",
+        "aim assigned separately in each half of the path"
+      ],
+      "still_differs": "the draft is 11 bytes shorter; it uses one float register less",
+      "suspected_cause": "how the raised offset is built",
+      "best_similarity": 36.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/8159b0/1"
+      }
+    }
+  ]
+}

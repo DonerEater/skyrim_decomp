@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1068740",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "early returns for the three cases",
+        "a separate check of the material",
+        "one result variable for all cases"
+      ],
+      "still_differs": "the target tests the same flag twice; the candidate joins the tests",
+      "suspected_cause": "guess: two nested inlined checks with the same flag",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

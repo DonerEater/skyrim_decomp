@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x93e720",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Update data construction forms and declaration position",
+        "Five smart pointer copy and move constructor spellings",
+        "Array begin as empty then null otherwise data, which helped",
+        "All flag recipes; the default is best"
+      ],
+      "still_differs": "The target holds a shared zero in a saved register from the update data setup on and stores the smart pointer argument temporary twice; the target frame is 16 bytes larger and our code is 32 bytes short.",
+      "suspected_cause": "Register and stack slot layout; calls and control flow agree. No spelling produced the shared zero register.",
+      "best_similarity": 47.72,
+      "similarity_basis": "aligned matching bytes 324/679 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/93e720.cpp"
+      }
+    }
+  ]
+}

@@ -1,9 +1,11 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; the executable's RTTI).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; the executable's run-time type information; BSLightingShaderProperty_15195d0.h, labelled there).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
+// CI hash: 0x15195d0 ?InitializeShader@BSLightingShaderProperty@@QEAAXPEAVBSGeometry@@@Z
 // 0x15195d0 BSLightingShaderProperty::InitializeShader
 // Adapted bodies: none
+// fadeRoot, lightingMaterial, hasSpecular: GUESS(low)
 #include "BSLightingShaderProperty_15195d0.h"
 
 // Configures the lighting shader material from property flags and geometry hierarchy names, applying default textures and minimum specular power.

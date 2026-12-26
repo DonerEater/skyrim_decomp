@@ -46,20 +46,12 @@ struct Base_5e2bc0_90 : ScopedEffectFactoryMem::HeapBase {
     virtual ~Base_5e2bc0_90() = default;
 };
 
-struct Derived_5b9d90 : Base_5e6dd0_98 {
-    Derived_5b9d90(void* a, void* b, void* c) : Base_5e6dd0_98(a, b, c) {}
-};
-
 struct Derived_5c4ed0 : Base_5baa30_90 {
     Derived_5c4ed0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
 };
 
 struct Derived_5c5620 : Base_5e6dd0_98 {
     Derived_5c5620(void* a, void* b, void* c) : Base_5e6dd0_98(a, b, c) {}
-};
-
-struct Derived_5c5940 : Base_5baa30_90 {
-    Derived_5c5940(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
 };
 
 struct Derived_5c5b90 : Base_5e2bc0_90 {
@@ -74,10 +66,6 @@ struct Derived_5c6d10 : Base_5baa30_90 {
     Derived_5c6d10(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
 };
 
-struct Derived_5c7ca0 : Base_5baa30_90 {
-    Derived_5c7ca0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
 struct Derived_5c7db0 : Base_5baa30_90 {
     Derived_5c7db0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
 };
@@ -86,20 +74,8 @@ struct Derived_5c8e70 : Base_5e6dd0_98 {
     Derived_5c8e70(void* a, void* b, void* c) : Base_5e6dd0_98(a, b, c) {}
 };
 
-struct Derived_5c9d30 : Base_5baa30_90 {
-    Derived_5c9d30(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
 struct Derived_5d8b60 : Base_5e6dd0_98 {
     Derived_5d8b60(void* a, void* b, void* c) : Base_5e6dd0_98(a, b, c) {}
-};
-
-struct Derived_5d9940 : Base_5baa30_90 {
-    Derived_5d9940(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
-struct Derived_5d9b80 : Base_5e6dd0_98 {
-    Derived_5d9b80(void* a, void* b, void* c) : Base_5e6dd0_98(a, b, c) {}
 };
 
 struct Derived_5e2820 : Base_5baa30_90 {
@@ -110,31 +86,15 @@ struct Derived_5e2bf0 : Base_5baa30_90 {
     Derived_5e2bf0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
 };
 
-struct Derived_5e7e10 : Base_5baa30_90 {
-    Derived_5e7e10(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
-struct Derived_5e7ee0 : Base_5baa30_90 {
-    Derived_5e7ee0(void* a, void* b, void* c) : Base_5baa30_90(a, b, c) {}
-};
-
 struct ScopedEffectFactory {
-    static Derived_5b9d90* Op5b9d90(void* a, void* b, void* c);
     static Derived_5c4ed0* Op5c4ed0(void* a, void* b, void* c);
     static Derived_5c5620* Op5c5620(void* a, void* b, void* c);
-    static Derived_5c5940* Op5c5940(void* a, void* b, void* c);
     static Derived_5c5b90* Op5c5b90(void* a, void* b, void* c);
     static Derived_5c6520* Op5c6520(void* a, void* b, void* c);
     static Derived_5c6d10* Op5c6d10(void* a, void* b, void* c);
-    static Derived_5c7ca0* Op5c7ca0(void* a, void* b, void* c);
     static Derived_5c7db0* Op5c7db0(void* a, void* b, void* c);
     static Derived_5c8e70* Op5c8e70(void* a, void* b, void* c);
-    static Derived_5c9d30* Op5c9d30(void* a, void* b, void* c);
     static Derived_5d8b60* Op5d8b60(void* a, void* b, void* c);
-    static Derived_5d9940* Op5d9940(void* a, void* b, void* c);
-    static Derived_5d9b80* Op5d9b80(void* a, void* b, void* c);
     static Derived_5e2820* Op5e2820(void* a, void* b, void* c);
     static Derived_5e2bf0* Op5e2bf0(void* a, void* b, void* c);
-    static Derived_5e7e10* Op5e7e10(void* a, void* b, void* c);
-    static Derived_5e7ee0* Op5e7ee0(void* a, void* b, void* c);
 };

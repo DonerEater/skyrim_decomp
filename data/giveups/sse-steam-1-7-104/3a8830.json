@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3a8830",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "about 45 forms: plain loop",
+        "range loop",
+        "iterators",
+        "a for-each with a lambda or a functor (right size, two saved registers swapped)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The loop must test the result of a helper that always answers continue",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "bytes of an earlier passing compare, from the report",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

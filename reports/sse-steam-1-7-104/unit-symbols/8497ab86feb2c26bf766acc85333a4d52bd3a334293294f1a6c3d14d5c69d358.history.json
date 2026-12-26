@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8497ab86feb2c26bf766acc85333a4d52bd3a334293294f1a6c3d14d5c69d358.json",
+  "versions": [
+    {
+      "sha256": "8497ab86feb2c26bf766acc85333a4d52bd3a334293294f1a6c3d14d5c69d358",
+      "base": null,
+      "added": [
+        "??0bhkCapsuleShape@@QEAA@XZ",
+        "??0bhkBoxShape@@QEAA@XZ",
+        "??0bhkConvexVerticesShape@@QEAA@XZ",
+        "??0Unlock1082510@@QEAA@XZ",
+        "??_7ShapeBase1089e70@@6B@",
+        "??_7SphereRepShapeBase1089e70@@6B@",
+        "?sInstanceCount@ShapeBase1089e70@@2HA",
+        "??_7ConvexShapeBase1089e70@@6B@",
+        "?sInstanceCount@SphereRepShapeBase1089e70@@2HA",
+        "??_7bhkCapsuleShape@@6B@",
+        "?sInstanceCount@ConvexShapeBase1089e70@@2HA",
+        "?sInstanceCount@bhkCapsuleShape@@2HA",
+        "??_7bhkBoxShape@@6B@",
+        "?sInstanceCount@bhkBoxShape@@2HA",
+        "??_7bhkConvexVerticesShape@@6B@",
+        "?sInstanceCount@bhkConvexVerticesShape@@2HA"
+      ]
+    }
+  ]
+}

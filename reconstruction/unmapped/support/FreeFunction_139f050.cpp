@@ -1,19 +1,16 @@
-// SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0x139f050 Function139f050
-// CI hash: 0x139f050 ?Function139f050@@YAPEAUElement_139f050@@PEAU1@00PEAX@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "FreeFunction_139f050.h"
 
-// Construct a range and roll back completed elements if construction fails.
-Element_139f050* Function139f050(Element_139f050* first, Element_139f050* last, Element_139f050* destination, void* allocator)
+// Moves the range into the unused memory at a_target and returns the end of the new range.
+Element139f050* Function139f050(Element139f050* a_first, Element139f050* a_last, Element139f050* a_target, Allocator139f050& a_allocator)
 {
-    Guard_139f050 guard{destination, destination, allocator};
-    for (; first != last; ++first) {
-        construct_139f050(allocator, guard.last, first);
-        ++guard.last;
+    Guard139f050 built{a_target, a_target, a_allocator};
+    for (; a_first != a_last; ++a_first) {
+        built.Add(static_cast<Element139f050&&>(*a_first));
     }
-    guard.first = guard.last;
-    return guard.last;
+    return built.Release();
 }

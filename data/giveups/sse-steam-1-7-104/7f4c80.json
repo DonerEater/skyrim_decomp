@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7f4c80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "collision data tested alone",
+        "the body taken once and its filter read",
+        "the body asked alone"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: 159 to 170 of 172 bytes; the form that passes asks for the body twice, as the merged bshavok/bhkRigidBody.h does",
+      "suspected_cause": "inlined accessors of the authors' body class",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

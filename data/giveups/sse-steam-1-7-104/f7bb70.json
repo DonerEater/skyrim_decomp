@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf7bb70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a raw pointer",
+        "pointer classes with plain operators",
+        "noexcept accessors by value",
+        "a noexcept accessor by reference (matches, unsupported)"
+      ],
+      "still_differs": "everything except the place of one moved step",
+      "suspected_cause": "the test of the counted pointer; only a noexcept accessor returning a reference gave the order, with no evidence for it besides the bytes",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

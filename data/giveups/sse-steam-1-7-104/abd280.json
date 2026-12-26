@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xabd280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "4 measured rounds"
+      ],
+      "still_differs": "count and data pointer of the second array swap two scratch registers",
+      "suspected_cause": "an array compare helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

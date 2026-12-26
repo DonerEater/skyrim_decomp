@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13f7a50",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "_Emplace_reallocate with a declared item destructor",
+        "the same with an implicit item destructor"
+      ],
+      "still_differs": "the target calls a helper of the item destructor that takes a flag; the candidate calls or expands the plain destructor",
+      "suspected_cause": "guess: the item destructor was implicit and too large to expand",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

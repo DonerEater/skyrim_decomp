@@ -6,7 +6,10 @@
 // CI hash: 0x10669f0 ?Function10669f0@Owner10669f0@@SAHHPEBE@Z
 #include "Owner10669f0_10669f0.h"
 
-// guess: picks one component of a four-component value by kind code: kinds 1, 2, 3, 9, 0xd, 0x1a, 0x1b, 0x1c and 0x1f give the fourth component, kinds 8, 0x1e, 0x20 and 0x21 the second, kinds 0xc, 0xe, 0x10, 0x16, 0x17 and 0x18 the first, kind 0x11 the third, kinds 4 to 7, 0xa, 0xb, 0xf, 0x12 to 0x15, 0x19, 0x1d and 0x22 to 0x27 give 0, and every other kind gives 1.
+// Picks one component of a four-component value by kind code: kinds 1, 2, 3, 9, 0xd, 0x1a, 0x1b, 0x1c and 0x1f
+// give the fourth component, kinds 8, 0x1e, 0x20 and 0x21 the second, kinds 0xc, 0xe, 0x10, 0x16, 0x17 and 0x18
+// the first, kind 0x11 the third, kinds 4 to 7, 0xa, 0xb, 0xf, 0x12 to 0x15, 0x19, 0x1d and 0x22 to 0x27 give 0,
+// and every other kind gives 1. What the codes and results stand for is a guess.
 int Owner10669f0::Function10669f0(int kind, const std::uint8_t* components)
 {
     std::uint8_t result = 1;

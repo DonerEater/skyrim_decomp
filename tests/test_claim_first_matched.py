@@ -45,6 +45,7 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
         bot = object.__new__(pr_bot.Bot)
         bot.root = root
         bot.tree = tree
+        bot.root_lock = threading.RLock()
         bot.maintainers = {'owner'}
         bot.gh_json = gh_json or (lambda *_a, **_kw: (_ for _ in ()).throw(AssertionError('gh_json should not be called')))
         inv = {'functions': inv_functions}
@@ -101,6 +102,34 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
                 probs = bot.claim_first_problems(pr, functions={0x1000, 0x2000, 0x3000})
             self.assertTrue(any('15 minutes' in p or 'before the PR' in p for p in probs), probs)
 
+    def test_function_matched_on_main_after_the_checkout_needs_no_claim(self):
+        number = max(9999, batch_claims.CLAIM_FIRST_FROM_PR + 1)
+
+        def gh(_cmd, path):
+            if path.endswith(f'/pulls/{number}'):
+                return {'user': {'login': 'contrib'}, 'body': '', 'created_at': '2026-12-20T00:00:00+00:00'}
+            raise AssertionError(f'unexpected gh path: {path}')
+
+        def git(where, *args):
+            subprocess.run(['git', '-C', str(where), '-c', 'user.name=t', '-c', 'user.email=t@t', *args],
+                           check=True, capture_output=True)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            old = [{'build_id': 'toy', 'status': 'mapped', 'rva': 0x1000}]
+            bot, _ = self._make_bot(tmp, old, gh_json=gh, tree_present=False)
+            git(bot.root, 'init', '--quiet', '--initial-branch=main')
+            git(bot.root, 'add', '-A')
+            git(bot.root, 'commit', '--quiet', '-m', 'old')
+            subprocess.run(['git', 'clone', '--quiet', str(bot.root), str(bot.tree)], check=True, capture_output=True)
+            bot.run = lambda argv, cwd=None: subprocess.run(argv, cwd=cwd, check=True, capture_output=True)
+            bot.progress_inventory = lambda _tree: {'functions': old}
+            bot.inherited_functions = lambda _pr: set()
+            pr = {'number': number, 'author': {'login': 'contrib'}}
+            self.assertTrue(bot.claim_first_problems(pr, functions={0x1000}))
+            (bot.root / 'data/progress.json').write_text(json.dumps({'functions': [dict(old[0], status='matched')]}))
+            git(bot.root, 'commit', '--quiet', '-am', 'matched on main')
+            self.assertEqual(bot.claim_first_problems(pr, functions={0x1000}), [])
+
     def _gate(self, functions, claimed, texts, *, body='Claim: #5'):
         """claim_first_problems for changed units `texts`, with a day-old claim #5 on `claimed`; nothing is matched."""
         number = max(9999, batch_claims.CLAIM_FIRST_FROM_PR + 1)
@@ -137,7 +166,7 @@ class ClaimFirstMatchedExemptionTests(unittest.TestCase):
         bot = object.__new__(pr_bot.Bot)
         bot.root_lock, bot.run = threading.Lock(), run
         names = ('reconstruction/a.h', 'reconstruction/a.cpp', 'reconstruction/n.cpp', 'docs/x.md')
-        bot.changed_files = lambda _number: [{'filename': name} for name in names]
+        bot.changed_files = lambda _number, _head=None: [{'filename': name} for name in names]
         return bot.changed_unit_texts({'number': 7, 'headRefOid': 'h'}), calls
 
     def test_unit_texts_are_read_in_one_git_call(self):

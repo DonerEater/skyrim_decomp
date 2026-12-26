@@ -4,18 +4,25 @@
 // BSDynamicTriShape, BSTriShape: EXE_RTTI
 // dynamicData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GeometryRenderer331d7c0, GeometryRenderer331d7c0::ReleaseGeometry, g_geometryRenderer331d7c0, FreeDynamicData, vertexBlock, unk*: GUESS(low)
-// Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A: GUESS(low)
+// Slot00, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A: GUESS(low)
+// CreateShape, CreateEffectProperty, BSTriShape_ff22e0, BSEffectShaderProperty_ff22e0, NiPoint3_ff22e0, NiPoint2_ff22e0, NiColorA_ff22e0, Slot0C to Slot1F: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// The renderer-side owner of geometry buffers; only the slot that releases a buffer is named.
+// The renderer-side owner of geometry buffers; only the slots that code calls are named.
+struct BSTriShape_ff22e0;
+struct BSEffectShaderProperty_ff22e0;
+struct NiPoint3_ff22e0;
+struct NiPoint2_ff22e0;
+struct NiColorA_ff22e0;
+
 class GeometryRenderer331d7c0
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual BSTriShape_ff22e0* CreateShape(std::uint32_t triangleCount, std::uint32_t vertexCount, const NiPoint3_ff22e0* vertices, const NiPoint2_ff22e0* uv, const NiColorA_ff22e0* colors, std::uint16_t* indices);
     virtual void Slot02();
     virtual void Slot03();
     virtual void Slot04();
@@ -26,6 +33,27 @@ public:
     virtual void Slot09();
     virtual void Slot0A();
     virtual void ReleaseGeometry(void* block);
+    virtual void Slot0C();
+    virtual void Slot0D();
+    virtual void Slot0E();
+    virtual void Slot0F();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot1A();
+    virtual void Slot1B();
+    virtual void Slot1C();
+    virtual void Slot1D();
+    virtual void Slot1E();
+    virtual void Slot1F();
+    virtual BSEffectShaderProperty_ff22e0* CreateEffectProperty(bool flag);
 };
 
 extern GeometryRenderer331d7c0* g_geometryRenderer331d7c0;

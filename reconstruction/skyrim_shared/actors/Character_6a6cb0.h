@@ -1,11 +1,14 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; FNV sibling, only the location that the origin check reports; sibling symbol map; the pinned image listing); unmapped/support/Obj549320.h and unmapped/support/Obj549350.h labelled there.
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nismartpointer.h:128 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nismartpointer.h:145 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Character, NiRefObject, NiPointer, _refCount, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSAutoLock, BSSpinLock: STANDIN SYMBOLS(fo4-pdb)
-// Character::Function6a6cb0, Holder6a6cb0, Object6a6cb0, Entry6a6cb0, Query6a6cb0, Function548320, holder38, lock, capacity, heap, local, count, index, arg, flag, unk00, unk0C, unk10, unk44, unk54, unkA8, GetEntries: STANDIN GUESS(low)
+// BSAutoLock, event_source_send: from leaves/BSTEventSource.h, labelled there
+// BSSpinLock: from bscore/BSSpinLock.h, labelled there
+// Character::Function6a6cb0, Holder6a6cb0, Holder6a6cb0::Unk_00, Holder6a6cb0::Unk_01, Holder6a6cb0::Unk_02, Object6a6cb0, Entry6a6cb0, Query6a6cb0, Function548320, holder38, lock, capacity, heap, local, count, index, arg, flag, unk00, unk0C, unk10, unk44, unk54, unkA8, GetEntries: STANDIN GUESS(low)
+// data, record: GUESS(low)
+// DataA549320, DataA549350: from unmapped/support/Obj549320.h and unmapped/support/Obj549350.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -15,6 +18,8 @@
 #include "../../bscore/BSSpinLock.h"
 #include "../../bscore/AutoMemContext.h"
 #include "../../leaves/BSTEventSource.h"
+#include "../../unmapped/support/Obj549320.h"
+#include "../../unmapped/support/Obj549350.h"
 
 class NiRefObject
 {
@@ -44,7 +49,12 @@ public:
 
 struct Entry6a6cb0
 {
-    std::uint64_t value;  // 00
+    union
+    {
+        std::uint64_t value;  // 00
+        DataA549320 data;     // 00, what Function549320 takes
+        DataA549350 record;   // 00, what Function549350 takes
+    };
 };
 
 struct Query6a6cb0

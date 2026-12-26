@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1207840",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Radius square spelled in the loop, before it, through a named local and through library power and root calls",
+        "Condition order, nested tests and several vector difference spellings for the distance",
+        "For, do while and endless loop forms with cached counts and found flags",
+        "All flag recipes; the fast floating point recipe gives the target compare forms"
+      ],
+      "still_differs": "The target loads the goal radius once before the loop but squares it on every pass; ours hoists the square too, 7 bytes shorter. This and the next node then swap two registers across the function.",
+      "suspected_cause": "Loop invariant motion decided differently: the square was either not invariant or not on every path when the original was optimised. No natural spelling reproduces that.",
+      "best_similarity": 76.48,
+      "similarity_basis": "aligned matching bytes 569/744 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1207840.cpp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbbc2e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "scalar source; intrinsics op-by-op; fpfast vs precise recipes; typed m128 loads"
+      ],
+      "still_differs": "target keeps mulss scale, ordered mask chain, cmpeq/andn blend, dot store-reload; candidate folds each",
+      "suspected_cause": "target compiler folded differently than the pinned 19.16 heuristics",
+      "best_similarity": 14.49,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

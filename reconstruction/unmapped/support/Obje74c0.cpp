@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe74c0 Obje74c0::g_unk331f140 (initializer)
-// CI hash: 0xe74c0 ??__E?g_unk331f140@Obje74c0@@2VObjef2640@@A@@YAXXZ
+// 0xe74c0 Obje74c0::rttiNiPSysGravityModifier (initializer)
+// CI hash: 0xe74c0 ??__E?rttiNiPSysGravityModifier@Obje74c0@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje74c0.h"
 
-static char g_arg1_e74c0 = 0;
-static char g_arg2_e74c0 = 0;
-Objef2640 Obje74c0::g_unk331f140(&g_arg1_e74c0, &g_arg2_e74c0);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje74c0::rttiNiPSysGravityModifier(s_NiPSysGravityModifier, &Obje75e0::rttiNiPSysModifier);

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfefca0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "the array setter only declared (a release that the target skips appears)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. It needs the body of the array setter 0xee3840 visible and kept out of line; that body was not compared",
+      "suspected_cause": "the original compiler saw the setter's body",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "one plain draft of the whole function"
+      ],
+      "still_differs": "the target has the code of the array store of 0xee3840 inlined",
+      "suspected_cause": "guess: the store of the array class is visible where this function is compiled",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

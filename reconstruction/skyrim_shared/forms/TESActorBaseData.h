@@ -1,8 +1,10 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_array, a_ptr, a_rhs, a_faction, a_flag, a_kind: GUESS(low); parameter names
 // BaseFormComponent: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain,
 // slot order and sizes are claimed.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140218320.cpp:144 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -134,6 +136,8 @@ public:
 
 	// Function1dd650: GUESS(low); searches factions for a matching entry
 	std::int8_t Function1dd650(const TESFaction* a_faction, bool a_flag) const;
+	// Function1dddd0, a_kind: GUESS(low); calls a function chosen by a_kind (none for a kind above 2) for each faction that is set, except those for which the rank search in the player's base gives -1
+	void Function1dddd0(std::uint32_t a_kind) const;  // compared: 0x1dddd0
 
 		// actorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 	ACTOR_BASE_DATA actorData;  // 08

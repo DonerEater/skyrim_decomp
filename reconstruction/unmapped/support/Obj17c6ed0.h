@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; through BSFixedString.h, CommonLibSSE-NG declarations, community declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing and CommonLibSSE-NG declarations through BSFixedString.h).
+// Code origin: original reconstruction of a pooled string and its lifetime.
 // SPDX-License-Identifier: CC0-1.0
-// Obj17c6ed0, g_unk3698dc8: GUESS(low) STANDIN; the owner and the string the global holds are unknown
+// Obj17c6ed0: STANDIN GUESS(low); the owner of the static string is unknown.
+// g_unk3698dc8: GUESS(low); the string handle.
 #pragma once
-#include "../../bscore/BSFixedString.h"
+
+#include "Obj174c810.h"
 
 class Obj17c6ed0
 {

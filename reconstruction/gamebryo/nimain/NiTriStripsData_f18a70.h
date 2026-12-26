@@ -26,6 +26,25 @@ public:
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
+    // Declared for the constructors of NiTriStrips that call them; guess: each keeps the arrays it is given.
+    NiTriStripsData_f18a70(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiPoint3> a_normal, NiGeometryData::TPtrAllocation<NiColorA> a_color,
+        NiGeometryData::TPtrAllocation<NiPoint2> a_texture, std::uint32_t a_nbtMethod, std::uint16_t a_triangles,
+        std::uint16_t a_strips, std::uint16_t* a_stripLengths, std::uint16_t* a_stripLists);  // 0xf189d0
+    NiTriStripsData_f18a70(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiPoint3> a_normal, NiGeometryData::TPtrAllocation<NiPoint2> a_texture,
+        std::uint32_t a_nbtMethod, std::uint16_t a_triangles, std::uint16_t a_strips, std::uint16_t* a_stripLengths,
+        std::uint16_t* a_stripLists);  // 0xf18b00
+    NiTriStripsData_f18a70(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiPoint2> a_texture, std::uint16_t a_triangles, std::uint16_t a_strips,
+        std::uint16_t* a_stripLengths, std::uint16_t* a_stripLists);  // 0xf18b90
+    NiTriStripsData_f18a70(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiPoint3> a_normal, NiGeometryData::TPtrAllocation<NiColorA> a_color,
+        std::uint32_t a_nbtMethod, std::uint16_t a_triangles, std::uint16_t a_strips, std::uint16_t* a_stripLengths,
+        std::uint16_t* a_stripLists);  // 0xf18c20
+    NiTriStripsData_f18a70(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiColorA> a_color, std::uint16_t a_triangles, std::uint16_t a_strips,
+        std::uint16_t* a_stripLengths, std::uint16_t* a_stripLists);  // 0xf18ca0
     // Not reconstructed here, the functions at the addresses beside them; guess: each keeps the arrays it is given.
     NiTriStripsData_f18a70(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
         NiGeometryData::TPtrAllocation<NiColorA> a_color, NiGeometryData::TPtrAllocation<NiPoint2> a_texture,

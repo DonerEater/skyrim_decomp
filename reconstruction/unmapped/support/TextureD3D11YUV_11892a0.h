@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // PDB note: CrashLogger PDB labels 0x11892a0 as BSEffectShaderProperty::AsTriShape, which is shifted; the function binds D3D11 YUV/YUVA shader resource views and sampler states on slots 0..3.
 // TextureD3D11YUV, TextureD3D11YUV::Bind, RendererD3D11, DeviceContextD3D11, ShaderResourceView, SamplerState: GUESS(low)
+// RendererD3D11::unk200, RendererD3D11::unk240: GUESS(low)
+// std::int32_t, std::uint32_t, std::uint64_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstddef>
@@ -29,11 +31,14 @@ public:
 
 struct RendererD3D11
 {
-    std::uint8_t        unk000[0x3B8]; // 000
+    std::uint8_t        unk000[0x200]; // 000
+    float               unk200[16];    // 200, guess: two rows of four values for each of two texture stages, for the shaders
+    std::uint8_t        unk240[0x178]; // 240
     SamplerState*       samplers[8];   // 3B8
     std::uint8_t        unk3F8[0xA0];  // 3F8
     DeviceContextD3D11* context;       // 498
 };
+static_assert(offsetof(RendererD3D11, unk200) == 0x200, "RendererD3D11::unk200 offset");
 static_assert(offsetof(RendererD3D11, samplers) == 0x3B8, "RendererD3D11::samplers offset");
 static_assert(offsetof(RendererD3D11, context) == 0x498, "RendererD3D11::context offset");
 

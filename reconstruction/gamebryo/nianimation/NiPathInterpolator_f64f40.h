@@ -1,8 +1,22 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; locations in the Fallout siblings reported by the origin check, not opened).
 // Code origin: original reconstruction from the pinned image listing
-// NiPathInterpolator, NiPathInterpolator::NiPathInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiPosData, NiFloatData, NiPointer, NiPoint3, NiQuaternion, NiKeyBasedInterpolator, kInvalidPoint3, kInvalidQuaternion, FreePartialLength, ClearCVData, DeleteThis, IncRefCount, DecRefCount, m_uiRefCount, m_pObject, m_uFlags, m_uiLastPathIdx, m_uiLastPctIdx, m_spPathData, m_spPctData, m_pfPartialLength, m_fTotalLength, m_fMaxCurvature, m_fSmoothing, m_sFollowAxis, m_fMaxBankAngle, m_eBankDir, m_kRotation, m_kPosition, m_fLastTime, pad08: GUESS(low)
+// Adapted bodies: none.
+// NiPathInterpolator::NiPathInterpolator: CRASHLOGGER_PDB(59818@2026.10.24); its prototype lists no parameter, the compared constructor takes the position and percent data, stores both and takes a reference on each
+// NiPathInterpolator: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiRefObject, NiPosData, NiFloatData, NiQuaternion, NiKeyBasedInterpolator, kInvalidPoint3, kInvalidQuaternion, FreePartialLength, ClearCVData, m_uiRefCount, m_pObject, m_uFlags, m_uiLastPathIdx, m_uiLastPctIdx, m_spPathData, m_spPctData, m_pfPartialLength, m_fTotalLength, m_fMaxCurvature, m_fSmoothing, m_sFollowAxis, m_fMaxBankAngle, m_eBankDir, m_kRotation, m_kPosition, m_fLastTime, pad08: GUESS(low)
+// NiPointer, NiPoint3, DeleteThis, IncRefCount, DecRefCount, x, y, z, w: GUESS(low)
+// T, ptr, other, count: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_o2.cpp:1102 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bssystem/archive.cpp:651 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:25414 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402b0890.cpp:26 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140375120.cpp:268 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cfloat>
@@ -15,12 +29,14 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
+    // Takes one reference, atomically.
     void IncRefCount()
     {
         // Atomically increment the intrusive reference count.
         _InterlockedIncrement(&m_uiRefCount);
     }
 
+    // Drops one reference and deletes the object when none is left.
     void DecRefCount()
     {
         // Atomically decrement the reference count and destroy on zero.
@@ -56,6 +72,7 @@ public:
         }
     }
 
+    // Releases the held object.
     ~NiPointer()
     {
         if (m_pObject)
@@ -64,30 +81,13 @@ public:
         }
     }
 
-    NiPointer& operator=(T* ptr)
-    {
-        if (m_pObject != ptr)
-        {
-            if (ptr)
-            {
-                ptr->IncRefCount();
-            }
-            T* old = m_pObject;
-            m_pObject = ptr;
-            if (old)
-            {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
 private:
     T* m_pObject;
 };
 
 struct NiPoint3
 {
+    // Copies the three components.
     NiPoint3(const NiPoint3& other)
         : x(other.x)
         , y(other.y)

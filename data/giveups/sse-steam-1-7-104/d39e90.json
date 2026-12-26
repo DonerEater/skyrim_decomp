@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd39e90",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "unit-local owning pointer with an adopting constructor (matches)"
+      ],
+      "still_differs": "matches locally but was not shipped: it needs a private copy of the shared owning pointer and partial views of the community Scaleform state classes",
+      "suspected_cause": "the shared thirdparty/scaleform/GPtr.h lacks the add-reference constructor from a raw pointer, an adopting form, get and arrow operators",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x237180",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft written from the listing",
+        "best capacity compared first",
+        "stack subtraction moved into an inline helper",
+        "object read as the base type, cast to a soul gem inside the test",
+        "soul test folded into the loop condition"
+      ],
+      "still_differs": "the draft is three bytes shorter; same steps, other registers for the visitor, the entry, the gem and the count",
+      "suspected_cause": "the order of the declarations at the start",
+      "best_similarity": 48.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/237180/1"
+      }
+    }
+  ]
+}

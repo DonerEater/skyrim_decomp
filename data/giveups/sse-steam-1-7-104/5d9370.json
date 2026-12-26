@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d9370",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six spellings of the search loop",
+        "a free function against a member",
+        "accessors",
+        "different forms of the handle local"
+      ],
+      "still_differs": "One scratch register differs: the array data pointer inside the search loop. Best: 191 of 191 bytes long, 100 of 191 compared bytes",
+      "suspected_cause": "not recorded",
+      "best_similarity": 52.36,
+      "similarity_basis": "compared code bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

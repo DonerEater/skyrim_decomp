@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x131c130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one constructor template that makes the task with placement new in the initializer list and stores its delete function"
+      ],
+      "still_differs": "Two of the saved values are kept in each other's registers through the whole function. (Compared in the same run as 0x131bb40, whose record has the measured value.)",
+      "suspected_cause": "Another way of handing over the arguments, or a step of its own that makes the task.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

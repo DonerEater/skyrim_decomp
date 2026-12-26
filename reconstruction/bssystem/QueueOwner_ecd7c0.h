@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; run-time type information through the included merged header).
+// Source exposure: mixed (the pinned image listing; through EntryDB_246130.h, run-time type information, community headers and a sibling body).
 // Code origin: from the pinned image listing; the merge follows merged bssystem/EntryDB_246130.
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, EntryLink, EntryQueueBucket: from the merged header EntryDB_246130.h, labelled there
@@ -24,7 +24,7 @@ public:
     void FunctionECD7C0(std::uint32_t a_oldCount, std::uint32_t a_newCount);  // compared: 0xecd7c0
 
 private:
-    // Eight lists used in turn. The same queue as in EntryDB, where it is private.
+    // Eight lists used in turn. The same queue as in EntryDB.
     class EntryQueue
     {
     public:

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbbd9d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the listing and compared offsets with the class layout"
+      ],
+      "still_differs": "the class cannot express the fields the body reads",
+      "suspected_cause": "function belongs to a different class than the unit's",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

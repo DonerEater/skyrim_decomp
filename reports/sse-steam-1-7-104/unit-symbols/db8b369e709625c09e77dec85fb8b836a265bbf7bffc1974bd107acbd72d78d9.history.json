@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db8b369e709625c09e77dec85fb8b836a265bbf7bffc1974bd107acbd72d78d9.json",
+  "versions": [
+    {
+      "sha256": "db8b369e709625c09e77dec85fb8b836a265bbf7bffc1974bd107acbd72d78d9",
+      "base": null,
+      "added": [
+        "?Functionb09cb0@hkbEventDrivenModifier@@UEAAXAEBVhkbContext_b01df0@@PEAX@Z",
+        "?Functionace3b0@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z"
+      ]
+    }
+  ]
+}

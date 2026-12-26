@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa89100",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "explicit instantiation of the push function of std::stack: passes the compare, but the screen has no stack in its list of standard headers",
+        "explicit instantiation of push_back of std::deque"
+      ],
+      "still_differs": "push_back of the deque alone has the same size, but one branch is laid out another way",
+      "suspected_cause": "the original is the push function of std::stack; add the header to the list of the screen, then instantiate it",
+      "best_similarity": 93.37,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

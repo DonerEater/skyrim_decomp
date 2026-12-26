@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; the listing of the pinned image).
+// Source exposure: mixed (community declarations; Fallout 4 sibling; CrashLogger PDB names; the listing of the pinned image).
 // Code origin: names, slot order and member offsets from CharmedBaryon/CommonLibSSE-NG (MIT); only what the destructor uses is modelled
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReferenceEffect, ReferenceEffect::~ReferenceEffect, ReferenceEffect::controller, ReferenceEffect::target, ReferenceEffect::aimAtTarget, ReferenceEffect::finished, ReferenceEffect::ownController, ReferenceEffect::pad42, ReferenceEffect::pad44, ReferenceEffectController, ReferenceEffectController::~ReferenceEffectController, ReferenceEffectController::RemoveHitEffect, ReferenceEffectController::HandleEvent, ReferenceEffectController::GetElapsedTime, ReferenceEffectController::GetScale, ReferenceEffectController::SwitchAttachedRoot, ReferenceEffectController::GetSourcePosition, ReferenceEffectController::GetUseSourcePosition, ReferenceEffectController::GetNoInitialFlare, ReferenceEffectController::GetEffectPersists, ReferenceEffectController::GetGoryVisuals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffect, BSTempEffect::~BSTempEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the base members are one padding block
 // BSUntypedPointerHandle, BSUntypedPointerHandle::iBits, BSUntypedPointerHandle::hNull: SIBLING(fo4-private@1b765c70, author-permission); the handle type and its null constant as the sibling destructor writes them
+// ReferenceEffect::Detach: CRASHLOGGER_PDB(59818@2026.10.24)
 // pad08: GUESS
 #pragma once
 
@@ -48,6 +49,8 @@ class ReferenceEffect : public BSTempEffect
 {
 public:
     ~ReferenceEffect() override;  // 00, compared: 0x5db120
+
+    void Detach();  // callee at 0x5db5e0, declared only
 
     ReferenceEffectController* controller;  // 30
     BSUntypedPointerHandle target;          // 38

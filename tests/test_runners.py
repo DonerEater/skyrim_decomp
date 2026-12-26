@@ -71,7 +71,7 @@ class Config(unittest.TestCase):
             made = host(**{'host_id': 'local-wine', 'machine': 'operator-workstation', **over})
             with mock.patch.object(runners.local_load.os, 'cpu_count', return_value=cores):
                 return runners.validate(config(hosts={'mac': made, 'winpc': ssh_host()}), root='/repo')['hosts']['mac']['max_parallel']
-        self.assertEqual([limit(), limit(2), limit(64), limit(host_id='local-native')], [6, 2, 8, 6])
+        self.assertEqual([limit(), limit(2), limit(64), limit(host_id='local-native')], [6, 2, 16, 6])
         for kept in (dict(max_parallel_fixed=True), dict(machine='other'), dict(host_id='mac-wine')):
             self.assertEqual(limit(**kept), 2)
         self.assertEqual([limit(max_parallel=n) for n in (1, 3, 5)], [1, 3, 5])  # any other number was chosen
@@ -822,6 +822,96 @@ class AgentEndToEnd(unittest.TestCase):
         self.assertNotIn(str(self.tmp), out)
         self.assertEqual([p.name for p in (self.tmp / 'work').iterdir() if p.name != '.prep'], [])
         self.assertEqual(list((self.tmp / 'stage').iterdir()), [])
+
+    def local_object(self):
+        from test_pipeline import load_script
+
+        attempt = load_script('attempt')
+        self.task['symbols_local'] = self.files[pipeline.PRIVATE_SYMBOLS]
+        code, out, dest, worker, _ = self.run_one('local')
+        self.assertEqual(code, 0, out)
+        private = ROOT / '.local'
+        private.mkdir(exist_ok=True)
+        directory = Path(tempfile.mkdtemp(dir=private))
+        self.addCleanup(shutil.rmtree, directory)
+        shutil.copytree(dest, directory / 'unit')
+        return attempt, worker, directory / 'unit'
+
+    def test_rebinding_compares_the_local_object_again_with_the_new_name_and_map(self):
+        attempt, worker, dest = self.local_object()
+        fn = self.task['functions'][0]
+        report = dest / hex(fn['rva']) / 'report.json'
+        original = json.loads(report.read_text())
+        renamed = dict(self.task, functions=[dict(fn, symbol='missing')])
+        self.assertEqual(attempt.recompare_local(renamed, worker, self.files, dest), 1)
+        self.assertEqual(json.loads(report.read_text())['function']['symbol'], 'missing')
+        symbols = self.task['symbols_local']
+        symbols.write_bytes(symbols.read_bytes() + b'\n')
+        self.assertEqual(attempt.recompare_local(self.task, worker, self.files, dest), 0)
+        self.assertEqual(json.loads(report.read_text()), dict(original, symbol_map_sha256=sha(symbols)))
+        self.assertEqual((dest / 'unit-exit.txt').read_text().strip(), '0')
+        self.assertEqual(json.loads((dest / 'result.json').read_text())['functions'][0]['result'], 'pass')
+
+    def test_rebinding_requires_the_exact_build_inputs_and_object(self):
+        attempt, worker, dest = self.local_object()
+        fn = self.task['functions'][0]
+        resized = dict(self.task, functions=[dict(fn, size=fn['size'] + 1)])
+        self.assertIsNone(attempt.recompare_local(resized, worker, self.files, dest))
+        for name in (self.task['compiled'], self.task['recipe'], 'tools/verifier/pinned.sha256'):
+            with self.subTest(name=name):
+                files = {**self.files, name: self.image}
+                self.assertIsNone(attempt.recompare_local(self.task, worker, files, dest))
+        (dest / 'candidate.obj').write_bytes(b'incomplete')
+        with self.assertRaises(pipeline.PipelineError):
+            attempt.recompare_local(self.task, worker, self.files, dest)
+
+    def test_rebinding_does_not_turn_a_failed_comparator_into_a_mismatch(self):
+        attempt, worker, dest = self.local_object()
+        with mock.patch('verify_function.run', return_value=(2, 'no verdict')), self.assertRaises(pipeline.PipelineError):
+            attempt.recompare_local(self.task, worker, self.files, dest)
+        for fault in (OSError(28, 'disk full'), RuntimeError('interrupted')):
+            with self.subTest(fault=fault), mock.patch('verify_function.run', side_effect=fault), \
+                    self.assertRaises(pipeline.PipelineError):
+                attempt.recompare_local(self.task, worker, self.files, dest)
+
+    def test_rebinding_rejects_a_stale_pass_for_the_same_object_and_map(self):
+        attempt, worker, dest = self.local_object()
+        fn = self.task['functions'][0]
+        renamed = dict(self.task, functions=[dict(fn, symbol='missing')])
+        with mock.patch('verify_function.run', return_value=(0, 'pass')), \
+                self.assertRaisesRegex(pipeline.PipelineError, 'inputs changed'):
+            attempt.recompare_local(renamed, worker, self.files, dest)
+
+    def test_rebinding_accepts_the_extra_identity_of_an_internal_report(self):
+        import verify_function
+
+        attempt, worker, dest = self.local_object()
+        compare = verify_function.run
+
+        def internal(description, obj, record, image, report_path, diagnostics):
+            code, text = compare(description, obj, record, image, report_path, diagnostics)
+            report = json.loads(report_path.read_text())
+            report['function']['internal_identity'] = {'kind': 'static'}
+            report_path.write_text(json.dumps(report))
+            return code, text
+
+        with mock.patch.object(verify_function, 'run', internal):
+            self.assertIsNotNone(attempt.recompare_local(self.task, worker, self.files, dest))
+
+    def test_rebinding_rejects_an_object_changed_after_the_initial_hash(self):
+        import verify_function
+
+        attempt, worker, dest = self.local_object()
+        compare = verify_function.run
+
+        def changed(*args):
+            with (dest / 'candidate.obj').open('ab') as obj:
+                obj.write(b'changed')
+            return compare(*args)
+
+        with mock.patch.object(verify_function, 'run', changed), \
+                self.assertRaisesRegex(pipeline.PipelineError, 'inputs changed'):
+            attempt.recompare_local(self.task, worker, self.files, dest)
 
     def test_ssh_stub_sends_only_plain_tokens_and_no_source(self):
         code, out, dest, worker, transport = self.run_one('ssh')

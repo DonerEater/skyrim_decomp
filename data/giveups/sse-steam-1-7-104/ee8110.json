@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xee8110",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "The search as a separate function of the stream, after the sibling",
+        "The storage accessor as a conditional and as a branch",
+        "The size functions in the base class"
+      ],
+      "still_differs": "One member is read twice where the candidate reads it once, and one address is worked out in another place",
+      "suspected_cause": "As for 0xee7e50, the original small array class",
+      "best_similarity": 86.1,
+      "similarity_basis": "aligned shape similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

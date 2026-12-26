@@ -1,47 +1,64 @@
 name: Publish research report
+# Publishes the site that "Infrastructure checks" already built and checked, instead of validating and
+# building it a second time. A workflow of its own, so a GitHub Pages fault never turns that one red:
+# the PR bots stop merging while it is.
 on:
-  push:
+  workflow_run:
+    workflows: [Infrastructure checks]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
-  actions: read
-# A started run finishes; later pushes wait, and only the newest waiting run is kept.
-# Cancelling in progress meant merges closer together than one build never deployed.
+permissions: {}
+# A started deployment finishes; later ones wait, and only the newest waiting one is kept.
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-        with:
-          python-version: '3.13'
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: .local/revision-cache/publication-blobs.sqlite3
-          key: scan-cache-${{ github.sha }}
-          restore-keys: scan-cache-
-      # Validates the tree and builds the site from the same data, as check.yml does.
-      - run: python3 tools/ci_check.py
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: dist
   deploy:
-    needs: build
+    # The branch filter also matches a pull request from a fork's own `main`; only pushes publish.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      # The `check` job uploads its site only after everything in it passed. Runs can finish out of
+      # order, so this takes the newest main push that has a site, whichever run finished just now:
+      # the published site never goes back to an older revision.
+      - name: Fetch the newest checked site
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/workflows/check.yml/runs?branch=main&event=push&per_page=30" \
+            --jq '.workflow_runs[] | "\(.id) \(.head_sha)"' > runs.txt
+          while read -r run sha; do
+            sites=$(gh api "repos/$GH_REPO/actions/runs/$run/artifacts?name=checked-site" \
+              --jq '[.artifacts[] | select(.expired | not)] | length')
+            if [ "$sites" != 0 ]; then
+              gh run download "$run" --name checked-site --dir site
+              test -s site/artifact.tar
+              echo "site of $sha, run $run"
+              echo "found=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done < runs.txt
+          echo "no recent main run has a checked site"
+      # deploy-pages only deploys an artifact of its own run.
+      - if: steps.site.outputs.found == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: github-pages
+          path: site/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+      - if: steps.site.outputs.found == 'true'
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment

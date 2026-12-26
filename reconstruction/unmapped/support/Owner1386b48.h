@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // Owner1386b48, LockedChildList1386b48, LockedDoubleBuffer1386b48, Owner1386b48LockedComposite, Owner1386b48Base178, Owner1386b48State, their members: GUESS(low) STANDIN; partial views. The base offsets and slots are observed; the members come from the constructor at 0x1386490 and the destructor at 0x1386d80
-// AsyncOperationProxy: EXE_RTTI; CriticalSection, Lock13052c0, SharedLockGuard13052c0, Owner1386cc0, CompositeBase130a390, ChildBuffer130a390, ChildVector130a390, PrimaryBase130a390, bnet::UniquePtr: declared and labelled in the included headers
+// AsyncOperationProxy: EXE_RTTI; CriticalSection, Lock13052c0, SharedLockGuard13052c0, InstanceCounted, Counted3351408, CompositeBase130a390, ChildBuffer130a390, ChildVector130a390, PrimaryBase130a390, bnet::UniquePtr: declared and labelled in the included headers
 // bnet::Composite<bnet::ta::ThreadSafe>: CRASHLOGGER_PDB(59818@2026.10.24); its name for the class that is Owner1386b48LockedComposite here
 #pragma once
 #include <cstddef>
@@ -13,8 +13,8 @@
 #include "../../bscore/BSThread_ce3fe0.h"
 #include "../../bsmain/AsyncOperationProxy_1290ca0.h"
 #include "FreeFunction_13052c0.h"
+#include "InstanceCounted_1386850.h"
 #include "Object130a390.h"
-#include "Owner1386cc0.h"
 
 // Several of the functions behind the slots below are merged too, as members of partial views. Those cannot stand in a
 // virtual slot, so the slots are declared here with their own names, and the address says which it is.
@@ -111,8 +111,11 @@ static_assert(offsetof(Owner1386b48State, lock) == 0x58, "Owner1386b48State::loc
 static_assert(sizeof(Owner1386b48State) == 0x78, "Owner1386b48State size");
 
 // The class whose tables hold both 0x1386b48 and 0x138856c. Its deleting destructor frees 0x230 bytes. Its base at
-// 0x198 is the merged Owner1386cc0. Its other overrides are not declared.
-class Owner1386b48 : public Owner1386b48LockedComposite, public Owner1386b48Base178, public Owner1386cc0
+// 0x198 counts the living objects; its deleting destructor is at 0x1386cc0. Its other overrides are not declared.
+class Owner1386b48 :
+    public Owner1386b48LockedComposite,
+    public Owner1386b48Base178,
+    public InstanceCounted<Counted3351408>
 {
 public:
     Owner1386b48();

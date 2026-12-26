@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd310b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "one condition with inline flag getters",
+        "the flags tested separately"
+      ],
+      "still_differs": "the original tests two flags one after the other; the draft joins them into one test",
+      "suspected_cause": "guess: one getter returns bool through a bit-field",
+      "best_similarity": 64.58,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

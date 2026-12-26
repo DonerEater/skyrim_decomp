@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x144a620",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "an item with a move of its own that may fail: the bytes agree, but the callee it names cannot be a constructor",
+        "an item with a declared copy and an implicit move"
+      ],
+      "still_differs": "the callee 0x13f2320 takes only the two items and returns nothing, so it is no constructor; without it the clean-up for a failing move is missing",
+      "suspected_cause": "guess: the library makes the moved item in a static helper of an allocator or trait class; which class that is was not found",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

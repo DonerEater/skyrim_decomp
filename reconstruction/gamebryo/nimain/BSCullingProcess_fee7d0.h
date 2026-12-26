@@ -1,81 +1,58 @@
-// Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: original reconstruction from the contributor-owned image; AutoMemContext scope guard adapted from sibling source below.
-// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install)
-// BSCullingProcess, NiAVObject, AutoMemContext, roomSharedMap: CRASHLOGGER_PDB(59818@2026.10.24)
-// PointerHash, RoomSharedEntry, RoomSharedTable, TryInsertRoomShared, Contains, InsertNew, Insert, g_memoryContext_tls_0x768, previous, key, value, next, unk00, size, freeCount, lastFree, sentinel, unk18, entries, unrecovered00000: GUESS(low) STANDIN
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSTScatterTableKernel_12b7770.h, an anonymous Fallout 4 sibling; through ScatterTable_feeb30.h, an anonymous Fallout 4 sibling and symbol-file names)
+// Code origin: original; written from the pinned image listing, names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSCullingProcess, roomSharedMap: CRASHLOGGER_PDB(59818@2026.10.24); there the map starts eight bytes earlier, with a word that ScatterTable_feeb30 does not have
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the argument is one is a guess
+// Functionfee7d0, HasObject, MarkObject, kCullingContext, unk00, a_table, a_key, a_object, hash, seen, previous, entry, entries, context: GUESS(low); the class is a guess from roomSharedMap, which lies where this function finds its table
+// Partial declaration for this unit: other units of this class still keep their own (open R1 work).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct NiAVObject;
+#include "bscore/AutoMemContext.h"
+#include "unmapped/support/ScatterTable_feeb30.h"
 
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
+class NiAVObject;
 
-struct PointerHash {
-    explicit PointerHash(NiAVObject* key);
-    std::uint32_t value;
-};
+class BSCullingProcess
+{
+public:
+    // The allocation context in which the table grows.
+    static constexpr std::uint32_t kCullingContext = 26;
 
-struct RoomSharedEntry {
-    NiAVObject* key;
-    bool value;
-    RoomSharedEntry* next;
-};
-static_assert(offsetof(RoomSharedEntry, value) == 0x08, "RoomSharedEntry::value offset");
-static_assert(offsetof(RoomSharedEntry, next) == 0x10, "RoomSharedEntry::next offset");
-static_assert(sizeof(RoomSharedEntry) == 0x18, "RoomSharedEntry size");
+    bool Functionfee7d0(NiAVObject* a_object);
 
-struct RoomSharedTable {
-    // Returns true when key is already present in the scatter table.
-    bool Contains(NiAVObject* key) const
+    // Whether the table has an entry for the key.
+    static bool HasObject(const ScatterTable_feeb30& a_table, std::uint64_t a_key)
     {
-        PointerHash hash(key);
-        RoomSharedEntry* table = entries;
-        if (!table) {
+        const std::uint32_t hash = CRC_feeb30(a_key);
+        const Entry_feeb30* entries = a_table.pTable;
+        if (!entries) {
             return false;
         }
-        RoomSharedEntry* entry = &table[hash.value & (size - 1)];
-        if (entry->next == nullptr) {
+        const Entry_feeb30* entry = &entries[hash & (a_table.uiSize - 1)];
+        if (!entry->pNext) {
             return false;
         }
         do {
-            if (entry->key == key) {
+            if (entry->Key == a_key) {
                 return true;
             }
-            entry = entry->next;
-        } while (entry != sentinel);
+            entry = entry->pNext;
+        } while (entry != a_table.pSentinel);
         return false;
     }
 
-    // Inserts a newly seen key with value true into the scatter table.
-    void InsertNew(NiAVObject*& key)
+    // Adds an entry for the key; what the table held for it before is not kept.
+    static void MarkObject(ScatterTable_feeb30& a_table, const std::uint64_t& a_key)
     {
-        bool flag = true;
-        bool inserted;
-        Insert(&key, &flag, &inserted);
+        const std::uint8_t              seen = 1;
+        NoOpPreviousValueFunctor_feeb30 previous;
+        a_table.SetAtImpl(a_key, seen, previous);
     }
 
-    void Insert(NiAVObject* const* key, const bool* value, bool* inserted);
-
-    std::uint32_t unk00;
-    std::uint32_t size;
-    std::uint32_t freeCount;
-    std::uint32_t lastFree;
-    RoomSharedEntry* sentinel;
-    std::uint64_t unk18;
-    RoomSharedEntry* entries;
+    std::uint8_t        unk00[0x30168];    // 00000
+    ScatterTable_feeb30 roomSharedMap;     // 30168
 };
-static_assert(offsetof(RoomSharedTable, size) == 0x04, "RoomSharedTable::size offset");
-static_assert(offsetof(RoomSharedTable, sentinel) == 0x10, "RoomSharedTable::sentinel offset");
-static_assert(offsetof(RoomSharedTable, entries) == 0x20, "RoomSharedTable::entries offset");
-
-class BSCullingProcess {
-public:
-    std::uint8_t unrecovered00000[0x30168];
-    RoomSharedTable roomSharedMap;
-
-    bool TryInsertRoomShared(NiAVObject* object);
-};
-static_assert(offsetof(BSCullingProcess, roomSharedMap) == 0x30168, "roomSharedMap offset");
+static_assert(offsetof(BSCullingProcess, roomSharedMap) == 0x30168, "BSCullingProcess::roomSharedMap offset");

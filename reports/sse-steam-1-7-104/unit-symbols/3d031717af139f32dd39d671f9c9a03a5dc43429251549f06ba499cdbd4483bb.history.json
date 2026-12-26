@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3d031717af139f32dd39d671f9c9a03a5dc43429251549f06ba499cdbd4483bb.json",
+  "versions": [
+    {
+      "sha256": "3d031717af139f32dd39d671f9c9a03a5dc43429251549f06ba499cdbd4483bb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1MainMenu@@UEAA@XZ",
+        "??_7MainMenu@@6BIMenu@@@",
+        "??_7MainMenu@@6B?$BSTEventSink@VBSSystemEvent@@@@@",
+        "??_7MainMenu@@6B?$BSTEventSink@VBSSaveDataEvent@@@@@",
+        "??_7MainMenu@@6BGFxFunctionHandler@@@",
+        "?kText_18ef430@@3QBDB",
+        "?kText_18ef440@@3QBDB",
+        "?g_messageBox3258210@@3PEAVMessageBoxData@@EA",
+        "?Function963370@@YAXPEAVMessageBoxData@@@Z",
+        "?g_movie3258250@@3V?$GPtr@VGFxMovieView@@@@A",
+        "?g_value3258258@@3VGFxValue@@A",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_value3258270@@3VGFxValue@@A",
+        "?g_messageBox3258218@@3PEAVMessageBoxData@@EA",
+        "?Function600350@@YAXXZ",
+        "?g_object3220e70@@3PEAVObject610430@@EA",
+        "?Function610430@@YAXPEAVObject610430@@@Z",
+        "?GetSaveDataUtility159a8d0@@YAPEAUSaveDataUtility957fd0@@XZ",
+        "?RemoveEventSink@?$BSTEventSource@VBSSaveDataEvent@@@@QEAAXPEAV?$BSTEventSink@VBSSaveDataEvent@@@@@Z",
+        "?GetSystemUtility1598ef0@@YAPEAUSystemUtility957fd0@@XZ",
+        "?RemoveEventSink@?$BSTEventSource@VBSSystemEvent@@@@QEAAXPEAV?$BSTEventSink@VBSSystemEvent@@@@@Z",
+        "?g_mainMenu3258220@@3PEAVMainMenu@@EA",
+        "?g_uiSaveLoadManager31e0140@@3PEAVUISaveLoadManager@@EA",
+        "?Function98f390@UISaveLoadManager@@QEAAXXZ",
+        "?Function63bf40@@YAXXZ",
+        "?SetTexture@BSScaleformExternalTexture@@QEAAXPEAVNiTexture@@@Z",
+        "??1BSScaleformExternalTexture@@QEAA@XZ",
+        "??_7GFxFunctionHandler@@6B@",
+        "??1GRefCountImplCore@@UEAA@XZ",
+        "??_7?$BSTEventSink@VBSSaveDataEvent@@@@6B@",
+        "??_7?$BSTEventSink@VBSSystemEvent@@@@6B@",
+        "??1IMenu@@UEAA@XZ"
+      ]
+    }
+  ]
+}

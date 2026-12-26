@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7357518da3c00260a32de55cf861af8f6f763225f53c76295eb61d9d58b94ada.json",
+  "versions": [
+    {
+      "sha256": "7357518da3c00260a32de55cf861af8f6f763225f53c76295eb61d9d58b94ada",
+      "base": null,
+      "added": [
+        "?Functionc2ce90@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0hkpStorageExtendedMeshShape@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

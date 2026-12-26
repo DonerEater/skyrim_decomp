@@ -11,7 +11,7 @@
 
 bool CombatInventoryItemMagic::Function82ed80() const
 {
-    return member10 != nullptr && member48 != nullptr;
+    return item != nullptr && member48 != nullptr;
 }
 
 // GetType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

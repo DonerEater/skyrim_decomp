@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nipersistentsrctexturerendererdata.cpp:906
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.cpp:39
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSSimpleList, ImageSpaceModifierInstance, ImageSpaceModifierInstanceForm, ImageSpaceModifierInstanceForm::imod, ImageSpaceModifierInstance::IsForm, ImageSpaceModifierInstance::flags, NiPointer, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSimpleList, ImageSpaceModifierInstance, ImageSpaceModifierInstanceForm, ImageSpaceModifierInstanceForm::imod, ImageSpaceModifierInstanceForm::Trigger, a_strength, a_target, ImageSpaceModifierInstance::IsForm, ImageSpaceModifierInstance::flags, NiPointer, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm: SYMBOLS(tesv-2013-map)
 // BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::AddTail, BSSimpleList::Remove: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // g_TES, g_defaultIModDuration, TESModifiersHolder, CopyFrom, DestroyNode, VFunc02, VFunc38: GUESS(low)
@@ -59,6 +59,8 @@ public:
     {
         return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
+
+    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* a_imod, float a_strength, NiAVObject* a_target);  // compared: 0x2a3940
 
     TESImageSpaceModifier* imod;  // 28
     std::uint8_t unk30[0x20];     // 30

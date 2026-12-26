@@ -27,23 +27,30 @@ def complete(kept, task):
     """True when the result folder holds the exact object it names and a passing report of every function."""
     try:
         result = json.loads((kept / 'result.json').read_text())
-        return (result['object_sha256'] == hashlib.sha256((kept / 'candidate.obj').read_bytes()).hexdigest()
-                and all(json.loads((kept / f'0x{fn["rva"]:x}' / 'report.json').read_text())['result'] == 'pass'
-                        for fn in task['functions']))
+        if result['object_sha256'] != hashlib.sha256((kept / 'candidate.obj').read_bytes()).hexdigest():
+            return False
+        for fn in task['functions']:
+            report = json.loads((kept / hex(fn['rva']) / 'report.json').read_text())
+            # Siblings share the object. A misplaced passing report must not mark a different function done.
+            if (report['result'] != 'pass' or report['candidate']['object_sha256'] != result['object_sha256']
+                    or report['function']['build_id'] != task['build_id']
+                    or any(report['function'][key] != fn[key] for key in ('rva', 'size', 'symbol'))):
+                return False
+        return True
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
 
-def adopt(source, task, files, host_id):
+def adopt(source, task, files, host_id, *, ignore=None, expected_files=None):
     """Copy the passing result folder `source` to the task and mark it as the task's own."""
     kept = task['dir'] / 'confirm' / host_id
     part = kept.with_name(f'.{host_id}.part')
     try:
         shutil.rmtree(part, ignore_errors=True)
-        shutil.copytree(source, part)
+        shutil.copytree(source, part, ignore=ignore)
         shutil.rmtree(kept, ignore_errors=True)
         part.replace(kept)
-        compare_batch.mark_confirm(task['dir'], task, files, host_id, 0)
+        compare_batch.mark_confirm(task['dir'], task, files, host_id, 0, expected_files=expected_files)
     finally:
         shutil.rmtree(part, ignore_errors=True)
 

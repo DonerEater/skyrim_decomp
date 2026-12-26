@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7b0130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first body with a scoped memory context, a switch on the event kind and a find helper for held handlers; find helper takes the position first and resets it w...",
+        "find helper advances the position inside the test of the element; find helper leaves the loop from inside once a position is stored",
+        "find helper keeps the current position apart from the advancing one; range ends of the handler list test for an empty list first",
+        "range for loop over a handler list with its own begin and end; loop asks the list for its end again on every pass; end of the handler list is written as the ...",
+        "find helper advances the position after testing the element; find helper reads elements through the index operator of the list",
+        "end of the handler list is built from its begin; rebuild of the best kept version before further changes; range loop over the handler list with the end built...",
+        "while loop that steps the position as the handler is read; handler held as a reference to the list element; position declared before the loop and context obj..."
+      ],
+      "still_differs": "same size; the draft keeps the object, the event, the position and the handler in other registers",
+      "suspected_cause": "the type of the position in the handler list",
+      "best_similarity": 42.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7b0130/1"
+      }
+    }
+  ]
+}

@@ -6,7 +6,8 @@
 // CI hash: 0x13d2850 ?Function13d2850@Owner13d2850@@SAPEBD_K@Z
 #include "Owner13d2850_13d2850.h"
 
-// Returns the text constant for the values 1 to 11 in turn, and the last constant for any other value.
+// Returns the text constant for the values 1 to 11 in turn, and the last constant for any other value. The texts
+// are only declared here, not defined in this repository; what the numbers stand for is not known.
 const char* Owner13d2850::Function13d2850(std::uint64_t kind)
 {
     switch (kind) {

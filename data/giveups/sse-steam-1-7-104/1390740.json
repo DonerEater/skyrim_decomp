@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1390740",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a derived exception",
+        "the default copy"
+      ],
+      "still_differs": "an additional virtual table is stored here",
+      "suspected_cause": "the copy constructor of the standard exception itself",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x104ab70",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the step and the limit set in both branches",
+        "both assigned in one expression",
+        "std::min with either order"
+      ],
+      "still_differs": "the target keeps the whole calculation of the two cases apart; the candidate shares the tail",
+      "suspected_cause": "guess: the two cases call one inlined helper with their own settings",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "12 rounds of measured spellings, the last 4 without a gain"
+      ],
+      "still_differs": "only the last statement of the larger branch: the sum of the unsimulated and the left-over time is formed in the other operand",
+      "suspected_cause": "a compound assignment on another variable",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,24 +2,29 @@
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BShkbAnimationGraph: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the members the graph variable functions use are declared
-// GetGraphVariableBool, SetGraphVariableBool, SetGraphVariableFloat, SetGraphVariableInt: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetGraphVariableBool, GetGraphVariableFloat, GetGraphVariableInt, SetGraphVariableBool, SetGraphVariableFloat, SetGraphVariableInt: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_variableName, a_out, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetGraphVariableVector, GetGraphVariableQuaternion: GUESS(low); the image keeps the vector and the quaternion variables in the same list of four-float values
 // projectDBData, behaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Functionbca010: GUESS(low); CrashLogger gives this address only an address-based name on BShkbAnimationGraph
 // ProjectDBData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the table the functions search is declared
-// variableIndices, VariableIndexTable, VariableIndexEntry, Find, capacity, sentinel, entries, key, index, next, hash, entry: STANDIN GUESS(low); a chained hash table from a variable name to its index
+// variableIndices, VariableIndexTable, VariableIndexEntry, Find, FindEntry, capacity, sentinel, entries, key, index, next, hash, entry: STANDIN GUESS(low); a chained hash table from a variable name to its index
 // BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the stored pointer is declared
 // HashKeyce25f0, hashOut: GUESS(low); the name most merged units give this callee
 // hkbBehaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbVariableValue, i, f: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkbVariableValueSet, m_wordVariableValues, hkArray, hkArray::_data, _size: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbVariableValueSet, m_wordVariableValues, m_quadVariableValues, hkArray, hkArray::_data, _size: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BShkbUtils, GetCurrentVariableSetFromGraph: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // variableSet, found: GUESS(low)
+// hkQuaternion, m_vec: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// GetWordVariable, GetQuadVariable, a_member, T: GUESS(low)
 // a_graph, unk000, unk00, unk10, unk20: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../bshavok/hkVector4.h"
 
 class hkbBehaviorGraph;
 
@@ -46,8 +51,8 @@ static_assert(offsetof(VariableIndexEntry, next) == 0x10, "VariableIndexEntry::n
 
 struct VariableIndexTable
 {
-    // Returns the index stored for a variable name, or -1 when the name is not in the table.
-    std::int32_t Find(const BSFixedString& a_variableName) const
+    // Returns the slot that holds a variable name, or null when the name is not in the table.
+    const VariableIndexEntry* FindEntry(const BSFixedString& a_variableName) const
     {
         std::uint32_t hash;
         HashKeyce25f0(&hash, a_variableName._data);
@@ -56,13 +61,20 @@ struct VariableIndexTable
             if (entry->next) {
                 do {
                     if (entry->key._data == a_variableName._data) {
-                        return entry->index;
+                        return entry;
                     }
                     entry = entry->next;
                 } while (entry != sentinel);
             }
         }
-        return -1;
+        return nullptr;
+    }
+
+    // Returns the index stored for a variable name, or -1 when the name is not in the table.
+    std::int32_t Find(const BSFixedString& a_variableName) const
+    {
+        const VariableIndexEntry* entry = FindEntry(a_variableName);
+        return entry ? entry->index : -1;
     }
 
     std::uint8_t        unk00[0xC];  // 00
@@ -101,8 +113,16 @@ struct hkbVariableValueSet
 {
     std::uint8_t              unk00[0x10];           // 00
     hkArray<hkbVariableValue> m_wordVariableValues;  // 10
+    hkArray<hkVector4>        m_quadVariableValues;  // 20
 };
 static_assert(offsetof(hkbVariableValueSet, m_wordVariableValues) == 0x10, "hkbVariableValueSet::m_wordVariableValues offset");
+static_assert(offsetof(hkbVariableValueSet, m_quadVariableValues) == 0x20, "hkbVariableValueSet::m_quadVariableValues offset");
+
+// A rotation: the imaginary part, then the real part.
+struct hkQuaternion
+{
+    hkVector4 m_vec;  // 00
+};
 
 namespace BShkbUtils
 {
@@ -113,10 +133,22 @@ class BShkbAnimationGraph
 {
 public:
     bool GetGraphVariableBool(const BSFixedString& a_variableName, bool& a_out) const;  // 0xbd5830
+    bool GetGraphVariableFloat(const BSFixedString& a_variableName, float& a_out) const;  // 0xbd3420
+    bool GetGraphVariableInt(const BSFixedString& a_variableName, std::int32_t& a_out) const;  // 0xbd34e0
+    bool GetGraphVariableQuaternion(const BSFixedString& a_variableName, hkQuaternion& a_out) const;  // 0xbd5520
+    bool GetGraphVariableVector(const BSFixedString& a_variableName, hkVector4& a_out) const;  // 0xbd55e0
     bool SetGraphVariableBool(const BSFixedString& a_variableName, bool a_in);          // 0xbd6c20
     bool SetGraphVariableFloat(const BSFixedString& a_variableName, float a_in);        // 0xbd6b60
     bool SetGraphVariableInt(const BSFixedString& a_variableName, std::int32_t a_in);   // 0xbd6aa0
     hkbVariableValue* Functionbca010(const BSFixedString& a_variableName) const;        // 0xbca010
+
+    // Reads a variable of one word, as the member of the word that a_member names; false when it is not found.
+    template <class T>
+    bool GetWordVariable(const BSFixedString& a_variableName, T hkbVariableValue::*a_member, T& a_out) const;
+
+    // Reads a variable of four floats; false when it is not found.
+    template <class T>
+    bool GetQuadVariable(const BSFixedString& a_variableName, T& a_out) const;
 
     std::uint8_t      unk000[0x200];  // 000
     ProjectDBData*    projectDBData;  // 200

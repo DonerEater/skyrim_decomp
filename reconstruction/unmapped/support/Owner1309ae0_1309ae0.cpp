@@ -6,7 +6,8 @@
 // CI hash: 0x1309ae0 ?Function1309ae0@Owner1309ae0@@SAPEBDH@Z
 #include "Owner1309ae0_1309ae0.h"
 
-// Returns one of nine texts for the values 1 to 9; any other value gets a tenth text.
+// Returns one of nine texts for the values 1 to 9; any other value gets a tenth text. The texts are only
+// declared here, not defined in this repository; what the numbers stand for is not known.
 const char* Owner1309ae0::Function1309ae0(int a_value)
 {
     switch (a_value) {

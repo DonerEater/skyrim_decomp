@@ -16,9 +16,9 @@ void Pathing::sub_1410AD180(const PathingRequest& request, PathingRoute& route)
         return;
     }
 
-// NOTE: A nonempty route must supply storage for all counted steps.
-    PathingStep* last = &route.steps[route.stepCount - 1];
-    const PathingStep* previous = &route.steps[route.stepCount - 2];
+    PathingStep* last = route.GetStep(route.stepCount - 1);
+    const PathingStep* previous = route.GetStep(route.stepCount - 2);
+    // NOTE: original tests both element addresses for null, which the step count check above already rules out.
     if (last && previous) {
         const float measure = settings.PathingMeasure(*last);
         const float dx = last->position.x - previous->position.x;

@@ -6,6 +6,7 @@ import struct
 import sys
 import unittest
 import tempfile
+from unittest import mock
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'tools'),
                 str(Path(__file__).resolve().parents[1] / 'tools/verifier')]
@@ -72,10 +73,20 @@ class InternalComparatorTests(unittest.TestCase):
             for name, data in [('recipe.json', args['recipe_bytes']), ('candidate.obj', args['object_bytes']),
                                ('image.dll', args['image_bytes'])]:
                 (root / name).write_bytes(data)
-            code, _ = vf.run(root / 'task.json', root / 'candidate.obj', root / 'build.json', root / 'image.dll',
-                             root / 'report.json', diagnostics=root / 'diagnostics.json')
-            self.assertEqual(code, 0)
-            self.assertEqual(json.loads((root / 'report.json').read_text())['contract_version'], 3)
+            report, diagnostics = root / 'report.json', root / 'diagnostics.json'
+            inputs = root / 'task.json', root / 'candidate.obj', root / 'build.json', root / 'image.dll', report, diagnostics
+            identity = args['task']['internal_identity']
+            original = identity['object_sha256']
+            for pin, code in ((original, 0), ('0' * 64, 1), (original, 0)):
+                identity['object_sha256'] = pin
+                (root / 'task.json').write_text(json.dumps(files['task.json']))
+                expected = vf.run(*inputs)
+                self.assertEqual(expected[0], code)
+                self.assertEqual(json.loads(report.read_text())['contract_version'], 3)
+                saved = report.read_bytes(), diagnostics.read_bytes()
+                with mock.patch.object(vf.subprocess, 'run', side_effect=AssertionError):
+                    self.assertEqual(vf.run(*inputs, in_process=True), expected)
+                self.assertEqual((report.read_bytes(), diagnostics.read_bytes()), saved)
             files['task.json']['verify_task_schema'] = 1
             (root / 'task.json').write_text(json.dumps(files['task.json']))
             with self.assertRaises(vf.TaskFileError):

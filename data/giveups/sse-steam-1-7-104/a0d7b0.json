@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa0d7b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a direct call",
+        "a reference",
+        "accessors",
+        "a base class"
+      ],
+      "still_differs": "everything except the place of one moved instruction",
+      "suspected_cause": "how the callee receives its object",
+      "best_similarity": 58.82,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

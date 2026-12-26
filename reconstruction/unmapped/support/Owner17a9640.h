@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Allocator17a9640, Size17a9640, Array17a9640, Part3eb2c0, Part9727f0, Owner17a9640: GUESS(low) STANDIN
-// unk00, unk08, Function973680, a_free, unk18, unk30, g_owner32584a0: GUESS(low)
+// unk00, unk08, unk10, Function973680, a_free, unk18, unk30, g_owner32584a0: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -10,6 +10,7 @@
 class Allocator17a9640
 {
 public:
+    Allocator17a9640();  // callee at 0xce0cb0, declared only
     ~Allocator17a9640();
 
     void* unk00;          // 00
@@ -19,6 +20,7 @@ public:
 class Size17a9640
 {
 public:
+    Size17a9640();  // callee at 0xce0970, declared only
     ~Size17a9640();
 
     std::uint32_t unk00;  // 00
@@ -37,7 +39,8 @@ class Part3eb2c0
 public:
     ~Part3eb2c0();
 
-    std::uint64_t unk00[3];  // 00
+    Allocator17a9640 unk00;  // 00
+    Size17a9640 unk10;       // 10
 };
 
 class Part9727f0
@@ -45,7 +48,8 @@ class Part9727f0
 public:
     ~Part9727f0();
 
-    std::uint64_t unk00[3];  // 00
+    Allocator17a9640 unk00;  // 00
+    Size17a9640 unk10;       // 10
 };
 
 struct Owner17a9640

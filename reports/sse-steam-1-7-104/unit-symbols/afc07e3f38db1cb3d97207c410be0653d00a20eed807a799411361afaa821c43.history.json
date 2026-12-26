@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/afc07e3f38db1cb3d97207c410be0653d00a20eed807a799411361afaa821c43.json",
+  "versions": [
+    {
+      "sha256": "afc07e3f38db1cb3d97207c410be0653d00a20eed807a799411361afaa821c43",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?GetArmorValue@PlayerCharacter@@QEAAMPEAVInventoryEntryData@@@Z",
+        "??_7ArmorRatingVisitorBase@@6B@",
+        "?GetArmorRatingSkillMultiplier@ActorValueOwner@@SAMPEBV1@M@Z",
+        "?GetSkill@TESObjectARMO@@QEBAHXZ",
+        "?GetArmorFinalRating@@YAMPEAVInventoryEntryData@@MM@Z",
+        "?HandleEntryPoint@@YAXIPEAVActor@@PEAVTESObjectARMO@@PEAM@Z",
+        "??1ArmorRatingVisitorBase@@UEAA@XZ",
+        "??1IItemChangeVisitor@@UEAA@XZ"
+      ]
+    }
+  ]
+}

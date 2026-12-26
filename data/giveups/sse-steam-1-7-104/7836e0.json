@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7836e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 20 forms: the job array by reference and by pointer, the walk by index and by position"
+      ],
+      "still_differs": "the job array and the end of the walk have changed places",
+      "suspected_cause": "a guess: the end of the walk is worked out in another statement",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

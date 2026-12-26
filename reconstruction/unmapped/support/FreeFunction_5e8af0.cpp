@@ -3,6 +3,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x5e8af0 Function5e8af0
+// 0x5e8a50 Function5e8a50
+// CI hash: 0x5e8a50 ?Function5e8a50@@YAXXZ
 // Adapted bodies: none.
 #include "FreeFunction_5e8af0.h"
 
@@ -19,4 +21,12 @@ void Function5e8af0()
         }
         g_previous5e8af0 = value;
     }
+}
+
+// Runs the three updates one after the other.
+void Function5e8a50()
+{
+    Function5e8af0();
+    Callee5e8b80();
+    Callee5e8e30();
 }

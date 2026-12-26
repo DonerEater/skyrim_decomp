@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xefff80",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "8 spellings of the constructor chain"
+      ],
+      "still_differs": "the original has one more unwind state after the name table is built",
+      "suspected_cause": "a member that is built after the table",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x646a40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "dates read in several orders, as floats first and as whole numbers at once",
+        "day of the month count behind an accessor and in a local"
+      ],
+      "still_differs": "the order of the conversions of the current date and where they are kept",
+      "suspected_cause": "the current date may be read through inline accessors in another order",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

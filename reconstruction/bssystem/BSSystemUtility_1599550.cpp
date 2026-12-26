@@ -1,13 +1,14 @@
-// Source exposure: mixed (CrashLogger PDB declarations and the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB declarations; the contributor-owned pack with the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// 0x1599550 BSSystemUtility::ctor
+// 0x1599550 BSSystemUtility::BSSystemUtility
+// CI hash: 0x1599550 ??0BSSystemUtility@@QEAA@XZ
 // Adapted bodies: none
 #include "BSSystemUtility_1599550.h"
 
 #include <cstring>
 
-// Initializes BSSystemUtility bases, clears its 0x80-byte buffer, and sets initial state fields.
+// Initializes the bases, clears the 0x80-byte member and sets the initial state fields.
 BSSystemUtility::BSSystemUtility()
     : unkE0(0)
     , unkE8(0)
@@ -24,5 +25,5 @@ BSSystemUtility::BSSystemUtility()
     , unk11F(true)
     , unk121(false)
 {
-    std::memset(unk60, 0, sizeof(unk60));
+    std::memset(initString, 0, sizeof(initString));
 }

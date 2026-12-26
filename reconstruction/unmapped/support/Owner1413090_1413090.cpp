@@ -6,7 +6,9 @@
 // CI hash: 0x1413090 ?Function1413090@Owner1413090@@SAPEBDH@Z
 #include "Owner1413090_1413090.h"
 
-// guess: names the text for a kind code: kind 1 gives the first text, kind 4 the second, kind 0x10 the third, kind 0x13 the fourth, kinds 2, 3, 5 to 0xf, 0x11 and 0x12 give the text at 1B58020, and every other kind gives the placeholder text.
+// Names the text for a kind code: kind 1 gives the first text, kind 4 the second, kind 0x10 the third, kind 0x13
+// the fourth, kinds 2, 3, 5 to 0xf, 0x11 and 0x12 give the text at 1B58020, and every other kind gives the
+// placeholder text. What the codes and results stand for is a guess.
 const char* Owner1413090::Function1413090(int kind)
 {
     switch (kind) {

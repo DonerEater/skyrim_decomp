@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xff5ad0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a range loop, an index loop and a pointer loop over the groups"
+      ],
+      "still_differs": "the target has an exception frame without an action and copies of the last cursor store",
+      "suspected_cause": "guess: an object whose destructor is empty after inlining",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

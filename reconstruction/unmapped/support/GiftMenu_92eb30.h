@@ -33,7 +33,8 @@ class GiftMenuBase
 public:
     std::uint8_t unk08[0x08];
     GiftMovie* movie10;
-    std::uint8_t unk18[0x04];
+    std::uint8_t unk18;
+    std::uint8_t unk19[0x03];
     std::uint32_t flags1C;
     std::uint32_t depth20;
     std::uint8_t unk24[0x0C];

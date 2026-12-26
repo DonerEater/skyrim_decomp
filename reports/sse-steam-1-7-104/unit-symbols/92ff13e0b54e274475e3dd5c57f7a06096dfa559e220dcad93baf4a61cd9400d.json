@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1153430@IConvexOverlapImpl@@UEAAMPEBX0_N@Z": {
+      "rva": 18166832,
+      "size": 222
+    },
+    "?g_identity325a850@@3UTransform_1153430@@B": {
+      "rva": 52799568,
+      "size": null
+    },
+    "??_7ShapeBridge@IConvexOverlapImpl@@6B@": {
+      "rva": 27890168,
+      "size": null
+    },
+    "?g_vector1867480@@3T__m128@@B": {
+      "rva": 25588864,
+      "size": null
+    },
+    "?FindClosest_1162a80@@YAHPEAUClosestCache_1153430@@PEBUClosestInput_1153430@@PEAXPEAUClosestOutput_1153430@@@Z": {
+      "rva": 18229888,
+      "size": null
+    },
+    "?g_float186746c@@3MB": {
+      "rva": 25588844,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1153430@IConvexOverlapImpl@@UEAAMPEBX0_N@Z",
+        "rva": "0x1153430",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identity325a850@@3UTransform_1153430@@B",
+        "rva": "0x325a850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7ShapeBridge@IConvexOverlapImpl@@6B@",
+        "rva": "0x1a991f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_vector1867480@@3T__m128@@B",
+        "rva": "0x1867480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindClosest_1162a80@@YAHPEAUClosestCache_1153430@@PEBUClosestInput_1153430@@PEAXPEAUClosestOutput_1153430@@@Z",
+        "rva": "0x1162a80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_float186746c@@3MB",
+        "rva": "0x186746c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

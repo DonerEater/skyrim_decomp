@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdb97c0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "local value and call object, invoke through the function reference"
+      ],
+      "still_differs": "the order in which the call object is filled; the original releases the result value in place, the draft calls its destructor",
+      "suspected_cause": "guess: the value destructor is inline here and the call class has another constructor",
+      "best_similarity": 26.29,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

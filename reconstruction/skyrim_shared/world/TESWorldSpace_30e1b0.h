@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations; pinned-image observations).
+// Source exposure: mixed (community declarations; pinned-image observations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB layout
 // TESWorldSpace, ShortPoint, NiPoint2, NiPoint3, WORLD_MAP_OFFSET_DATA, flags, fixedCenter, worldMapOffsetData, minimumCoords, maximumCoords: CRASHLOGGER_PDB(59818@2026.10.24)
 // ApplyWorldMapOffset, x, y, z, mapScale, mapOffsetX, mapOffsetY, mapOffsetZ, unknown000, unknown0A1, unknown0A8, unknown1B4: GUESS(low) STANDIN
+// Function311c40, a_minX, a_minY, a_maxX, a_maxY, a_includeRegions, a_margin: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -42,6 +43,11 @@ class TESWorldSpace
 {
 public:
     void ApplyWorldMapOffset(NiPoint3& position, bool reverse) const;
+
+    // Writes the lowest and highest cell coordinates: those of the corners, or with a_includeRegions the bounds of the
+    // regions of this world space that qualify, widened by a_margin cells (10 cells when a_margin is 0x7FFFFFFF). Without such a region the corners stay.
+    void Function311c40(std::int16_t& a_minX, std::int16_t& a_minY, std::int16_t& a_maxX, std::int16_t& a_maxY,
+                        bool a_includeRegions, std::int32_t a_margin);  // compared: 0x311c40
 
     std::uint8_t          unknown000[0xA0];    // 000
     std::uint8_t          flags;               // 0A0

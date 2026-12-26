@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // SummonPlacementEffect: CRASHLOGGER_PDB(59818@2026.10.24)
-// SummonPlacementEffect::SaveGame, SummonSaveBuffer, SummonAnimSaveStream, SummonSaveLoadGame, SummonAnimGraphHolder, SummonReferenceEffect, g_summonSaveLoadGame, position, flags, animGraphHolder, form68, pos70, flag98: GUESS(low)
+// SummonPlacementEffect::SaveGame, SummonSaveBuffer, SummonAnimSaveStream, SummonSaveLoadGame, SummonAnimGraphHolder, SummonReferenceEffect, g_summonSaveLoadGame, position, flags, animGraphHolder, form68, pos70, flag98, SaveBlock, SaveForm, ReserveSize, WriteSize, SaveDataEndian, SaveAnimGraph, unk00, unk08, unk7C, unk99, buffer, a_form, a_flags, a_size, a_offset, a_data, a_elemSize, a_buf, a_stream, a_flag, stream, sizeOffset, startPos, flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -44,6 +44,19 @@ class SummonAnimGraphHolder
 {
 public:
     void SaveAnimGraph(SummonAnimSaveStream* a_stream, bool a_flag);  // 0x553030
+
+    // Writes the graph as a length-prefixed block; does nothing without a buffer.
+    void SaveBlock(SummonSaveBuffer* a_buf)
+    {
+        if (a_buf != nullptr) {
+            SummonAnimSaveStream stream(a_buf);
+            const std::uint32_t  sizeOffset = a_buf->ReserveSize();
+            const std::uint32_t  startPos = a_buf->position;
+            const bool           flag = ((g_summonSaveLoadGame->flags >> 2) & 1u) != 0u;
+            SaveAnimGraph(&stream, flag);
+            a_buf->WriteSize(a_buf->position - startPos, sizeOffset);
+        }
+    }
 
     std::uint8_t unk00[0x20];  // 00
 };

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7af0b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "loop over two axes with a dead zone and clamps",
+        "signed and unsigned axis counter, default recipe",
+        "single precision absolute value",
+        "fast float recipe with a one-step larger-of-zero helper",
+        "unsigned loop limit, other axis by reference or by index, dividing or multiplying by the reciprocal, both recipes",
+        "helper tests its first or its second argument first",
+        "library maximum, C library maximum and intrinsic maximum"
+      ],
+      "still_differs": "the step that takes the larger of two values and the use of the other axis differ",
+      "suspected_cause": "the helper that limits the value on each axis",
+      "best_similarity": 43.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7af0b0/1"
+      }
+    }
+  ]
+}

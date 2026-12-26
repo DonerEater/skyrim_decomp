@@ -1,15 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling FNV decompilation; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling FNV decompilation; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_f4.cpp:449 (similar body: IsKindOf, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiLightDimmerController, NiLightDimmerController::Update, NiUpdateData: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiObject, NiObjectNET, NiTimeController, NiInterpolator, NiLight, NiRTTI, DeleteThis, GetRTTI, ComputeScaledTime, AlwaysUpdate, flags, lastTime, scaledTime, target, fade, baseRTTI, time: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiObject, NiObjectNET, NiTimeController, NiInterpolator, NiLight, NiRTTI, DeleteThis, GetRTTI, ComputeScaledTime, AlwaysUpdate, flags, lastTime, scaledTime, target, fade, ambient, diffuse, Update1, Update3, GetActiveTimeRange, a_beginKeyTime, a_endKeyTime, a_interpTarget, baseRTTI, time: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiLightDimmerController::interpolator: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// NiLight::unk10, NiLight::unk128, NiInterpolator::unk14, a_time, a_value: GUESS(low)
 // NiTimeController::ShouldSkipUpdate, g_invalidTime, g_niLightRTTI, NiDynamicCast, HasFlagBit: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:31728 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:31728 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk0C: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../nimain/NiQuatTransform.h"
 
 extern const float g_invalidTime;
 
@@ -33,7 +39,8 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
-    std::uint8_t unk08[0x08];   // 08
+    std::uint32_t refCount;     // 08
+    std::uint32_t unk0C;        // 0C
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
@@ -85,17 +92,21 @@ class NiObjectNET : public NiObject
 class NiLight : public NiObjectNET
 {
 public:
-    std::uint8_t unk10[0x124];  // 10
+    std::uint8_t unk10[0x100];  // 10
+    NiColor      ambient;       // 110
+    NiColor      diffuse;       // 11C
+    std::uint8_t unk128[0xC];   // 128
     float        fade;          // 134
 };
+static_assert(offsetof(NiLight, ambient) == 0x110, "ambient offset");
 static_assert(offsetof(NiLight, fade) == 0x134, "fade offset");
 
 class NiInterpolator : public NiObject
 {
 public:
-    virtual void Unk_25();                                                              // 25
+    virtual bool Update1(float a_time, NiObjectNET* a_interpTarget, NiQuatTransform& a_value);// 25 (+0x128)
     virtual void Unk_26();                                                              // 26
-    virtual void Unk_27();                                                              // 27
+    virtual bool Update3(float a_time, NiObjectNET* a_interpTarget, NiPoint3& a_value); // 27 (+0x138)
     virtual void Unk_28();                                                              // 28
     virtual bool Update(float a_time, NiObjectNET* a_interpTarget, float& a_value);     // 29 (+0x148)
     virtual void Unk_2A();                                                              // 2A
@@ -106,13 +117,17 @@ public:
     virtual void Unk_2F();                                                              // 2F
     virtual void Unk_30();                                                              // 30
     virtual void Unk_31();                                                              // 31
-    virtual void Unk_32();                                                              // 32
+    virtual void GetActiveTimeRange(float& a_beginKeyTime, float& a_endKeyTime) const;  // 32 (+0x190)
     virtual void Unk_33();                                                              // 33
     virtual void Unk_34();                                                              // 34
     virtual void Unk_35();                                                              // 35
     virtual void Unk_36();                                                              // 36
     virtual bool AlwaysUpdate() const;                                                  // 37 (+0x1B8)
+
+    float         lastTime;  // 10
+    std::uint32_t unk14;     // 14
 };
+static_assert(sizeof(NiInterpolator) == 0x18, "NiInterpolator size");
 
 class NiTimeController : public NiObject
 {

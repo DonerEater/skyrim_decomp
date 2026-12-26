@@ -1,13 +1,17 @@
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the array and map families through the included bscore/BSTArray_ce0a20.h and bscore/BSTHashMap_3d5c70.h, which carry sibling, sibling symbol map and CrashLogger PDB labels of their own).
 // Code origin: original declarations incorporating the labelled community types and observed list layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESQuest, ::QConditions, ::GetFormEditorID, ::FinishLoadGame, ::InitializeData, ::instanceData, ::currentInstanceID, ::aliases, ::data, ::eventID, ::objConditions, ::currentStage, ::alreadyRun, ::formEditorID, ::startEventData, ::promoteTask, ::promotedRefs, ::pad054, ::pad0E4, ::pad22B, ::pad22C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::~TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared out of line, the target's deleting destructor calls the plain one
-// TESQuest::unk28, ::unk70, ::unkF8, ::unk110, ::unk220: GUESS(low); regions outside the compared access paths.
+// TESQuest::unk28, ::unk70, ::unkF8, ::unk208, ::unk220: GUESS(low); regions outside the compared access paths.
+// TESQuest::storyManagerConditions, ::branchedDialogue, ::topics, BGSDialogueBranch, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest::kBranchedTotal, ::kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the DIALOGUE_TYPE enumerators kBranchedTotal and kTotal, as plain constants here
+// TESQuest::TopicArray, ::ForEachBranchedTopicArray, ::CollectTopicsWithoutInfos, forBranch, a_functor, a_topics, i: GUESS(low)
+// BSTHashMap, HashMapTable::ForEach, BSScrapArrayAllocator: declared and labelled in the included bscore/BSTHashMap_3d5c70.h and bscore/BSTArray_ce0a20.h
 // TESQuest::promoteTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares NiPointer<QueuedPromoteQuestTask>, a raw pointer here
 // QUEST_DATA, QUEST_DATA::flags, ::priority, ::questType, ::questDelayTime, QuestFlag, QuestFlag::kRunOnce: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain integers for the stl::enumeration members
 // BGSBaseAlias, BGSBaseAlias::aliasName, ::owningQuest, ::aliasID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray, BSTArray::data, ::capacity, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout (data, capacity, size) read from the listings, NG wraps it in an allocator
+// BSTArray, BSTArrayHeapAllocator: declared and labelled in the included bscore/BSTArray_ce0a20.h
 // BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer first, the length fields are placeholders
 // BSString::c_str: GUESS(low); NG declares c_str on BSStringT, the stand-in has it on BSString and returns an empty string for a null data pointer as the listing does
 // QueuedPromoteQuestTask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,10 +24,14 @@
 // TESQuestStage, QUEST_STAGE_DATA and index: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESQuest::FindStage, TESQuest::executedStages: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQuest::StageEntry and embedded head: OBSERVED
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_5_o2.cpp:661 resembles BSString::c_str (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTArray_ce0a20.h"
+#include "bscore/BSTHashMap_3d5c70.h"
 #include "skyrim_shared/forms/TESForm.h"
 
 class BGSStoryManagerTreeVisitor {
@@ -53,17 +61,6 @@ public:
 static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "layout");
 
 
-template <class T>
-class BSTArray {
-public:
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t pad14;     // 14
-};
-static_assert(sizeof(BSTArray<void*>) == 0x18, "layout");
-
 class BSString {
 public:
     const char* c_str() const
@@ -79,6 +76,8 @@ public:
 static_assert(sizeof(BSString) == 0x10, "layout");
 
 class TESQuest;
+class BGSDialogueBranch;
+class TESTopic;
 
 class BGSBaseAlias {
 public:
@@ -126,6 +125,13 @@ public:
         StageEntry* next;
     };
 
+    // The topics of one dialogue type.
+    using TopicArray = BSTArray<TESTopic*, BSTArrayHeapAllocator>;
+
+    // How many dialogue types there are, and how many of them file their topics by branch.
+    static constexpr std::uint32_t kBranchedTotal = 2;
+    static constexpr std::uint32_t kTotal = 8;
+
     TESQuest();
     ~TESQuest() override;  // 00
 
@@ -135,12 +141,24 @@ public:
     TESCondition* QConditions() override;                          // 3D
     TESQuestStage* FindStage(std::uint16_t a_index) const;
 
+    // Calls a_functor with each topic array that the branch maps hold.
+    template <class F>
+    void ForEachBranchedTopicArray(const F& a_functor)
+    {
+        const auto forBranch = [&](BGSDialogueBranch*, TopicArray* a_topics) { a_functor(a_topics); };
+        for (std::uint32_t i = 0; i < kBranchedTotal; ++i) {
+            branchedDialogue[i].table.ForEach(forBranch);
+        }
+    }
+
+    void CollectTopicsWithoutInfos(BSTArray<TESTopic*, BSScrapArrayAllocator>* a_topics);  // 0x3da250
+
     // members
     std::uint8_t            unk28[0x10];      // 28
-    BSTArray<void*>         instanceData;     // 38
+    BSTArray<void*, BSTArrayHeapAllocator>         instanceData;     // 38
     std::uint32_t           currentInstanceID;  // 50
     std::uint32_t           pad054;           // 54
-    BSTArray<BGSBaseAlias*> aliases;          // 58
+    BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator> aliases;          // 58
     std::uint8_t            unk70[0x68];      // 70
     QUEST_DATA              data;             // D8
     std::uint32_t           eventID;          // E0
@@ -148,7 +166,10 @@ public:
     StageEntry              executedStages;   // E8
     std::uint8_t            unkF8[0x10];       // F8
     TESCondition            objConditions;    // 108
-    std::uint8_t            unk110[0x110];    // 110
+    TESCondition            storyManagerConditions;  // 110
+    BSTHashMap<BGSDialogueBranch*, TopicArray*> branchedDialogue[kBranchedTotal];  // 118
+    TopicArray              topics[kTotal - kBranchedTotal];  // 178
+    std::uint8_t            unk208[0x18];     // 208
     void*                   unk220;           // 220
     std::uint16_t           currentStage;     // 228
     bool                    alreadyRun;       // 22A
@@ -157,6 +178,8 @@ public:
     BSString                formEditorID;     // 230
     const void*             startEventData;   // 240
     QueuedPromoteQuestTask* promoteTask;      // 248
-    BSTArray<std::uint32_t> promotedRefs;     // 250
+    BSTArray<std::uint32_t, BSTArrayHeapAllocator> promotedRefs;     // 250
 };
 static_assert(sizeof(TESQuest) == 0x268, "layout");
+static_assert(offsetof(TESQuest, branchedDialogue) == 0x118, "TESQuest::branchedDialogue offset");
+static_assert(offsetof(TESQuest, topics) == 0x178, "TESQuest::topics offset");

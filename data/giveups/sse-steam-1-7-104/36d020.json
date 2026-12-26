@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x36d020",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "graphs as smart pointers",
+        "guards in an inner scope",
+        "flag set before and after the append",
+        "work moved into a manager member"
+      ],
+      "still_differs": "only the code that restores the memory context differs",
+      "suspected_cause": "guess: another memory context guard in the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

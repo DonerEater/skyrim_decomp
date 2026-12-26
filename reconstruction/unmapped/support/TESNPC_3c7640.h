@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // TESNPC, TESNPC::SaveGame, BGSSaveFormBuffer, playerSkills, values, offsets, health, magicka, stamina, npcClass, originalRace, headRelatedData, hairColor, faceDetails, headParts, numHeadParts, bodyTintColor, faceData, morphs, parts, defaultOutfit, sleepOutfit, tintLayers: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESNPCSaveSkills, TESNPCSkillData, TESNPCHeadData, TESNPCFaceData, TESNPCTint, TESNPCDefaultFace, TESNPCSaveBase, TESNPCWrite, TESNPCWriteForm, TESNPCWriteCount, TESNPCChanged, flags, prefix, baseFlags, beforeRace, race, beforeSkills, distance, extra, skillRecordExtra, reserved, beforeOriginal, beforeOutfits, beforeParts, beforeTint, beforeFace, red, green, blue, TESNPCPackColor: GUESS(low)
+// TESNPC::AddToBaseValue, kFirstSkill, kLastSkill, kHealth, kMagicka, kStamina, a_actorValue, a_amount, a_isAtMaximum, g_maximumSkill209ca2c, maximum, rest, skill: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -57,9 +58,17 @@ static inline unsigned TESNPCPackColor(unsigned red, unsigned green, unsigned bl
 }
 
 extern TESNPCFaceData TESNPCDefaultFace;
+extern std::int32_t g_maximumSkill209ca2c;  // data at 0x209ca2c
 
 struct TESNPC
 {
+    // Numbers of the actor values that AddToBaseValue changes.
+    static constexpr std::int32_t kFirstSkill = 6;
+    static constexpr std::int32_t kLastSkill = 23;
+    static constexpr std::int32_t kHealth = 24;
+    static constexpr std::int32_t kMagicka = 25;
+    static constexpr std::int32_t kStamina = 26;
+
     std::uint8_t prefix[0x38];
     std::uint32_t baseFlags;
     std::uint8_t beforeRace[0x158 - 0x3C];
@@ -86,6 +95,9 @@ struct TESNPC
 
     void TESNPCSaveBase(BGSSaveFormBuffer*);
     void SaveGame(BGSSaveFormBuffer*);
+
+    // Adds to a skill, health, magicka or stamina. Returns by how much the new number of a skill was above the maximum, or zero.
+    std::int32_t AddToBaseValue(std::int32_t a_actorValue, std::int32_t a_amount, bool& a_isAtMaximum);  // compared: 0x3c7160
 };
 static_assert(sizeof(TESNPC) == 0x268, "NPC layout size");
 static_assert(sizeof(TESNPCSaveSkills) == 52, "skill record size");

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; unmapped/support/FACTION_CRIME_DATA_VALUES_69dab0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
@@ -18,12 +18,15 @@
 // TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, amount, faction, actor, log: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
+// FACTION_CRIME_DATA_VALUES: from unmapped/support/FACTION_CRIME_DATA_VALUES_69dab0.h, labelled there
+// TESFaction::unk28, TESFaction::CrimeValues: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
+#include "../unmapped/support/FACTION_CRIME_DATA_VALUES_69dab0.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -57,7 +60,11 @@ public:
 
 class TESFaction : public TESForm, public TESFullName
 {
+public:
+    std::uint8_t              unk28[0x68];  // 28
+    FACTION_CRIME_DATA_VALUES CrimeValues;  // 90
 };
+static_assert(offsetof(TESFaction, CrimeValues) == 0x90, "TESFaction::CrimeValues offset");
 
 class Character;
 

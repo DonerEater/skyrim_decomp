@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPointerHandleManager, BSReadWriteLock, BSWriteLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandleManager::FreeHandle: CRASHLOGGER_PDB(59818@2026.10.24)
-// HandleTargetObject, HandleSmartPointer, HandleTableEntry, g_freeListHead, g_freeListTail, g_handleLock, g_handleTable, DeleteThis, ClearHandleEntryIndex, DecRefCount, SetNextFree, refCount, unk0C, ptr, flags, unk04, kIndexMask, kAgeMask, kInUseMask, kRefCountMask, kInvalidFreeIndex: GUESS(low)
+// HandleTargetObject, HandleSmartPointer, HandleSmartPointer::operator=, HandleTableEntry, g_freeListHead, g_freeListTail, g_handleLock, g_handleTable, DeleteThis, ClearHandleEntryIndex, DecRefCount, SetNextFree, refCount, unk0C, ptr, flags, unk04, kIndexMask, kAgeMask, kInUseMask, kRefCountMask, kInvalidFreeIndex: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -47,6 +47,8 @@ static_assert(offsetof(HandleTargetObject, refCount) == 0x8, "HandleTargetObject
 // Smart pointer slot stored in a handle table entry.
 struct HandleSmartPointer
 {
+    HandleSmartPointer& operator=(HandleTargetObject* a_object);  // callee at 0x17bdc0
+
     void Reset()
     {
         HandleTargetObject* const old = ptr;
@@ -75,7 +77,8 @@ struct HandleTableEntry
 static_assert(sizeof(HandleTableEntry) == 0x10, "HandleTableEntry size");
 static_assert(offsetof(HandleTableEntry, ptr) == 0x8, "HandleTableEntry::ptr offset");
 
-extern std::uint32_t g_freeListHead;
+// volatile: shared free-list head read and updated under lock across threads
+extern volatile std::uint32_t g_freeListHead;
 // volatile: shared free-list tail read and updated under lock across threads
 extern volatile std::uint32_t g_freeListTail;
 extern BSReadWriteLock g_handleLock;

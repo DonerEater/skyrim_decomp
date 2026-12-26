@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3c1000",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Release count spellings and helper parameter order",
+        "Flag expression forms, declaration order and a named handle local",
+        "Result declared inside the activator test and early return forms",
+        "All flag recipes; the default is best"
+      ],
+      "still_differs": "Four long lived values (activator, destination string, result flag and the shared release constant) rotate between callee saved registers; all else agrees at exact size.",
+      "suspected_cause": "Register allocation tie with no natural source lever.",
+      "best_similarity": 89.93,
+      "similarity_basis": "aligned matching bytes 866/963 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3c1000.cpp"
+      }
+    }
+  ]
+}

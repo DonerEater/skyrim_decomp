@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf01f10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on its sibling 0xecc610 only",
+        "7 measured drafts of the buffered read"
+      ],
+      "still_differs": "two byte counts of different width share one stack slot in the original",
+      "suspected_cause": "one variable that is used with two types, or a union",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

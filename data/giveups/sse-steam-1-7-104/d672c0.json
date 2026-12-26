@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd672c0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "typed interface slots and a member visitor in GASPrototypeBase.h (refused as a second MemberVisitor model)"
+      ],
+      "still_differs": "matches only with private stand-ins",
+      "suspected_cause": "the typed slots and the member visitor exist only in the GASFnCall_d0c840.h family, which cannot be included with GASPrototypeBase.h; the two object-interface models need unifying",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match with private stand-ins, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

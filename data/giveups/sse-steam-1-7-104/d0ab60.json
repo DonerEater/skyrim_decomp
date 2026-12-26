@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0ab60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "decode loop with first, last and an index; the last end fixed after the loop"
+      ],
+      "still_differs": "which locals live in which place through the loop; the statements agree",
+      "suspected_cause": "guess: another number of locals in the loop",
+      "best_similarity": 67.58,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

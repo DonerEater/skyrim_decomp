@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4c9af0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "without the out-of-line mark (inlined)",
+        "with declarations only (the caller reads its values again)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. Two array helpers need visible bodies that stay out of line and are not compared in this unit",
+      "suspected_cause": "merged units compare the same bodies at 0x4d15e0 and 0x32a9d0",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

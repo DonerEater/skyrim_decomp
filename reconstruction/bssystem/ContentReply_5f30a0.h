@@ -1,11 +1,12 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers through BSUserContent.h).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// BSPlatform::BSUserContentCollection: EXE_RTTI; the vtable its copy constructor stores
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Value5f30a0, Value5f3150, Value5f3370, Value5f3420, Value5f34d0, Value5f3580, Value5f3b80: GUESS(low) STANDIN; what the replies carry is not known, only its copy constructor
 // ReplyText, ReplyText::Set, text, length: GUESS(low) STANDIN; the engine string
 // ReplyStatus, ContentReply, code, message, kind, unk20, detail, value, unk00: GUESS(low)
 #pragma once
+
+#include "../unmapped/support/BSUserContent.h"
 
 #include <cstdint>
 
@@ -49,15 +50,6 @@ ContentReply<T>::ContentReply(std::uint32_t a_code, const char* a_message, std::
     ReplyStatus(a_code, a_message, a_kind),
     value(a_value)
 {
-}
-
-namespace BSPlatform
-{
-    struct BSUserContentCollection
-    {
-        BSUserContentCollection(const BSUserContentCollection& a_other);  // callee at 0x5acdb0
-        virtual ~BSUserContentCollection();
-    };
 }
 
 struct Value5f30a0

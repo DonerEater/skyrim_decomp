@@ -19,7 +19,7 @@ void BGSTerrainBlock::Attach()
             terrain->BGSTerrainBlock_UpdateNode(update);
         }
         if (detail) {
-            root->ops->linkNode(root, detail);
+            root->ops->detachChild(root, detail);
             auto* source = root;
             auto* target = detail;
             target->position.x = source->position.x;

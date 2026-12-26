@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x152a620",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ternary on masks",
+        "bool and integer temporaries",
+        "if/else with continue in both orders",
+        "four inline predicate shapes",
+        "permuter 150 s"
+      ],
+      "still_differs": "in one arm of the exclusion test the target computes the masked value into a scratch register before the shared jump; ours tests the bit in place",
+      "suspected_cause": "an expression shape for the masked test not found",
+      "best_similarity": 99.76,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x73d430",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "derived string classes",
+        "named, by-value and by-reference strings",
+        "nested and early-return forms"
+      ],
+      "still_differs": "The code agrees; the exception table has 9 states against 10; the target has two extra clean-up states next to the two string temporaries. Best: 414 of 414 bytes long, no usable score (eh-data-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

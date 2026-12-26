@@ -382,6 +382,24 @@ class AttemptCharge(unittest.TestCase):
 
 
 class ReproduceSummaries(unittest.TestCase):
+    def test_a_reproduced_unit_is_built_with_the_compiler_its_recipe_names(self):
+        import reproduce_records
+        import toolsets
+        by_toolset = {}
+        for path in sorted((reproduce_records.REPO / 'reconstruction/recipes').glob('*.json')):
+            name = path.relative_to(reproduce_records.REPO).as_posix()
+            by_toolset.setdefault(toolsets.toolset_of_recipe(reproduce_records.REPO, name), name)
+        self.assertIn(toolsets.HAVOK, by_toolset)
+        with tempfile.TemporaryDirectory() as tmp:
+            symbols = Path(tmp) / 'symbols.json'
+            symbols.write_text('{}')
+            for toolset, recipe in by_toolset.items():
+                record = {'source': {'compiled': 'reconstruction/a/B.cpp'}, 'recipe': {'path': recipe},
+                          'symbol_map': {'path': str(symbols)},
+                          'runs': [{'report': {'function': {'rva': 0x10, 'size': 4, 'symbol': 'f'}}}]}
+                [(task, _)] = reproduce_records.units([record], {'build_id': 'b'}, set(), tmp)
+                self.assertEqual(task['toolset'], toolset)
+
     def test_each_run_keeps_its_own_summary(self):
         sys.path.insert(0, str(ROOT / 'tools' / 'verifier'))
         import reproduce_records

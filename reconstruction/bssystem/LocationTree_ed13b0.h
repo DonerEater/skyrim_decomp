@@ -1,12 +1,15 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; declarations after CommonLibSSE-NG, reduced or adjusted to what the compared functions need.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSResource::LocationTree: EXE_RTTI; the image's type descriptor places it in an unnamed namespace of BSResource
-// BSResource, BSResource::Location, BSResource::ErrorCode, BSResource::Stream, BSResource::AsyncStream, BSResource::LocationTraverser, BSResource::Info, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSResource, BSResource::Location, BSResource::ErrorCode, ErrorCode::kNone, ErrorCode::kNotExist, ErrorCode::kInvalidPath, ErrorCode::kFileError, BSResource::Stream, BSResource::AsyncStream, BSResource::LocationTraverser, BSResource::Info, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Location::~Location, Location::DoMount, Location::DoUnmount, Location::DoCreateStream, Location::DoCreateAsyncStream, Location::DoTraversePrefix, Location::DoGetInfo1, Location::DoGetInfo2, Location::DoDelete, Location::DoGetName, Location::DoQBufferHint, Location::DoGetMinimumAsyncPacketSize, Location::mounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LocationTree::DoCreateStream, LocationTree::DoCreateAsyncStream, LocationTree::DoTraversePrefix, LocationTree::DoGetInfo1, LocationTree::DoGetInfo2, LocationTree::lhs, LocationTree::rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Location::CreateStream, Location::CreateAsyncStream, Unmount: GUESS(low)
 // Location::DoGetInfo2 takes two parameters in this image, unlike the community declaration: the slot 7 bodies forward only a path and an Info
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_d_f4.cpp:217 resembles Location::~Location (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_d_o2.cpp:837 resembles Location::Unmount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_f_o2.cpp:106 resembles Location::CreateStream (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -27,7 +30,8 @@ namespace BSResource
     {
         kNone = 0,
         kNotExist = 1,
-        kInvalidPath = 2
+        kInvalidPath = 2,
+        kFileError = 3
     };
 
     // A place resources can be found in.

@@ -113,7 +113,7 @@ def keep_line(line):
     if digest_v2.is_provenance(text):
         return True
     # What an earlier pass wrote, so running the tool again changes nothing.
-    if 'SPDX-License-Identifier' in text or lint.COMPARED_LINE.match(text):
+    if 'SPDX-License-Identifier' in text or lint.COMPARED_LINE.match(text) or lint.UPDATE1_HAVOK_LINE.match(text):
         return True
     if GPL_MENTION.search(text) and 'licenses/' not in text and 'GNU General' not in text:
         return True

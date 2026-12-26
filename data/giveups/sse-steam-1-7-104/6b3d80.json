@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6b3d80",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "no plainer form can exist by the shape of the target"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. Four answers are asked for and dropped, one looked-up pointer is never used, and the result is always zero",
+      "suspected_cause": "the target makes all the calls",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

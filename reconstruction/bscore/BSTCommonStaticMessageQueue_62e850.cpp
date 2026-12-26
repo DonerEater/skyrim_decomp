@@ -6,20 +6,5 @@
 // Adapted bodies: none
 #include "BSTCommonStaticMessageQueue_62e850.h"
 
-// Moves the oldest value into a_value and returns true; returns false when the ring is empty.
-template <class T, std::uint32_t N>
-bool BSTCommonStaticMessageQueue<T, N>::Function62e850(T& a_value)
-{
-    const bool hasValue = size != 0;
-    if (hasValue) {
-        T& held = queue[head];
-        AssignReference62e850(a_value, held.ptr);
-        held.~T();
-        head = (head + 1) % N;
-        --size;
-        return hasValue;
-    }
-    return false;
-}
-
+// The queue of save and load requests.
 template bool BSTCommonStaticMessageQueue<BSTSmartPointer<bgs::saveload::Request>, 8>::Function62e850(BSTSmartPointer<bgs::saveload::Request>&);

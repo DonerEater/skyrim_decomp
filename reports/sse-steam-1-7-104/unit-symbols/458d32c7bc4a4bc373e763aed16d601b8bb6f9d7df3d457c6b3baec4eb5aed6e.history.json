@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/458d32c7bc4a4bc373e763aed16d601b8bb6f9d7df3d457c6b3baec4eb5aed6e.json",
+  "versions": [
+    {
+      "sha256": "458d32c7bc4a4bc373e763aed16d601b8bb6f9d7df3d457c6b3baec4eb5aed6e",
+      "base": null,
+      "added": [
+        "?Functionbafd30@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0BGSGamebryoSequenceGenerator@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

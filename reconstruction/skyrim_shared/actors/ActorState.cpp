@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and community declarations).
+// Source exposure: mixed (pinned image listing, community declarations and the executable's run-time type information).
 // Code origin: original reconstruction; existing Transition preserved.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -7,6 +7,8 @@
 // 0x6e1ab0 P2073::ActorState::Function6e1ab0
 // 0x11d6760 P2073::ActorState::Function11d6760
 // CI hash: 0x11d6760 ?Function11d6760@ActorState@P2073@@QEAAMXZ
+// 0x11d67b0 P2073::ActorState::Function11d67b0
+// CI hash: 0x11d67b0 ?Function11d67b0@ActorState@P2073@@QEAAMXZ
 // 0x11d6c80 P2073::ActorState::Function11d6c80
 // CI hash: 0x11d6c80 ?Function11d6c80@ActorState@P2073@@QEAAMM@Z
 // Unk120f780::Function120f780, FloatScale120f780: GUESS(low); the accepted declarations in
@@ -57,6 +59,16 @@ float ActorState::Function11d6760() {
     arg.unk28 = 0;
     if (Unknown08(&arg)) {
         return arg.values[4];
+    }
+    return 0.0f;
+}
+
+// Clears unk28 of a zeroed query block and runs the query with it. Returns values[5], or zero when the query returns false.
+float ActorState::Function11d67b0() {
+    Unknown08Arg arg;
+    arg.unk28 = 0;
+    if (Unknown08(&arg)) {
+        return arg.values[5];
     }
     return 0.0f;
 }

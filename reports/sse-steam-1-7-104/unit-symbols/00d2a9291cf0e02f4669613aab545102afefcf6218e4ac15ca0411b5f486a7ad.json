@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$Add@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@@?$GHashSetBase@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBU?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@_K@Z": {
+      "rva": 15037344,
+      "size": 415
+    },
+    "?SetRawCapacity@?$GHashSetBase@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAX_K@Z": {
+      "rva": 14599824,
+      "size": null
+    },
+    "??0HeapString@@QEAA@AEBV0@@Z": {
+      "rva": 13616704,
+      "size": null
+    },
+    "??4HeapString@@QEAAXAEBV0@@Z": {
+      "rva": 13619696,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$Add@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@@?$GHashSetBase@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBU?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@_K@Z",
+        "rva": "0xe573a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRawCapacity@?$GHashSetBase@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAX_K@Z",
+        "rva": "0xdec690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0HeapString@@QEAA@AEBV0@@Z",
+        "rva": "0xcfc640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4HeapString@@QEAAXAEBV0@@Z",
+        "rva": "0xcfd1f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

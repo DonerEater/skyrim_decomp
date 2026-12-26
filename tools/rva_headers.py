@@ -15,6 +15,8 @@ select a target row the unit does not define and fail the PR for it.
 """
 import re
 
+# The one range of the image the VS 2005 compiler is admitted for (docs/authorizations.md).
+XAPOBASE_RANGE = range(0x1000, 0x7870)
 ADDR = r'0x[0-9a-fA-F]+'
 SIZE_RECORD = re.compile(rf'\bRVA\s+({ADDR})\s*[,;]?\s*\d+\s+bytes?\b')
 COMPARED_AT = re.compile(rf'\b[Cc]ompared(?:\s+at)?\s+RVAs?\s+({ADDR}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+){ADDR})*)')

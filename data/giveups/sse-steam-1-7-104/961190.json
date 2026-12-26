@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x961190",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Early return and shared return shapes of the first condition",
+        "Player accessors, player and menu manager locals and a static callee",
+        "Inline condition helper and byte bit fields for the player flags",
+        "All flag recipes"
+      ],
+      "still_differs": "In the first condition the player and menu manager pointers use other scratch registers, needing one extra copy and longer encodings, 5 bytes long.",
+      "suspected_cause": "Scratch register choice in one small block.",
+      "best_similarity": 80.67,
+      "similarity_basis": "aligned matching bytes 505/626 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/961190.cpp"
+      }
+    }
+  ]
+}

@@ -1,9 +1,18 @@
-// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; the executable's RTTI).
+// Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing; the executable's run-time type information; locations in the Fallout siblings reported by the origin check, not opened).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSLightingShaderProperty, BSShaderProperty, BSLightingShaderMaterialBase, BSShaderMaterial, NiAVObject, NiNode, BSFadeNode, BSGeometry, NiSourceTexture, NiRefObject: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
-// BSLightingShaderProperty::InitializeShader, BSShaderProperty::flags, BSShaderProperty::material, BSLightingShaderMaterialBase::diffuseTexture, BSLightingShaderMaterialBase::rimSoftLightingTexture, BSLightingShaderMaterialBase::textureClampMode, BSLightingShaderMaterialBase::specularPower: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiAVObject::name, NiAVObject::parent, NiAVObject::AsFadeNode, NiRefObject::DeleteThis, NiRefObject::refCount, NiPointer, BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial, g_defaultWhiteTexture, Slot01..Slot09, unk fields: GUESS(low)
+// BSLightingShaderProperty::InitializeShader: CRASHLOGGER_PDB(59818@2026.10.24); its prototype returns unsigned int, this declaration returns void
+// BSShaderProperty::flags, BSShaderProperty::material, BSLightingShaderMaterialBase::diffuseTexture, BSLightingShaderMaterialBase::rimSoftLightingTexture, BSLightingShaderMaterialBase::textureClampMode, BSLightingShaderMaterialBase::specularPower: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject::name, NiAVObject::parent, NiAVObject::AsFadeNode, NiRefObject::DeleteThis, BSLightingShaderMaterialBase::ReceiveValuesFromRootMaterial, unk80, a_rhs, a_rimLighting, a_softLighting, a_backLighting, a_geometry: GUESS(low)
+// IncRefCount, DecRefCount, T, NiRefObject::refCount, NiPointer, g_defaultWhiteTexture, Slot01..Slot09, unk fields: GUESS(low)
+// unk0C, unk08, unk10, unk18, unk38, unk40, unk50, unk68, unk74, unk88, unk8C, ptr, count, newPtr, oldPtr: GUESS(low)
+// a_specular, a_modelSpaceNormals, a_fadeNodeName, a_geometryName: GUESS(low)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_8_o2.cpp:120 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_0_f4.cpp:446 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401e0000_e_f4.cpp:392 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -19,12 +28,14 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Takes one reference, atomically.
     void IncRefCount()
     {
         // Atomic reference count increment.
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));
     }
 
+    // Drops one reference and deletes the object when none is left.
     void DecRefCount()
     {
         // Atomic reference count decrement.
@@ -69,6 +80,7 @@ public:
         return *this;
     }
 
+    // Whether an object is held.
     explicit operator bool() const
     {
         return ptr != nullptr;

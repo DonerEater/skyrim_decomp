@@ -56,3 +56,19 @@ public:
     std::uint32_t unk54;        // 54
     std::uint32_t head;         // 58
 };
+
+// Moves the oldest value into a_value and returns true; returns false when the ring is empty.
+template <class T, std::uint32_t N>
+bool BSTCommonStaticMessageQueue<T, N>::Function62e850(T& a_value)
+{
+    const bool hasValue = size != 0;
+    if (hasValue) {
+        T& held = queue[head];
+        AssignReference62e850(a_value, held.ptr);
+        held.~T();
+        head = (head + 1) % N;
+        --size;
+        return hasValue;
+    }
+    return false;
+}

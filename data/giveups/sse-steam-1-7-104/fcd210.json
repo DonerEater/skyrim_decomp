@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfcd210",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct member reads",
+        "reference to the bound",
+        "copied and assigned bound locals",
+        "distance local and point-difference helpers",
+        "default and fpfast recipes"
+      ],
+      "still_differs": "the target keeps the bound radius in a stack home, which grows the frame and shifts later stack accesses",
+      "suspected_cause": "a lost aggregate or inline helper around the bound test; it is a recursive free function on NiPick, not a BSTriShape member; the permuter refuses recursive functions",
+      "best_similarity": 94.49,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

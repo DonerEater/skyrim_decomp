@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2cf710",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft written from the listing; iterator default-built and started in place when the slot block exists",
+        "begin and end helpers returning iterators by value; end position built as a second iterator object; walk written as a for loop with the advance in its step",
+        "helper takes the holder by value; helper takes a temporary holder by const reference; by-value holder; single return",
+        "holder built inside the helper from the plain pointer, plain pointer visited; done flag tested before the range end; compare operands swapped",
+        "flag tested first, loop body variant a; flag tested first, loop body variant b; flag tested first, loop body variant c; flag tested first, loop body variant d",
+        "flag tested first, loop body variant e; range tested at the head, flag at the foot, variant a; range tested at the head, flag at the foot, variant b",
+        "do-while with the range test inside, body variant a; do-while with the range test inside, body variant b; do-while with the range test inside, body variant c"
+      ],
+      "still_differs": "the draft is 24 bytes longer; it saves its registers in another way and steps to the first occupied slot with one more move",
+      "suspected_cause": "the form of the search for the first occupied slot",
+      "best_similarity": 82.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2cf710/1"
+      }
+    }
+  ]
+}

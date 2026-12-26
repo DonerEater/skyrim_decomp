@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG through the included headers).
+// Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies in the included headers; names from CommonLibSSE-NG through the included headers; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x15cf770 CreationsRequest::OnNamesFound
@@ -34,7 +34,7 @@ void CreationsRequest::OnNamesFound(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_e
 // Asks for the missing part of every request.
 void CreationsRequest::AskForAll()
 {
-    for (std::uint32_t i = 0; i < all.size; ++i) {
+    for (std::uint32_t i = 0; i < all.iSize; ++i) {
         At(i)->AskForMore();
     }
 }

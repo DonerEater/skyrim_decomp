@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8279c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shield slot test, slot check, score, then a new shield item; same form as AddRangedWeapon"
+      ],
+      "still_differs": "which local holds the result flag and which the lock",
+      "suspected_cause": "guess: the result flag is declared in another scope",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

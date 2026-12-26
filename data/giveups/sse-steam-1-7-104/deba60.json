@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdeba60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "backward search for a separator with the length kept in front of the loop"
+      ],
+      "still_differs": "how the character is indexed inside of the loop",
+      "suspected_cause": "guess: an inline character getter of the string",
+      "best_similarity": 85.71,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

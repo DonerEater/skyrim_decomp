@@ -6,7 +6,7 @@
 // CI hash: 0x672730 ?Function672730@Actor_672730@@QEAAX_N@Z
 #include "Actor_672730.h"
 
-// Stores a flag in the high process data of the actor. Does nothing without a process.
+// Stores a flag in the high process data of the actor. Does nothing when the actor has no process.
 void Actor_672730::Function672730(bool a_value)
 {
     if (currentProcess) {

@@ -19,11 +19,35 @@
 class NiTriStrips_f19670 : public NiTriBasedGeom_f17ca0
 {
 public:
+    // Builds the data from vertices, normals, colours, texture coordinates and triangle strips and hands it to the base
+    // class.
+    NiTriStrips_f19670(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiPoint3> a_normal, NiGeometryData::TPtrAllocation<NiColorA> a_color,
+        NiGeometryData::TPtrAllocation<NiPoint2> a_texture, std::uint32_t a_nbtMethod, std::uint16_t a_triangles,
+        std::uint16_t a_strips, std::uint16_t* a_stripLengths, std::uint16_t* a_stripLists);  // compared: 0xf19560
     // Builds the data from vertices, colours, texture coordinates and triangle strips and hands it to the base class.
     NiTriStrips_f19670(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
         NiGeometryData::TPtrAllocation<NiColorA> a_color, NiGeometryData::TPtrAllocation<NiPoint2> a_texture,
         std::uint16_t a_triangles, std::uint16_t a_strips, std::uint16_t* a_stripLengths,
         std::uint16_t* a_stripLists);  // compared: 0xf19670
+    // Builds the data from vertices, normals, texture coordinates and triangle strips and hands it to the base class.
+    NiTriStrips_f19670(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiPoint3> a_normal, NiGeometryData::TPtrAllocation<NiPoint2> a_texture,
+        std::uint32_t a_nbtMethod, std::uint16_t a_triangles, std::uint16_t a_strips, std::uint16_t* a_stripLengths,
+        std::uint16_t* a_stripLists);  // compared: 0xf19770
+    // Builds the data from vertices, texture coordinates and triangle strips and hands it to the base class.
+    NiTriStrips_f19670(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiPoint2> a_texture, std::uint16_t a_triangles, std::uint16_t a_strips,
+        std::uint16_t* a_stripLengths, std::uint16_t* a_stripLists);  // compared: 0xf19870
+    // Builds the data from vertices, normals, colours and triangle strips and hands it to the base class.
+    NiTriStrips_f19670(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiPoint3> a_normal, NiGeometryData::TPtrAllocation<NiColorA> a_color,
+        std::uint32_t a_nbtMethod, std::uint16_t a_triangles, std::uint16_t a_strips, std::uint16_t* a_stripLengths,
+        std::uint16_t* a_stripLists);  // compared: 0xf19960
+    // Builds the data from vertices, colours and triangle strips and hands it to the base class.
+    NiTriStrips_f19670(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
+        NiGeometryData::TPtrAllocation<NiColorA> a_color, std::uint16_t a_triangles, std::uint16_t a_strips,
+        std::uint16_t* a_stripLengths, std::uint16_t* a_stripLists);  // compared: 0xf19a60
     // Builds the data from vertices, normals and triangle strips and hands it to the base class.
     NiTriStrips_f19670(std::uint16_t a_vertices, NiGeometryData::TPtrAllocation<NiPoint3> a_vertex,
         NiGeometryData::TPtrAllocation<NiPoint3> a_normal, std::uint32_t a_nbtMethod, std::uint16_t a_triangles,

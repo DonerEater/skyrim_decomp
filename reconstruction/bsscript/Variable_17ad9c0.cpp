@@ -6,5 +6,5 @@
 // Adapted bodies: the instantiation line, from bsscript/NativeFunction2_a62090.cpp.
 #include "Variable_17ad9c0.h"
 
-// A user of the static: the instance that is matched at 0xa62090. It is not compared here.
+// A user of the static: the instance that is matched at 0xa62090. It is compared in its own unit, not here.
 template class BSScript::NativeFunction2<TESQuest, void, std::uint32_t, bool>;

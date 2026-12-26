@@ -1,9 +1,18 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's run-time type information; locations in the Fallout siblings reported by the origin check, not opened).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// BSLightingShaderMaterialMultiLayerParallax, BSLightingShaderMaterialMultiLayerParallax::CopyMembers, BSLightingShaderMaterialBase, BSLightingShaderMaterialBase::CopyMembers, BSShaderMaterial, NiSourceTexture, NiRefObject: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
+// BSLightingShaderMaterialMultiLayerParallax::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24); its prototype lists no parameter, the compared function takes the source material and copies its textures and scalars
+// BSLightingShaderMaterialMultiLayerParallax, BSLightingShaderMaterialBase, BSLightingShaderMaterialBase::CopyMembers, BSShaderMaterial, NiSourceTexture, NiRefObject: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // layerTexture, envTexture, envMaskTexture, parallaxLayerThickness, parallaxRefractionScale, parallaxInnerLayerUScale, parallaxInnerLayerVScale, envmapScale: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPointer, DeleteThis, refCount, Slot01, unk fields: GUESS(low)
+// IncRefCount, DecRefCount, T, NiPointer, refCount, Slot01, unk fields: GUESS(low)
+// NiRefObject::DeleteThis, a_rhs, a_src: GUESS(low)
+// unk0C, unk08, unk38, unkCC, ptr, count, oldPtr: GUESS(low)
+// incoming: GUESS(low) STANDIN; placeholder names
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_8_o2.cpp:120 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_0_f4.cpp:446 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140520000_3_f4.cpp:39 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -16,12 +25,14 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
+    // Takes one reference, atomically.
     void IncRefCount()
     {
         // Increment intrusive reference count atomically.
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));
     }
 
+    // Drops one reference and deletes the object when none is left.
     void DecRefCount()
     {
         // Decrement intrusive reference count atomically and delete on zero.

@@ -347,6 +347,20 @@ class LandWithRecordsTests(WorkDir):
         self.assertTrue(git(self.origin, 'log', '-1', '--format=%s', squash).startswith('Reconstruct 1 function'))
         self.assertIn('Co-authored-by: a', git(self.origin, 'log', '-1', '--format=%B', squash))
 
+    def test_a_head_that_conflicts_with_main_is_not_landed_and_leaves_the_tree_clean(self):
+        (self.root / 'reconstruction/U.cpp').write_text('// main changed it too\n' + BODY, newline='\n')
+        git(self.root, 'commit', '-qam', 'main work')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.assertFalse(self.land())
+        self.assertEqual(git(self.origin, 'rev-parse', 'main'), git(self.root, 'rev-parse', 'main'))
+        self.assertEqual(git(self.tree, 'status', '--porcelain', '-uno'), '')
+
+    def test_a_landing_uses_no_git_command_that_reads_every_file_in_turn(self):
+        calls, plain = [], self.bot.run
+        self.bot.run = lambda argv, **kw: (calls.append([str(a) for a in argv]), plain(argv, **kw))[1]
+        self.assertTrue(self.land())
+        self.assertFalse([c for c in calls if c[:2] == ['git', 'merge'] or c[:2] == ['git', 'reset'] and '--hard' in c])
+
     def racing(self, name, times=1):
         """Someone else pushes `name` to main right before each of the first `times` pushes; returns the record runs."""
         ran, plain, left = [], self.bot.run, [times]
@@ -407,6 +421,97 @@ class LandWithRecordsTests(WorkDir):
                 ran = self.racing(name)
                 self.assertTrue(self.land())
                 self.assertEqual(len(ran), 2)
+
+    def moved_main(self, stale):
+        """Main moves after the compare; the scan of the squash on it then finds `stale`."""
+        self.state.set('compared_main', self.base)
+        self.state.set('decision', {'verdicts': {'4096': 'matched'}})
+        self.state.set('stale', [0x1000])
+        self.state.set('host1-c', {})
+        (self.root / 'reconstruction/W.cpp').write_text('// another PR\n')
+        git(self.root, 'add', '-A')
+        git(self.root, 'commit', '-q', '-m', 'another PR')
+        git(self.root, 'push', '-q', 'origin', 'HEAD:main')
+        self.bot.affected_accepted = mock.Mock(return_value=({}, stale))
+        self.bot.merge_newer_main = mock.Mock(return_value=False)
+
+    def test_a_function_recorded_since_the_compare_is_never_landed_stale(self):
+        self.moved_main([0x1000, 0x2000])
+        main = git(self.origin, 'rev-parse', 'main')
+        with self.assertRaisesRegex(pr_bot.Stop, 'compared again') as caught:
+            self.land()
+        # Not a Waiting: the error breaker must count it, so a main that keeps moving cannot loop a head for ever.
+        self.assertNotIsInstance(caught.exception, pr_bot.Waiting)
+        self.assertEqual(git(self.origin, 'rev-parse', 'main'), main)
+        self.bot.merge_newer_main.assert_called_once()
+        for key in ('compared_main', 'decision', 'stale', 'host1-c', 'records'):
+            self.assertIsNone(self.state.get(key), key)
+
+    def test_a_merge_of_main_into_the_branch_starts_the_new_head_instead(self):
+        self.moved_main([0x2000])
+        self.bot.merge_newer_main.side_effect = pr_bot.HeadMoved('main merged')
+        with self.assertRaises(pr_bot.HeadMoved):
+            self.land()
+
+    def test_a_moved_main_with_nothing_new_to_go_stale_lands(self):
+        self.moved_main([0x1000])
+        self.assertTrue(self.land())
+        self.bot.affected_accepted.assert_called_once()
+        self.bot.merge_newer_main.assert_not_called()
+
+    def test_a_head_with_a_merge_commit_is_scanned_before_github_squashes_it(self):
+        self.moved_main([0x2000])
+        self.state.drop('stale')
+        self.bot.history_problem = lambda base, head: 'merge-commit'
+        with self.assertRaisesRegex(pr_bot.Stop, 'compared again'):
+            self.land()
+
+    def test_a_head_with_a_merge_commit_and_nothing_stale_is_left_to_github(self):
+        self.moved_main([])
+        self.state.drop('stale')
+        self.bot.history_problem = lambda base, head: 'merge-commit'
+        main = git(self.origin, 'rev-parse', 'main')
+        self.assertFalse(self.land())
+        self.bot.affected_accepted.assert_called_once()
+        self.assertEqual(git(self.origin, 'rev-parse', 'main'), main)
+
+    def test_lost_push_races_do_not_hand_an_unread_main_to_github(self):
+        self.racing('reconstruction/W.cpp', times=3)
+        self.bot.affected_accepted = mock.Mock(return_value=({}, []))
+        self.state.set('compared_main', self.base)
+        with self.assertRaisesRegex(pr_bot.Stop, 'not read'):
+            self.land()
+        self.assertIsNone(self.state.get('compared_main'))
+
+    def test_missing_records_do_not_hand_an_unread_main_to_github(self):
+        self.moved_main([])
+        self.state.drop('stale')
+        self.state.drop('records')
+        with self.assertRaisesRegex(pr_bot.Stop, 'not read'):
+            self.land()
+
+    def test_a_pr_that_only_adds_files_is_not_scanned_again(self):
+        git(self.root, 'checkout', '-q', 'pr')
+        git(self.root, 'reset', '-q', '--hard', self.base)
+        (self.root / 'reconstruction/N.cpp').write_text('// new\n' + BODY, newline='\n')
+        git(self.root, 'add', '-A')
+        git(self.root, 'commit', '-q', '-m', 'adds a file')
+        self.head = git(self.root, 'rev-parse', 'HEAD')
+        git(self.root, 'checkout', '-q', 'main')
+        git(self.tree, 'fetch', '-q', str(self.root), 'pr')
+        self.pr = dict(PR, headRefOid=self.head)
+        (self.dir / 'work/reviews' / f'pr{PR["number"]}-{self.head[:12]}.txt').write_text('{}')
+        self.moved_main([0x2000])
+        self.assertTrue(self.land())
+        self.bot.affected_accepted.assert_not_called()
+
+    def test_the_author_is_asked_when_only_they_can_merge_main(self):
+        self.moved_main([0x2000])
+        self.bot.merge_newer_main.return_value = None
+        self.bot.say = mock.Mock()
+        with self.assertRaisesRegex(pr_bot.Stop, 'compared again'):
+            self.land()
+        self.assertIn(pr_bot.STALE_AGAIN_COMMENT, self.bot.say.call_args.args[1])
 
     def test_a_revert_that_only_shows_once_the_other_pr_landed_is_refused(self):
         """#3590 held #3588's commit and a revert of it, and merged seconds after #3588 landed."""
@@ -593,6 +698,7 @@ class LandWithRecordsTests(WorkDir):
         self.assertEqual(git(self.origin, 'rev-parse', 'main'), moved)
 
     def test_missing_evidence_falls_back(self):
+        self.state.set('compared_main', self.base)
         self.state.drop('records')
         self.assertFalse(self.land())
 

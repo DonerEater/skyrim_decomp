@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function11290c0@PointSet_11290c0@@QEBAXHHHAEAUhkVector4f@@@Z": {
+      "rva": 17993920,
+      "size": 143
+    },
+    "?g_signBits1864da0@@3UhkVector4f@@B": {
+      "rva": 25578912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function11290c0@PointSet_11290c0@@QEBAXHHHAEAUhkVector4f@@@Z",
+        "rva": "0x11290c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_signBits1864da0@@3UhkVector4f@@B",
+        "rva": "0x1864da0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

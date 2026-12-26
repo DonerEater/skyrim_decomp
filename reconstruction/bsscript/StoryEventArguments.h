@@ -11,9 +11,9 @@
 // RefStoryEventArgConverter::operator(), EmptyStoryEventArgConverter::operator(): GUESS(low) STANDIN; the merged units SkyrimVM_9d54a0 and SkyrimVM_9d5420 have them as the free functions BuildReferenceScriptValue and CopyDefaultScriptValue
 // kActorValueCount: GUESS(low); the value is that of kTotal of ActorValue in CharmedBaryon/CommonLibSSE-NG@b93280e
 // g_text198d6a8: GUESS(low); a fixed text of the game
-// GetStoryEventMemberIndex, memberIndex, converter0, converter1, converter2, converter3, converter4, converter5, event, vm, count: GUESS(low)
+// StoryEventMemberConverter, kIsUsed, GetStoryEventMemberIndex, memberIndex, converter0, converter1, converter2, converter3, converter4, converter5, event, vm, count: GUESS(low)
 // actorValue, name, text, result: GUESS(low)
-// a_index, a_eventIndex, a_memberCode, a_code, a_code0, a_code1, a_code2, a_code3, a_event, a_vm, a_dst, a_text: GUESS(low)
+// a_index, a_eventIndex, a_memberCode, a_code, a_code0, a_code1, a_code2, a_code3, a_code4, a_code5, a_event, a_vm, a_dst, a_text: GUESS(low)
 #pragma once
 
 #include "IFunctionArguments.h"
@@ -75,75 +75,95 @@ inline BSScript::Variable PackValue(const BSFixedString& a_text, BSScript::IVirt
 
 namespace SkyrimScript
 {
-    // Packs a reference; it is resolved from the handle the member holds.
-    class RefStoryEventArgConverter
+    // What the converters that read a member have in common: the position of the member.
+    class StoryEventMemberConverter
     {
     public:
+        // Finds the member a two-letter code names in events of the kind at hand.
+        StoryEventMemberConverter(const BGSStoryEvent* a_event, const char* a_code) :
+            memberIndex(GetStoryEventMemberIndex(a_event->index, a_code))
+        {}
+
+        static constexpr bool kIsUsed = true;
+        std::uint32_t memberIndex;  // 00
+    };
+
+    // Packs a reference; it is resolved from the handle the member holds.
+    class RefStoryEventArgConverter : public StoryEventMemberConverter
+    {
+    public:
+        using StoryEventMemberConverter::StoryEventMemberConverter;
+
         // Callee at 0x9d54a0.
         void operator()(const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, BSScript::Variable* a_dst) const;
-        std::uint32_t memberIndex;  // 00
     };
 
     // Stands for an argument that is not used; packs no value.
     class EmptyStoryEventArgConverter
     {
     public:
+        EmptyStoryEventArgConverter(const BGSStoryEvent*, const char*) {}
+
+        static constexpr bool kIsUsed = false;
+
         // Callee at 0x9d5420.
         void operator()(const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, BSScript::Variable* a_dst) const;
     };
 
     // Packs a location.
-    class LocationStoryEventArgConverter
+    class LocationStoryEventArgConverter : public StoryEventMemberConverter
     {
     public:
+        using StoryEventMemberConverter::StoryEventMemberConverter;
+
         void operator()(const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, BSScript::Variable* a_dst) const
         {
             *a_dst = PackValue(a_event->GetLocation_532a20(memberIndex), *a_vm);
         }
-
-        std::uint32_t memberIndex;  // 00
     };
 
     // Packs a form.
-    class FormStoryEventArgConverter
+    class FormStoryEventArgConverter : public StoryEventMemberConverter
     {
     public:
+        using StoryEventMemberConverter::StoryEventMemberConverter;
+
         void operator()(const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, BSScript::Variable* a_dst) const
         {
             *a_dst = PackValue(a_event->GetForm_532a10(memberIndex), *a_vm);
         }
-
-        std::uint32_t memberIndex;  // 00
     };
 
     // Packs a keyword.
-    class KeywordStoryEventArgConverter
+    class KeywordStoryEventArgConverter : public StoryEventMemberConverter
     {
     public:
+        using StoryEventMemberConverter::StoryEventMemberConverter;
+
         void operator()(const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, BSScript::Variable* a_dst) const
         {
             *a_dst = PackValue(a_event->GetKeyword_532a40(memberIndex), *a_vm);
         }
-
-        std::uint32_t memberIndex;  // 00
     };
 
     // Packs a number.
-    class UIntStoryEventArgConverter
+    class UIntStoryEventArgConverter : public StoryEventMemberConverter
     {
     public:
+        using StoryEventMemberConverter::StoryEventMemberConverter;
+
         void operator()(const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, BSScript::Variable* a_dst) const
         {
             *a_dst = PackValue(a_event->GetValue_532a30(memberIndex), *a_vm);
         }
-
-        std::uint32_t memberIndex;  // 00
     };
 
     // Packs the name of an actor value, or a fixed text when the number names none.
-    class ActorValueStoryEventArgConverter
+    class ActorValueStoryEventArgConverter : public StoryEventMemberConverter
     {
     public:
+        using StoryEventMemberConverter::StoryEventMemberConverter;
+
         void operator()(const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, BSScript::Variable* a_dst) const
         {
             const std::uint32_t actorValue = a_event->GetValue_532a30(memberIndex);
@@ -158,25 +178,47 @@ namespace SkyrimScript
         }
 
         static constexpr std::uint32_t kActorValueCount = 164;
-        std::uint32_t memberIndex;  // 00
     };
 
     // The arguments of one story event; count of the six converters are used.
-    template <class C0, class C1, class C2, class C3, class C4, class C5>
+    template <class C0, class C1 = EmptyStoryEventArgConverter, class C2 = EmptyStoryEventArgConverter, class C3 = EmptyStoryEventArgConverter,
+              class C4 = EmptyStoryEventArgConverter, class C5 = EmptyStoryEventArgConverter>
     class StoryEventArguments : public BSScript::IFunctionArguments
     {
     public:
-        // An event with four members; the codes name them.
+        // The codes name the members of the event; an argument that is not used has none.
         StoryEventArguments(const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, const char* a_code0,
-                            const char* a_code1, const char* a_code2, const char* a_code3) :
-            converter0{ GetStoryEventMemberIndex(a_event->index, a_code0) },
-            converter1{ GetStoryEventMemberIndex(a_event->index, a_code1) },
-            converter2{ GetStoryEventMemberIndex(a_event->index, a_code2) },
-            converter3{ GetStoryEventMemberIndex(a_event->index, a_code3) },
+                            const char* a_code1 = nullptr, const char* a_code2 = nullptr, const char* a_code3 = nullptr,
+                            const char* a_code4 = nullptr, const char* a_code5 = nullptr) :
+            converter0(a_event, a_code0),
+            converter1(a_event, a_code1),
+            converter2(a_event, a_code2),
+            converter3(a_event, a_code3),
+            converter4(a_event, a_code4),
+            converter5(a_event, a_code5),
             event(a_event),
             vm(a_vm),
-            count(4)
-        {}
+            count(0)
+        {
+            if (C0::kIsUsed) {
+                ++count;
+            }
+            if (C1::kIsUsed) {
+                ++count;
+            }
+            if (C2::kIsUsed) {
+                ++count;
+            }
+            if (C3::kIsUsed) {
+                ++count;
+            }
+            if (C4::kIsUsed) {
+                ++count;
+            }
+            if (C5::kIsUsed) {
+                ++count;
+            }
+        }
 
         // Packs the used arguments in order. Always returns true.
         bool operator()(BSScrapArray<BSScript::Variable>& a_dst) const override

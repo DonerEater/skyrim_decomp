@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6f5520",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "without the second comparison of the target with the player, and without the second question whether the actor is alarmed"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: 83 and 80 percent of the lines",
+      "suspected_cause": "the original repeats both tests (the sister game too); it matched with them, taken out because they repeat a test in the compared function itself",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

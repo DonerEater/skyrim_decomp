@@ -3,6 +3,7 @@
 // Code origin: original partial declarations based on measured fields and cited interfaces.
 // NiTransformInterpolator: EXE_RTTI
 // RegisterStreamables, SaveBinary, GetKeyCount, GetKeyType, GetKeyContent, GetKeyArray, GetKeyStride, GuaranteeTimeRange: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// GetActiveTimeRange, a_beginKeyTime, a_endKeyTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // value, data: GUESS(low)
 #pragma once
 
@@ -67,6 +68,7 @@ class NiTransformInterpolator : public NiKeyBasedInterpolator
 public:
     bool RegisterStreamables(NiStream& stream) override;
     void SaveBinary(NiStream& stream) override;
+    void GetActiveTimeRange(float& a_beginKeyTime, float& a_endKeyTime) const override;  // 32
     std::uint32_t GetKeyCount(std::uint16_t channel) const;
     KeyType GetKeyType(std::uint16_t channel) const;
     KeyContent GetKeyContent(std::uint16_t channel) const;

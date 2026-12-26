@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcda9d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 37 orders and spellings"
+      ],
+      "still_differs": "Which copy of the last-packet result feeds the buffer flags and which the context field; that moves one load and one alignment gap. Best: 412 of 398 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

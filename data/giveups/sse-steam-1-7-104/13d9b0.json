@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13d9b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "explicit instantiation of the standard move algorithm over a typed 0x58-byte element",
+        "the two point members declared as separate floats; point members as a three-float struct with a written-out copy assignment",
+        "element grouped as two tag-and-point pairs whose assignment writes the point then the tag",
+        "tag-and-point assignment passes all four values by value to a setter",
+        "point assignment passes the three floats by value to a setter; pair assignment left implicit",
+        "pair assignment reads all four values into locals, then writes the point before the tag",
+        "point assignment builds a copy through a delegating constructor, then writes its three floats; pair assignment written out to copy the point before the tag"
+      ],
+      "still_differs": "the draft is eight bytes longer; its loop steps another way",
+      "suspected_cause": "the element type, or another algorithm of the standard library",
+      "best_similarity": 53.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/13d9b0/1"
+      }
+    }
+  ]
+}

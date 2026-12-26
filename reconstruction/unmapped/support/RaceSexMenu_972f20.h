@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // RaceSexMenu, RaceSexMenu::dtor: CRASHLOGGER_PDB(59818@2026.10.24)
-// RaceSexMenuGraph, SetBool, SetFloat, RaceSexMenuPlayer, prefix, graph, gap, flags, RaceSexMenuKeys, active, g_raceSexMenuPlayer, RaceSexMenuGetKeys, g_raceSexMenuWeightKey, g_raceSexMenuActive, RaceSexMenuHeap, Init, Clear, Reset, g_raceSexMenuHeap, g_raceSexMenuHeapState, RaceSexMenuAllocator, Free, g_raceSexMenuAllocator, RaceSexMenuBase, fields, RaceSexMenuHandler, Handle, RaceSexMenuCameraBase, Enable, RaceSexMenuCamera, RaceSexMenuGroup, RaceSexMenuChoice, RaceSexMenuStorage, data, capacity, RaceSexMenuCount, size, RaceSexMenuList, count, Release, RaceSexMenuEvents, Remove, RaceSexMenuSettings, entry, g_raceSexMenuEvents, g_raceSexMenuSettings, g_raceSexMenuContext, RaceSexMenuRestore, RaceSexMenuApply, Close, operator delete, groups, camera, choices, list, weight, tail, ~RaceSexMenu, RaceSexMenuAllocatorMethods, otherMethods, methods, ~RaceSexMenuHandler, ~RaceSexMenuCamera, ~RaceSexMenuBase, ~RaceSexMenuCameraBase, ~RaceSexMenuGroup, ~RaceSexMenuChoice, ~RaceSexMenuList, ~RaceSexMenuStorage, ~RaceSexMenuCount: GUESS(low)
+// RaceSexMenuGraph, SetBool, SetFloat, RaceSexMenuPlayer, prefix, graph, gap, flags, RaceSexMenuKeys, active, g_raceSexMenuPlayer, RaceSexMenuGetKeys, g_raceSexMenuWeightKey, g_raceSexMenuActive, RaceSexMenuHeap, Init, Clear, Reset, g_raceSexMenuHeap, g_raceSexMenuHeapState, RaceSexMenuAllocator, Free, g_raceSexMenuAllocator, RaceSexMenuBase, fields, RaceSexMenuHandler, Handle, RaceSexMenuCameraBase, Enable, RaceSexMenuCamera, RaceSexMenuGroup, RaceSexMenuChoice, RaceSexMenuStorage, data, capacity, RaceSexMenuCount, size, RaceSexMenuList, count, Release, RaceSexMenuEvents, Remove, RaceSexMenuSettings, entry, g_raceSexMenuEvents, g_raceSexMenuSettings, g_raceSexMenuContext, RaceSexMenuRestore, RaceSexMenuApply, Close, operator delete, groups, camera, choices, list, weight, tail, ~RaceSexMenu, RaceSexMenuAllocatorMethods, otherMethods, methods, ~RaceSexMenuHandler, ~RaceSexMenuCamera, ~RaceSexMenuBase, ~RaceSexMenuCameraBase, ~RaceSexMenuGroup, ~RaceSexMenuChoice, ~RaceSexMenuList, ~RaceSexMenuStorage, ~RaceSexMenuCount, GetSingleton: GUESS(low)
 #pragma once
 
 struct RaceSexMenuGraph
@@ -32,6 +32,8 @@ extern bool g_raceSexMenuActive;
 
 struct RaceSexMenuHeap
 {
+    // The heap is set up on first use.
+    static RaceSexMenuHeap& GetSingleton();
     void Init(unsigned& state);
     void Clear();
     void Reset();
@@ -39,6 +41,14 @@ struct RaceSexMenuHeap
 
 extern RaceSexMenuHeap g_raceSexMenuHeap;
 extern unsigned g_raceSexMenuHeapState;
+
+inline RaceSexMenuHeap& RaceSexMenuHeap::GetSingleton()
+{
+    if (g_raceSexMenuHeapState != 2) {
+        g_raceSexMenuHeap.Init(g_raceSexMenuHeapState);
+    }
+    return g_raceSexMenuHeap;
+}
 
 struct RaceSexMenuAllocator;
 

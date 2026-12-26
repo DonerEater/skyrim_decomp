@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x311120",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "without the declared-only rehash (40 bytes off)",
+        "the insert declared that way instead (2 bytes off)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The rehash of the table must be declared as an outside template instance, or the checked copy is not inlined",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

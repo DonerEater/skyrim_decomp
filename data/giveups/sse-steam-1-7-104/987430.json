@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x987430",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "thirteen orderings of the three-way search test",
+        "shared Order template",
+        "by-value InsertSorted",
+        "permuter 150 s"
+      ],
+      "still_differs": "branch sense inside the binary search only",
+      "suspected_cause": "a comparison helper of the sorted array not yet modelled",
+      "best_similarity": 98.82,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

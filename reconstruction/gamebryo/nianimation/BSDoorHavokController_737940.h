@@ -1,12 +1,13 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; names from sibling sources and PDB facts).
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB facts; FO4 PDB names; community declarations; gamebryo/nianimation/NiTimeController_ef7cf0.h and bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the split into an inline CopyMembers follows the matched 0x738300 (reconstruction/gamebryo/nianimation/BSSimpleScaleController_738300.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDoorHavokController: EXE_RTTI
-// BSDoorHavokController::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSDoorHavokController::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24); its prototype lists no parameter, the compared function takes the cloning process and passes it to the base member copy
 // NiCloningProcess, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // bFirst: SYMBOLS(fo4-pdb); as in BSDoorHavokController_737a20.h
 // CopyMembers, a_dest, a_cloning, a_size: GUESS(low)
+// NiTimeController, SetActive: from gamebryo/nianimation/NiTimeController_ef7cf0.h, labelled there
 // Partial declaration of BSDoorHavokController for this unit: units of its other functions still keep their own (open R1 work).
 #pragma once
 

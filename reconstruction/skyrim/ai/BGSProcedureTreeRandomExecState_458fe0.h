@@ -1,10 +1,10 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through BSTArray.h, community declarations)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// IProcedureTreeExecState, BGSProcedureTreeOneChildExecState, BGSTypedItem, BGSProcedureTreeRandomExecState: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BGSProcedureTreeOneChildExecState::unk08, BGSProcedureTreeRandomExecState::unk10, BGSProcedureTreeRandomExecState::unk18: GUESS(low); offsets from the image, purposes unknown
-// Object08: GUESS(low) STANDIN
-// Object08::Function45ab50: GUESS(low); named after the address; which class owns it and its signature are guesses
+// IProcedureTreeExecState, BGSProcedureTreeOneChildExecState, BGSTypedItem, BGSProcedureTreeRandomExecState: EXE_RTTI; the template arguments are the ones the image names
+// ReleaseExecState45ab50, state: GUESS(low); the callee keeps the name its other merged callers use
+// child, BGSProcedureTreeRandomExecState::unk10, BGSProcedureTreeRandomExecState::unk18, Derived, Base: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
@@ -12,51 +12,44 @@
 
 #include "bscore/BSTArray.h"
 
-class BGSProcedureTreeRandomExecState;
-
-class BGSProcedureTreeOneChildExecState;
-
-template <class, class>
-class BGSTypedItem;
-
-class Object08
-{
-public:
-    void Function45ab50();  // callee at 0x45ab50
-};
-
+// Partly declared: only the destructor of its virtual functions.
 class IProcedureTreeExecState
 {
 public:
-    virtual ~IProcedureTreeExecState() {}
+    virtual ~IProcedureTreeExecState() {}  // 00
 };
+
+// Gives a child state up.
+void ReleaseExecState45ab50(IProcedureTreeExecState* state);
 
 class BGSProcedureTreeOneChildExecState : public IProcedureTreeExecState
 {
 public:
-    virtual ~BGSProcedureTreeOneChildExecState()
+    ~BGSProcedureTreeOneChildExecState() override
     {
-        unk08->Function45ab50();
-        unk08 = nullptr;
+        ReleaseExecState45ab50(child);
+        child = nullptr;
     }
 
-    Object08* unk08;  // 08
+    IProcedureTreeExecState* child;  // 08
 };
+static_assert(sizeof(BGSProcedureTreeOneChildExecState) == 0x10, "BGSProcedureTreeOneChildExecState size");
 
-template <>
-class BGSTypedItem<BGSProcedureTreeRandomExecState, BGSProcedureTreeOneChildExecState> : public BGSProcedureTreeOneChildExecState
+template <class Derived, class Base>
+class BGSTypedItem : public Base
 {
 public:
-    virtual ~BGSTypedItem() = default;
+    ~BGSTypedItem() override = default;
 };
 
 class BGSProcedureTreeRandomExecState : public BGSTypedItem<BGSProcedureTreeRandomExecState, BGSProcedureTreeOneChildExecState>
 {
 public:
     BGSProcedureTreeRandomExecState();
-    virtual ~BGSProcedureTreeRandomExecState() = default;  // frees the array at 0x18; the base gives up its child
+    ~BGSProcedureTreeRandomExecState() override = default;
 
-    std::uint8_t unk10[0x8];  // 10
-    BSTArray<void*> unk18;  // 18
+    std::uint64_t unk10;    // 10
+    BSTArray<void*> unk18;  // 18; the element type is not known
 };
-static_assert(sizeof(BGSProcedureTreeRandomExecState) == 0x30, "the size the deleting destructor frees");
+static_assert(offsetof(BGSProcedureTreeRandomExecState, unk18) == 0x18, "BGSProcedureTreeRandomExecState::unk18 offset");
+static_assert(sizeof(BGSProcedureTreeRandomExecState) == 0x30, "BGSProcedureTreeRandomExecState size");

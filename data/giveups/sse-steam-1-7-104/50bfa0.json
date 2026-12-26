@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x50bfa0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared array and smart pointer; records destroyed then storage freed",
+        "records destroyed through an indexed helper",
+        "clearing moved into a helper that takes the array by reference",
+        "record count read through a small accessor; records destroyed by a count-down pointer walk",
+        "first loop moved into a helper that releases the objects",
+        "release and clear each written as a helper taking the array",
+        "record count passed as a pointer-sized number"
+      ],
+      "still_differs": "same size; a constant and a counter use swapped registers",
+      "suspected_cause": "the helper that destroys the records",
+      "best_similarity": 90.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/50bfa0/1"
+      }
+    }
+  ]
+}

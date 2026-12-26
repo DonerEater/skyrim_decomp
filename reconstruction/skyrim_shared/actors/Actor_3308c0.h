@@ -11,6 +11,8 @@
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases at 0x00, 0x30, 0x88 and 0xa0 as in NG's TESActorBase, sized only
+// TESNPC::race, TESRace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from its TESRaceForm base
+// TESNPC::unkB0: GUESS(low)
 // TESBoundObject TESActorBaseData TESContainer TESSpellList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESShout: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -52,7 +54,8 @@
 // AIProcess::GetMoveDirectionRelativeToFacing: GUESS; callee at RVA 0x7233d0
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
-// Licence: three member names come from powerof3/CommonLibSSE (GPL-3.0), so this file is GPL-3.0.
+// Licence: the three member names with a powerof3/CommonLibSSE label below come from that library, which is released under GPL-3.0-or-later (its own vcpkg.json), so this file is GPL-3.0-or-later.
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 #pragma once
 
 #include <cstddef>
@@ -143,7 +146,12 @@ public:
     bool HasShout(TESShout* a_shout) const;
 };
 
+class TESRace;
+
 class TESNPC : public TESBoundObject, public TESActorBaseData, public TESContainer, public TESSpellList {
+public:
+    std::uint8_t unkB0[0xA8];
+    TESRace*     race;  // 0x158
 };
 
 class AIProcess {

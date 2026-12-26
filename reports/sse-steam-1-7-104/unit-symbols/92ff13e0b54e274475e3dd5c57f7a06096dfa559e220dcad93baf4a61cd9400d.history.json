@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/92ff13e0b54e274475e3dd5c57f7a06096dfa559e220dcad93baf4a61cd9400d.json",
+  "versions": [
+    {
+      "sha256": "92ff13e0b54e274475e3dd5c57f7a06096dfa559e220dcad93baf4a61cd9400d",
+      "base": null,
+      "added": [
+        "?Function1153430@IConvexOverlapImpl@@UEAAMPEBX0_N@Z",
+        "?g_identity325a850@@3UTransform_1153430@@B",
+        "??_7ShapeBridge@IConvexOverlapImpl@@6B@",
+        "?g_vector1867480@@3T__m128@@B",
+        "?FindClosest_1162a80@@YAHPEAUClosestCache_1153430@@PEBUClosestInput_1153430@@PEAXPEAUClosestOutput_1153430@@@Z",
+        "?g_float186746c@@3MB"
+      ]
+    }
+  ]
+}

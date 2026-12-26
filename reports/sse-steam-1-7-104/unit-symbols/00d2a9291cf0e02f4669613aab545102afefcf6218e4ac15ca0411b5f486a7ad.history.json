@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00d2a9291cf0e02f4669613aab545102afefcf6218e4ac15ca0411b5f486a7ad.json",
+  "versions": [
+    {
+      "sha256": "00d2a9291cf0e02f4669613aab545102afefcf6218e4ac15ca0411b5f486a7ad",
+      "base": null,
+      "added": [
+        "??$Add@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@@?$GHashSetBase@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBU?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@_K@Z",
+        "?SetRawCapacity@?$GHashSetBase@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KVHeapString@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAX_K@Z",
+        "??0HeapString@@QEAA@AEBV0@@Z",
+        "??4HeapString@@QEAAXAEBV0@@Z"
+      ]
+    }
+  ]
+}

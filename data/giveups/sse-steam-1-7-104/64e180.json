@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x64e180",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "member function of the collector that appends an object to an array under a lock"
+      ],
+      "still_differs": "The object and the collector are kept in other registers, and the function has another size.",
+      "suspected_cause": "Not known; the order in which the original reads the members may differ.",
+      "best_similarity": 0.79,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

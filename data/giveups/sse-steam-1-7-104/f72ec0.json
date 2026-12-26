@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf72ec0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 variants: references",
+        "indexes",
+        "accessors",
+        "smart pointers",
+        "other loop shapes"
+      ],
+      "still_differs": "Two float reads after the virtual call have base and index swapped. Best: 389 of 389 bytes long, 157 of 389 compared bytes",
+      "suspected_cause": "not recorded",
+      "best_similarity": 40.36,
+      "similarity_basis": "compared code bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1058c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a shape test with the box from the shape, or a tiny box from literals",
+        "vector literals for both corners"
+      ],
+      "still_differs": "the order in which the corners of the tiny box are built and stored",
+      "suspected_cause": "guess: a box class with a constructor from a tolerance",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 18 measured spellings in three recipes"
+      ],
+      "still_differs": "the original tests the collision part and the shape one after the other; the draft folds both tests into one",
+      "suspected_cause": "another inlined accessor for the shape",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

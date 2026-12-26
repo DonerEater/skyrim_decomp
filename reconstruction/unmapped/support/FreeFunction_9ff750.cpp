@@ -1,16 +1,16 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations and the pinned image listing; CrashLogger PDB names, names from the image's run-time type information through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9ff750 Function9ff750
 // Adapted bodies: none
 #include "FreeFunction_9ff750.h"
 
-// Dispatches a non-null pointer to slot 251 on the target or reports the fallback entry to the sink.
-void Function9ff750(Sink_9ff750* a_sink, std::uint32_t a_value, TargetVtbl_9ff750* const* a_target, void* a_ptr)
+// Script function Actor.AddPerk: gives the actor the perk, or reports a missing perk to the script log.
+void Function9ff750(BSScript::IVirtualMachine* a_vm, std::uint32_t a_stackId, Actor* a_actor, BGSPerk* a_perk)
 {
-    if (a_ptr != nullptr) {
-        (*a_target)->slot251(a_target, a_ptr, 0u);
+    if (a_perk != nullptr) {
+        a_actor->AddPerk(a_perk, 0);
     } else {
-        a_sink->Slot02(g_data_9ff750, a_value, 2u);
+        a_vm->TraceStack(kInvalidPerk1994fe8, a_stackId, 2);
     }
 }

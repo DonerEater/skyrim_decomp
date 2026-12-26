@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x167c20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a range loop with and without an emptiness test",
+        "a pointer loop with the end computed once",
+        "a do loop and an endless loop with a break",
+        "a for-each helper with a lambda",
+        "std::for_each",
+        "a named keyword and a named pointer for the visit",
+        "the smart pointer returned by a lookup function",
+        "the smart pointer as a temporary in the call",
+        "a copied handle",
+        "a conversion operator on the smart pointer"
+      ],
+      "still_differs": "the smart pointer and the walking pointer trade places in the visitor loop",
+      "suspected_cause": "guess: the array walk goes through a helper whose shape was not found",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

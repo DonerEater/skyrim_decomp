@@ -1,0 +1,12 @@
+// Source exposure: mixed (type names in the pinned image, through Callback.h; the pinned image listing; function boundaries from the community PDB table through the included ServiceRequest.h).
+// Code origin: original reconstruction written from the pinned image listing; the class templates come from the merged Callback.h and the text type from the merged ServiceRequest.h.
+// SPDX-License-Identifier: CC0-1.0
+// Callback141da80, Response141dae0, ErrorText141dae0: GUESS(low) STANDIN; declared in the included header
+// bnet::Callback: declared and labelled in Callback.h
+#pragma once
+
+#include "Callback.h"
+#include "CallbackImpl_141dae0.h"
+
+// Instantiated in the matching .cpp.
+extern template class bnet::Callback<Response141dae0, ErrorText141dae0>;

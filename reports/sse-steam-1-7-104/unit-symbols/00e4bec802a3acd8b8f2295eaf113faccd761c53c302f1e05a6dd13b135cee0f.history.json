@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00e4bec802a3acd8b8f2295eaf113faccd761c53c302f1e05a6dd13b135cee0f.json",
+  "versions": [
+    {
+      "sha256": "00e4bec802a3acd8b8f2295eaf113faccd761c53c302f1e05a6dd13b135cee0f",
+      "base": null,
+      "added": [
+        "?Functionb9b980@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0hkpGravityGun@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4ee290",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "unit-local search, navmesh and triangle views (matches)"
+      ],
+      "still_differs": "matches only with a second declaration of the search class next to NavMeshSearchHide_4ede20.h and private navmesh views next to the shared BSNavmesh header; withdrawn before review as a duplicate model",
+      "suspected_cause": "the shared navmesh and search-class headers keep the fields this function reads in filler, so the unit has to move onto them once they are typed",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import picture_style as look  # noqa: E402
 import progress_io  # noqa: E402
 import record_store  # noqa: E402
-from scoped_memo import memo_scope, memoized  # noqa: E402
+from scoped_memo import memoized  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'docs/progress.svg'
@@ -130,7 +130,7 @@ def units_of(fns, root):
     """
     found = memoized(('units_of', str(root)), dict)  # filled here only
     missing = {fn['report'] for fn in fns if fn.get('report')} - found.keys()
-    found.update((path, unit_in(text)) for path, text in record_store.read_many(root, missing))
+    found.update((path, unit_in(text)) for path, text in record_store.read_many(root, missing, unit_fields=True))
     return [found.get(fn.get('report'), ('unknown', None)) for fn in fns]
 
 
@@ -142,17 +142,17 @@ def tracked_map(root):
     return json.loads(path.read_text()) if path.is_file() else None
 
 
-def stats(progress, root, scope_map=TRACKED_MAP):
+def stats(progress, root, scope_map=TRACKED_MAP, *, include_units=True):
     """Counts the pictures and the site draw. Each function is placed by its scope bucket (data/scope-map.json,
     read from `root` unless given): `*_in` counts only functions inside the measured denominator, `by_bucket` /
     `bytes_by_bucket` split accepted ones and `mapped_*` the others. Without a map every function counts as
-    ordinary code with no class known. Every caller gets the same counts, so the site and the README agree."""
+    ordinary code with no class known. Only the areas and classes counters need unit records."""
     if scope_map is TRACKED_MAP:
         scope_map = tracked_map(root)
     fns = progress['functions']
     counts = Counter(fn['status'] for fn in fns)
     matched = [fn for fn in fns if fn['status'] == 'matched']
-    units = units_of(matched, root)
+    units = units_of(matched, root) if include_units else ()
     find = bucket_of(scope_map)
     bucket = {fn['rva']: find(fn['rva']) or 'unattributed' for fn in fns}
     inside = [fn for fn in matched if bucket[fn['rva']] not in OUTSIDE_DENOMINATOR]
@@ -287,7 +287,7 @@ def where_table(rows, y):
         base = y + h - 4
         out.append(f'<text x="{x}" y="{base}" class="{cls}">{escape(label)}</text>'
                    + look.bar(BAR_X, y, BAR_W, h, accepted, functions)
-                   + f'<text x="{PCT_X}" y="{base}" class="{cls} e">{share(accepted, functions)}</text>'
+                   + f'<text x="{PCT_X}" y="{base}" class="{cls} e">{escape(share(accepted, functions))}</text>'
                    f'<text x="{COUNT_X}" y="{base}" class="h e">{thousands(accepted)} / {thousands(functions)}</text>')
         y += h + (8 if indented else 12)
     return ''.join(out), y
@@ -376,10 +376,24 @@ def map_areas(scope, st):
     return sorted(out, key=lambda a: (a['id'] == 'other', -a['functions'], a['id']))
 
 
-def render_map(root=ROOT):
+def _picture_data(root):
     progress, scope = load(root)
-    st = stats(progress, root, scope['map'])
-    build = progress['target_build_id']
+    # With the scope map both pictures place functions by bucket. Only the fallback class map needs unit names.
+    st = stats(progress, root, scope['map'], include_units=scope['map'] is None)
+    return progress['target_build_id'], scope, st
+
+
+def render_both(root=ROOT):
+    """Share one fresh inventory and count across the two pictures of this tree."""
+    data = _picture_data(root)
+    return _render(*data), _render_map(*data)
+
+
+def render_map(root=ROOT):
+    return _render_map(*_picture_data(root))
+
+
+def _render_map(build, scope, st):
     areas = map_areas(scope, st)
     pop = scope['areas']['population']
     drawn = sum(a['functions'] for a in areas)
@@ -450,15 +464,17 @@ def area_rows(scope, st):
 
 
 def render(root=ROOT):
-    progress, scope = load(root)
-    st = stats(progress, root, scope['map'])
+    return _render(*_picture_data(root))
+
+
+def _render(build, scope, st):
     # The totals are in docs/summary.svg only, so the two pictures can never disagree about them.
     table, y = where_table(work_rows(scope, st), 104)
     notes = estimate_lines(scope, 112) + ['est. = estimate; the other counts are measured on the pinned build']
     body = [f'<text class="h m" x="{W // 2}" y="84">{ROW_SHARE_NOTE}</text>', table,
             f'<path d="M36 {y + 4}H{W - 36}" stroke="{look.FAINT}"/>']
     body += [f'<text class="h" x="{LABEL_X}" y="{y + 30 + 21 * i}">{escape(line)}</text>' for i, line in enumerate(notes)]
-    return look.framed(y + 30 + 21 * len(notes), f'Matched functions by kind of code, build {progress["target_build_id"]}',
+    return look.framed(y + 30 + 21 * len(notes), f'Matched functions by kind of code, build {build}',
                        'Matched by kind of code', body)
 
 
@@ -466,8 +482,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--check', action='store_true', help='fail when a picture is out of date')
     args = ap.parse_args(argv)
-    with memo_scope():
-        pictures = ((OUTPUT, render()), (MAP_OUTPUT, render_map()))
+    svg, class_map = render_both()
+    pictures = ((OUTPUT, svg), (MAP_OUTPUT, class_map))
     if args.check:
         stale = [path.relative_to(ROOT) for path, svg in pictures if not path.exists() or path.read_text(encoding='utf-8') != svg]
         if stale:

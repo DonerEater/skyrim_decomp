@@ -1,9 +1,10 @@
 """Namespace-aware lexical C++ body parser, reused from the private p127 study."""
 import re
 import check_origin as co
+from line_numbers import line_numbers
 
 def functions(text):
-    pairs=co.brace_pairs(text);out=[]
+    pairs=co.brace_pairs(text);line_of=line_numbers(text);out=[]
     def walk(lo,hi,scope=(),templated=False):
         seg=i=lo
         while True:
@@ -33,7 +34,7 @@ def functions(text):
                     qual='::'.join(parts)
                     if len(parts)>1 and '(anonymous)' not in parts and not re.search(r'\w+\s*<[^;{}]*>\s*::|\btemplate\s*<',head):
                         out.append({'class':'::'.join(parts[:-1]),'name':parts[-1],'qualified':qual,
-                                    'line':text.count('\n',0,pos)+1,'params':co.parameters(params),
+                                    'line':line_of(pos),'params':co.parameters(params),
                                     'body':text[pos+1:end],'head':co.ACCESS.sub(' ',head),
                                     'start':pos,'end':end})
             seg=i=end+1

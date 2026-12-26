@@ -2,11 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; the message stream and the error reporter come from bshavok/hkgpConvexHull_10f36d0.h, this author's own unit for 0x10f36d0 (same change), whose CheckIndices reports its error in the same way.
 // Names from the 2013 map are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkaAnimation: EXE_RTTI STANDIN; partial view
+// hkaAnimation: EXE_RTTI
 // hkErrStream::hkErrStream, hkOstream::operator<<: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included hkgpConvexHull_10f36d0.h
 // hkaAnimation::getDataChunks, hkaAnimation::samplePartialTracks, hkaAnimation::clearAllCacheKeys, hkaAnimation::getNumDataChunks, hkaAnimation::DataChunk, hkaChunkCache: SYMBOLS(tesv-2013-map)
 // hkaAnimation::SampleTracks, hkaAnimation::SampleIndividualTransformTracks, hkaAnimation::SampleIndividualFloatTracks, hkaAnimation::GetNumOriginalFrames: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_time, a_transformTracksOut, a_floatTracksOut, a_maxNumTransformTracks, a_maxNumFloatTracks, a_cache, a_tracks, a_numTracks, a_transformOut, a_out, a_frame, a_delta, a_dataChunks, a_numDataChunks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetMaxSizeOfCombinedDataChunks, GetExtractedMotionReferenceFrame, GetExtractedMotionDeltaReferenceFrame, GetNumAnnotations, GetAnnotations, TrackAnnotation, hkaAnimatedReferenceFrame, hkaAnnotationTrack, a_motionOut, a_nextTime, a_loops, a_deltaMotionOut, a_cropStartAmount, a_cropEndAmount, a_startTime, a_deltaTime, a_annotationsOut, a_maxAnnotations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// type, duration, numberOfTransformTracks, numberOfFloatTracks, extractedMotion, annotationTracks, data, size, offset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNoDataChunksText1a0b950, kAnimationSourceFile1a0b900: GUESS(low)
 #pragma once
 
@@ -16,6 +18,8 @@
 #include "hkQsTransform.h"
 #include "hkgpConvexHull_10f36d0.h"
 
+class hkaAnimatedReferenceFrame;
+class hkaAnnotationTrack;
 class hkaChunkCache;
 
 // The message for an animation type that does not override getDataChunks.
@@ -23,11 +27,18 @@ extern const char kNoDataChunksText1a0b950[];  // 0x1a0b950
 // The name of the source file the message is reported for.
 extern const char kAnimationSourceFile1a0b900[];  // 0x1a0b900
 
-// The base of the animation types. Partial view: its data members are not declared, nor the functions after getDataChunks.
+// The base of the animation types.
 class hkaAnimation : public hkReferencedObject
 {
 public:
-    struct DataChunk;
+    // A piece of the compressed data that one frame needs.
+    struct DataChunk
+    {
+        const void*   data;    // 00
+        std::uint32_t size;    // 08
+        std::uint8_t  offset;  // 0C
+    };
+    struct TrackAnnotation;
 
     ~hkaAnimation() override;  // 00
 
@@ -39,4 +50,17 @@ public:
     virtual std::int32_t GetNumOriginalFrames() const = 0;  // 08
     virtual std::int32_t getNumDataChunks(std::uint32_t a_frame, float a_delta) const;  // 09, at 0xbfbb20, declared only
     virtual void getDataChunks(std::uint32_t a_frame, float a_delta, DataChunk* a_dataChunks, std::int32_t a_numDataChunks) const;  // 0A, compared: 0xbfba70
+    virtual std::int32_t GetMaxSizeOfCombinedDataChunks() const;                                                    // 0B
+    virtual void GetExtractedMotionReferenceFrame(float a_time, hkQsTransform& a_motionOut) const;                  // 0C
+    virtual void GetExtractedMotionDeltaReferenceFrame(float a_time, float a_nextTime, std::int32_t a_loops, hkQsTransform& a_deltaMotionOut, float a_cropStartAmount, float a_cropEndAmount) const;  // 0D
+    virtual std::uint32_t GetNumAnnotations(float a_startTime, float a_deltaTime) const;                            // 0E
+    virtual std::uint32_t GetAnnotations(float a_startTime, float a_deltaTime, TrackAnnotation* a_annotationsOut, std::uint32_t a_maxAnnotations) const;  // 0F
+
+    std::uint32_t               type;                     // 10; an AnimationType
+    float                       duration;                 // 14
+    std::int32_t                numberOfTransformTracks;  // 18
+    std::int32_t                numberOfFloatTracks;      // 1C
+    hkaAnimatedReferenceFrame*  extractedMotion;          // 20
+    hkArray<hkaAnnotationTrack> annotationTracks;         // 28
 };
+static_assert(sizeof(hkaAnimation) == 0x38, "hkaAnimation size");

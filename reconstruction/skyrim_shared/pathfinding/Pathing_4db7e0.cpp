@@ -1,25 +1,25 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the short form and reference accessors, which follow CommonLibSSE-NG; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x4db7e0 Pathing::Function4db7e0
-// Adapted bodies: GetFormID, Is and GetBaseObject in the header are the accessors of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h and src/RE/T/TESObjectREFR.cpp (MIT); BSTSmartPointer::operator= follows NiPointer::operator= in the solved unit bscore/BSPointerHandleManagerInterface.h
+// 0x4db7e0 Pathing::GetPathingDoorFromCollision
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4db7e0.h"
 
-// Tells whether a reference has a base object and that object is a door.
-static inline bool IsDoorReference(const TESObjectREFR* a_ref)
+namespace
 {
-    const TESBoundObject* base = a_ref ? a_ref->GetBaseObject() : nullptr;
-    return base && base->Is(FormType::Door);
+    constexpr FormType kDoorForm = static_cast<FormType>(0x1D);
 }
 
 // Makes the pathing door for a collidable that belongs to a door reference; false when it belongs to anything else.
-bool Pathing::Function4db7e0(const hkpCollidable& a_collidable, BSTSmartPointer<PathingDoor>& a_doorOut)
+bool Pathing::GetPathingDoorFromCollision(const hkpCollidable& a_collidable, BSTSmartPointer<BSPathingDoor>& a_retDoor)
 {
     bool result = false;
-    const TESObjectREFR* ref = TESHavokUtilities::FindCollidableRef(a_collidable);
-    if (IsDoorReference(ref)) {
-        a_doorOut = new PathingDoor(ref->GetFormID());
+    const TESObjectREFR* ref = TESHavokUtilities::FindCollidableRef(&a_collidable);
+    const TESBoundObject* base = ref ? ref->GetBaseObject() : nullptr;
+    if (base && base->formType == kDoorForm) {
+        a_retDoor = new PathingDoor(ref->GetFormID());
         result = true;
     }
     return result;

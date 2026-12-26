@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/606ac297b55b5cf80732de7c461b83a58719f6941d6786223102540e297c1edd.json",
+  "versions": [
+    {
+      "sha256": "606ac297b55b5cf80732de7c461b83a58719f6941d6786223102540e297c1edd",
+      "base": null,
+      "added": [
+        "?Function10d08d0@@YAXPEAXUFinishFlag10e6e20@@@Z",
+        "??0hkpCompressedMeshShape_10e6e20@@QEAA@UFinishFlag10e6e20@@@Z"
+      ]
+    }
+  ]
+}

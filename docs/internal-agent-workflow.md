@@ -112,7 +112,10 @@ Cargo/build/cache instructions here or modify its checkout as part of a research
 - After a push to `main`, a maintainer's merge included, wait for that exact commit's CI: list its
   runs with `gh run list --commit <full sha>` and wait on each with
   `gh run watch <run id> --exit-status`. A run can take a minute to appear; a pending or missing
-  workflow is not green. (`tools/ci_status.py` left with the lane in #225.) A red `main` is fixed,
+  workflow is not green. A commit's `Infrastructure checks` run is cancelled when a newer commit
+  overtook it while it waited, and skipped when the subject starts "Reconstruct ". In both cases wait
+  for the next `main` run that succeeds or fails on a commit that contains yours, and treat that result
+  as your commit's. (`tools/ci_status.py` left with the lane in #225.) A red `main` is fixed,
   or its cause reported to the maintainer, before any further push of unrelated work. Green CI
   proves publication hygiene only, never a match.
 - PRs describe evidence and limitations. Do not claim CI proves legality or gameplay parity.

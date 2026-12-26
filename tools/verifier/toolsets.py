@@ -17,8 +17,15 @@ PIN_DEFAULT = 'tools/verifier/pinned.sha256'
 PIN_DIR = 'tools/verifier/pinned'
 # The compiler the Havok objects of the target were built with (Rich header: VS2015 Update 2).
 HAVOK = '19.00.23918'
-# VS2015 Update 1, admitted for units of the libraries recorded in PROVENANCE.md (docs/authorizations.md).
+# VS2015 Update 1, admitted for units of the libraries recorded in PROVENANCE.md and for
+# Havok code that Update 2 does not match (docs/authorizations.md).
 VS2015_U1 = '19.00.23506'
+# VS2005 (cl 14.00.50727.762), admitted for units of the XAPOBase range only (docs/authorizations.md).
+VS2005 = '14.00.50727'
+# The `contrib.py setup` alias and licence flag of each compiler it can install, for refusal texts that may not
+# import contrib (the record step's import closure reaches this module).
+SETUP = {HAVOK: ('havok', '--accept-vs2015-license'), VS2015_U1: ('vs2015u1', '--accept-vs2015-license'),
+         VS2005: ('vs2005', '--accept-vs2005-license')}
 
 
 class ToolsetError(ValueError):

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1094b10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "The object built by placement in the block of the thread's heap",
+        "The vector scaled through the merged vector class",
+        "The build type as a byte and as an enumerator"
+      ],
+      "still_differs": "The order of the last two members that the constructor sets, and one value kept longer",
+      "suspected_cause": "Unknown",
+      "best_similarity": 84.6,
+      "similarity_basis": "aligned shape similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -187,6 +188,11 @@ class Preflight(fixtures.SubmitTests):
         (self.repo / 'data').mkdir()
         (self.repo / 'data/progress.json').write_text(json.dumps({'functions': [{
             'rva': 0x2000, 'status': 'matched', 'report': report}]}))
+        self.git('add', *self.unit)
+        self.git('commit', '-q', '-m', 'the accepted unit')
+        cpp = self.repo / self.unit[1]
+        cpp.write_text(cpp.read_text() + '\n// an edit of the accepted unit\n')
+        self.refresh_digest()
         code, result = self.submit()
         self.assertEqual((code, result['blockers']), (contrib.OK, []))
         self.assertEqual(result['project_reconfirmation'][0]['rva'], '0x2000')
@@ -195,6 +201,45 @@ class Preflight(fixtures.SubmitTests):
         self.assertEqual(self.preflight()[1]['project_reconfirmation'], result['project_reconfirmation'])
         # The record was only identified; neither it nor the inventory was repaired by submission.
         self.assertEqual(json.loads((self.repo / report).read_text())['source']['digest'], '0' * 64)
+
+    def test_new_files_alone_read_no_accepted_record(self):
+        with patch('contrib_validation.accepted_records', side_effect=AssertionError('records read')):
+            code, result = self.submit()
+            self.assertEqual((code, result['blockers'], result['project_reconfirmation']), (contrib.OK, [], []))
+            self.assertEqual(self.preflight()[1]['project_reconfirmation'], [])
+
+    def test_a_large_submission_fits_the_command_line_of_windows(self):
+        self.git('add', *self.unit)
+        self.git('commit', '-q', '-m', 'the accepted unit')
+        source = {'source': {'compiled': self.unit[1], 'translation_unit': self.unit}}
+        real, longest = subprocess.run, []
+
+        def run(argv, *args, **kwargs):
+            longest.append(len(subprocess.list2cmdline(argv)))
+            return real(argv, *args, **kwargs)
+        new = [f'reconstruction/{"long_folder_name/" * 4}Unit{number:04}.cpp' for number in range(600)]
+        with patch('contrib_validation.accepted_records', return_value=[({'rva': 0x2000}, source)]), \
+                patch('contrib_validation.subprocess.run', run):
+            self.assertEqual([fn['rva'] for fn, _ in contrib_validation.accepted_users(
+                self.repo, [*new, self.unit[1]], 'HEAD')], [0x2000])
+            self.assertEqual(list(contrib_validation.accepted_users(self.repo, new, 'HEAD')), [])
+        self.assertLess(max(longest), 32_767)
+
+    def test_one_submission_loads_the_accepted_records_once_and_keeps_only_what_is_used(self):
+        self.git('add', *self.unit)
+        self.git('commit', '-q', '-m', 'the accepted unit')
+        cpp = self.repo / self.unit[1]
+        cpp.write_text(cpp.read_text() + '\n// an edit of the accepted unit\n')
+        self.refresh_digest()
+        report = dict(contract_version=2, function={'symbol': 'f'}, detail='x' * 1000)
+        record = dict(source={'compiled': self.unit[1], 'translation_unit': self.unit, 'digest': '0' * 64},
+                      notes='x', runs=[{'report': report}, {'report': report}])
+        kept = [({'rva': 0x2000}, contrib_validation._slim(record))]
+        self.assertEqual(kept[0][1], dict(source=record['source'], runs=[
+            {'report': dict(contract_version=2, function={'symbol': 'f'})}]))
+        with patch('contrib_validation._accepted_records', return_value=kept) as loaded:
+            self.submit()
+        self.assertEqual(loaded.call_count, 1)
 
     def test_origin_placeholder_cannot_pass_readiness(self):
         cpp = self.repo / self.unit[1]

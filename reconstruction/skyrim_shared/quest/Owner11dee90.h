@@ -5,7 +5,7 @@
 // ::unk70, ::unkF8, ::unk110, ::unk220: GUESS(low); regions outside the compared access paths.
 // QUEST_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain integers for the stl::enumeration members
 // BGSBaseAlias: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray, BSTArray::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout (data, capacity, size) read from the listings, NG wraps it in an allocator
+// BSTArray, BSTArrayHeapAllocator: declared and labelled in bscore/BSTArray_ce0a20.h, included through TESQuest.h
 // BSString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data pointer first, the length fields are placeholders
 // QueuedPromoteQuestTask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ::QConditions: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -34,10 +34,10 @@ public:
 
     // members
     std::uint8_t            unk28[0x10];      // 28
-    BSTArray<void*>         instanceData;     // 38
+    BSTArray<void*, BSTArrayHeapAllocator>         instanceData;     // 38
     std::uint32_t           currentInstanceID;  // 50
     std::uint32_t           pad054;           // 54
-    BSTArray<BGSBaseAlias*> aliases;          // 58
+    BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator> aliases;          // 58
     std::uint8_t            unk70[0x68];      // 70
     QUEST_DATA              data;             // D8
     std::uint32_t           eventID;          // E0
@@ -54,6 +54,6 @@ public:
     BSString                formEditorID;     // 230
     const void*             startEventData;   // 240
     QueuedPromoteQuestTask* promoteTask;      // 248
-    BSTArray<std::uint32_t> promotedRefs;     // 250
+    BSTArray<std::uint32_t, BSTArrayHeapAllocator> promotedRefs;     // 250
 };
 static_assert(sizeof(Owner11dee90) == 0x268, "layout");

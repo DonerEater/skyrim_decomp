@@ -274,6 +274,13 @@ class Progress(unittest.TestCase):
             attempt.write_diff_signature(task, dest)
             self.assertEqual(json.loads((dest / 'diff-signature.json').read_text()), {'0x1': {}, '0x2': None})
 
+            host.run.side_effect = None
+            host.fetch.side_effect = attempt.runners.RunnerError('disk full')
+            for code in (0, 1, 3, 4):
+                host.run.return_value = code, ''
+                with self.subTest(code=code), self.assertRaises(attempt.runners.RunnerError):
+                    attempt.run_once(task, host, files, directory, directory / 'attempts/002')
+
     def test_prune_oldest_completed_results_across_tasks(self):
         attempt = load_attempt()
         with tempfile.TemporaryDirectory() as raw:

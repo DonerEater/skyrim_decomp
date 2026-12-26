@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8678b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: straight time without gravity, else the flatter launch angle and horizontal time",
+        "the gravity case written first inside its own block, the straight case last",
+        "one result local set in both branches; the projectile position copied before the origin; straight case tested first with the arc in the else branch",
+        "nested layout, horizontal distance written y before x; gravity times distance held in a local used twice",
+        "fallback angle assigned in the else branch; gravity threshold changed to one ten thousandth",
+        "the smaller root picked with the operands in the other order",
+        "larger root declared before the smaller one; smaller root taken with the standard minimum"
+      ],
+      "still_differs": "same size; two float registers are swapped after the square root",
+      "suspected_cause": "how the smaller root is chosen",
+      "best_similarity": 94.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/8678b0/1"
+      }
+    }
+  ]
+}

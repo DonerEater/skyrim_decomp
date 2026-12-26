@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its RTTI).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its RTTI; a Fallout 4 sibling declaration through hkbEventQueue.h).
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // valid: GUESS(low); a local of the compared function

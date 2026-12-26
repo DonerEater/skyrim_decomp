@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b91210b3bda5eadfccfdcc45a3619fd5ee32592751981ea1645c07f351947b03.json",
+  "versions": [
+    {
+      "sha256": "b91210b3bda5eadfccfdcc45a3619fd5ee32592751981ea1645c07f351947b03",
+      "base": null,
+      "added": [
+        "?Functionb9b9e0@@YAXPEAX@Z",
+        "??0hkpProjectileGun@@QEAA@XZ"
+      ]
+    }
+  ]
+}

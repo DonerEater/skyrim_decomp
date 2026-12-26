@@ -14,6 +14,7 @@ template <class TTarget, class TValue>
 class ActorTurnDeltaChannel
 {
 protected:
+    ActorTurnDeltaChannel();  // callee at 0x7c6bd0, declared only
     void operator()(const BSFixedString& a_name, bool a_flag, const TTarget& a_target, TValue& a_value);  // callee at 0x7c6be0, declared only
 
     TValue lastValue;  // 00; the callee compares it with the new value and then replaces it

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11de30",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "allocation helper and moves declared",
+        "destroy helper instantiated before"
+      ],
+      "still_differs": "The target does not keep the vector for the cleanup handler: the functions that the handler calls were known not to read it.",
+      "suspected_cause": "In the original file the destroy and deallocate functions of this vector were compiled earlier for another function.",
+      "best_similarity": 0.91,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

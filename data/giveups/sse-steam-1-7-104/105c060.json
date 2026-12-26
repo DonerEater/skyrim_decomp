@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x105c060",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the subtree walk with a visitor that removes and releases the constraints of each body"
+      ],
+      "still_differs": "the walk agrees; the order in which the inlined visitor keeps its values",
+      "suspected_cause": "guess: the visitor was written with other helpers",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

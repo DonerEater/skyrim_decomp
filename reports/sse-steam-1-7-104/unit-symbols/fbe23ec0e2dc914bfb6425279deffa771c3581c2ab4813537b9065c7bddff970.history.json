@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fbe23ec0e2dc914bfb6425279deffa771c3581c2ab4813537b9065c7bddff970.json",
+  "versions": [
+    {
+      "sha256": "fbe23ec0e2dc914bfb6425279deffa771c3581c2ab4813537b9065c7bddff970",
+      "base": null,
+      "added": [
+        "?Functionb01840@hkbBlenderGenerator_b01840@@UEAAXPEAVNodeVisitorb01840@@@Z"
+      ]
+    }
+  ]
+}

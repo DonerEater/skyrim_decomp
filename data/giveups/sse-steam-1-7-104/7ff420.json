@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7ff420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "four smart pointer assignments under a memory context",
+        "one chained assignment",
+        "slots modelled as one array of four",
+        "assignments from the raw pointers"
+      ],
+      "still_differs": "the draft is six bytes shorter; the smart pointer assignments use other registers",
+      "suspected_cause": "the assignment operator of the smart pointer class",
+      "best_similarity": 37.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7ff420/1"
+      }
+    }
+  ]
+}

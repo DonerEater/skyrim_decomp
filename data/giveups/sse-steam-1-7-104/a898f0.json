@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa898f0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "explicit instantiation of the error list of Json::Reader"
+      ],
+      "still_differs": "nothing measured: the type of the element is private in the header on main, so the draft did not compile",
+      "suspected_cause": "the function has to stand in the unit of a Reader member that calls it, or the header has to name the list type",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

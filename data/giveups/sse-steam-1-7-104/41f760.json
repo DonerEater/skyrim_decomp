@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x41f760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the cast to the actor before and after the cost",
+        "a member function and a static one, a pointer and a reference to the attack",
+        "the recipe with fast floating point"
+      ],
+      "still_differs": "the actor and the attack data have each other's saved register",
+      "suspected_cause": "the actor is made in an inlined function that takes the owner of the values",
+      "best_similarity": 0.86,
+      "similarity_basis": "aligned instruction sequence similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13fd100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "all readers in the function itself, in every order",
+        "one helper that makes all three readers",
+        "the name, the size or the time read in the caller, the rest in a helper",
+        "a helper for each field"
+      ],
+      "still_differs": "the place of one reader on the stack; the code has the same length otherwise",
+      "suspected_cause": "guess: the original splits the function in another way, so that only one reader shares its place with the text that is read last",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

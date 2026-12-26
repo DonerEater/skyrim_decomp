@@ -7,15 +7,13 @@
 // CI hash: 0x722130 ?Function722130@@YAXPEAVAIProcess@@V?$NiPointer@VNiRefObject@@@@@Z
 #include "FreeFunction_722130.h"
 
-// Replaces the counted pointer at 0x250 of the middle-high data, if the process has that data.
+// Stores the given pointer as the character controller of the process's middle-high data. The member is left alone when
+// the process has no such data or the member already holds that pointer. The reference that the by-value argument holds
+// is released on return in every case.
 void Function722130(AIProcess* a_process, NiPointer<NiRefObject> a_controller)
 {
     MiddleHighProcessData* data = a_process->middleHigh;
-    if (data) {
-        // The shared header still types this slot as a plain word.
-        NiPointer<NiRefObject>& slot = reinterpret_cast<NiPointer<NiRefObject>&>(data->unknown250);
-        if (slot != a_controller) {
-            slot = a_controller;
-        }
+    if (data && data->charController != a_controller) {
+        data->charController = a_controller;
     }
 }

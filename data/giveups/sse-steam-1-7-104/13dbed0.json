@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13dbed0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "6 measured rounds"
+      ],
+      "still_differs": "the registers of the base pointer and the size are swapped",
+      "suspected_cause": "the view class of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

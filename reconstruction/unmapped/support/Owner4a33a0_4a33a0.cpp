@@ -6,7 +6,9 @@
 // CI hash: 0x4a33a0 ??0Owner4a33a0@@QEAA@AEBUPacked4a33a0@@@Z
 #include "Owner4a33a0_4a33a0.h"
 
-// Copies the kind and the extra word from the record, then copies the record's value in the form the kind asks for: as a 32-bit value, a zero-extended 64-bit value (kind 1 also clears the extra word), zero, or one byte; kind 7 and any kind outside 0 to 0xc copy no value.
+// Copies the kind and the extra word from the record, then copies the record's value in the form the kind asks
+// for: as a 32-bit value, a zero-extended 64-bit value (kind 1 also clears the extra word), zero, or one byte;
+// kind 7 and any kind outside 0 to 0xc copy no value.
 Owner4a33a0::Owner4a33a0(const Packed4a33a0& source)
 {
     std::int8_t sourceKind = source.kind;

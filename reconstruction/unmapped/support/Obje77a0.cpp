@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe77a0 Obje77a0::g_unk331f2a8 (initializer)
-// CI hash: 0xe77a0 ??__E?g_unk331f2a8@Obje77a0@@2VObjef2640@@A@@YAXXZ
+// 0xe77a0 Obje77a0::rttiNiPSysData (initializer)
+// CI hash: 0xe77a0 ??__E?rttiNiPSysData@Obje77a0@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje77a0.h"
 
-static char g_arg1_e77a0 = 0;
-static char g_arg2_e77a0 = 0;
-Objef2640 Obje77a0::g_unk331f2a8(&g_arg1_e77a0, &g_arg2_e77a0);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje77a0::rttiNiPSysData(s_NiPSysData, &g_rttiNiParticlesData);

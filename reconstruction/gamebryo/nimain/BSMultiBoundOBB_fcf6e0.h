@@ -4,6 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundOBB, IsEqual, NiMatrix3, rotation, unk64: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m00, m01, m02, m10, m11, m12, m20, m21, m22: GUESS(low); the nine floats in row order
+// Unk_2A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the OBB override of the plane test; NG gives only the name, the signature follows the AABB header and the code
+// Functionfcf840, a_planes, a_vertices: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -28,6 +30,10 @@ class BSMultiBoundOBB : public BSMultiBoundAABB
 {
 public:
     bool IsEqual(NiObject* a_object) override;  // compared: 0xfcf6e0
+    bool Unk_2A(const BSMultiBoundPlanes& a_planes) override;  // compared: 0xfd0410 (reconstruction/gamebryo/nimain/BSMultiBoundOBB_fd0410.cpp)
+
+    // Writes the eight corners of the box.
+    void Functionfcf840(NiPoint3* a_vertices) const;  // callee at 0xfcf840
 
     NiMatrix3    rotation;   // 40
     bool         unk64;   // 64

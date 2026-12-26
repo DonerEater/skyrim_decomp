@@ -1,15 +1,18 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; community declarations and sibling symbol-file names through the included header).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; CrashLogger PDB names; community declarations and sibling symbol-file names through the included header; names from the Fallout 4 sibling (f4_decomp)).
 // Code origin: original; the base, slot count and member offsets read from the image's vftable and constructor
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureBase: EXE_RTTI STANDIN
 // BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // Slot31, Slot32, Slot33, unk28, unk30: GUESS(low)
+// GetPackageData, a_index, a_list: GUESS(low); the merged Unk45c380::Function45c380
 // ProcedureArrayData, ProcedureArray, flag18, unk00, unk08: GUESS(low) STANDIN; array subobject and flag initialized by the constructor
 #pragma once
 
 #include "IProcedure.h"
 #include <cstdint>
+
+struct BGSPackageDataList;
 
 class BSTArrayHeapAllocator
 {
@@ -43,6 +46,9 @@ struct ProcedureArrayData
 {
     ProcedureArrayData() : flag18(0) {}
     ~ProcedureArrayData() = default;
+
+    // The package data that parameter a_index stands for, or null when there is none.
+    void* GetPackageData(std::uint32_t a_index, BGSPackageDataList* a_list);  // compared elsewhere: 0x45c380
 
     ProcedureArray unk00;   // 00
     std::uint8_t   flag18;  // 18

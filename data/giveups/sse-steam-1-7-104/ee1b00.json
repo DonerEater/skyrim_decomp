@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xee1b00",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "the array setter kept out of line (full agreement)",
+        "extra callers of the setter in the same file (full agreement)",
+        "neither kept"
+      ],
+      "still_differs": "The compiler inlines the child array's setter, the image calls it at 0xee3840. Best: 292 of 361 bytes long, no score",
+      "suspected_cause": "it should pass in one file with other real functions that call the same setter",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

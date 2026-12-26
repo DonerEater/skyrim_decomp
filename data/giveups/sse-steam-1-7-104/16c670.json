@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x16c670",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the shape that matches the field of view, fade and shadow bias setters",
+        "the zero on the left side of each comparison",
+        "the tests as one negated or-chain",
+        "the other getters compared with the cap itself",
+        "an outer test of the cap around the other tests",
+        "a separate record local, and an early return when there is no record",
+        "the record constructor storing the cap first",
+        "the record constructor taking its values by reference",
+        "the cap tested as a truth value",
+        "a conditional expression for the stored cap"
+      ],
+      "still_differs": "two of the four float arguments of the new light record are prepared in swapped places",
+      "suspected_cause": "guess: argument order or default of the record constructor differs from the three sibling setters",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

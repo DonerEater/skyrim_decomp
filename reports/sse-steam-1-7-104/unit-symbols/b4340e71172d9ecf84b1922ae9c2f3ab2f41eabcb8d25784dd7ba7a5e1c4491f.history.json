@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b4340e71172d9ecf84b1922ae9c2f3ab2f41eabcb8d25784dd7ba7a5e1c4491f.json",
+  "versions": [
+    {
+      "sha256": "b4340e71172d9ecf84b1922ae9c2f3ab2f41eabcb8d25784dd7ba7a5e1c4491f",
+      "base": null,
+      "added": [
+        "__real@3eaaaa9f",
+        "__real@3f800000",
+        "??$Cast@VFindMatchingEdgeFunctorUseHandles@@VRaisedEdgeCollector1242a30@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEAVRaisedEdgeCollector1242a30@@AEAUBSFastNavmeshEdgeLocation@@@Z",
+        "?FindExitEdge@BSNavmesh@@QEBAHGHAEBUNiPoint3@@0AEAU2@PEA_N2@Z",
+        "?fEpsilonSC@BSNavmeshRaycast@@2MB",
+        "?Function11e0100@BSNavmesh@@SA_NPEBUBSFastNavmeshEdgeHandle@@PEAU2@@Z",
+        "?Function11fd240@@YA_NAEBUNiPoint3@@00AEAM@Z",
+        "?ComputeTriangleZForLocation@BSNavmesh@@QEBA_NGAEBUNiPoint3@@AEAM@Z",
+        "?Add@?$BSTArray@UBSFastNavmeshEdgeLocation@@VBSScrapArrayAllocator@@@@QEAAIAEBUBSFastNavmeshEdgeLocation@@@Z",
+        "?Function11df7f0@BSNavmesh@@QEBA_NGHAEAUNiPoint3@@0@Z",
+        "?Function11fb290@@YA_NAEBUNiPoint3@@000AEAM@Z"
+      ]
+    }
+  ]
+}

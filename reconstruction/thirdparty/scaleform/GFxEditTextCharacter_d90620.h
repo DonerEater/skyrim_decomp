@@ -1,24 +1,38 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling decompilations, only as the names and places cited below).
 // Code origin: original, from the pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations and the merged unit GRefCountImpl and those of 0xd91f30, 0xd94d60, 0xd95d30, 0xd9c100 and 0xd9df00
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_2_f4.cpp:386 resembles EditorKit::SetClipboard (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_2_f4.cpp:387 resembles EditorKit::SetKeyMap (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// GRefCountImplCore: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
+// GRefCountBase, GRefCountBaseStatImpl, STAT, StatType, GFxState::stateType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bases and the number 2 also stand in the image's type information
 // GRefCountImpl, GRefCountImpl::Release, GFxMovieRoot, GFxState, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
-// GRefCountImpl::AddRef, GFxStateBag, GFxStateBag::GetStateAddRef, GFxStateBag::GetStateBagImpl, GFxStateBag::SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, GFxEditTextCharacter::CreateEditorKit, OwningRoot, AdoptingPtr, DocView::CreateEditorKit, SetUnk0001, SetUnk0002, SetUnk0004, SetClipboard, SetKeyMap, Object110d90620, HasUnk0008, HasUnk0020, HasUnk0100, TakeState, k*, refCount, document, editorKit, clipboard, keyMap, flags, flags160, states, held, object, stateType, state, kit, enable, unk*, Slot*: GUESS(low)
+// GRefCountImpl::AddRef, GFxStateBag, GFxStateBag::GetStateAddRef, GFxStateBag::GetStateBagImpl, GFxStateBag::SetState, a_stateType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxEditTextCharacter, GFxEditTextCharacter::CreateEditorKit, Span, SpanArray, SpanCursor, OwningRoot, AdoptingPtr, DocView::CreateEditorKit, SetUnk0001, SetUnk0002, SetUnk0004, SetClipboard, SetKeyMap, Object110d90620, HasUnk0008, HasUnk0020, HasUnk0100, TakeState, k*, document, editorKit, clipboard, keyMap, flags, flags160, states, held, object, state, enable, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class GRefCountImpl
+#include "GRefCountNTSImpl.h"
+
+class GRefCountImpl : public GRefCountImplCore
 {
 public:
-    virtual ~GRefCountImpl();
+    ~GRefCountImpl() override;  // 00
 
     int AddRef();  // the solved unit GRefCountImpl returns int; CommonLibSSE-NG declares void
     void Release();
+};
 
-    // 08
-    std::int32_t refCount;
+// Two empty layers between the counter and the classes that use it.
+template <class Base, std::uint32_t StatType>
+class GRefCountBaseStatImpl : public Base
+{
+};
+
+template <class T, std::uint32_t STAT>
+class GRefCountBase : public GRefCountBaseStatImpl<GRefCountImpl, STAT>
+{
 };
 
 // Holds one reference to a counted object. Construction adds no reference.
@@ -51,20 +65,24 @@ public:
     T* held;
 };
 
-class GFxState : public GRefCountImpl
+class GFxState : public GRefCountBase<GFxState, 2>
 {
+public:
+    // 10
+    std::uint32_t stateType;
 };
+static_assert(sizeof(GFxState) == 0x18, "GFxState size");
 
 class GFxStateBag
 {
 public:
     virtual GFxStateBag* GetStateBagImpl() const;
     virtual ~GFxStateBag();
-    virtual void SetState(std::uint32_t stateType, GFxState* state);
-    virtual GFxState* GetStateAddRef(std::uint32_t stateType) const;
+    virtual void SetState(std::uint32_t a_stateType, GFxState* state);
+    virtual GFxState* GetStateAddRef(std::uint32_t a_stateType) const;
 
     // Asks the bag that GetStateBagImpl returns for the state, with a reference for the caller.
-    GFxState* TakeState(std::uint32_t stateType) const { return GetStateBagImpl()->GetStateAddRef(stateType); }
+    GFxState* TakeState(std::uint32_t a_stateType) const { return GetStateBagImpl()->GetStateAddRef(a_stateType); }
 };
 
 class GFxMovieRoot
@@ -159,6 +177,11 @@ public:
 class GFxEditTextCharacter
 {
 public:
+    // Defined in GFxEditTextCharacter_d98dc0.h; that they belong to this class is a guess.
+    struct Span;
+    struct SpanArray;
+    struct SpanCursor;
+
     static constexpr std::uint16_t kUnk0100 = 0x100;
     // The state types of the clipboard and the text key map.
     static constexpr std::uint32_t kClipboardState = 0x18;

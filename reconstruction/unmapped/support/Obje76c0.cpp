@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe76c0 Obje76c0::g_unk331f238 (initializer)
-// CI hash: 0xe76c0 ??__E?g_unk331f238@Obje76c0@@2VObjef2640@@A@@YAXXZ
+// 0xe76c0 Obje76c0::rttiNiPSysAirFieldSpreadCtlr (initializer)
+// CI hash: 0xe76c0 ??__E?rttiNiPSysAirFieldSpreadCtlr@Obje76c0@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje76c0.h"
 
-static char g_arg1_e76c0 = 0;
-static char g_arg2_e76c0 = 0;
-Objef2640 Obje76c0::g_unk331f238(&g_arg1_e76c0, &g_arg2_e76c0);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje76c0::rttiNiPSysAirFieldSpreadCtlr(s_NiPSysAirFieldSpreadCtlr, &g_baseRTTI331f520);

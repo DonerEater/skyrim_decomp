@@ -7,6 +7,8 @@
 #include "BGSLocation_299c80.h"
 
 // Returns this location's music type, or the parent location's when this one has none; null at the root.
+// The CrashLogger PDB has only a placeholder name for this function and gives it a void return;
+// the body returns the pointer it finds. The header states where the name comes from.
 BGSMusicType* BGSLocation::GetMusicType() const
 {
     if (musicType) {

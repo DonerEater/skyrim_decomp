@@ -1,0 +1,224 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "1c85f967320d4e4e75a1918a4ea4d59162651168deeb56e98ecef07f683cc3a1",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/BSPointerHandleManager_1c7bb0.h",
+          "reconstruction/skyrim/interface/SendUIMessage_98df90.cpp",
+          "reconstruction/skyrim/interface/SendUIMessage_98df90.h",
+          "reconstruction/skyrim/interface/UIMessageQueue.h",
+          "reconstruction/skyrim_shared/refs/RefHandleCreator_17e640.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3f0f8e4bffee7ee5a3653fd32bee8a86183f2219",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "cfeb9d6a924cb13f4bd136b69fd38ce7eb2c8d3f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "bea829e98c3d113a714c3c87994df8777c7c997017a2844b5c9106ee9a652e34",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "a5861fef1e558e98a0493ba0fa6323462332ac7c4a291696f413a6652b6622e0",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51999053624,
+    "rva": "0x98e7b0",
+    "schema": 2,
+    "source_sha256": "fbe06dccac9037b3a7f488be5545d6a273f452f41271ecd60e27c007aee85387",
+    "status": "pass",
+    "symbols": [
+      "?SendKinectState@SendUIMessage@@SAXAEBVBSFixedString@@_N@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "bea829e98c3d113a714c3c87994df8777c7c997017a2844b5c9106ee9a652e34",
+      "normalized_sha256": "a5861fef1e558e98a0493ba0fa6323462332ac7c4a291696f413a6652b6622e0",
+      "rva": 10020784,
+      "size": 173
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/SendUIMessage_98df90.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x98e7b0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "fd19682768fe59326abe48b582895ea90065604fbc960743ca37fd797a57d022",
+          "code_sections": 2,
+          "object_sha256": "1c85f967320d4e4e75a1918a4ea4d59162651168deeb56e98ecef07f683cc3a1"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 141,
+          "code_bytes_total": 173,
+          "eh": {
+            "bytes": 92,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 9,
+            "ref_fields": 9,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 2,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "int3-padding": 1
+          },
+          "funclet_ranges": [
+            [
+              23877614,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 8,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10020784,
+          "size": 173,
+          "symbol": "?SendKinectState@SendUIMessage@@SAXAEBVBSFixedString@@_N@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/SendUIMessage_98df90.cpp",
+          "source_revision": "fbe06dccac9037b3a7f488be5545d6a273f452f41271ecd60e27c007aee85387"
+        },
+        "symbol_map_sha256": "bf9e0bc3555d9852072ad7a5226436ee0c0b0d9560fb55d9032397405bd78602",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x98e7b0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/SendUIMessage_98df90.cpp",
+    "digest": "fbe06dccac9037b3a7f488be5545d6a273f452f41271ecd60e27c007aee85387",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/BSPointerHandleManager_1c7bb0.h",
+      "reconstruction/skyrim/interface/SendUIMessage_98df90.cpp",
+      "reconstruction/skyrim/interface/SendUIMessage_98df90.h",
+      "reconstruction/skyrim/interface/UIMessageQueue.h",
+      "reconstruction/skyrim_shared/refs/RefHandleCreator_17e640.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/bf9e0bc3555d9852072ad7a5226436ee0c0b0d9560fb55d9032397405bd78602.json",
+    "sha256": "bf9e0bc3555d9852072ad7a5226436ee0c0b0d9560fb55d9032397405bd78602"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

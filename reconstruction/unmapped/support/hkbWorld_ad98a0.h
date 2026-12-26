@@ -1,11 +1,13 @@
 // Source exposure: mixed (CrashLogger PDB names; executable RTTI; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// hkbWorld::step, hkbWorld::stepMultithreaded: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbWorld::step, hkbWorld::stepMultithreaded, hkbWorld::beginStepMultithreaded: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbWorld, hkJobThreadPool: EXE_RTTI
 // hkJobQueue, hkbWorld::stepSingleThreaded, deltaTime, jobQueue, threadPool: GUESS(low)
+// hkbWorld::Functionada580, hkbWorld::Functionadade0, unk00, unk158, unk159: GUESS(low)
 // hkTimerCommand, name, time, hkMonitorStream, start, current, capacity, end, g_hkMonitorStreamTlsIndex, hkTimerCommandAdd: GUESS(low)
 // g_timerStepWorld, g_timerEnd: GUESS(low); timer names in the image, bound by address
+// TlsGetValue: declared here; the Windows function of bshavok/hkMemorySystem_abfb00.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -59,4 +61,14 @@ public:
     void step(float deltaTime, hkJobQueue* jobQueue, hkJobThreadPool* threadPool);  // compared: 0xad98a0
     void stepMultithreaded(float deltaTime, hkJobQueue* jobQueue, hkJobThreadPool* threadPool);  // external
     void stepSingleThreaded(float deltaTime);  // external
+    // Passes deltaTime to Functionada580, then to Functionadade0 unless unk158 is set, and records in unk159 which it was.
+    void beginStepMultithreaded(float deltaTime);  // compared: 0xad9dc0, in unmapped/support/hkbWorld_ad9dc0.cpp
+    void Functionada580(float deltaTime);  // external
+    void Functionadade0(float deltaTime);  // external
+
+    std::uint64_t unk00[43];  // 00
+    std::uint8_t unk158;  // 158
+    std::uint8_t unk159;  // 159
 };
+static_assert(0x158 == offsetof(hkbWorld, unk158), "hkbWorld::unk158 offset");
+static_assert(0x159 == offsetof(hkbWorld, unk159), "hkbWorld::unk159 offset");

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd573e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Only read, not drafted; a sibling (Rectangle clone) showed that the recipes do not fit"
+      ],
+      "still_differs": "No draft was compared. The original has a stack check, but no exception handling for its local objects.",
+      "suspected_cause": "Guess: the original was built with the stack check and without exception handling.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

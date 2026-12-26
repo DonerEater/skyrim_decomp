@@ -125,6 +125,30 @@ class RecordTests(GateFixture, unittest.TestCase):
         data = json.loads((self.root / 'data/progress.json').read_text())
         self.assertEqual((self.root / build_index.INDEX).read_text(), build_index.render_index(data, self.root))
 
+    def test_index_patch_checks_all_requested_cells_in_one_pass(self):
+        path = self.root / build_index.INDEX
+        full = path.read_text()
+        lines = full.splitlines(keepends=True)
+
+        class Rows(list):
+            passes = 0
+
+            def __iter__(self):
+                self.passes += 1
+                return super().__iter__()
+
+        rows = Rows(lines)
+        with mock.patch.object(Path, 'read_text', **{'return_value.splitlines.return_value': rows}), \
+                mock.patch.object(build_index, 'row', return_value='new\n'):
+            record._patch_index(self.root, self.data['functions'])
+        self.assertEqual(rows.passes, 2)  # one lookup pass and one join
+        self.assertEqual(path.read_text(), build_index.HEADER + 'new\nnew\n')
+        for text, count in ((full + lines[-1], 2), (''.join(lines[:-1]), 0)):
+            path.write_text(text)
+            with self.assertRaisesRegex(ValueError, f'has {count} lines'):
+                record._patch_index(self.root, self.data['functions'])
+            self.assertEqual(path.read_text(), text)
+
     def test_validator_refusal_leaves_everything_untouched(self):
         before = (self.root / 'data/progress.json').read_bytes()
         self.write('reconstruction/synthetic/SyntheticSum.h', 'int SyntheticAddOne(int);\nint drift;\n')
@@ -192,6 +216,28 @@ class RecordTests(GateFixture, unittest.TestCase):
                 build_index.update_index(self.data, [fn], self.root)
                 self.assertEqual(path.read_text(), full)
 
+    def test_record_batch_reads_the_inventory_once_and_the_next_batch_reads_it_again(self):
+        with mock.patch.object(sys, 'path', [str(ROOT / 'tools/verifier'), *sys.path]):
+            import ci_confirm
+            import pipeline
+        task = dict(build_id=self.fn['build_id'], symbols_repo='reports/map.json', functions=[self.fn])
+        inputs = ({'closure': [], 'first_host': {}}, {self.fn['rva']: self.root / RECORD}, {})
+        ci = dict(run={}, report={}, row={}, map_status='pass')
+        with mock.patch.object(pipeline, 'load_task', return_value=task), \
+                mock.patch.object(ci_confirm, 'base_module'), \
+                mock.patch.object(ci_confirm, 'local_inputs', return_value=inputs), \
+                mock.patch.object(ci_confirm.evidence, 'pr_check_evidence'), \
+                mock.patch.object(record, 'assemble_record', return_value={}), \
+                mock.patch.object(record, 'validate_match') as validate_match, \
+                mock.patch.object(record, '_load', wraps=record._load) as load:
+            for name in ('first', 'second'):
+                self.fn['name'] = name
+                self.save()
+                record.build_match_records(self.root, [('a', ci), ('b', ci)], self.root / 'out')
+        self.assertEqual([c.args[0]['name'] for c in validate_match.call_args_list],
+                         ['first', 'first', 'second', 'second'])
+        self.assertEqual(sum(c.args[1] == record.PROGRESS for c in load.call_args_list), 2)
+
     def test_a_refused_record_does_not_stop_the_others_of_its_batch(self):
         built = []
 
@@ -202,6 +248,20 @@ class RecordTests(GateFixture, unittest.TestCase):
         with mock.patch.object(record, 'build_match_record', build), mock.patch.object(record.sys, 'stderr'):
             record.build_match_records(self.root, [['a', 1], ['bad', 2], ['c', 3]], self.root)
         self.assertEqual(built, [('a', 1), ('c', 3)])
+
+    def test_a_published_function_is_recorded_whatever_this_hosts_function_table_says(self):
+        self.data['functions'].remove(self.fn)
+        self.save()
+        build_index.write_index(self.data, self.root)
+        self.publish(self.fn['rva'])
+        for name, rows in (('no row', []), ('other size', [{'rva': self.fn['rva'], 'kind': 'ordinary', 'size': 999}])):
+            table = self.root / '.local/analysis/functions.jsonl'
+            self.write('.local/analysis/functions.jsonl', ''.join(json.dumps(r) + '\n' for r in rows))
+            with self.subTest(name), mock.patch.dict('os.environ', {'SR_FUNCTION_TABLE': str(table)}), \
+                    mock.patch.object(claimable, 'load_table', wraps=claimable.load_table) as read:
+                self.save()
+                self.assertEqual(self.apply()['recorded'], [self.fn['rva']])
+                read.assert_not_called()
 
     def test_an_unpublished_function_is_still_refused(self):
         self.data['functions'].remove(self.fn)
@@ -284,7 +344,8 @@ class RecordTests(GateFixture, unittest.TestCase):
         for run in self.record['runs']:
             run['report']['symbol_map_sha256'] = pinned
         self.save_record(keep_build=True)
-        out = self.apply()
+        with mock.patch.object(record_store, 'FOLD_AT', 1):
+            out = self.apply()
         self.assertEqual(out['recorded'], [self.fn['rva']])
         # Records and unit maps are committed as shards; the map and its history share one.
         self.assertIn('reports/synthetic-fixture/packs/sym-' + name.rsplit('/', 1)[1][:2] + '.xz', out['files'])
@@ -317,6 +378,27 @@ class PushRetryTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, r'git push exited 1: .*protected branch'):
                 record.record_and_push(Path('.'), 'x', [1], b'', 'Record', model='m', task_id='t')
         self.assertEqual([call.args[1] for call in commands.call_args_list], ['add', 'commit', 'push'])
+
+    def test_a_push_refused_for_the_lock_of_the_ref_is_a_lost_race_and_tried_again(self):
+        from unittest import mock
+        pushes = []
+
+        def git(root, *args, **kwargs):
+            if args[0] == 'push':
+                pushes.append(args)
+                if len(pushes) == 1:
+                    return subprocess.CompletedProcess(
+                        args, 1, "!\tHEAD:refs/heads/main\t[remote rejected] (cannot lock ref 'refs/heads/main': is at "
+                        '1 but expected 2)\nDone\n', 'error: failed to push some refs\n')
+            return subprocess.CompletedProcess(args, 0, '', '')
+
+        with (mock.patch.object(record, 'apply', return_value={'recorded': [1], 'files': ['h']}),
+              mock.patch.object(record.giveup, 'retire', return_value=[]),
+              mock.patch.object(record, 'git', side_effect=git) as commands):
+            done = record.record_and_push(Path('.'), 'x', [1], b'', 'Record', model='m', task_id='t')
+        self.assertTrue(done['pushed'])
+        self.assertEqual([call.args[1] for call in commands.call_args_list],
+                         ['add', 'commit', 'push', 'fetch', 'rebase', 'push'])
 
     def test_non_fast_forward_is_fetched_rebased_and_pushed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -419,7 +501,7 @@ class CarriedRecordTests(GateFixture, unittest.TestCase):
         self.assertEqual((out['recorded'], out['refused']), ([self.fn['rva']], {}))
         new = json.loads(record_store.read_text((self.root / RECORD)))
         self.assertEqual(new['source']['digest'], tu_digest(self.root, [CPP, HDR], DIGEST_METHOD))
-        self.assertIn('reports/synthetic-fixture/packs/match-000.xz', out['files'])
+        self.assertIn(RECORD, out['files'])
         review = json.loads(record_store.read_text((self.root / REVIEW)))
         self.assertEqual(review['source_digest'], new['source']['digest'])
         validate(json.loads((self.root / 'data/progress.json').read_text()), self.target, self.root)

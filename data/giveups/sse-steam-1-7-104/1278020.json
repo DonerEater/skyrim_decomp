@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1278020",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "adding an item to a FixedVector class, with declared and with implicit item moves"
+      ],
+      "still_differs": "the item construction and the count update are arranged differently",
+      "suspected_cause": "guess: the item type has another layout of member classes",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

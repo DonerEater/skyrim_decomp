@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the VS2015 Update 2 (19.00.23918) x64 compiler next to the pinned 19.16.27054 install, for
 # units whose recipe names it (Havok code; tools/verifier/toolsets.py), or with `--toolset 19.00.23506`
-# the Update 1 one (code of recorded libraries), from its own image and pins. The pinned install is not
+# the Update 1 one (recorded libraries, some Havok code), from its own image and pins. The pinned install is not
 # touched. The compiler comes from Microsoft's own Visual Studio 2015 Update 2 Community image on
 # download.microsoft.com: tools/verifier/vs2015_u2.py reads only the compiler packages (about 16 MB
 # of the 7.4 GB image) with range requests and checks each against tools/verifier/vs2015-u2-packages.json

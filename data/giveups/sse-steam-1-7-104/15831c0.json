@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15831c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "declaration orders",
+        "inline helpers",
+        "vector and plain forms",
+        "a literal for the constant (shifts the start of the function)"
+      ],
+      "still_differs": "Only the operand order of the multiply by the constant at 0x1b4ea98 differs, and the build is one byte longer. Best: 215 of 214 bytes long, no score",
+      "suspected_cause": "the value of that constant is unknown to us; it may not be enough alone",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

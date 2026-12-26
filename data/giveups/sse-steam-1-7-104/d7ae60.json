@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd7ae60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "39 spellings in 3 rounds"
+      ],
+      "still_differs": "only the scratch register of the name pointer",
+      "suspected_cause": "another key accessor",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

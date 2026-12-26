@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfef550",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "given up together with 0xff08d0"
+      ],
+      "still_differs": "not scored: the unit defines the plain destructor, not the task's name; the target calls the deleting destructor of the queue entry as a separate function, ours is inlined",
+      "suspected_cause": "belongs to the particle system manager, not to the assigned class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

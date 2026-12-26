@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3af40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "loop from the found index with an early break; 256 and 288 spelling variants measured"
+      ],
+      "still_differs": "the original has the first pass of the loop peeled and compares the next entry inside it",
+      "suspected_cause": "guess: a loop with a look at the next entry, not a plain for loop",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

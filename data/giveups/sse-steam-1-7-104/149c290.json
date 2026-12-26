@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x149c290",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "29 measured spellings in 4 runs"
+      ],
+      "still_differs": "the original compares the size from memory before the loop and copies the array type in both branches",
+      "suspected_cause": "an inlined type test that is repeated by a helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

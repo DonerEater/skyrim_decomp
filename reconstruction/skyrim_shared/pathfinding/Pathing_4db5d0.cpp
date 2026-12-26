@@ -1,13 +1,17 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header and beside the constant
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4db5d0 Pathing::Function4db5d0
-// Adapted bodies: BSTSmartPointer::operator= follows NiPointer::operator= in the solved unit bscore/BSPointerHandleManagerInterface.h
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4db5d0.h"
 
-// kCellForm: OBSERVED
-constexpr FormType kCellForm = static_cast<FormType>(0x3C);
+namespace
+{
+    // The value of FormType::Cell in CommonLibSSE-NG.
+    constexpr FormType kCellForm = static_cast<FormType>(0x3C);
+}
 
 // Makes the pathing space for a form id that names either a cell or a world space.
 void Pathing::Function4db5d0(std::uint32_t a_formID, BSTSmartPointer<PathingSpace>& a_spaceOut)

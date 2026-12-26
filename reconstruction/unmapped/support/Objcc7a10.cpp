@@ -6,17 +6,16 @@
 // so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
 // writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
 // 0xcc7a10 Objcc7a10::Functioncc7a10
-// CI hash: 0xcc7a10 ?Functioncc7a10@Objcc7a10@@QEAAXXZ
+// CI hash: 0xcc7a10 ?Functioncc7a10@Objcc7a10@@QEAAHXZ
 // Adapted bodies: none.
 #include "Objcc7a10.h"
 
-void Objcc7a10::Functioncc7a10()
+int Objcc7a10::Functioncc7a10()
 {
     Calleecc0b50(&unk10);
     if ((unk50 & 1) != 0)
     {
-        Calleecc7b00(this);
-        return;
+        return Calleecc7b00(this);
     }
-    Calleecc7e20(this);
+    return Calleecc7e20(this);
 }

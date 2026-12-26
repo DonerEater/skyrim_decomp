@@ -1,6 +1,7 @@
 """CI scans changed infrastructure blobs and keeps the full check for its inputs."""
 import contextlib
 import io
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +13,10 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import ci_check
+import giveup
+import test_giveup
+
+BUILD = test_giveup.BUILD
 
 
 class CiCheckTests(unittest.TestCase):
@@ -74,6 +79,94 @@ class CiCheckTests(unittest.TestCase):
         with patch.object(ci_check, 'full_check', return_value=0) as full:
             self.assertEqual(ci_check.main(['--pr-base', self.base]), 0)
             full.assert_called_once_with()
+
+    UNIT = 'reconstruction/havok/hkpToy.cpp'
+    NOTE = 'docs/cookbook-notes/1a2b30-note.md'
+    DRAFT = f'drafts/{BUILD}/1000.cpp'
+    RECORD = f'data/giveups/{BUILD}/1000.json'
+    DRAFT_HEADER = f'drafts/{BUILD}/include/1000/Toy.h'
+    SHARED_HEADER = 'reconstruction/havok/hkpShared.h'
+
+    def seed_function_base(self):
+        """A base with a paired draft that has a header of its own, and a header of a unit."""
+        for name, text in {
+                'builds/target.json': json.dumps(dict(build_id=BUILD)), 'data/progress.json': '{"functions": []}',
+                'tools/helper.py': '', self.SHARED_HEADER: '#pragma once\n',
+                'Toy.h': '// Source exposure: black-box\n// Value: OBSERVED\nconst int Value = 2;\n',
+                'Toy.cpp': '// Source exposure: black-box\n// 0x1000 Toy\n#include "Toy.h"\n'
+                           'int Toy() { return Value; }\n'}.items():
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).write_text(text)
+        giveup.add(self.root, '0x1000', test_giveup.record(), draft_from=self.root / 'Toy.cpp')
+        for name in ('Toy.h', 'Toy.cpp'):
+            (self.root / name).unlink()
+        self.git('add', '-A')
+        self.git('commit', '-qm', 'function base')
+        self.base = self.git('rev-parse', 'HEAD')
+
+    def function_pr(self, files=None, delete=()):
+        """Merge a PR that adds a unit and a note, plus `files`, on the seeded base; its check's exit code or 'full'."""
+        self.git('switch', '-qc', 'topic')
+        for name in delete:
+            self.git('rm', '-q', '--', name)
+        for name, text in {self.UNIT: '// text\n', self.NOTE: 'text\n', **(files or {})}.items():
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).write_text(text)
+            self.git('add', '--', name)
+        self.git('commit', '-qm', 'topic')
+        self.git('switch', '-q', 'main')
+        self.git('merge', '--no-ff', '-qm', 'merge', 'topic')
+        self.errors = io.StringIO()
+        try:
+            with patch.object(ci_check, 'full_check', return_value='full'), \
+                    patch.object(ci_check.lint_reconstruction, 'lint_file', side_effect=self.lint_file), \
+                    contextlib.redirect_stderr(self.errors):
+                return ci_check.main(['--pr-base', self.base])
+        finally:
+            self.git('reset', '-q', '--hard', self.base)
+            self.git('branch', '-q', '-D', 'topic')
+
+    def lint_file(self, _root, name, *_args, **_kwargs):
+        self.linted.append(name)
+        return self.lint_problems
+
+    def test_a_function_pr_is_checked_on_its_own_files(self):
+        self.seed_function_base()
+        self.linted, self.lint_problems = [], []
+        self.assertEqual(self.function_pr(), 0)
+        self.assertEqual(self.linted, [self.UNIT])
+        self.lint_problems = ['refused by a unit rule']
+        self.assertEqual(self.function_pr(), 1)
+        self.assertIn('refused by a unit rule', self.errors.getvalue())
+        self.lint_problems = []
+        self.assertEqual(self.function_pr({self.NOTE: 'a\x00b'}), 1)
+
+    def test_a_function_pr_still_has_every_draft_and_give_up_paired(self):
+        self.seed_function_base()
+        self.linted, self.lint_problems = [], []
+        self.assertEqual(self.function_pr(delete=[self.DRAFT, self.RECORD, self.DRAFT_HEADER]), 0)
+        for delete, name, code in (([self.DRAFT, self.RECORD], self.DRAFT_HEADER, 'draft-unreferenced'),
+                                   ([self.RECORD], self.DRAFT, 'draft-unreferenced'),
+                                   ([self.DRAFT, self.DRAFT_HEADER], self.DRAFT, 'draft-missing')):
+            with self.subTest(delete=delete):
+                self.assertEqual(self.function_pr(delete=delete), 1)
+                self.assertIn(f'{name}: {code}', self.errors.getvalue())
+        self.assertEqual(self.function_pr({self.RECORD: '{}'}), 1)
+
+    def test_what_can_break_another_file_keeps_the_full_check(self):
+        self.seed_function_base()
+        self.linted, self.lint_problems = [], []
+        long_note = 'docs/cookbook-notes/1a2b30-' + 'n' * 62 + '.md'
+        for name in (self.SHARED_HEADER, 'reconstruction/INDEX.md', 'reconstruction/recipes/new.json',
+                     'reconstruction/generated/crashlogger_pdb/names.tsv', 'reconstruction/toy.cpp',
+                     'data/progress.json', 'docs/cookbook-notes/README.md', long_note, 'drafts/notes.txt',
+                     'data/giveups/index.json', 'docs/verification.md', f'reports/{BUILD}/1a2b30.json',
+                     'tests/test_new.py', 'tools/helper.py'):
+            with self.subTest(name=name):
+                self.assertEqual(self.function_pr({name: '# changed\n'}), 'full')
+        self.assertEqual(self.function_pr(delete=[self.SHARED_HEADER]), 'full')
+        with patch.object(ci_check, 'MAX_FUNCTION_FILES', 1):
+            self.assertEqual(self.function_pr(), 'full')
 
     def test_a_new_import_edge_keeps_the_full_check(self):
         self.seed_tools({'tools/check.py': '', 'tools/contrib.py': ''})

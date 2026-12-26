@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Pathing, Pathing::sub_1410AD180: CRASHLOGGER_PDB(59818@2026.10.24)
-// PathingPoint, PathingPoint::operator=, x, y, z, PathingStep, position, unknown0C, adjustment, unknown44, PathingSettings, unknown00, flags, unknown3C, PathingMeasure, PathingRequest, settings, scale, PathingRoute, sectionCount, unknown84, sectionIndex, steps, unknown98, stepCount, PathingAdjust, g_PathingManager, g_PathingMinLengthSquared: GUESS(low)
+// PathingPoint, PathingPoint::operator=, x, y, z, PathingStep, position, unknown0C, adjustment, unknown44, PathingSettings, unknown00, flags, unknown3C, PathingMeasure, PathingRequest, settings, scale, PathingRoute, sectionCount, unknown84, sectionIndex, steps, unknown98, stepCount, PathingAdjust, g_PathingManager, g_PathingMinLengthSquared, GetStep, other, step, index, request, route, measure, last, previous, dx, dy, dz: GUESS(low)
 #pragma once
 
 struct PathingPoint
@@ -52,6 +52,12 @@ struct PathingRoute
     PathingStep* steps;
     unsigned char unknown98[8];
     unsigned stepCount;
+
+    // Returns the step at an index.
+    PathingStep* GetStep(unsigned index) const
+    {
+        return &steps[index];
+    }
 };
 
 class Pathing

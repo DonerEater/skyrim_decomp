@@ -329,26 +329,33 @@ def assemble(work, root, sdk_from=None, wrapper=False, image=UPDATE2):
     (tree / 'lib' / 'x64').mkdir(parents=True, exist_ok=True)
     (tree / 'atlmfc' / 'include').mkdir(parents=True, exist_ok=True)
     if sdk_from:
-        sdk = Path(sdk_from)
+        add_sdk(root, sdk_from, wrapper, image.version_dir, bindir)
+    return bindir
+
+
+def add_sdk(root, sdk_from, wrapper, version_dir, runtime_into=None):
+    """Give the install at `root` the Windows Kits of `sdk_from`, the pinned install, and on a Wine host its wrapper
+    scripts pointed at `version_dir`. `runtime_into` also takes the VC runtime DLLs a VS2015 compiler loads."""
+    sdk = Path(sdk_from)
+    if runtime_into:
         for src in sorted((sdk / 'VC' / 'Tools' / 'MSVC').glob('*/bin/Hostx64/x64')):
             for dll in RUNTIME_DLLS:
-                if not (bindir / dll).is_file() and (src / dll).is_file():
-                    shutil.copy2(src / dll, bindir / dll)
-        kits = sdk / 'Windows Kits'
-        if kits.is_dir() and not (Path(root) / 'Windows Kits').exists():
-            copy_tree(kits, Path(root) / 'Windows Kits')
-        if wrapper:
-            # The msvc-wine wrapper scripts of the pinned install, pointed at this toolset.
-            wrap = sdk / 'bin'
-            if not (wrap / 'x64' / 'msvcenv.sh').is_file():
-                raise SetupError('--wrapper needs an msvc-wine install in --sdk-from')
-            if not (Path(root) / 'bin').exists():
-                copy_tree(wrap, Path(root) / 'bin')
-            env = Path(root) / 'bin' / 'x64' / 'msvcenv.sh'
-            env.write_text(''.join(f'MSVCVER={image.version_dir}\n' if line.startswith('MSVCVER=') else line
-                                   for line in env.read_text().splitlines(keepends=True)))
-            link_wrapper_paths(root)
-    return bindir
+                if not (runtime_into / dll).is_file() and (src / dll).is_file():
+                    shutil.copy2(src / dll, runtime_into / dll)
+    kits = sdk / 'Windows Kits'
+    if kits.is_dir() and not (Path(root) / 'Windows Kits').exists():
+        copy_tree(kits, Path(root) / 'Windows Kits')
+    if wrapper:
+        # The msvc-wine wrapper scripts of the pinned install, pointed at this toolset.
+        wrap = sdk / 'bin'
+        if not (wrap / 'x64' / 'msvcenv.sh').is_file():
+            raise SetupError('--wrapper needs an msvc-wine install in --sdk-from')
+        if not (Path(root) / 'bin').exists():
+            copy_tree(wrap, Path(root) / 'bin')
+        env = Path(root) / 'bin' / 'x64' / 'msvcenv.sh'
+        env.write_text(''.join(f'MSVCVER={version_dir}\n' if line.startswith('MSVCVER=') else line
+                               for line in env.read_text().splitlines(keepends=True)))
+        link_wrapper_paths(root)
 
 
 def link_wrapper_paths(root):

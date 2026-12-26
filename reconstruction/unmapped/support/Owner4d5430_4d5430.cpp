@@ -11,8 +11,9 @@ namespace
     constexpr std::int32_t kPrintFlag = 1;
 }
 
-// For the six known kinds, passes the sink a flag of 1, the text of that kind and the identifier of the
-// object reached through target; for any other kind it does nothing.
+// For the six known kinds, passes the sink a flag of 1, the text of that kind and the identifier of the object
+// reached through target; for any other kind it does nothing. The six kinds are the class constants for adding
+// and removing an obstacle (each also in a form for an update) and for adding and removing a door.
 void Owner4d5430::Describe4d5430(void* a_context, LogSink4d5430* a_sink)
 {
     const char* text;

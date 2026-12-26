@@ -1,15 +1,17 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; CrashLogger names; the public Fallout 3 sibling decompilation).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; CrashLogger names; the public Fallout 3 sibling decompilation; a sibling body named below, found by the origin check after drafting).
 // Code origin: declarations follow the cited sibling and the community layouts; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_4_f4.cpp:126
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // TESForm, formFlags, kDeleted, kDisabled, kTemporary, NiRefObject, NiRefObject::DeleteThis, BSHandleRefObject, TESObjectREFR, TESBoundObject, IsDeleted, REFR_LOCK::IsLocked, kRefCountMask, OBJ_REFR, data, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, NiPointer, DoorTeleportData, TESObjectREFR::GetLock, TESObjectREFR::GetBaseObject, REFR_LOCK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSWorldLocation, pos, NiPoint3, NiPointer, DoorTeleportData, TESObjectREFR::GetLock, TESObjectREFR::GetBaseObject, REFR_LOCK: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // key, flags, BSPathingLocation, Pathing, TESObjectREFR::IsAnOwner, Pathing::BuildFollowPath, BSPathing, BSPathing::CanCreatePath: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetTeleportData, TESObjectREFR::GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // IsDisabled: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::IsInInteriorOrOutsideWorld, TESObjectREFR::Function3010a0, TESObjectREFR::Function68be80: GUESS(low); all three are names the merged units use, the last two in other classes
 // IsTemporary: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Function7badc0, Pathing::Function4d7410, kLockedBit: GUESS(low) STANDIN
+// Function7badc0, Pathing::Function4d7410, Pathing::Function4d7630, g_zeroPoint331c458, unk0C, location, a_location, kLockedBit: GUESS(low) STANDIN
 // g_pathing31df208, g_searchTarget32507a0, g_foundDoor3250790, g_object31df298, kInteriorDistance, kExteriorDistance: GUESS(low) STANDIN
 // refCount, ptr, unk00, unk08, unk14, unk30: GUESS(low) STANDIN
 // Adapted bodies: IsDeleted, IsDisabled, IsTemporary, IncRefCount, DecRefCount, IsLocked, operator= are treated as adapted; the sources below have bodies of the same shape.
@@ -34,6 +36,15 @@ class TESObjectREFR;
 class NiPoint3
 {
 public:
+    // Copied coordinate by coordinate.
+    NiPoint3& operator=(const NiPoint3& a_rhs)
+    {
+        x = a_rhs.x;
+        y = a_rhs.y;
+        z = a_rhs.z;
+        return *this;
+    }
+
     float x;  // 0
     float y;  // 4
     float z;  // 8
@@ -153,6 +164,25 @@ public:
     T* ptr;  // 00
 };
 
+// The coordinates of a new location.
+extern const NiPoint3 g_zeroPoint331c458;
+
+// A position and the cell or worldspace that holds it.
+class BGSWorldLocation
+{
+public:
+    BGSWorldLocation()
+    {
+        pos = g_zeroPoint331c458;
+        location = nullptr;
+    }
+
+    NiPoint3      pos;       // 00
+    std::uint32_t unk0C;     // 0C
+    TESForm*      location;  // 10
+};
+static_assert(offsetof(BGSWorldLocation, location) == 0x10, "BGSWorldLocation::location offset");
+
 // A point in the world and the part of the navigation mesh it lies on.
 class BSPathingLocation
 {
@@ -172,6 +202,7 @@ class Pathing : public BSPathing
 {
 public:
     BSPathingLocation BuildFollowPath(TESObjectREFR* a_target);                                // callee at 0x4d71a0
+    BSPathingLocation Function4d7630(const BGSWorldLocation& a_location);                      // callee at 0x4d7630
     BSPathingLocation Function4d7410(const NiPoint3& a_position, TESObjectREFR* a_reference);  // callee at 0x4d7410
 };
 

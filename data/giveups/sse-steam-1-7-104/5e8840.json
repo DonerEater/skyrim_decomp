@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5e8840",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "about 25 variants",
+        "the sum in one expression (3 bytes short)",
+        "a defaulted destructor (no match)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. It needs an empty written-out destructor of the sound handle and a one-use end time helper with two locals",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

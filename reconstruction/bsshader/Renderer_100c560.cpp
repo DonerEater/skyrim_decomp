@@ -9,7 +9,7 @@
 
 namespace BSGraphics
 {
-    // Map a dynamic vertex buffer slice, rotating to the next ring buffer and waiting for its GPU query when full.
+    // Map a dynamic vertex buffer slice, rotating to the next ring buffer and waiting for its GPU query when the current one is full.
     void* Renderer::MapDynamicBuffer(std::uint32_t a_size, std::uint32_t* a_offset)
     {
         std::uint32_t offset = g_dynamicBufferOffset;

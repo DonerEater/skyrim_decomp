@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x162a50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the larger size by a conditional",
+        "by a max helper returning a value",
+        "by a max helper returning a reference",
+        "by a local raised in an if",
+        "the two sizes added in the other order",
+        "a copy helper on the array",
+        "an append helper on the array"
+      ],
+      "still_differs": "placement of the copied record pointer and the order of the size values passed when the array reserves room",
+      "suspected_cause": "guess: the reserve helper computes the larger size in another way",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 // INPUT_CONTEXT_ID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNone: OBSERVED; value from the constructor's store, community headers for other runtimes differ
 // GRefCountImplCore, GRefCountImpl, GRefCountBase, GPtr, FxDelegateHandler, CallbackProcessor, _refCount, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxMovieView, FxDelegate, GFxValue, GFxMovieView::GetMovieDef, GFxMovieView::GetCurrentFrame, GFxMovieView::HasLooped, GFxMovieView::GotoFrame, GFxMovieView::GotoLabeledFrame, GFxMovieView::SetPlayState, GFxMovieView::GetPlayState, GFxMovieView::SetVisible, GFxMovieView::GetVisible, GFxMovieView::IsAvailable, GFxMovieView::CreateString, GFxMovieView::CreateStringW, GFxMovieView::CreateObject, GFxMovieView::CreateArray, GFxMovieView::CreateFunction, GFxMovieView::SetVariable, GFxMovieView::GetVariable, GFxMovieView::SetVariableArray, GFxMovieView::SetVariableArraySize, GFxMovieView::GetVariableArraySize, GFxMovieView::GetVariableArray, GFxMovieView::Invoke: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GFxMovieView, FxDelegate, FxDelegate::UnregisterHandler, a_callback, GFxValue, GFxMovieView::GetMovieDef, GFxMovieView::GetCurrentFrame, GFxMovieView::HasLooped, GFxMovieView::GotoFrame, GFxMovieView::GotoLabeledFrame, GFxMovieView::SetPlayState, GFxMovieView::GetPlayState, GFxMovieView::SetVisible, GFxMovieView::GetVisible, GFxMovieView::IsAvailable, GFxMovieView::CreateString, GFxMovieView::CreateStringW, GFxMovieView::CreateObject, GFxMovieView::CreateArray, GFxMovieView::CreateFunction, GFxMovieView::SetVariable, GFxMovieView::GetVariable, GFxMovieView::SetVariableArray, GFxMovieView::SetVariableArraySize, GFxMovieView::GetVariableArraySize, GFxMovieView::GetVariableArray, GFxMovieView::Invoke: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieView::InvokeFormat, a_methodName, a_result, a_args, a_numArgs: GUESS(low); the community header calls both methods Invoke
 // IMenu::IMenu: CRASHLOGGER_PDB(59818@2026.10.24)
 // DialogueMenu, DialogueMenuData, BSTEventSinkMenuOpenClose, EventSourceHolder219E5C0, g_eventSourceHolder219e5c0, Remove, p117_3cd9e0, LockedSource_F068_3cd9e0: GUESS(low)
@@ -105,9 +105,11 @@ public:
     virtual bool Invoke(const char* a_methodName, GFxValue* a_result, const GFxValue* a_args, std::uint32_t a_numArgs);  // 17
 };
 
-// Reduced to the reference-counted base; no virtual slot of it is called here.
+// Reduced to the reference-counted base and one method; no virtual slot of it is called here.
 class FxDelegate : public GRefCountBase
 {
+public:
+    void UnregisterHandler(FxDelegateHandler* a_callback);  // external: 0x117a990
 };
 
 enum class UI_MESSAGE_RESULTS

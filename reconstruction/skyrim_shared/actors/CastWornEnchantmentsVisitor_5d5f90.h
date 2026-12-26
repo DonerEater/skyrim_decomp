@@ -1,32 +1,28 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
-// Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through BSTArray.h, ForEachResult.h and InventoryChanges_5d5f90.h, community declarations)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// InventoryChanges::IItemChangeVisitor, CastWornEnchantmentsVisitor: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// CastWornEnchantmentsVisitor::unk08, CastWornEnchantmentsVisitor::unk18: GUESS(low); offsets from the image, purposes unknown
+// CastWornEnchantmentsVisitor: EXE_RTTI; the image has it in an unnamed namespace
+// CastWornEnchantmentsVisitor::Visit, a_entryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot of InventoryChanges::IItemChangeVisitor
+// CastWornEnchantmentsVisitor::unk08, CastWornEnchantmentsVisitor::unk10, CastWornEnchantmentsVisitor::unk18: GUESS(low); purposes not known
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSTArray.h"
-
-class InventoryChanges
-{
-public:
-    class IItemChangeVisitor
-    {
-    public:
-        virtual ~IItemChangeVisitor() {}
-    };
-};
+#include "skyrim_shared/inventory/InventoryChanges_5d5f90.h"
 
 class CastWornEnchantmentsVisitor : public InventoryChanges::IItemChangeVisitor
 {
 public:
     CastWornEnchantmentsVisitor();
-    virtual ~CastWornEnchantmentsVisitor() = default;  // frees the scratch array at 0x18
+    ~CastWornEnchantmentsVisitor() override = default;                           // 00
+    BSContainer::ForEachResult Visit(InventoryEntryData* a_entryData) override;  // 01
 
-    std::uint8_t unk08[0x10];  // 08
-    BSScrapArray<void*> unk18;  // 18
+    std::uint64_t unk08;        // 08
+    std::uint64_t unk10;        // 10
+    BSScrapArray<void*> unk18;  // 18; the element type is not known
 };
-static_assert(sizeof(CastWornEnchantmentsVisitor) == 0x38, "the size the deleting destructor frees");
+static_assert(offsetof(CastWornEnchantmentsVisitor, unk18) == 0x18, "CastWornEnchantmentsVisitor::unk18 offset");
+static_assert(sizeof(CastWornEnchantmentsVisitor) == 0x38, "CastWornEnchantmentsVisitor size");

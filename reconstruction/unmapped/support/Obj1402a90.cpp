@@ -1,20 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; names from the included unmapped/support/StdAllocator.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of matched 0x1402900 (unmapped/support/Obj1402900): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out.
+// Code origin: original. Template from the compiler's standard headers; the source is our own instantiation.
+// 0x1402a90 std::vector<Obj1402a90, bnet::impl::StdAllocator<Obj1402a90>>::_Destroy
+// CI hash: 0x1402a90 ?_Destroy@?$vector@UObj1402a90@@V?$StdAllocator@UObj1402a90@@@impl@bnet@@@std@@AEAAXPEAUObj1402a90@@0@Z
 // Adapted bodies: none.
-// 0x1402a90 Obj1402a90::Function1402a90
-// CI hash: 0x1402a90 ?Function1402a90@Obj1402a90@@QEAAXPEAUDataA1402a90@@0@Z
 #include "Obj1402a90.h"
 
-// For each non-null entry from a_arg1 up to a_arg2, calls Callee134fe40 on its unk5750 member, then Callee126eab0 on the entry.
-void Obj1402a90::Function1402a90(DataA1402a90* a_arg1, DataA1402a90* a_arg2)
-{
-    for (auto* it = a_arg1; it != a_arg2; ++it)
-    {
-        if (it != nullptr)
-        {
-            Callee134fe40(&it->unk5750);
-            Callee126eab0(it);
-        }
-    }
-}
+// Destroys the elements from the first up to, not including, the last. The null test is that of destroy in StdAllocator.h.
+template void Vector1402a90::_Destroy(Obj1402a90*, Obj1402a90*);

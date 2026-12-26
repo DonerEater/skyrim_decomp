@@ -7,12 +7,11 @@
 #include "Owner6badd0_6badd0.h"
 
 namespace {
-// guess: a per-thread pointer that the owner clears when it is destroyed.
-// guess: a thread-local variable; each thread has its own value.
+// Thread-local, so each thread has its own pointer. What it points to and what it is used for are not known.
 __declspec(thread) void* g_threadValue6badd0;
 }
 
-// guess: clears the per-thread pointer, then destroys the two members and the base.
+// The body only clears the calling thread's pointer; the compiler destroys the two members and the base after it.
 Owner6badd0::~Owner6badd0()
 {
     g_threadValue6badd0 = nullptr;

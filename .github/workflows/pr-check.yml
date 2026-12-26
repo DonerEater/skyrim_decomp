@@ -51,13 +51,22 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
-          # The duplicate-RVA scan greps both revisions' source blobs. Fetch them in
-          # the initial checkout pack to avoid a second large download or lazy fetches.
+          # All commits and folders, but only the base's own files: old file versions are most of the
+          # history's size and nothing here reads them.
           fetch-depth: 0
-      - name: Fetch PR head
+          filter: blob:none
+      # The checks read files of three revisions: the base, the PR head and their merge base. A diff
+      # that needs contents fetches all the ones that are missing in one batch. Without it the
+      # duplicate-RVA scan of a branch behind main would fetch them one request at a time.
+      - name: Fetch the files of the PR head and the merge base
         env:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
-        run: git fetch --no-tags origin "$PR_HEAD"
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --no-filter origin "$PR_HEAD"
+          merge_base=$(git merge-base "$BASE_SHA" "$PR_HEAD")
+          git diff --no-renames --shortstat "$BASE_SHA" "$merge_base"
+          git diff --no-renames --shortstat "$merge_base" "$PR_HEAD"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.13'
@@ -80,6 +89,7 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
           fetch-depth: 0
+          filter: blob:none
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.13'
@@ -91,7 +101,14 @@ jobs:
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          git fetch --no-tags origin $env:PR_HEAD
+          git fetch --no-tags --no-filter origin $env:PR_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # As in `scope`: the merge base's and the head's missing files come in one batch each.
+          $mergeBase = git merge-base $env:BASE_SHA $env:PR_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --no-renames --shortstat $env:BASE_SHA $mergeBase
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --no-renames --shortstat $mergeBase $env:PR_HEAD
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tools/ci_target_hash_check.py prepare --base "$env:BASE_SHA" --head "$env:PR_HEAD" --work "$env:RUNNER_TEMP/target-hash" --out "$env:RUNNER_TEMP/intake.json"
       - name: Compute trusted full-manifest cache key
@@ -120,12 +137,18 @@ jobs:
         id: u2
         shell: pwsh
         run: python tools/verifier/vs2015_u2.py install --accept-license --root "$env:RUNNER_TEMP/msvc-v140u2" --sdk-from "$env:RUNNER_TEMP/msvc-v141" --work "$env:RUNNER_TEMP/u2-work"
-      # The same for Update 1 (code of recorded libraries; docs/authorizations.md).
+      # The same for Update 1 (code of recorded libraries, some Havok code; docs/authorizations.md).
       - name: Install the VS2015 Update 1 compiler when a recipe names it
         if: steps.prepare.outputs.mode == 'check' && contains(steps.prepare.outputs.toolsets, '19.00.23506')
         id: u1
         shell: pwsh
         run: python tools/verifier/vs2015_u2.py install --accept-license --toolset 19.00.23506 --root "$env:RUNNER_TEMP/msvc-v140u1" --sdk-from "$env:RUNNER_TEMP/msvc-v141" --work "$env:RUNNER_TEMP/u1-work"
+      # The same for VS 2005 (XAPOBase range), from the Windows SDK update for Windows Vista.
+      - name: Install the VS2005 compiler when a recipe names it
+        if: steps.prepare.outputs.mode == 'check' && contains(steps.prepare.outputs.toolsets, '14.00.50727')
+        id: vs2005
+        shell: pwsh
+        run: python tools/verifier/vs2005_sdk.py install --accept-license --root "$env:RUNNER_TEMP/msvc-v80" --sdk-from "$env:RUNNER_TEMP/msvc-v141" --work "$env:RUNNER_TEMP/vs2005-work"
       - name: Compile at base and head; block only on regressions
         if: steps.prepare.outputs.mode == 'check'
         shell: pwsh
@@ -133,6 +156,7 @@ jobs:
           MSVC_BIN: ${{ steps.setup.outputs.bin }}
           U2_BIN: ${{ steps.u2.outputs.bin }}
           U1_BIN: ${{ steps.u1.outputs.bin }}
+          VS2005_BIN: ${{ steps.vs2005.outputs.bin }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
@@ -141,6 +165,7 @@ jobs:
           $extra = @()
           if ($env:U2_BIN) { $extra += @('--toolchain', "19.00.23918=$env:U2_BIN") }
           if ($env:U1_BIN) { $extra += @('--toolchain', "19.00.23506=$env:U1_BIN") }
+          if ($env:VS2005_BIN) { $extra += @('--toolchain', "14.00.50727=$env:VS2005_BIN") }
           python tools/ci_target_hash_check.py regress --base "$env:BASE_SHA" --head "$env:PR_HEAD" --bin "$env:MSVC_BIN" @extra --work "$env:RUNNER_TEMP/target-hash" --out "$env:RUNNER_TEMP/target-result.json" --map-out "$env:RUNNER_TEMP/hash-result.json"
       # Statuses and fixed reason codes only: no compiler diagnostics, objects or game bytes.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

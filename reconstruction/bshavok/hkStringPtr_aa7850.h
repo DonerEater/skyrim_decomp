@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; names from the CrashLogger PDB.
 // hkStringPtr, getLength: CRASHLOGGER_PDB(59818@2026.10.24)
 // m_stringAndFlag: SYMBOLS(fo4-pdb)
-// GetStringLength: GUESS(low)
+// GetStringLength, Text, hkStringPtr::hkStringPtr, hkStringPtr::~hkStringPtr, a_text, a_other, a_str: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -11,6 +11,16 @@
 class hkStringPtr
 {
 public:
+    hkStringPtr(const char* a_text);         // callee at 0xaa76e0
+    hkStringPtr(const hkStringPtr& a_other);  // callee at 0xaa7740
+    ~hkStringPtr();                           // callee at 0xaa77d0
+
+    // The text without the flag in the lowest bit of the address.
+    const char* Text() const
+    {
+        return reinterpret_cast<const char*>(reinterpret_cast<std::uintptr_t>(m_stringAndFlag) & ~std::uintptr_t(1));
+    }
+
     std::int64_t getLength() const;                               // 00
     static std::int64_t GetStringLength(const char* a_str);
 

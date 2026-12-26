@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd01c90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 measured drafts"
+      ],
+      "still_differs": "registers and the order of the divisions",
+      "suspected_cause": "another order of the matrix terms",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

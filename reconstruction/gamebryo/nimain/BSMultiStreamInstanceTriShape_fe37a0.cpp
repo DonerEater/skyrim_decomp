@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names and layout; the public Fallout 4 sibling decompilation through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfe37a0 BSMultiStreamInstanceTriShape::RemoveGroup

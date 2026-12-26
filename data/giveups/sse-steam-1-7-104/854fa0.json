@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x854fa0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "plain body",
+        "an unused empty smart pointer local (exact, but steering)"
+      ],
+      "still_differs": "the target keeps an empty reference-counting pointer alive for the whole function with an unwind state, never read or assigned",
+      "suspected_cause": "an inlined wrapper of the saved-objects lookup that owns such a pointer; also needs a SaveObject declaration on the shared BGSSaveGameBuffer",
+      "best_similarity": 45.02,
+      "similarity_basis": "aligned matching bytes of the best compare, without the unused local",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

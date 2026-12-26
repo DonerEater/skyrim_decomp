@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkBufferedStreamReader, hkStreamReader: EXE_RTTI
 // hkBufferedStreamReader::read, hkBufferedStreamReader::skip: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// FillBuffer, CopyBytes, unk03 to unk0b, m_buffer, m_current, m_end, m_stream, a_buffer, a_numBytes, a_wanted, a_destination, a_source, destination, remaining, available: GUESS(low)
+// hkStreamReader::isOk: GUESS(low); named after hkBufferedStreamReader::isOk of the CrashLogger PDB, which has the same slot
+// FillBuffer, Functionaac6b0, CopyBytes, unk06 to unk0b, m_buffer, m_current, m_end, m_size, m_stream, a_buffer, a_numBytes, a_wanted, a_destination, a_source, destination, remaining, available: GUESS(low)
 // Adapted bodies: hkBufferedStreamReader::read, from the sibling body cited below (CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/system/io/reader/buffered/hkbufferedstreamreader.cpp:156 (hkBufferedStreamReader_read)
 #pragma once
@@ -11,6 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "hkBool.h"
 #include "hkReferencedObject.h"
 
 void CopyBytes(void* a_destination, const void* a_source, std::int32_t a_numBytes);  // callee at 0xaa5f70
@@ -18,7 +20,7 @@ void CopyBytes(void* a_destination, const void* a_source, std::int32_t a_numByte
 class hkStreamReader : public hkReferencedObject
 {
 public:
-    virtual void         unk03();                                            // 03
+    virtual hkBool       isOk() const;                                       // 03
     virtual std::int32_t read(void* a_buffer, std::int32_t a_numBytes) = 0;  // 04
     virtual std::int32_t skip(std::int32_t a_numBytes);                      // 05
     virtual void         unk06();                                            // 06
@@ -35,12 +37,15 @@ class hkBufferedStreamReader : public hkStreamReader
 public:
     std::int32_t read(void* a_buffer, std::int32_t a_numBytes) override;  // 04
     std::int32_t skip(std::int32_t a_numBytes) override;                  // 05
-    virtual std::int32_t FillBuffer(std::int32_t a_wanted);               // 0C, guess: returns non-zero when no more data came
+    virtual std::int32_t FillBuffer(std::int32_t a_wanted);               // 0C, returns 1 when the stream is not good or gave nothing of what was asked, else 0
+
+    void Functionaac6b0();  // callee at 0xaac6b0, called before the buffer is filled
 
     hkStreamReader* m_stream;   // 10
     char*           m_buffer;   // 18
     std::int32_t    m_current;  // 20
     std::int32_t    m_end;      // 24
+    std::int32_t    m_size;     // 28, bytes the buffer has room for
 };
 static_assert(offsetof(hkBufferedStreamReader, m_buffer) == 0x18, "buffer offset");
 static_assert(offsetof(hkBufferedStreamReader, m_end) == 0x24, "buffer end offset");

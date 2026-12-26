@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x29a870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 40 variants: functor form",
+        "member order",
+        "loop forms",
+        "helpers"
+      ],
+      "still_differs": "Same instructions, but five saved registers are permuted, so the unwind check fails. Best: 327 of 327 bytes long, no usable score (unwind-info-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "inline helper with early returns",
+        "match variable with if/else",
+        "ternary and equality spellings",
+        "flat body"
+      ],
+      "still_differs": "the target computes the match flag separately for the failed and the successful lookup; ours merges both into one exclusive-or test",
+      "suspected_cause": "a source shape of the lookup and compare not yet found; the shared BGSLocation.h keeps the needed fields in filler and SpecialRefData is modelled in unmapped/support/BGSLocation_2996b0.h",
+      "best_similarity": 63.3,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

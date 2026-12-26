@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2d091994cf4d5b730ee3b6bd9826e24d96c4f9fd1bd73366109cd58d658bb570.json",
+  "versions": [
+    {
+      "sha256": "2d091994cf4d5b730ee3b6bd9826e24d96c4f9fd1bd73366109cd58d658bb570",
+      "base": null,
+      "added": [
+        "__imp_fwrite",
+        "?write@hkStdioStreamWriter@@UEAAHPEBXH@Z",
+        "?Functionaad180@hkStdioStreamWriter@@QEAAXXZ"
+      ]
+    }
+  ]
+}

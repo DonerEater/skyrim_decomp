@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x40f530",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "8 variants",
+        "a copy constructor that stores the same value twice (gives it, not usable source)"
+      ],
+      "still_differs": "The target stores the by-value camera pointer twice, before and after the count goes up. Best: 434 of 435 bytes long, no score",
+      "suspected_cause": "the project note for this address says the same",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

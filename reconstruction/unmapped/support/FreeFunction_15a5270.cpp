@@ -1,17 +1,15 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the 2013 linker map and CrashLogger PDB names through an included header; the pinned image listing; community declarations, names from the sibling decompilations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // 0x15a5270 Function15a5270
-// CI hash: 0x15a5270 ?Function15a5270@@YAPEAUEntry15a5270@@PEAUTable15a5270@@I@Z
-// Adapted bodies: none.
+// CI hash: 0x15a5270 ?Function15a5270@@YAAEBUBSFixedString@@PEBUTable15a5270@@I@Z
+// Adapted bodies: none
 #include "FreeFunction_15a5270.h"
 
-// Resolve an entry within the scope and use the fallback for a zero address.
-Entry15a5270* Function15a5270(Table15a5270* table, unsigned index)
+// Returns the name of the entry at a_index, or an empty name when its address is null.
+const BSFixedString& Function15a5270(const Table15a5270* a_table, std::uint32_t a_index)
 {
-    Scope15a5270 scope;
-    auto* entries = table->count ? table->entries : nullptr;
-    // NOTE: The index contributes to the address even when the table is empty.
-    auto address = reinterpret_cast<std::uintptr_t>(entries) + index * sizeof(Entry15a5270);
-    return address ? reinterpret_cast<Entry15a5270*>(address) : Fallback15a5270();
+    CompactingStoreAccessor_ce4800 accessor;
+    const Entry15a5270* entry = a_table->GetEntry(accessor, a_index);
+    return entry ? entry->name : ClassTypeLeaf17eed0::QClassType();
 }

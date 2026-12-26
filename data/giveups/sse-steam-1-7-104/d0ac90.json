@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0ac90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "temporary GString made from the node text, ToUpper, then a node for its characters"
+      ],
+      "still_differs": "which local keeps the result and the atomic count; the size mask is applied from another place",
+      "suspected_cause": "guess: the release helper of the original has another shape than the ones tried",
+      "best_similarity": 72.68,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

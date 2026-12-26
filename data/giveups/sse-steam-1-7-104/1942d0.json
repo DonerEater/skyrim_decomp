@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1942d0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "the string setter without noexcept"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: code agrees, exception data does not",
+      "suspected_cause": "the compiler knew that the setter does not throw, but the image has no terminate state that would prove a noexcept",
+      "best_similarity": 100.0,
+      "similarity_basis": "bytes of an earlier passing compare, from the report",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read only"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "reads typed fields of the sub-object QueuedReference models as a byte array, an unknown 0x118-byte element type and an unmodelled TESObjectREFR slot",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

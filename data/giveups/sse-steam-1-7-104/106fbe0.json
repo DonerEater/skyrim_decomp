@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x106fbe0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two transforms in a row and a scale of each component",
+        "the components read through a helper"
+      ],
+      "still_differs": "the target reads the scale before the vector",
+      "suspected_cause": "guess: a conversion helper that takes the scale as a parameter",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 // CI hash: 0x68cbe0 ?Function68cbe0@Actor_68cbe0@@QEBA_NXZ
 #include "Actor_68cbe0.h"
 
-// Returns a flag of the middle-high process data, or false without a process.
+// Returns a flag of the middle-high process data, or false when the actor has no process.
 bool Actor_68cbe0::Function68cbe0() const
 {
     if (currentProcess) {

@@ -7,6 +7,8 @@
 // CI hash: 0xf6ea40 ?RegisterLoader@NiFloatKey_f6ea40@@SAHXZ
 // 0xf6eb00 NiFloatKey_f6ea40::RegisterSupportedFunctions
 // CI hash: 0xf6eb00 ?RegisterSupportedFunctions@NiFloatKey_f6ea40@@SAXW4KeyContent@NiAnimationKey_331de00@@W4KeyType@NiAnimationKey@@@Z
+// 0xe5dc0 theNiFloatKeyautoloader (initializer)
+// CI hash: 0xe5dc0 ??__EtheNiFloatKeyautoloader@@YAXXZ
 // Adapted bodies: momusdigital/fnv_decomp@2b07cb3e src/generated/crt_callback_status_o2_variant.cpp:6950 CC0-1.0; momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a20000_o2.cpp:597 CC0-1.0; both through the twin NiEulerRotKey_f6d7a0.cpp
 #include "NiFloatKey_f6ea40.h"
 
@@ -41,3 +43,6 @@ int NiFloatKey_f6ea40::RegisterLoader()
     RegisterSupportedFunctions(Tables::FLOATKEY, NOINTERP);
     return 1;
 }
+
+// Registers NiFloatKey before the program runs.
+NiFloatKeyautoloader theNiFloatKeyautoloader;

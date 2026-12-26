@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorldObject, hkpWorldObject::ctor_140A7F610: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpTypedBroadPhaseHandle, hkpLinkedCollidable, BoundingVolumeData, hkMultiThreadCheck, hkStringPtr, FinishingFlag: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// PropertyArray, CollisionEntries, m_shape, m_shapeKey, m_motion: GUESS(low)
+// PropertyArray, CollisionEntries, m_shape, m_shapeKey, m_motion, a_broadPhaseType: GUESS(low)
 // finishWorldCollidable, hkStringPtr::Finish: GUESS(low); local names for completion helpers
 // BoundingVolumeData (invalidation body): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); bounds invalidation and finishing helpers
 // m_parent, m_ownerOffset, m_broadPhaseHandle, m_boundingVolumeData, m_collisionEntries, m_world, m_userData, m_kCollidable, m_multiThreadCheck, m_name, m_properties, m_treeData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -126,6 +126,7 @@ class hkpWorldObject : public hkReferencedObject
 {
 public:
     explicit hkpWorldObject(FinishingFlag flag);  // compared: 0xb5dc00
+    hkpWorldObject(const hkpShape* a_shape, std::int32_t a_broadPhaseType);  // callee at 0xb5db20
     ~hkpWorldObject() override;
     void CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;
     virtual hkWorldOperation::Result SetShape(const hkpShape* a_shape);

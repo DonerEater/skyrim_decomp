@@ -1,12 +1,15 @@
-// Source exposure: binary-analysis (the matched 0x127e210 was reconstructed from the pinned image listing; for this instance only automated local comparisons with the pinned build, no listing read).
-// Code origin: generated from the matched 0x127e210 (unmapped/support/Obj127e210): a tool copied its source with placeholder names and set payload size, flag offset and object size from operand differences it found in an automated local shape comparison with the pinned build.
+// Source exposure: mixed (the matched 0x127e210 was reconstructed from the pinned image listing; for this instance automated local comparisons with the pinned build, and the pinned listing of the payload's move constructor; names from the included unmapped/support/Allocator3356368.h, unmapped/support/Callback.h).
+// Code origin: generated from the matched 0x127e210 (unmapped/support/Obj127e210): a tool copied its source with placeholder names and set payload size, flag offset and object size from operand differences it found in an automated local shape comparison with the pinned build. The payload's fields were then written from the pinned listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obj12a7a30, Base12a7a30, Callable12a7a30, Holder12a7a30, Inner12a7a30, Payload12a7a30, Function12a7a30, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, unk00, a_other, Release12a7a30: GUESS(low) STANDIN; original owner is unknown
+// Obj12a7a30, Base12a7a30, Callable12a7a30, Holder12a7a30, Inner12a7a30, Payload12a7a30, Function12a7a30, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, unk00, a_other, Release12a7a30, unk08, Array12a7a30, size, unk18, unk20, Entry12a7a30, unk04, unk218, unk428, unk430, unk1970, unk1D98, a_buffer, a_data, a_release, a_size, a_source, a_object, memory: GUESS(low) STANDIN; original owner is unknown
+// g_allocator3356368, acquire: from unmapped/support/Allocator3356368.h, labelled there
+// bnet::ResponseText, bnet::HttpResponseInfo: from unmapped/support/Callback.h, labelled there
 #pragma once
 #include <cstddef>
 #include <cstdint>
 #include <utility>
 #include "Allocator3356368.h"
+#include "Callback.h"
 
 // A pointer and the function that releases it; destroying it releases.
 class Holder12a7a30
@@ -14,16 +17,19 @@ class Holder12a7a30
 public:
     using Release = void (*)(void*);
 
+    // An empty holder.
     Holder12a7a30() :
         data(nullptr),
         release(nullptr)
     {}
 
+    // Holds a_data and the function that releases it.
     Holder12a7a30(void* a_data, Release a_release) :
         data(a_data),
         release(a_release)
     {}
 
+    // Takes the other holder's pointer and function and leaves it empty.
     Holder12a7a30(Holder12a7a30&& a_other)
     {
         release = a_other.release;
@@ -32,16 +38,15 @@ public:
         a_other.data = nullptr;
     }
 
+    // Releases what is held.
     ~Holder12a7a30() { Reset(); }
 
-    // noexcept: in the matched 0x127e210 it is declared as on the matched holder
-    // assignment 0x1282540 (unmapped/support/Obj1282540.h); not separately established for this instance.
+    // noexcept: declared as on the matched holder assignment at 0x1282540; this function's exception data has
+    // only the terminate states 0 and 1, none that destroys an object if the assignment throws.
     Holder12a7a30& operator=(Holder12a7a30&& a_other) noexcept;  // declared only; a callee
 
-    // noexcept: in the matched 0x127e210 the target's exception data has a terminate state covering the
-    // release call; not separately established for this instance.
-    // Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more,
-    // with nullptr.
+    // noexcept: this function's exception data has terminate states (0 and 1) where the release call is inlined.
+    // NOTE: original Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more, with nullptr.
     void Reset() noexcept
     {
         if (release) {
@@ -68,12 +73,12 @@ public:
 class Callable12a7a30
 {
 public:
-    // noexcept: in the matched 0x127e210 the target's exception data has no unwind state for the holder
-    // while this runs; not separately established for this instance.
+    // noexcept: the exception data has only the terminate states 0 and 1, no state that destroys the holder if
+    // this throws.
     Callable12a7a30(Callable12a7a30&& a_other) noexcept { *this = std::move(a_other); }
 
-    // noexcept: in the matched 0x127e210 the target's exception data has a terminate state covering the
-    // virtual move and the holder assignment; not separately established for this instance.
+    // noexcept: a terminate state (0 and 1 in the exception data) covers the virtual move and the holder
+    // assignment.
     Callable12a7a30& operator=(Callable12a7a30&& a_other) noexcept
     {
         if (this != &a_other) {
@@ -96,13 +101,39 @@ public:
 };
 static_assert(sizeof(Callable12a7a30) == 0x70, "Callable12a7a30 size");
 
+// A pointer and a count; a new one is empty.
+class Array12a7a30
+{
+public:
+    void*         data = nullptr;  // 00
+    std::uint64_t size = 0;        // 08
+};
+
+// One of the payload's six records.
+struct Entry12a7a30
+{
+    std::uint32_t      unk00;   // 000
+    std::uint32_t      unk04;   // 004
+    bnet::ResponseText unk08;   // 008
+    bnet::ResponseText unk218;  // 218
+    std::uint8_t       unk428;  // 428
+    std::uint64_t      unk430;  // 430
+};
+static_assert(sizeof(Entry12a7a30) == 0x438, "Entry12a7a30 size");
+
+// The part of the object that follows the callable.
 class Payload12a7a30
 {
 public:
-    // noexcept: in the matched 0x127e210 the target's exception data has no unwind state for the moved
-    // callable while this runs; not separately established for this instance.
+    // noexcept: the exception data has no state that destroys the moved callable if this
+    // throws, only the terminate states 0 and 1.
     Payload12a7a30(Payload12a7a30&& a_other) noexcept;  // declared only; a callee
-    std::uint8_t unk00[7584];
+    std::uint64_t          unk00;     // 000
+    Array12a7a30           unk08;     // 008
+    std::uint64_t          unk18;     // 018
+    Entry12a7a30           unk20[6];  // 020
+    bnet::HttpResponseInfo unk1970;   // 1970
+    std::uint64_t          unk1D98;   // 1D98
 };
 static_assert(sizeof(Payload12a7a30) == 7584, "payload size");
 

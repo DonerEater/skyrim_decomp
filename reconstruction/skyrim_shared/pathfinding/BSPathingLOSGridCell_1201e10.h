@@ -4,10 +4,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:474
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_c_f4.cpp:608
 // BSPathingLOSGridCell: EXE_RTTI; a partial view
-// SetSeenTrianglesFromLOSMap, GetArrayForNavMesh, allSeen, seenTriangles, navmeshInfo, gridCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SetSeenTrianglesFromLOSMap, SetLOSMapFromSeenTriangles, GetArrayForNavMesh, allSeen, seenTriangles, navmeshInfo, gridCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLOSMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSTSmartPointer, CountedObject: declared in bscore/BSTArray.h and bscore/BSTSmartPointer.h
 // BSNavmesh1201e10, BSNavmeshInfo1201e10, TriangleList1201e10, SeenTriangles1201e10, GetTrianglesForGridCell, SetSize, navmeshID, Empty, Items, Slot01, Slot02, kLastSeenValue: GUESS(low) STANDIN
+// WriteSeenTriangles, a_triangles, a_values: GUESS(low)
 // GetNavMesh: SYMBOLS(tesv-2013-map); the name of the accepted unit unmapped/support/FreeFunction_4dd310.h
 #pragma once
 
@@ -63,7 +64,7 @@ public:
 class BSPathingLOSMap
 {
 public:
-    const std::uint8_t* GetArrayForNavMesh(std::uint32_t a_navmeshID);  // callee at 0x1203070
+    std::uint8_t* GetArrayForNavMesh(std::uint32_t a_navmeshID);  // callee at 0x1203070
 };
 
 // The line-of-sight values of one cell of a navigation mesh.
@@ -75,8 +76,12 @@ public:
     virtual void Slot02();            // 02
 
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap>& a_losMap);
+    bool SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap>& a_losMap) const;  // compared: 0x1201cd0
 
 private:
+    // Writes the values of the cell's triangles to the values of its whole mesh.
+    void WriteSeenTriangles(const TriangleList1201e10& a_triangles, std::uint8_t* a_values) const;
+
     // Values from 1 up to this one mark a seen triangle.
     static constexpr std::uint8_t kLastSeenValue = 0x7E;
 

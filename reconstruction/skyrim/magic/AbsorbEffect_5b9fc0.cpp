@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the listing of the pinned image).
+// Source exposure: mixed (community declarations; the listing of the pinned image; the sibling function below; through AbsorbEffect_5b9fc0.h, CrashLogger PDB names and sibling symbol-file names).
 // Code origin: body adapted from the sibling function below; argument order and sign checked against the listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Game/Magic/AbsorbEffect.cpp:51

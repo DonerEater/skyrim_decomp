@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12913a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on its sibling 0x1291130 only",
+        "about 25 measured drafts: one or two nested inline builders, named or unnamed settings pointer"
+      ],
+      "still_differs": "the address of the service part of the owner is kept in another register, which moves one stack slot too",
+      "suspected_cause": "a form shared by the service calls of the online library; at least five more functions there have it",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

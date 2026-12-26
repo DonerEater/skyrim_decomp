@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x36e060",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "one functor per list with its own count",
+        "functors that refer to outer counts",
+        "one functor for all three lists",
+        "raw and class array iterators"
+      ],
+      "still_differs": "the original reserves more local space than the draft; the calls are the same",
+      "suspected_cause": "guess: a local object or functor member that the draft does not have",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

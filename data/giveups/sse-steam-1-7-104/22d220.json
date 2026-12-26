@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x22d220",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "6 measured rounds"
+      ],
+      "still_differs": "one more padding instruction after the deletion of the node",
+      "suspected_cause": "a holder of the node with another destructor",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

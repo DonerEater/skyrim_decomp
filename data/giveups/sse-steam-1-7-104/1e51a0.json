@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1e51a0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Delegating constructor, policy base class and derived string class forms",
+        "Editor ID block as a forced inline helper and the copy map insert written in the loop",
+        "Copy initialisation and default construction plus assign for the string",
+        "About 15 spellings of the capacity test and clamp"
+      ],
+      "still_differs": "The target has 3 exception states, the first empty; ours has 2. The owner pointer and four string values also sit in other registers. The function is TESForm CreateDuplicateForm although the unit file is named for BGSScene.",
+      "suspected_cause": "An unexplained empty unwind state plus a register allocation difference around the 16 bit string capacity.",
+      "best_similarity": 50.84,
+      "similarity_basis": "aligned matching bytes 273/537 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1e51a0.cpp"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3508d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "scale helper with and without locals",
+        "scaled point first, then the vector",
+        "other component orders",
+        "fast floating-point recipe"
+      ],
+      "still_differs": "the three coordinates of the point are read in another order",
+      "suspected_cause": "guess: a vector helper the draft does not have",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

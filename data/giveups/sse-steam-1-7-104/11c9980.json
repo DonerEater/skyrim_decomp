@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11c9980",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "about 16 other forms of the switch: joined with default",
+        "default only",
+        "returns in every case",
+        "mixed forms",
+        "one result variable"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The default case repeats the case above it",
+      "suspected_cause": "two sibling bodies have the same separate default",
+      "best_similarity": 100.0,
+      "similarity_basis": "bytes of an earlier passing compare, from the report",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

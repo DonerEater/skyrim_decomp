@@ -1,9 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NiTLargeArray, NiTMallocInterface, TESForm: EXE_RTTI
 // NiTLargeArray::Compact: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiTLargeArray::Reallot, AcquireBlockeac790, ReleaseBlockeaca30, Acquire, Release, items, allotted, used, occupied, step: GUESS(low)
+// NiTLargeArray::Reallot, AcquireBlockeac790, ReleaseBlockeaca30, Acquire, Release, items, allotted, used, occupied, step, a_allotted, a_step: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -27,6 +27,20 @@ template <class T, class Alloc>
 class NiTLargeArray
 {
 public:
+    // Starts empty, with storage for a_allotted slots.
+    NiTLargeArray(std::uint32_t a_allotted = 0, std::uint32_t a_step = 1)
+    {
+        allotted = a_allotted;
+        step = a_step;
+        used = 0;
+        occupied = 0;
+        if (a_allotted) {
+            items = Alloc::Acquire(a_allotted);
+        } else {
+            items = nullptr;
+        }
+    }
+
     virtual ~NiTLargeArray();
 
     // Moves the occupied slots to the front and shrinks the storage to them.

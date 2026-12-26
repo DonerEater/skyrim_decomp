@@ -1,9 +1,10 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, scratch array constructor and destructor as in solved units (see below); names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4dac70 Pathing::Function4dac70
-// Adapted bodies: in the header the BSScrapArray destructor has the body of the one in the solved unit bscore/BSTArray.h, and its constructor the body of the array constructor in the solved unit skyrim_shared/actors/Character_3b9a20.h
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4dac70.h"
 
 namespace
@@ -15,12 +16,12 @@ namespace
 // guess: tells whether two navmesh infos are the same or are linked through their adjacent navmeshes.
 bool Pathing::Function4dac70(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second)
 {
+    bool linked = false;
     if (a_first == a_second) {
-        return true;
-    }
-    if (a_first->adjacentMeshCount != 0 && a_second->adjacentMeshCount != 0) {
+        linked = true;
+    } else if (a_first->adjacentMeshCount && a_second->adjacentMeshCount) {
         BSScrapArray<const BSNavmeshInfo*> items(kReservedItems);
-        return Function4df3e0(a_first, a_second, items);
+        linked = Function4df3e0(a_first, a_second, items);
     }
-    return false;
+    return linked;
 }

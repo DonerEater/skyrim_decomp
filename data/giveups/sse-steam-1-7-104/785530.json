@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x785530",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "out-of-line and inline helper",
+        "one versus two result locals",
+        "early returns",
+        "three iterator compare forms",
+        "permuter 68 s"
+      ],
+      "still_differs": "the loop end test compares its operands in the other order; the single-result form lacks the second null initialisation and the two-local form swaps two callee-saved registers",
+      "suspected_cause": "the original iterator or element smart-pointer shape differs from the shared event-source array",
+      "best_similarity": 92.95,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

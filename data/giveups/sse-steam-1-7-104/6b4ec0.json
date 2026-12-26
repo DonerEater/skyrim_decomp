@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6b4ec0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "four forms with the shared actor header and its counted pointer"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: order of loads in the assignment, start of the best target; best 86 percent of the lines",
+      "suspected_cause": "a pointer assignment the shared pointer class lacks",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

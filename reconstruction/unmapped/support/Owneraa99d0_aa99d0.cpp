@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the included hkMultiThreadCheck_aa96a0.h, which draws on the CrashLogger PDB).
+// Source exposure: mixed (the pinned image listing; the included hkMultiThreadCheck_aa96a0.h, which draws on the CrashLogger PDB and a sibling declaration).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

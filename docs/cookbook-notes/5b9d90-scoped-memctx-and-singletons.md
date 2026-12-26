@@ -1,8 +1,8 @@
-# 0x5b9d90 ScopedEffectFactory::Op5b9d90
+# 0x5b9d90 AbsorbEffect::Create
 
 <!-- tags: construct/allocation, construct/destructor, abi/exception -->
 
-- Function: 0x5b9d90 ScopedEffectFactory::Op5b9d90
+- Function: 0x5b9d90 AbsorbEffect::Create
 - Label: GUESS(low) STANDIN
 - Outcome: fixed
 - Cause: other
@@ -26,3 +26,5 @@ struct ScopedCtx_147420 {
     ~ScopedCtx_147420() { g_tlsMemCtx = prev; }
 };
 ```
+
+The `Create` functions declared under their real effect classes use `AutoMemContext` (`bscore/AutoMemContext.h`), the shared class of the same guard.

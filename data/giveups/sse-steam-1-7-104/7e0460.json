@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7e0460",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several vector and distance shapes",
+        "square root through double",
+        "the default recipe"
+      ],
+      "still_differs": "Control flow agrees; one leftover zeroing in the distance calculation is missing and the coordinates are loaded in another order; needs the fast floating point recipe. Best: 318 of 321 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "b116717e17c2bebe8c979d8ce8d4a0807d30b1c9c5074ef157f5f2682e5e4055",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/GASRefCountCollector.h",
+          "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+          "reconstruction/thirdparty/scaleform/GHashSetBase.h",
+          "reconstruction/thirdparty/scaleform/GPtr.h",
+          "reconstruction/thirdparty/scaleform/GRefCountImpl.h",
+          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+          "reconstruction/thirdparty/scaleform/HashTypes_dec410.cpp",
+          "reconstruction/thirdparty/scaleform/HashTypes_dec410.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "acc606d0208b45d73d3ecaca9c27fcbae8e59a6b17c5c6a24ed8045c8a290286",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "98bf3648f085fcf6c61369152dca8fc848190fea358f3fca2877c3cdf4bb6b72",
+    "os": "windows",
+    "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52005098994,
+    "rva": "0xde6540",
+    "schema": 2,
+    "source_sha256": "15d23c0b1e3794728fe14dfa49683db9c72f35b63f2d1c442f07e7a9f1a73916",
+    "status": "pass",
+    "symbols": [
+      "??$Add@U?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@@?$GHashSetBase@U?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBU?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@_K@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "acc606d0208b45d73d3ecaca9c27fcbae8e59a6b17c5c6a24ed8045c8a290286",
+      "normalized_sha256": "98bf3648f085fcf6c61369152dca8fc848190fea358f3fca2877c3cdf4bb6b72",
+      "rva": 14574912,
+      "size": 413
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/thirdparty/scaleform/HashTypes_dec410.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0xde6540",
+  "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "schmuck176"
+    },
+    {
+      "handle": "bencorbin91"
+    }
+  ],
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-noeh.json",
+    "sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "961a831424a3b005323259f28c7d308436d96a78d14972340c51e26274f6fdff",
+          "code_sections": 1,
+          "object_sha256": "b116717e17c2bebe8c979d8ce8d4a0807d30b1c9c5074ef157f5f2682e5e4055"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 381,
+          "code_bytes_total": 413,
+          "eh": {
+            "bytes": 92,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 8
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 44,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 14574912,
+          "size": 413,
+          "symbol": "??$Add@U?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@@?$GHashSetBase@U?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@U?$AutoHashAllocator@$01@@V?$GHashsetCachedEntry@U?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@UNodeHashF@1@@@@@QEAAXPEAXAEBU?$GHashNode@_KV?$GPtr@VGRefCountImpl@@@@V?$GFixedSizeHash@_K@@@@_K@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/thirdparty/scaleform/HashTypes_dec410.cpp",
+          "source_revision": "15d23c0b1e3794728fe14dfa49683db9c72f35b63f2d1c442f07e7a9f1a73916"
+        },
+        "symbol_map_sha256": "33c93cc58bc42399b474c8fd3f5a4de97554560a1f88c9f9e5a9981d6125ff35",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xde6540"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/thirdparty/scaleform/HashTypes_dec410.cpp",
+    "digest": "15d23c0b1e3794728fe14dfa49683db9c72f35b63f2d1c442f07e7a9f1a73916",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/thirdparty/scaleform/GASRefCountCollector.h",
+      "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+      "reconstruction/thirdparty/scaleform/GHashSetBase.h",
+      "reconstruction/thirdparty/scaleform/GPtr.h",
+      "reconstruction/thirdparty/scaleform/GRefCountImpl.h",
+      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h",
+      "reconstruction/thirdparty/scaleform/HashTypes_dec410.cpp",
+      "reconstruction/thirdparty/scaleform/HashTypes_dec410.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/33c93cc58bc42399b474c8fd3f5a4de97554560a1f88c9f9e5a9981d6125ff35.json",
+    "sha256": "33c93cc58bc42399b474c8fd3f5a4de97554560a1f88c9f9e5a9981d6125ff35"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

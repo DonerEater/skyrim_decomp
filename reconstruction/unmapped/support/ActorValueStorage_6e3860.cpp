@@ -1,55 +1,63 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSFixedString.h, community declarations and Address Library names; through BSReadWriteLock.h, community declarations; through MemoryManager.h, community declarations and symbol-file names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x6e3860 ActorValueStorage::RemoveModifiers
 // CI hash: 0x6e3860 ?RemoveModifiers@ActorValueStorage@@QEAAXI@Z
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "ActorValueStorage_6e3860.h"
 
-// Remove the value's key and compact its parallel array of modifiers under the write lock.
-void ActorValueStorage::RemoveModifiers(unsigned value)
+#include "../../bscore/AutoMemContext.h"
+
+namespace
 {
-// NOTE: Valid values encode to nonzero keys in the sorted, zero-terminated byte string.
-    const auto key = static_cast<unsigned char>(value + 1);
-    ActorValueStorageGuard guard(g_actorValueStorageLock);
-    auto cursor = keys.Data();
-    unsigned char current = *cursor;
+    // The allocation context actor value tables use.
+    constexpr std::uint32_t kActorValueContext = 0x68;
+    constexpr std::uint32_t kMaxEntries = 256;
+}
+
+// Takes one actor value out of the modifier table. An even number of keys keeps the block and moves the later
+// entries down; an odd number gets a new, smaller block.
+void ActorValueStorage::RemoveModifiers(std::uint32_t a_actorValue)
+{
+    const std::uint8_t key = static_cast<std::uint8_t>(a_actorValue + 1);
+    BSWriteLockGuard   guard(g_actorValueStorageLock);
+    const std::uint8_t* cursor = modifiers.actorValues.Keys();
+    std::uint8_t        current = *cursor;
     while (current < key && current) {
         current = *++cursor;
     }
     if (current == key) {
-        ActorValueStorageTag tag;
-        const std::size_t index = cursor - keys.Data();
-        const unsigned count = keys.Length();
-        const unsigned remaining = count - 1;
+        AutoMemContext      context(kActorValueContext);
+        const std::size_t   index = cursor - modifiers.actorValues.Keys();
+        const std::uint32_t count = modifiers.actorValues.Length();
+        const std::uint32_t remaining = count - 1;
         if (count & 1) {
-            ActorValueStorageModifier* replacement = nullptr;
+            Modifiers* replacement = nullptr;
             if (count > 1) {
-                replacement = new ActorValueStorageModifier[remaining];
-// NOTE: The allocator must succeed for nonempty replacement arrays.
-                for (unsigned i = 0; i < index; ++i) {
-                    replacement[i] = modifiers[i];
+                replacement = new Modifiers[remaining];
+                for (std::uint32_t i = 0; i < index; ++i) {
+                    replacement[i] = modifiers.entries[i];
                 }
                 for (std::size_t i = index; i < remaining; ++i) {
-                    replacement[i] = modifiers[i + 1];
+                    replacement[i] = modifiers.entries[i + 1];
                 }
             }
-            delete[] modifiers;
-            modifiers = replacement;
+            delete[] modifiers.entries;
+            modifiers.entries = replacement;
         } else {
             for (std::size_t i = index + 1; i < count; ++i) {
-                modifiers[i - 1] = modifiers[i];
+                modifiers.entries[i - 1] = modifiers.entries[i];
             }
         }
-
-        unsigned char updated[256];
-        for (unsigned i = 0; i < index; ++i) {
-            updated[i] = keys.Data()[i];
+        std::uint8_t updated[kMaxEntries];
+        for (std::uint32_t i = 0; i < index; ++i) {
+            updated[i] = modifiers.actorValues.Keys()[i];
         }
         for (std::size_t i = index + 1; i < count; ++i) {
-            updated[i - 1] = keys.Data()[i];
+            updated[i - 1] = modifiers.actorValues.Keys()[i];
         }
         updated[remaining] = 0;
-        keys.Assign(updated, false);
+        modifiers.actorValues.Set(reinterpret_cast<const char*>(updated), 0);
     }
 }

@@ -1,56 +1,42 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x3409a0 TESGlobal::ReadFromFileStream_1402E4540
-// CI hash: 0x3409a0 ?ReadFromFileStream_1402E4540@TESGlobal@@QEAA_NPEAUTESGlobalStream@@@Z
-// Adapted bodies: none.
+// 0x3409a0 TESGlobal::Load
+// CI hash: 0x3409a0 ?Load@TESGlobal@@UEAA_NPEAVTESFile@@@Z
+// Adapted bodies: none
+// chunk: GUESS(low)
 #include "TESGlobal_3409a0.h"
 
-#include <intrin.h>
-
-// Load the global's typed value, editor identifier and optional metadata.
-bool TESGlobal::ReadFromFileStream_1402E4540(TESGlobalStream* stream)
+// Reads the subrecords of a global variable and marks the form as initialized.
+bool TESGlobal::Load(TESFile* a_mod)
 {
-    if (stream->FormType() != 9) {
+    if (a_mod->GetFormType() != FormType::Global) {
         return false;
     }
-
-    BeginLoad(stream);
-    while (const unsigned type = stream->RecordType()) {
-// The stream packs each four-character record tag in little-endian order.
-        switch (type) {
-        case 'DAMV':
-            ReadScripts(stream);
+    Function1e6900(*a_mod);
+    while (const std::int32_t chunk = a_mod->GetCurrentSubRecordType()) {
+        switch (chunk) {
+        case kVMAD:
+            Function1e6640(a_mod);
             break;
-        case 'DIDE': {
-            TESGlobalContextScope scope;
-            const unsigned size = stream->recordSize;
-            TESGlobalBuffer buffer(size, 8);
-            char* id = buffer.data;
-            stream->Read(id, 512);
-            methods->setEditorId(this, id);
+        case kEDID:
+            LoadEditorID(a_mod);
             break;
-        }
-        case 'DNBO':
-            methods->readBounds(this, stream);
+        case kOBND:
+            LoadObjectBound(a_mod);
             break;
-        case 'MANF':
-            stream->Read(&valueType, 1);
+        case kFNAM:
+            a_mod->ReadData(&type, sizeof(type));
             break;
-        case 'VTLF':
-            stream->Read(&valueBits, 4);
-            if (stream->swapEndian) {
-// Convert the stored byte order to native order.
-                valueBits = _byteswap_ulong(valueBits);
-            }
+        case kFLTV:
+            a_mod->ReadDataEndian(&value);
             break;
         }
-        if (!stream->Advance()) {
+        if (!a_mod->SeekNextSubrecord()) {
             break;
         }
     }
-
-    SetLoaded(true);
+    SetInitialized(true);
     return true;
 }

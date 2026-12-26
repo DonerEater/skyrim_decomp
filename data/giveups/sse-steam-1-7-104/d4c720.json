@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd4c720",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "the two shared statements moved below the branch (3 bytes short)",
+        "two other ways of sharing them"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The same two statements must stand in both branches",
+      "suspected_cause": "the sibling body has the same two statements in both branches",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

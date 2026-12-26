@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf55750",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read listing; mapped 0x260/0x26C to topObjects; checked FNV NiStream; image has no symbols for the RTTI constant"
+      ],
+      "still_differs": "no draft compiled; source shape (double retain, self-assign branch, vtable tail call) unattributed",
+      "suspected_cause": "needs the original function identity before a faithful draft is possible",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "The type test in one and in two steps",
+        "Eighteen forms of the counted pointer's constructor and assignment",
+        "A named and an unnamed temporary pointer"
+      ],
+      "still_differs": "The control flow agrees; the temporary pointer is read again after every change of a count",
+      "suspected_cause": "Something makes the temporary pointer visible outside the function; what it is was not found",
+      "best_similarity": 60.0,
+      "similarity_basis": "aligned shape similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

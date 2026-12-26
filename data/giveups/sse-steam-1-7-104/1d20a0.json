@@ -22,6 +22,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1d20a0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "armorType then slots = BipedObjectSlots() in the ctor body: type immediate lands first, the zero folds to a 7-byte immediate store, 28 bytes, 18/26",
+        "named value-initialized BipedObjectSlots local assigned after the type store: same fold, 28 bytes, 18/26"
+      ],
+      "still_differs": "The target stores the armor type as an immediate first, then zeroes the slot mask through a cleared register (5 bytes); body-level zero spellings all fold to a 7-byte immediate store, and the init-list value-init of the wrapper member emits the zero before the type",
+      "suspected_cause": "The original ctor likely value-initializes the slot wrapper through an inner struct member init list while the type store is scheduled independently; no single source order gives type-first plus register-zero under this toolchain",
+      "best_similarity": 69.23,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

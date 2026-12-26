@@ -5,7 +5,7 @@
 // NiInterpolator, NiObject, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiInterpolator::IsBoolValueSupported, ::IsFloatValueSupported, ::IsQuaternionValueSupported, ::IsPoint3ValueSupported, ::IsColorAValueSupported: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadBinary, SaveBinary, IsEqual: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// CopyMembers, padding, BlendValueSupport: GUESS(low)
+// CopyMembers, padding, BlendValueSupport, flags18, arraySize, unk1A: GUESS(low)
 #pragma once
 
 #include "NiInterpolator.h"
@@ -21,8 +21,9 @@ public:
     void SaveBinary(NiStream& stream) override;
     bool IsEqual(NiObject* other) override;
 
-private:
-    std::uint8_t padding18[0x30];
+    std::uint8_t flags18;            // 18
+    std::uint8_t arraySize;          // 19
+    std::uint8_t unk1A[0x2E];        // 1A
 };
 static_assert(sizeof(NiBlendInterpolator) == 0x48, "blend interpolator prefix size");
 

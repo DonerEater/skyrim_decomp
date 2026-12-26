@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3dab70",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "shared BSTArray_ce0a20 array with Find and removal by index",
+        "a probe with an array destructor that frees its block and a second delete site (closes all but a register swap; not honest as is)"
+      ],
+      "still_differs": "the target calls the list's deleting destructor; ours inlines it",
+      "suspected_cause": "the original file deletes the same list type elsewhere; needs those quest functions in one unit plus a destructor on the shared ce0a20 array family",
+      "best_similarity": 83.28,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4ba450",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "per edge scan of all other triangles with link helpers that drop the edge flag first",
+        "inner edge scan written as a do-while loop",
+        "next edge taken from a helper and inner scan ends on inequality",
+        "edge numbers and edge bit unsigned; edge flag bit taken from a by-value helper",
+        "edge flag bit made by rotating one into place",
+        "rotated edge bit with unsigned edge numbers",
+        "edge is emptied through a pointer to its neighbour entry"
+      ],
+      "still_differs": "the draft is 45 bytes shorter; it handles the flag bit of an edge in another form and leaves out one store",
+      "suspected_cause": "the two helpers that link edges and keep the edge flags",
+      "best_similarity": 9.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4ba450/1"
+      }
+    }
+  ]
+}

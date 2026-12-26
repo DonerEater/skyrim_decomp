@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e35771d3987772e31eb37ac1a44063ccf26e4b255739c653e650ad1add5f43d2.json",
+  "versions": [
+    {
+      "sha256": "e35771d3987772e31eb37ac1a44063ccf26e4b255739c653e650ad1add5f43d2",
+      "base": null,
+      "added": [
+        "?Functionbb0060@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0BSRagdollContactListenerModifier_bb1db0@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

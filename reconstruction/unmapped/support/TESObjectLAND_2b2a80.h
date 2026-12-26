@@ -2,17 +2,21 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // TESObjectLAND, TESObjectLAND::AllocateLoadedData: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectLANDLoadTag, TESObjectLANDLoadReplace, TESObjectLANDLoadReplaced, TESObjectLANDLoadScope, TESObjectLANDLoadScope::TESObjectLANDLoadScope, TESObjectLANDLoadScope::~TESObjectLANDLoadScope, saved, TESObjectLANDLoadWorld, TESObjectLANDLoadCell, TESObjectLANDLoadData, TESObjectLANDLoadVector, TESObjectLANDLoadNew, TESObjectLANDLoadRelease, TESObjectLANDLoadCoordinates, TESObjectLANDLoadHeight, TESObjectLANDLoadDefaultHeight, unknown00, flags, unknown41, world, x, y, z, heights, weights, colors, normals, unknown4860, textures, unknown4970, cell, unknown38, loaded: GUESS(low)
+// TESObjectLANDLoadTag_tls_0x768, TESObjectLANDLoadReplace_tls_0x5d9, TESObjectLANDLoadReplaced_tls_0x5da, TESObjectLANDLoadScope, TESObjectLANDLoadScope::TESObjectLANDLoadScope, TESObjectLANDLoadScope::~TESObjectLANDLoadScope, saved, TESObjectLANDLoadWorld, TESObjectLANDLoadCell, TESObjectLANDLoadData, TESObjectLANDLoadVector, TESObjectLANDLoadNew, TESObjectLANDLoadRelease, TESObjectLANDLoadCoordinates, TESObjectLANDLoadHeight, TESObjectLANDLoadDefaultHeight, unknown00, flags, unknown41, world, x, y, z, heights, weights, colors, normals, unknown4860, textures, unknown4970, cell, unknown38, loaded, scope, height, quadrant, vertex: GUESS(low)
 #pragma once
 
-extern __declspec(thread) unsigned TESObjectLANDLoadTag;
-extern __declspec(thread) bool TESObjectLANDLoadReplace;
-extern __declspec(thread) bool TESObjectLANDLoadReplaced;
+// The thread's current memory tag. Another unit declares the same slot under a name of its own.
+extern __declspec(thread) unsigned TESObjectLANDLoadTag_tls_0x768;
+extern __declspec(thread) bool TESObjectLANDLoadReplace_tls_0x5d9;
+extern __declspec(thread) bool TESObjectLANDLoadReplaced_tls_0x5da;
 
+// Tags allocations for the duration of the load.
 struct TESObjectLANDLoadScope
 {
-    inline TESObjectLANDLoadScope() : saved(TESObjectLANDLoadTag) { TESObjectLANDLoadTag = 108; }
-    inline ~TESObjectLANDLoadScope() { TESObjectLANDLoadTag = saved; }
+    // Saves the tag and sets the new one.
+    inline TESObjectLANDLoadScope() : saved(TESObjectLANDLoadTag_tls_0x768) { TESObjectLANDLoadTag_tls_0x768 = 108; }
+    // Restores the saved tag.
+    inline ~TESObjectLANDLoadScope() { TESObjectLANDLoadTag_tls_0x768 = saved; }
 
     unsigned saved;
 };

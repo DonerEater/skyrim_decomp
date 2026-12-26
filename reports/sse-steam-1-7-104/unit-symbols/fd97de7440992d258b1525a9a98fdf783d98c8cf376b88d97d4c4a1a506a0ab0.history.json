@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd97de7440992d258b1525a9a98fdf783d98c8cf376b88d97d4c4a1a506a0ab0.json",
+  "versions": [
+    {
+      "sha256": "fd97de7440992d258b1525a9a98fdf783d98c8cf376b88d97d4c4a1a506a0ab0",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_4f3370@@VBSScrapArrayAllocator@@@@QEBA_NAEAV?$BSTArray@UElement_4f3370@@VBSTArrayHeapAllocator@@@@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_4f3370@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_11e7a20@@VBSScrapArrayAllocator@@@@QEBA_NAEAV?$BSTArray@UElement_11e7a20@@VBSTArrayHeapAllocator@@@@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",
+        "??$CopyTo@VBSTArrayHeapAllocator@@@?$BSTArray@UElement_1574b70@@VBSScrapArrayAllocator@@@@QEBA_NAEAV?$BSTArray@UElement_1574b70@@VBSTArrayHeapAllocator@@@@@Z",
+        "??4Element_4f3370@@QEAAAEAU0@AEBU0@@Z",
+        "?SetSize@?$BSTArray@UElement_4f3370@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?SetAllocSize@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@III@Z",
+        "?Add@?$BSTArray@UElement_4f3370@@VBSTArrayHeapAllocator@@@@QEAAIAEBUElement_4f3370@@@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "?SetSize@?$BSTArray@UElement_11e7a20@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
+        "?Add@?$BSTArray@UElement_11e7a20@@VBSTArrayHeapAllocator@@@@QEAAIAEBUElement_11e7a20@@@Z",
+        "??4BSUserContent@BSPlatform@@QEAAAEAV01@AEBV01@@Z",
+        "?SetSize@?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
+        "?Add@?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBSUserContent@BSPlatform@@@Z",
+        "?SetSize@?$BSTArray@UElement_1574b70@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
+        "?Add@?$BSTArray@UElement_1574b70@@VBSTArrayHeapAllocator@@@@QEAAIAEBUElement_1574b70@@@Z"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import duplicate_rva  # noqa: E402
@@ -139,6 +140,31 @@ class AgainstMain(unittest.TestCase):
         head = self.commit('pr')
         self.assertEqual({0x1000: ['reconstruction/a/A.cpp', 'reconstruction/c/C.cpp']},
                          duplicate_rva.against_main(self.root, 'main', head))
+
+    def test_only_main_needs_a_full_scan_and_it_can_move_between_checks(self):
+        path = 'reconstruction/new unit.cpp'
+        write(self.root, path, '// 0x2000 F\n')
+        head = self.commit('pr')
+        with mock.patch.object(duplicate_rva, 'revision_markers', wraps=duplicate_rva.revision_markers) as scan:
+            self.assertEqual({}, duplicate_rva.against_main(self.root, 'main', head))
+            self.assertEqual([mock.call(self.root, 'main'), mock.call(self.root, mock.ANY, []),
+                              mock.call(self.root, head, [path])], scan.call_args_list)
+        self.land_on_main('reconstruction/b/B.cpp', '// 0x2000 B::F\n')
+        self.assertEqual({0x2000: [path]}, duplicate_rva.against_main(self.root, 'main', head, incoming_only=True))
+
+    def test_moving_one_marker_does_not_release_the_other(self):
+        write(self.root, 'reconstruction/a/A.cpp', '// 0x2000 A::F\n')
+        write(self.root, 'reconstruction/b/B.cpp', '// 0x1000 B::F\n// 0x3000 B::G\n')
+        head = self.commit('pr')
+        self.land_on_main('reconstruction/c/C.cpp', '// 0x3000 C::G\n')
+        self.assertEqual({0x3000: ['reconstruction/b/B.cpp', 'reconstruction/c/C.cpp']},
+                         duplicate_rva.against_main(self.root, 'main', head))
+
+    def test_a_filename_with_brackets_is_not_a_glob(self):
+        path = 'reconstruction/b/[AB].cpp'
+        write(self.root, path, '// 0x1000 B::F\n')
+        self.assertEqual({0x1000: ['reconstruction/a/A.cpp', path]},
+                         duplicate_rva.against_main(self.root, 'main', self.commit('pr')))
 
     def test_marked_lists_every_rva_with_its_units(self):
         self.assertEqual({0x1000: ['reconstruction/a/A.cpp']}, duplicate_rva.marked(self.root))

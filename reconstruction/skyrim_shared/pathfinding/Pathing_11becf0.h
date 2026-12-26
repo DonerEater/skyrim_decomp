@@ -1,158 +1,96 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, whose function cited in Pathing.h counts as read; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; types from a sibling decompilation).
+// Code origin: original reconstruction from the pinned image listing, with the types and slot names of the cited sibling; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Pathing: STANDIN EXE_RTTI
-// BSPathingRequest: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
-// PathingRequest: STANDIN EXE_RTTI; partial view, its base as in the solved unit skyrim/ai/combat/CombatPathingRequest_8e4ff0.h; that the argument is one follows from the owner of ReadSettings in PathingRequest_11cbea0.h
-// BSPathingRequest::radius: CRASHLOGGER_PDB(59818@2026.10.24); the radius member of BSPathingActorAttributes, folded in here
-// IPathSmootherRayCast, ITrianglePathSplitter, TrianglePathWaterAndLedgeSplitter, PathSmootherRayCastUsePreferredTris: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSScrapArrayAllocator, BSTArrayBase, ScrapHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSScrapArray: STANDIN GUESS(low); CommonLibSSE-NG has the name as an alias of its BSTArray
-// _allocator, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function11becf0, Function11bf0c0, Member1241940, ElementUnk28, ElementUnk48, Element11bf0c0, TrianglePathWaterAndLedgeSplitter::request, TrianglePathWaterAndLedgeSplitter::radius, unk00, unk14, unk28, unk48, a_request, a_arg2, a_rayCast, a_splitter, a_arg5, a_arg6, a_array, a_arg8, a_arg9: GUESS(low)
-// PathRequestSettings, requestID, exceedsThreshold, option5, option4, ReadSettings, a_output, a_src, unk08: GUESS(low)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Adapted bodies: none in this file; the included headers name their own
+// IPathSmootherRayCast, PathSmootherRayCastUsePreferredTris, ITrianglePathSplitter, TrianglePathWaterAndLedgeSplitter, ISmoothingRayValidator, IPathingNodeGenerator: EXE_RTTI; the bases and the slots are those of the type information
+// TrianglePathSegment, TrianglePathSplitData, GenerateNodeForArcParameters, ShouldSplit, GetRayValidatorAndNodeGeneratorForSegment, request, actorRadius, arcParameters, rayValidators, nodeGenerators: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_current, a_edge, a_next, a_split, a_segment, a_nodes, a_validator, a_generator: GUESS(low); after the sibling's parameters, in the spelling of this file
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142490000_2_f4.cpp:139 (these names; the sizes and offsets agree with the listing)
+// minThresholdAngle, minThresholdRadius, maxThresholdAngle, stepAngle: GUESS(low); after the names of the sibling source below, in the spelling of this file. 0x1241940 sets them to 20 degrees, 50, 120 and 60 degrees in that order, in the solved unit unmapped/support/Obj1241940.cpp, which has a placeholder class for them
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_9_o2.cpp:139 (GenerateNodeForArcParameters, its members)
+// PathRequestSettings, exceedsThreshold, option5, option4, ReadSettings: GUESS(low); as in the solved unit PathingRequest_11cbea0.h
+// PathRequestSettings::preferredCostFactor: GUESS(low); named after the request field at B0, from which ReadSettings copies it. That unit calls both of them requestID
+// IPathSmootherRayCast::Slot01, unk08, a_src, settings, rayCast, segmentEdges, splitter: GUESS(low)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include "Pathing.h"
+#include "Pathing_11b9af0.h"
 
-class ScrapHeap;
-
-// The storage of a scratch array, which keeps the heap it came from.
-class BSScrapArrayAllocator
-{
-public:
-    // Starts out without storage.
-    BSScrapArrayAllocator() : _allocator(nullptr), _data(nullptr), _capacity(0) {}
-
-    void Deallocate();  // callee at 0xce11f0
-
-    ScrapHeap*    _allocator;  // 00
-    void*         _data;       // 08
-    std::uint32_t _capacity;   // 10
-};
-static_assert(sizeof(BSScrapArrayAllocator) == 0x18, "BSScrapArrayAllocator size");
-
-// The element count of an engine array.
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();   // callee at 0xce0970
-    ~BSTArrayBase();  // callee at 0xce0ca0
-
-    std::uint32_t _size;  // 00
-};
-
-// A scratch array whose elements need no destructor of their own.
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-public:
-    // Starts out empty.
-    BSScrapArray() {}
-
-    // Gives the storage back.
-    ~BSScrapArray()
-    {
-        if (_data) {
-            Deallocate();
-            _size = 0;
-        }
-    }
-};
-
-struct PathRequestSettings;
-
-// Partial view: only the radius is read here.
-class BSPathingRequest
-{
-public:
-    std::uint8_t unk00[0xC0];  // 00
-    float        radius;       // C0
-};
-static_assert(offsetof(BSPathingRequest, radius) == 0xC0, "BSPathingRequest::radius offset");
-
-// Partial view of the class in PathingRequest_11cbea0.h, which owns ReadSettings.
-class PathingRequest : public BSPathingRequest
-{
-public:
-    void ReadSettings(PathRequestSettings& a_output) const;  // callee at 0x11cbfd0
-};
+struct IPathingNodeGenerator;
+struct ISmoothingRayValidator;
+struct TrianglePathSegment;
+struct TrianglePathSplitData;
 
 struct PathRequestSettings
 {
-    std::uint32_t requestID;         // 00
-    bool          exceedsThreshold;  // 04
-    bool          option5;           // 05
-    bool          option4;           // 06
+    float preferredCostFactor;  // 00
+    bool  exceedsThreshold;     // 04; whether the radius of the mover reaches a limit
+    bool  option5;              // 05
+    bool  option4;              // 06
 };
 static_assert(sizeof(PathRequestSettings) == 0x8, "PathRequestSettings size");
 
-class IPathSmootherRayCast
+// guess: tests whether the straight way between two points of a path is free.
+struct IPathSmootherRayCast
 {
-public:
-    virtual ~IPathSmootherRayCast();
+    virtual ~IPathSmootherRayCast();  // 00
+    virtual void Slot01() = 0;        // 01; its parameters are not known
 };
 
-// guess: derives from the interface above, going by the two names and by its use as the ray cast argument.
-class PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast
+// guess: the ray cast that keeps to the triangles a request prefers.
+struct PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast
 {
-public:
     explicit PathSmootherRayCastUsePreferredTris(const PathRequestSettings& a_src);  // callee at 0x120aa80
-    ~PathSmootherRayCastUsePreferredTris() override;                                 // callee at 0x120aaa0
+    ~PathSmootherRayCastUsePreferredTris() override;                                 // 00; callee at 0x120aaa0
+    void Slot01() override;                                                          // 01
 
     std::uint64_t unk08;  // 08
 };
 static_assert(sizeof(PathSmootherRayCastUsePreferredTris) == 0x10, "PathSmootherRayCastUsePreferredTris size");
 
-// Part of the splitter whose constructor is out of line; its size is the gap it fills.
-class Member1241940
+// How the nodes of an arc are made. The angles are in radians.
+struct GenerateNodeForArcParameters
 {
-public:
-    Member1241940();  // callee at 0x1241940
+    GenerateNodeForArcParameters();  // callee at 0x1241940
 
-    std::uint32_t unk00[5];  // 00
+    float minThresholdAngle;   // 00
+    float minThresholdRadius;  // 04
+    float maxThresholdAngle;   // 08
+    float stepAngle;           // 0C
+};
+static_assert(sizeof(GenerateNodeForArcParameters) == 0x10, "GenerateNodeForArcParameters size");
+
+// guess: splits a triangle path where the way of moving changes.
+struct ITrianglePathSplitter
+{
+    // Nothing to release. It also has a body of its own, at 0x11c5430.
+    virtual ~ITrianglePathSplitter() {}  // 00
+    virtual bool ShouldSplit(const BSFastNavmeshTriLocation& a_current, const BSFastNavmeshEdgeHandle& a_edge, const BSFastNavmeshTriLocation& a_next,
+        TrianglePathSplitData& a_split) = 0;  // 01
+    virtual bool GetRayValidatorAndNodeGeneratorForSegment(const TrianglePathSegment& a_segment, BSScrapArray<BSPathingNode>& a_nodes,
+        ISmoothingRayValidator*& a_validator, IPathingNodeGenerator*& a_generator) = 0;  // 02
 };
 
-// Element types of the arrays are not known.
-struct ElementUnk28;
-struct ElementUnk48;
-struct Element11bf0c0;
-
-// guess: the base of the splitter below, going by the two names and by the unwind data the pair needs.
-class ITrianglePathSplitter
+struct TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter
 {
-public:
-    virtual ~ITrianglePathSplitter() {}
-};
-
-class TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter
-{
-public:
     // Remembers the request and its radius; the arrays start out empty.
-    explicit TrianglePathWaterAndLedgeSplitter(const BSPathingRequest* a_request) :
-        request(a_request), radius(a_request->radius)
+    explicit TrianglePathWaterAndLedgeSplitter(const BSPathingRequest& a_request) :
+        request(a_request), actorRadius(a_request.actorAttributes.radius)
     {
     }
 
-    ~TrianglePathWaterAndLedgeSplitter() override;  // callee at 0x11c0890
+    ~TrianglePathWaterAndLedgeSplitter() override;  // 00; callee at 0x11c0890
+    bool ShouldSplit(const BSFastNavmeshTriLocation& a_current, const BSFastNavmeshEdgeHandle& a_edge, const BSFastNavmeshTriLocation& a_next,
+        TrianglePathSplitData& a_split) override;  // 01
+    bool GetRayValidatorAndNodeGeneratorForSegment(const TrianglePathSegment& a_segment, BSScrapArray<BSPathingNode>& a_nodes,
+        ISmoothingRayValidator*& a_validator, IPathingNodeGenerator*& a_generator) override;  // 02
 
-    const BSPathingRequest*    request;  // 08
-    float                      radius;   // 10
-    Member1241940              unk14;    // 14
-    BSScrapArray<ElementUnk28> unk28;    // 28
-    BSScrapArray<ElementUnk48> unk48;    // 48
+    const BSPathingRequest&               request;         // 08
+    float                                 actorRadius;     // 10
+    GenerateNodeForArcParameters          arcParameters;   // 14
+    BSScrapArray<ISmoothingRayValidator*> rayValidators;   // 28
+    BSScrapArray<IPathingNodeGenerator*>  nodeGenerators;  // 48
 };
-static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk28) == 0x28, "TrianglePathWaterAndLedgeSplitter::unk28 offset");
+static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, rayValidators) == 0x28, "TrianglePathWaterAndLedgeSplitter::rayValidators offset");
 static_assert(sizeof(TrianglePathWaterAndLedgeSplitter) == 0x68, "TrianglePathWaterAndLedgeSplitter size");
-
-class Pathing
-{
-public:
-    bool Function11bf0c0(const BSPathingRequest* a_request, void* a_arg2, IPathSmootherRayCast* a_rayCast,
-        TrianglePathWaterAndLedgeSplitter* a_splitter, void* a_arg5, void* a_arg6,
-        BSScrapArray<Element11bf0c0>* a_array, void* a_arg8, void* a_arg9);
-    bool Function11becf0(const PathingRequest* a_request, void* a_arg2, void* a_arg5, void* a_arg6, void* a_arg8,
-        void* a_arg9);  // compared: 0x11becf0
-};

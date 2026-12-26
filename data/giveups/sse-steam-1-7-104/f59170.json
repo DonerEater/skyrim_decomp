@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf59170",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "array wrappers",
+        "no-throw helpers",
+        "implicit element destructors",
+        "a class-level array delete",
+        "folded branches"
+      ],
+      "still_differs": "No code difference in a local diff, but the exception data needs 3 states and ours has 1. Best: 209 of 209 bytes long, no usable score (eh-data-mismatch)",
+      "suspected_cause": "only two invented array allocations that fold away gave 3 states; the target does not show them",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

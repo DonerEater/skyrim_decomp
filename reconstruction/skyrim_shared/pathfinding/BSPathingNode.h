@@ -126,6 +126,7 @@ class BSPathingNode
 {
 public:
     BSPathingNode(const BSPathingNode& a_other);  // callee at 0x1203c80
+    ~BSPathingNode();                             // callee at 0x1203e30
 
     // Hands out the action of the node; fails when it has none.
     bool GetActionAtNode(BSTSmartPointer<MovementMessage>& a_action) const;  // callee at 0x12041b0

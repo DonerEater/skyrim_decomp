@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_f4.cpp:195
 // Adapted bodies: the constructor and destructor of HeldReference follow BSScopedHandleRef in the cited function (CC0-1.0).
-// TESObjectREFR, Actor, NiPoint3, GetLookingAtLocation, SetObjectReference, parentCell, GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the including units use are declared
+// TESObjectREFR, Actor, NiPoint3, GetLookingAtLocation, SetObjectReference, GetObjectReference, SetPosition, objectReference, parentCell, GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the including units use are declared
 // TESObjectCELL, x, y, z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // position: GUESS(low)
 // IsInInteriorOrOutsideWorld: GUESS(low); the name of the accepted unit skyrim_shared/refs/TESObjectREFR_2f3da0.cpp
@@ -11,8 +11,8 @@
 // SetTemporary: GUESS(medium); the name of the accepted unit skyrim_shared/forms/TESForm_1e6260.h
 // AIProcess, BGSScene, IsDead, pCurrentProcess, GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetCurrentProcessType, QMovementControllerNPC: GUESS(low)
-// ControllerPointer4b7590, AsActor, kActorFormType, HeldReference, AddUse, object, a_other, a_size, a_block, a_right, unk30, unk68, unkA0, Unk3B..Unk49, Unk4B..Unk5A, Unk5C..Unk83, Unk85..Unk98: GUESS(low) STANDIN
-// a_object, a_x, a_y, a_z, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ControllerPointer4b7590, AsActor, kActorFormType, HeldReference, AddUse, object, a_other, a_size, a_right, unk30, unk48, unk68, unkA0, Unk3B..Unk49, Unk4B..Unk5A, Unk5C..Unk83, Unk85..Unk98: GUESS(low) STANDIN
+// a_object, a_x, a_y, a_z, a_position, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, BSHandleRefObject, MemoryManager: declared in skyrim_shared/forms/TESForm.h, skyrim_shared/refs/BSPointerHandleLookup.h and bscore/MemoryManager.h
 // Adapted bodies: operator-, operator new (operatornew), AsActor are treated as adapted; the sources below have bodies of the same shape.
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 (MIT): operator-
@@ -59,7 +59,6 @@ public:
 
     // References live on the engine heap.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-    static void  operator delete(void* a_block, std::size_t a_size);  // sized delete at 0x15a743c
 
     virtual void Unk3B();  // 3B
     virtual void Unk3C();  // 3C
@@ -157,18 +156,23 @@ public:
     virtual void Unk98();  // 98
     virtual bool IsDead(bool a_notEssential) const;  // 99
 
+    void  SetPosition(const NiPoint3& a_position);  // callee at 0x2f0ef0
     void  SetTemporary();     // callee at 0x1e6260, a function of the form
     float GetRadius() const;  // callee at 0x2ffd70
+
+    TESBoundObject* GetObjectReference() const { return objectReference; }
 
     // Returns the reference as an actor, or null when it is something else.
     Actor* AsActor();
 
     bool IsInInteriorOrOutsideWorld() const;  // callee at 0x2f3da0
 
-    std::uint8_t   unk30[0x24];  // 30
-    NiPoint3       position;     // 54
-    TESObjectCELL* parentCell;   // 60
-    std::uint8_t   unk68[0x38];  // 68
+    std::uint8_t     unk30[0x10];      // 30
+    TESBoundObject*  objectReference;  // 40
+    std::uint8_t     unk48[0x0C];      // 48
+    NiPoint3         position;         // 54
+    TESObjectCELL*   parentCell;       // 60
+    std::uint8_t     unk68[0x38];      // 68
 };
 static_assert(offsetof(TESObjectREFR, position) == 0x54, "position offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "a reference is allocated with this size");

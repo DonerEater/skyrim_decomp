@@ -1,30 +1,34 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through ActiveEffect_5bada0.h, community declarations, CrashLogger PDB names and sibling sources; through NiPointer.h, community declarations and sibling sources; through Effect_153790.h, community declarations; through SpellItem_155380.h, community declarations and an anonymous Fallout 4 sibling)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActiveEffect, SummonCreatureEffect: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// SummonCreatureEffect::unk90, SummonCreatureEffect::unkB0, ActiveEffect::unk08, ActiveEffect::Function5bcbc0: GUESS(low); offsets from the image, purposes unknown
+// SummonCreatureEffect: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_delta, a_location, a_buf, a_eventName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SummonCreatureEffect::summonPlacementEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a plain pointer there
+// SummonCreatureEffect::unk90: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "gamebryo/nimain/NiPointer.h"
-
-class ActiveEffect
-{
-public:
-    virtual ~ActiveEffect();  // callee at 0x5bccd0
-    void Function5bcbc0();  // callee at 0x5bcbc0
-
-    std::uint8_t unk08[0x88];  // 08
-};
+#include "bsscript/ActiveEffect_5bada0.h"
 
 class SummonCreatureEffect : public ActiveEffect
 {
 public:
-    virtual ~SummonCreatureEffect();
+    void Update(float a_delta) override;                     // 04
+    void SetLocation(const NiPoint3& a_location) override;   // 07
+    void SaveGame(BGSSaveFormBuffer* a_buf) override;        // 08
+    void LoadGame(BGSLoadFormBuffer* a_buf) override;        // 09
+    void FinishLoadGame(BGSLoadFormBuffer* a_buf) override;  // 0A
+    void HandleEvent(const BSFixedString& a_eventName) override;  // 0D
+    void ClearTargetImpl() override;                         // 12
+    ~SummonCreatureEffect() override;                        // 13
+    void Start() override;                                   // 14
+    void Finish() override;                                  // 15
 
-    std::uint8_t unk90[0x20];  // 90
-    NiPointer<NiRefObject> unkB0;  // B0
+    std::uint8_t unk90[0x20];                      // 90
+    NiPointer<NiRefObject> summonPlacementEffect;  // B0
 };
-// No size assertion: where the class ends is not established.
+static_assert(offsetof(SummonCreatureEffect, summonPlacementEffect) == 0xB0, "SummonCreatureEffect::summonPlacementEffect offset");

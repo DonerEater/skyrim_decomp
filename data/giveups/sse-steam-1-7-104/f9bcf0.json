@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf9bcf0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read the listing and the class layout; checked community header"
+      ],
+      "still_differs": "the array fields and growth schedule are not recovered",
+      "suspected_cause": "anonymous 636B function needing class extension plus codegen match",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read the listing and class layout; checked community header"
+      ],
+      "still_differs": "the array fields and growth schedule are not recovered",
+      "suspected_cause": "anonymous 636B function needing class extension plus codegen match",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xff2f50",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "match with new BSMultiBoundShape and BSMultiBound views (dropped at the pre-submit screen)"
+      ],
+      "still_differs": "none in bytes; the views duplicate shared models with a different slot order",
+      "suspected_cause": "the shared gamebryo/nimain/BSMultiBoundNode.h already declares UpdateWorldBound but its NiNode base lacks the children and world-bound members",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

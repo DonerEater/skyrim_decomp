@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10b820",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "instantiate the standard wide numpunct facet, which uses the locale string helper",
+        "same instantiation built with the 2015 toolset recipe"
+      ],
+      "still_differs": "the draft is 13 bytes longer; it calls two library functions in another way",
+      "suspected_cause": "the release of the standard library headers",
+      "best_similarity": 60.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/10b820/1"
+      }
+    }
+  ]
+}

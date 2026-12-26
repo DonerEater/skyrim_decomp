@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6bd610",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "array of counted handles cleared with the queued release inlined",
+        "own manager layout with a volatile running count",
+        "queue chosen at the call and passed to the push step",
+        "queue chosen by a manager method"
+      ],
+      "still_differs": "same size; other registers are used to compute the queue pointer",
+      "suspected_cause": "how the current queue is chosen",
+      "best_similarity": 90.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6bd610/1"
+      }
+    }
+  ]
+}

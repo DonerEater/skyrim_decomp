@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x49bc80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the sibling body",
+        "fast floating point",
+        "the sit and sleep state as an integer",
+        "the distance as a vector",
+        "different radius sums",
+        "other smart pointer forms",
+        "other declaration orders"
+      ],
+      "still_differs": "The target keeps the exact-radius flag in its own register and inverts it at the call, ours is folded into the branches, which shifts the registers. Best: 993 of 993 bytes long, no usable score (unwind-info-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

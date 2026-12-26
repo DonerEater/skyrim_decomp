@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6bbab0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two type tests that drop the controllers",
+        "type test as a free helper with the controller clear written at both places",
+        "kind started at zero before the shape is read",
+        "kind helper taking the shape",
+        "kind mask applied where it is tested",
+        "flag read as a holder method"
+      ],
+      "still_differs": "the draft is one byte longer; the shape kind is held in another register",
+      "suspected_cause": "the accessor of the shape kind",
+      "best_similarity": 75.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/6bbab0/1"
+      }
+    }
+  ]
+}

@@ -26,6 +26,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/3d0070.cpp"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "shared ce0a20 Add at three sites; placement-new add; clears with and without the destroy loop",
+        "a forced inline of Add reaches the full length but is not shippable"
+      ],
+      "still_differs": "our compiler keeps the shared Add out of line at all three sites; the original inlines all three",
+      "suspected_cause": "inliner budget or Add shape of the original; also needs a storage-freeing clear on the ce0a20 allocator",
+      "best_similarity": 16.03,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -22,8 +22,10 @@ Where things live (docs/contributing-agent.md, "If you can't match it"):
   source, `--best-from` for private copies, or `--note` to link a cookbook lesson.
 """
 import argparse
+from contextlib import contextmanager
 from functools import lru_cache
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -430,21 +432,63 @@ def git_pair_problems(root, names, head, base):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root)
 
-    @lru_cache(maxsize=None)
-    def read(name):
-        row = git('ls-tree', '-z', head, '--', name)
-        if not row:
-            return None
-        mode, kind, oid = row.partition(b'\t')[0].split()
-        if mode != b'100644' or kind != b'blob' or int(git('cat-file', '-s', oid)) > 1024 * 1024:
-            raise ValueError('expected bounded regular text')
-        return git('cat-file', 'blob', oid)
-
     if not any(draft_bundle.owner(n) or RECORD_FILE.fullmatch(n) for n in names):
         return []
     target = json.loads(git('show', f'{base}:builds/target.json'))
     matched = matched_keys(git('show', f'{base}:data/progress.json'))
-    return pair_problems(root, names, read, matched, target['build_id'])
+    with blob_reader(root, head) as read:
+        return pair_problems(root, names, read, matched, target['build_id'])
+
+
+@contextmanager
+def blob_reader(root, head):
+    """`read(name)` for the regular text files of a revision, None for a missing one.
+
+    A full check reads thousands of drafts and records, so their folders are listed once and every
+    blob comes from one `cat-file` process instead of three processes per file.
+    """
+    def listed(*names):
+        rows = subprocess.check_output(['git', 'ls-tree', '-z', *names], cwd=root).split(b'\0')
+        return {os.fsdecode(path): meta.split() for meta, _, path in (row.partition(b'\t') for row in rows if row)}
+
+    def broken(name):
+        return subprocess.CalledProcessError(1, ['git', 'cat-file', '--batch', name])
+
+    folders = DRAFT_DIR + '/', DIR + '/'
+    entries = listed('-r', head, '--', *folders)
+    with subprocess.Popen(['git', 'cat-file', '--batch'], cwd=root, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE) as objects:
+        @lru_cache(maxsize=None)
+        def read(name):
+            entry = entries.get(name) if name.startswith(folders) else listed(head, '--', name).get(name)
+            if entry is None:
+                return None
+            mode, kind, oid = entry
+            if mode != b'100644' or kind != b'blob':
+                raise ValueError('expected bounded regular text')
+            objects.stdin.write(oid + b'\n')
+            objects.stdin.flush()
+            answer = objects.stdout.readline().split()
+            if len(answer) != 3 or answer[:2] != [oid, b'blob']:
+                raise broken(name)
+            left = size = int(answer[2])
+            kept = []
+            while left:  # a refused blob is drained too, so the next answer starts where it should
+                chunk = objects.stdout.read(min(left, 1024 * 1024))
+                if not chunk:
+                    raise broken(name)
+                left -= len(chunk)
+                if size <= 1024 * 1024:
+                    kept.append(chunk)
+            objects.stdout.read(1)
+            if size > 1024 * 1024:
+                raise ValueError('expected bounded regular text')
+            return b''.join(kept)
+
+        try:
+            yield read
+        finally:
+            objects.stdin.close()
 
 
 def retire(root, build, rva):

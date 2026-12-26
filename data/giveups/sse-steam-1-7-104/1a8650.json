@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1a8650",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "A sweep of 64 scope combinations for the early returns, buffers and loop block",
+        "Texture creation written out, in its own block and as an inline helper",
+        "Named locals for the parent and collection; an inline factory for the first allocation",
+        "All flag recipes and one permuter run"
+      ],
+      "still_differs": "Same size and registers; two 8 byte stack slots are swapped between an allocation cleanup temporary and the texture smart pointer local, also visible in three funclets.",
+      "suspected_cause": "Frame slot assignment: the address taken texture local is placed first and forces the second temporary into its own slot.",
+      "best_similarity": 95.33,
+      "similarity_basis": "aligned matching bytes 940/986 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1a8650.cpp"
+      }
+    }
+  ]
+}

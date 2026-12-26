@@ -16,13 +16,17 @@ import time
 
 import build_site
 import check
+import cookbook_notes
 import draft_bundle
 import giveup
+import lint_reconstruction
 import tool_closure
 from check import ROOT
 
 # Kept between CI runs by check.yml, which only main writes.
 TREND_CHECKPOINT = '.local/revision-cache/trend-history.json'
+# A larger function PR takes the full check: every path is an argument of one git command.
+MAX_FUNCTION_FILES = 1000
 
 
 def git_out(*args):
@@ -87,6 +91,43 @@ def check_closure():
                          '); extend the closure so edits to them take the full check')
 
 
+def changed_files(base):
+    """[(status, path)] of the PR. `base` must be the first parent of the merge commit that is checked out."""
+    if git_out('rev-parse', 'HEAD^1') != base:
+        raise ValueError('PR base is not the first parent of the checked-out merge commit')
+    fields = subprocess.check_output(['git', 'diff', '--no-renames', '--name-status', '-z', base, 'HEAD'],
+                                     cwd=ROOT).decode().split('\0')[:-1]
+    return list(zip(fields[::2], fields[1::2]))
+
+
+def function_pr_paths(base):
+    """The changed files if the PR only adds units, with their notes, give-ups and drafts; otherwise None.
+
+    A new unit is in no record, digest or index yet, and no draft includes it, so what the full check can
+    find wrong is in the files themselves: `check_function_pr` runs those rules on them. A changed or
+    deleted unit, a recipe or a generated file can break something the PR does not touch.
+    """
+    changed = changed_files(base)
+
+    def belongs(status, path):
+        if path.startswith('reconstruction/'):
+            return status == 'A' and lint_reconstruction.SOURCE.fullmatch(path)
+        return (cookbook_notes.NOTE_FILE.fullmatch(path) or giveup.RECORD_FILE.fullmatch(path)
+                or draft_bundle.owner(path))
+
+    if not 0 < len(changed) <= MAX_FUNCTION_FILES or not all(belongs(*row) for row in changed):
+        return None
+    return [path for _status, path in changed]
+
+
+def check_function_pr(paths):
+    count = check.check_git(ROOT, staged=True, only=paths)
+    # All pairs, not the changed ones: a deleted draft can leave a header behind that the PR does not list.
+    refuse_pair_problems(all_pair_problems())
+    check.lint(ROOT, [path for path in paths if path.startswith('reconstruction/')])
+    return count
+
+
 def scoped_pr_paths(base):
     """Return changed files only if no validator, source, metadata or site input changed."""
     # These entry points are exercised by the test suite. Everything else under tools/
@@ -95,11 +136,7 @@ def scoped_pr_paths(base):
     # never runs during validation or the site build, and the test job covers it.
     independent_tools = {'tools/ci_check.py', 'tools/merge_tooling_pr.py', 'tools/test_suite.py',
                          'tools/pr_bot.py', 'tools/pr_bot_deploy.py', 'tools/pr_bot_service.py'}
-    first_parent = git_out('rev-parse', 'HEAD^1')
-    if first_parent != base:
-        raise ValueError('PR base is not the first parent of the checked-out merge commit')
-    changed = subprocess.check_output(['git', 'diff', '--no-renames', '--name-only', '-z', base, 'HEAD'],
-                                      cwd=ROOT).decode().split('\0')[:-1]
+    changed = [path for _status, path in changed_files(base)]
     if len(changed) > 500:
         return None
     outside = None
@@ -127,12 +164,18 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.pr_base:
         try:
-            paths = scoped_pr_paths(resolve_pr_base(args.pr_base, args.pr_head))
+            base = resolve_pr_base(args.pr_base, args.pr_head)
+            paths = function_pr_paths(base)
+            if paths is not None:
+                count = check_function_pr(paths)
+                print(f'PASS: {count} files of a function PR. No Skyrim byte comparison performed.')
+                return 0
+            paths = scoped_pr_paths(base)
             if paths is not None:
                 # Scan the published Git blobs, including the actual indexed mode. Deletions
                 # have no blob to publish and do not remove any metadata or site input here.
                 count = check.check_git(ROOT, staged=True, only=paths) if paths else 0
-                print(f'PASS: {count} changed infrastructure files. No Skyrim byte comparison performed.')
+                print(f'PASS: {count} changed files. No Skyrim byte comparison performed.')
                 return 0
         except (ValueError, OSError, subprocess.CalledProcessError) as exc:
             print(f'FAIL: {exc}', file=sys.stderr)
@@ -156,6 +199,26 @@ def incomplete_clone():
                          'full checkout')
 
 
+def all_pair_problems():
+    """Problems of every draft and give-up of the checked-out revision, and of any stray file beside them."""
+    started = time.monotonic()
+    names = subprocess.check_output(['git', 'ls-files', '-z', '--', giveup.DRAFT_DIR, giveup.DIR],
+                                    cwd=ROOT).decode().split('\0')
+    for name in filter(None, names):
+        if not (draft_bundle.owner(name) or giveup.RECORD_FILE.fullmatch(name)):
+            raise ValueError('unexpected path under drafts/ or data/giveups/')
+    problems = giveup.git_pair_problems(ROOT, names, 'HEAD', 'HEAD')
+    print(f'TIMING draft and give-up pairs ({len(names)} files) {time.monotonic() - started:.0f}s', file=sys.stderr)
+    return problems
+
+
+def refuse_pair_problems(problems):
+    if problems:
+        for name, codes in problems:
+            print(f'{name}: {", ".join(codes)}', file=sys.stderr)
+        raise ValueError(f'{len(problems)} draft or give-up file(s) refused')
+
+
 def full_check():
     started = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
@@ -163,19 +226,7 @@ def full_check():
         trend = subprocess.Popen([sys.executable, str(Path(__file__).with_name('build_model_trend.py')),
                                   '--rows-out', rows, '--checkpoint', str(ROOT / TREND_CHECKPOINT)], cwd=ROOT)
         try:
-            names = subprocess.check_output(['git', 'ls-files', '-z', '--', giveup.DRAFT_DIR, giveup.DIR],
-                                            cwd=ROOT).decode().split('\0')
-            for name in filter(None, names):
-                if not (draft_bundle.owner(name) or giveup.RECORD_FILE.fullmatch(name)):
-                    raise ValueError('unexpected path under drafts/ or data/giveups/')
-            listed = time.monotonic()
-            problems = giveup.git_pair_problems(ROOT, names, 'HEAD', 'HEAD')
-            print(f'TIMING draft and give-up pairs ({len(names)} files) {time.monotonic() - listed:.0f}s '
-                  f'after {listed - started:.0f}s', file=sys.stderr)
-            if problems:
-                for name, codes in problems:
-                    print(f'{name}: {", ".join(codes)}', file=sys.stderr)
-                raise ValueError(f'{len(problems)} draft or give-up file(s) refused')
+            refuse_pair_problems(all_pair_problems())
             count, _ = check.run(then=lambda data: build_after(data, trend, rows))
             check_closure()
         except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:

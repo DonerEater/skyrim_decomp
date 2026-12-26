@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionc2ca20@@YAHPEAVhkStreamReader@@PEAVhkDataWorld@@PEAULoadError_c2ca20@@PEAURegistry_c72af0@@@Z": {
+      "rva": 12765728,
+      "size": 191
+    },
+    "??_7XmlTagfileReader_c2ca20@@6B@": {
+      "rva": 27330008,
+      "size": null
+    },
+    "?Load@XmlTagfileReader_c2ca20@@QEAA?AVhkDataObject@@PEAVhkStreamReader@@PEAVhkDataWorld@@@Z": {
+      "rva": 13031664,
+      "size": null
+    },
+    "??1hkDataObject@@QEAA@XZ": {
+      "rva": 12954128,
+      "size": null
+    },
+    "?g_registry32731d0@@3PEAVLoader_c72af0@@EA": {
+      "rva": 52900304,
+      "size": null
+    },
+    "?CheckVersions_c2c010@@YAHPEAVhkDataWorld@@PEAULoadError_c2ca20@@PEAVLoader_c72af0@@PEAURegistry_c72af0@@@Z": {
+      "rva": 12763152,
+      "size": null
+    },
+    "?Load@Loader_c72af0@@QEAAHPEAUStream_c72af0@@PEAURegistry_c72af0@@@Z": {
+      "rva": 13052656,
+      "size": null
+    },
+    "?g_text1a10660@@3QBDB": {
+      "rva": 27330144,
+      "size": null
+    },
+    "?Assign@ErrorText_c2ca20@@QEAAXPEBD@Z": {
+      "rva": 11171824,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionc2ca20@@YAHPEAVhkStreamReader@@PEAVhkDataWorld@@PEAULoadError_c2ca20@@PEAURegistry_c72af0@@@Z",
+        "rva": "0xc2ca20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7XmlTagfileReader_c2ca20@@6B@",
+        "rva": "0x1a105d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Load@XmlTagfileReader_c2ca20@@QEAA?AVhkDataObject@@PEAVhkStreamReader@@PEAVhkDataWorld@@@Z",
+        "rva": "0xc6d8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1hkDataObject@@QEAA@XZ",
+        "rva": "0xc5aa10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_registry32731d0@@3PEAVLoader_c72af0@@EA",
+        "rva": "0x32731d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckVersions_c2c010@@YAHPEAVhkDataWorld@@PEAULoadError_c2ca20@@PEAVLoader_c72af0@@PEAURegistry_c72af0@@@Z",
+        "rva": "0xc2c010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Load@Loader_c72af0@@QEAAHPEAUStream_c72af0@@PEAURegistry_c72af0@@@Z",
+        "rva": "0xc72af0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_text1a10660@@3QBDB",
+        "rva": "0x1a10660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Assign@ErrorText_c2ca20@@QEAAXPEBD@Z",
+        "rva": "0xaa77f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

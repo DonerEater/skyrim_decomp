@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd4700",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "ragdoll driver slots on the interface and the graph's character member (header requests)",
+        "existing collision headers unchanged",
+        "inline collision-object helper"
+      ],
+      "still_differs": "matches only with a second model of the Havok property value and lookup, a cast between two type record views and a repeated ragdoll lookup",
+      "suspected_cause": "the property lookup and its value type live only in the other Havok header family; collision object classes have about eight conflicting models",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match with pasted header changes, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

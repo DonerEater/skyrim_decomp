@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0f72a309774462c67df6ffa6e5159dc967e8d23338c2feb6f39fb69866c0e412.json",
+  "versions": [
+    {
+      "sha256": "0f72a309774462c67df6ffa6e5159dc967e8d23338c2feb6f39fb69866c0e412",
+      "base": null,
+      "added": [
+        "?SaveToStream@NiEulerRotKey@@KAXAEAUNiStream@@PEAVNiAnimationKey@@I@Z",
+        "?SaveBinary@NiEulerRotKey@@KAXAEAUNiStream@@PEAVNiAnimationKey@@@Z",
+        "?g_saveKeyArray331e940@@3PAP6AXAEAUNiStream@@PEAXI@ZA"
+      ]
+    }
+  ]
+}

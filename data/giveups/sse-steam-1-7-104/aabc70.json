@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaabc70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "3 measured rounds"
+      ],
+      "still_differs": "the steps of the rounding come in another order",
+      "suspected_cause": "a rounding helper of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

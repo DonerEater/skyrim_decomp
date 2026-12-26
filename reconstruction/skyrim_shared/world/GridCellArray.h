@@ -37,6 +37,15 @@ extern TESDataHandler* dataHandler;
 
 struct Point3
 {
+	Point3() { Clear(); }
+
+	void Clear()
+	{
+		x = 0.0f;
+		y = 0.0f;
+		z = 0.0f;
+	}
+
 	float x;  // 00
 	float y;  // 04
 	float z;  // 08
@@ -45,6 +54,7 @@ struct Point3
 class GridArray
 {
 public:
+	GridArray();  // callee at 0x226c00
 	virtual ~GridArray();  // 00
 	// unknown08: GUESS(low); offset 08, value 1000, purpose unknown.
 	unsigned unknown08;    // 08
@@ -59,6 +69,8 @@ public:
 class GridCellArray : public GridArray
 {
 public:
+	GridCellArray();  // compared: 0x226fa0
+
 	TESObjectCELL* GetCell(unsigned a_x, unsigned a_y) const
 	{
 		return (a_x < length && a_y < length) ? cells[(a_x * length) + a_y] : nullptr;

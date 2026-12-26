@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e87485e5a7fb7ca286eabf91a10adf20d00c81f6f6ef760a1da72109085fda1.json",
+  "versions": [
+    {
+      "sha256": "2e87485e5a7fb7ca286eabf91a10adf20d00c81f6f6ef760a1da72109085fda1",
+      "base": null,
+      "added": [
+        "__real@3c8efa35",
+        "?Vfunc17@hkbComputeRotationFromAxisAngleModifier@@UEAAXAEBVhkbContext@@AEAUhkbGeneratorOutput@@@Z",
+        "?Functionaa46d0@@YAXPEAMPEBMM@Z"
+      ]
+    }
+  ]
+}

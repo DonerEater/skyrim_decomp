@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x18b4c0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "local three-float point with implicit copy (310/393)",
+        "per-float copy assignment and a double store of the start angle (match, dropped as steering)"
+      ],
+      "still_differs": "the point copy and the start-angle store",
+      "suspected_cause": "the shared NiPoint3_edbd10.h lacks the copy and scaling operators the body uses",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "no variants were built"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The unchanged start angles are stored twice",
+      "suspected_cause": "the target stores them twice",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

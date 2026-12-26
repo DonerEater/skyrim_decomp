@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; sibling-build symbol names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // GString, copy: CRASHLOGGER_PDB(59818@2026.10.24)
 // GStringData, GStringHeap, CreateData: GUESS(low)
+// AllocDataCopy2: SYMBOLS(tesv-2013-map); as in thirdparty/scaleform/GString_cfdad0.h
+// Functioncfd8e0, a_first, a_firstSize, a_second, a_secondSize, a_other: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -96,5 +98,9 @@ public:
 
     GStringData* CreateData(GStringHeap* a_heap, std::uint64_t a_size, std::uint64_t a_flags, const char* a_chars, std::uint64_t a_copySize);
     void copy(const GString& a_src);
+    // Makes a descriptor of a_size characters that holds two texts back to back. Declared only here.
+    GStringData* AllocDataCopy2(GStringHeap* a_heap, std::uint64_t a_size, std::uint64_t a_flags, const char* a_first, std::uint64_t a_firstSize, const char* a_second, std::uint64_t a_secondSize);
+    // Appends another string.
+    void Functioncfd8e0(const GString& a_other);  // 0xcfd8e0, compared in unmapped/support/GString_cfd8e0.cpp
 };
 static_assert(offsetof(GString, heap08) == 0x8, "GString::heap08 offset");

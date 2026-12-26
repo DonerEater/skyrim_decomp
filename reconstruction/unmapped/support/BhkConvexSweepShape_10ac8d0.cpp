@@ -1,4 +1,4 @@
-// Build sse-steam-1-7-104. Source exposure: binary-analysis (class names and bases from the image's
+// Build sse-steam-1-7-104. Source exposure: mixed (FNV sibling; class names and bases from the image's
 // RTTI; the object size and the inlined destructor body from the pinned image listing).
 // Labels: v2
 // SPDX-License-Identifier: CC0-1.0

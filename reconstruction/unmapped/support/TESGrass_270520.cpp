@@ -1,65 +1,49 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x270520 TESGrass::Load
-// Adapted bodies: none.
+// CI hash: 0x270520 ?Load@TESGrass@@UEAA_NPEAVTESFile@@@Z
+// Adapted bodies: none
+// chunk, grass: GUESS(low)
 #include "TESGrass_270520.h"
 
-static inline void TESGrassSwapWord(unsigned& word)
+// Clears the grass data, then reads the subrecords of a grass record.
+bool TESGrass::Load(TESFile* a_mod)
 {
-// Read the field in native order.
-    word = _byteswap_ulong(word);
-}
-
-// Load a grass record and convert its placement parameters to native byte order.
-bool TESGrass::Load(TESGrassFile* file)
-{
-    if (file->formType() != 0x25)
+    // Compared as one byte, the size of the type that a form keeps.
+    if (static_cast<std::uint8_t>(a_mod->GetFormType()) != static_cast<std::uint8_t>(FormType::Grass)) {
         return false;
-
-    TESGrassData& parameters = data;
-    std::memset(&parameters, 0, sizeof(parameters));
-    readForm(file);
-    setInitialized(false);
-    int type = file->subrecord();
-    while (type != 0) {
-        switch (type) {
-        case 'DIDE': {
-            TESGrassContext context;
-            const unsigned size = file->recordSize;
-            TESGrassBuffer buffer(size, 8);
-            char* name = buffer.data;
-            file->read(name, 512);
-            table->setEditorID(this, name);
+    }
+    GRASS_DATA& grass = data;
+    grass.Clear();
+    Function1e6900(*a_mod);
+    SetInitialized(false);
+    while (const std::int32_t chunk = a_mod->GetCurrentSubRecordType()) {
+        switch (chunk) {
+        case kVMAD:
+            Function1e6640(a_mod);
+            break;
+        case kEDID:
+            LoadEditorID(a_mod);
+            break;
+        case kOBND:
+            LoadObjectBound(a_mod);
+            break;
+        case kDATA:
+            LoadStruct(a_mod, &grass, sizeof(grass));
+            break;
+        case kMODL:
+        case kMODT:
+            TESModel::LoadSubrecord(this, a_mod);
             break;
         }
-        case 'DAMV':
-            readScripts(file);
-            break;
-        case 'DNBO':
-            table->loadBounds(this, file);
-            break;
-        case 'LDOM':
-        case 'TDOM':
-            readModel(this, file);
-            break;
-        case 'ATAD':
-            readData(file, &parameters, sizeof(parameters));
+        if (chunk == kDATA && a_mod->isBigEndian) {
+            grass.SwapEndian();
+        }
+        if (!a_mod->SeekNextSubrecord()) {
             break;
         }
-        if (type == 'ATAD' && file->swapEndian) {
-// Convert the stored water distance.
-            parameters.distance = _byteswap_ushort(parameters.distance);
-            TESGrassSwapWord(parameters.parameters[0]);
-            TESGrassSwapWord(parameters.parameters[1]);
-            TESGrassSwapWord(parameters.parameters[2]);
-            TESGrassSwapWord(parameters.parameters[3]);
-            TESGrassSwapWord(parameters.parameters[4]);
-        }
-        if (!file->advance())
-            break;
-        type = file->subrecord();
     }
     return true;
 }

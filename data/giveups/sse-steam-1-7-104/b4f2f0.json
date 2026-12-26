@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb4f2f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about twenty-five orders of the members in the list and in the body",
+        "an inline function that the other constructor of the class shares",
+        "the type and the counter as plain numbers, as wrapper types and as one member"
+      ],
+      "still_differs": "One store of two constants comes before the conversion of the second damping instead of after it.",
+      "suspected_cause": "The damping values are set through a function of the motion state that is not known.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

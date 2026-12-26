@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x81ad90",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "plain max loop over an inline effective-priority method; bitfield flag, zero-first float test, data read through the array each time",
+        "negated less-or-equal timer test, flag bit through a bool method, ternary maximum",
+        "flag as a bool bit field; bit read through a bool method, priority copied to a local first",
+        "bool method returning the shifted and masked flag byte",
+        "flag bit returned as a byte; one-bit field read through a bool method; flag read through a helper taking the bit position",
+        "bit helper takes the flag byte by value; bit test variant a; bit test variant b",
+        "bit test variant c; bit test variant d; bit test variant e"
+      ],
+      "still_differs": "the draft is nine bytes shorter; the test of the flag bit is formed in another way",
+      "suspected_cause": "the accessor of the flag byte",
+      "best_similarity": 42.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/81ad90/1"
+      }
+    }
+  ]
+}

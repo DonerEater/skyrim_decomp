@@ -1,12 +1,20 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Obje77a0, g_unk331f2a8, g_arg1_e77a0, g_arg2_e77a0: GUESS(low) STANDIN; owner class and pointed-to globals are unknown (stand-ins for the two Objef2640 constructor arguments)
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original declarations using the existing NiRTTI header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiRTTI: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); class name in Offsets_NiRTTI.h.
+// Obje77a0: STANDIN GUESS(medium); only the type descriptor of NiPSysData is represented.
+// s_NiPSysData, rttiNiPSysData: GUESS(medium); named for the class identified by the constructor argument.
+// g_rttiNiParticlesData: GUESS(medium); the base type follows the public NiParticlesData hierarchy.
 #pragma once
-#include "Objef2640.h"
+
+#include "../../gamebryo/nimain/NiRTTI_805e0.h"
+
+extern const char s_NiPSysData[];
+extern NiRTTI g_rttiNiParticlesData;
 
 class Obje77a0
 {
 public:
-    static Objef2640 g_unk331f2a8;
+    static NiRTTI rttiNiPSysData;
 };

@@ -4,10 +4,15 @@
 // CombatBehaviorAcquireItem, CombatBehaviorContextAcquireWeapon, CombatBehaviorFindWeapon: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // CombatAcquireItem::SaveGame, CombatBehaviorAcquireItem::SaveGame, CombatBehaviorAcquireItem::Enter, CombatBehaviorAcquireItem::Exit, CombatBehaviorAcquireItem::LoadGame, CombatBehaviorContextAcquireWeapon::SaveGame, CombatAcquireItem::LoadGame, CombatBehaviorFindWeapon::Enter, CombatBehaviorFindWeapon::LoadGame, CombatBehaviorFindWeapon::SaveGame, CombatBehaviorFindWeapon::Update, CombatBehaviorFindWeapon::Exit, CombatBehaviorContextAcquireWeapon::Enter, CombatBehaviorContextAcquireWeapon::LoadGame, CombatBehaviorContextAcquireWeapon::Exit: GUESS(low); named after the node slots that call them
 // CombatAcquireItem: GUESS(low)
+// CombatBehaviorContextAcquireWeapon::Function879e60, CombatBehaviorContextAcquireWeapon::Function879ed0, CombatBehaviorContextAcquireWeapon::Function879ee0, CombatBehaviorContextAcquireWeapon::Function879ef0: GUESS(low)
+// CombatPath: EXE_RTTI STANDIN; declared only, the class itself is in CombatBehaviorExpression.h
+// NiPointer: from gamebryo/nimain/NiPointer.h, labelled there
 // CombatAcquireItem::reference, CombatAcquireItem::form, CombatBehaviorAcquireItem::Update, CombatBehaviorAcquireItem::object00, CombatBehaviorAcquireItem::item, CombatBehaviorAcquireItem::timer20, CombatBehaviorAcquireItem::timer28, CombatBehaviorContextAcquireWeapon::item00, CombatBehaviorContextAcquireWeapon::item18, CombatAcquireItem::unk10, WeaponChoice87a240, WeaponChoice87a240::item00, WeaponChoice87a240::item18, WeaponChoice87a240::unk30, CombatBehaviorFindWeapon::choices, CombatBehaviorFindWeapon::pathing, CombatBehaviorContextAcquireWeapon::pathing: GUESS(low); the offsets, sizes, order and constants are from the listing
 #pragma once
 
 #include "CombatBehaviorSavedData.h"
+
+class CombatPath;
 
 // The record of the merged unit RefFormRecord_875bf0.h under its run-time type name, declared again because that header
 // brings in the save buffer of BGSSaveGameBuffer_17ad80.h, a second definition of the one used here.
@@ -101,4 +106,9 @@ public:
     CombatAcquireItem       item00;    // 00
     CombatAcquireItem       item18;    // 18
     NiPointer<CombatPathing8d8da0> pathing;  // 30
+
+    bool                     Function879e60() const;  // callee at 0x879e60, declared only
+    const CombatAcquireItem& Function879ed0() const;  // callee at 0x879ed0, declared only
+    const CombatAcquireItem& Function879ee0() const;  // callee at 0x879ee0, declared only
+    NiPointer<CombatPath>    Function879ef0();        // callee at 0x879ef0, declared only
 };

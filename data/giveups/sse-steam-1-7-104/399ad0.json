@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x399ad0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "5 measured rounds"
+      ],
+      "still_differs": "the normal end of the search loop goes to the shared null test of the result, the draft goes straight to the not-found call",
+      "suspected_cause": "an inlined find function",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

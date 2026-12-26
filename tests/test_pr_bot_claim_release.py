@@ -4,6 +4,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -109,6 +110,14 @@ class ReleaseIdleClaims(unittest.TestCase):
                                       posted=False))
             self.assertEqual(pr_bot.release_idle_claims(self.bot, [pr], self.dir, set(), None, self.gh, now=4000.0),
                              [])
+
+    def test_a_head_left_for_a_missing_compiler_gives_back_a_claim_whose_release_failed(self):
+        pr = listing(18)
+        pr_bot.State(self.dir, 18, pr['headRefOid']).set('no_toolchain', ['14.00.50727'])
+        with mock.patch.object(pr_bot, 'lacking_toolchains', set):
+            self.assertEqual(self.run_pass([pr]), [18])
+        with mock.patch.object(pr_bot, 'lacking_toolchains', lambda _wanted: set()):
+            self.assertEqual(self.run_pass([pr]), [])  # installed since: the bot takes it
 
     def test_a_head_the_breaker_blocked_gives_its_claim_back(self):
         pr = listing(15)

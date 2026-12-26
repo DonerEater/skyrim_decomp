@@ -57,6 +57,11 @@ class RewriteTests(unittest.TestCase):
         self.assertIn('// Recipe: reconstruction/recipes/other.json', new)
         self.assertNotIn('// 0x1000', new)
 
+    def test_the_update_1_line_is_kept(self):
+        line = '// Update 1: Havok code, called by the packfile reader; 19.00.23918 tried, its static guards differ'
+        new, _ = self.rewrite(OLD.replace(f'// Recipe: {lint.DEFAULT_RECIPE}', line), 'cpp')
+        self.assertIn(line, new.split('\n'))
+
     def test_a_garbled_licence_or_crlf_is_left_alone(self):
         self.assertEqual(self.rewrite(OLD.replace('Permission is hereby granted', 'Permission is granted'))[1],
                          'unrecognised-licence-text')

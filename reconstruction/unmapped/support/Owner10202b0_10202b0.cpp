@@ -6,8 +6,9 @@
 // CI hash: 0x10202b0 ?Function10202b0@Owner10202b0@@SAIH@Z
 #include "Owner10202b0_10202b0.h"
 
-// Static member function: maps a number from 1 to 99 to one of the values 0x80, 0x60, 0x40, 0x20, 0x10, 8, 4 or 1;
-// every other number gives 0.
+// Static member function: maps a number from 1 to 99 to one of the values 0x80, 0x60, 0x40, 0x20, 0x10, 8, 4 or
+// 1; every other number gives 0. Numbers 1 to 4 give 0x80 and 5 to 8 give 0x60; the cases below list the other
+// ranges.
 std::uint32_t Owner10202b0::Function10202b0(std::int32_t a_id)
 {
     switch (a_id) {

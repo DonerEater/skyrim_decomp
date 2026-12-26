@@ -1,0 +1,336 @@
+// SPDX-License-Identifier: CC0-1.0
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; placeholder names.
+// PlayerCharacter_74c080, Function74c080, flagsC8, unk08, unkCC, IsInRagdollState_687c20, IsOnMount_285a30, GetMountHandle_6d3120, Refresh_7dd0f0, Finish_6b5240, Get3D, Update085, Update287: GUESS(low) STANDIN
+// Handle74c080, value, g_invalidHandle_219e55c, HandleMount_784240, Object74c080, Update_ee0930, UpdateData74c080, time, flags, g_updateTime_219e5f0, Notify_ec1dd0: GUESS(low) STANDIN
+// Slot000, Slot001, Slot002, Slot003, Slot004, Slot005, Slot006, Slot007, Slot008, Slot009, Slot00A, Slot00B, Slot00C, Slot00D, Slot00E, Slot00F, Slot010, Slot011, Slot012, Slot013, Slot014, Slot015, Slot016, Slot017, Slot018, Slot019, Slot01A, Slot01B, Slot01C, Slot01D, Slot01E, Slot01F, Slot020, Slot021, Slot022, Slot023, Slot024, Slot025, Slot026, Slot027, Slot028, Slot029, Slot02A, Slot02B, Slot02C, Slot02D, Slot02E, Slot02F, Slot030, Slot031, Slot032, Slot033, Slot034, Slot035, Slot036, Slot037, Slot038, Slot039, Slot03A, Slot03B, Slot03C, Slot03D, Slot03E, Slot03F, Slot040, Slot041, Slot042, Slot043, Slot044, Slot045, Slot046, Slot047, Slot048, Slot049, Slot04A, Slot04B, Slot04C, Slot04D, Slot04E, Slot04F, Slot050, Slot051, Slot052, Slot053, Slot054, Slot056, Slot057, Slot058, Slot059, Slot05A, Slot05B, Slot05C, Slot05D, Slot05E, Slot05F, Slot060, Slot061, Slot062, Slot063, Slot064, Slot065, Slot066, Slot067, Slot068, Slot069, Slot06A, Slot06B, Slot06C, Slot06D, Slot06E, Slot070, Slot071, Slot072, Slot073, Slot074, Slot075, Slot076, Slot077, Slot078, Slot079, Slot07A, Slot07B, Slot07C, Slot07D, Slot07E, Slot07F, Slot080, Slot081, Slot082, Slot083, Slot084, Slot085, Slot086, Slot087, Slot088, Slot089, Slot08A, Slot08B, Slot08C, Slot08D, Slot08E, Slot08F, Slot090, Slot091, Slot092, Slot093, Slot094, Slot095, Slot096, Slot097, Slot098, Slot099, Slot09A, Slot09B, Slot09C, Slot09D, Slot09E, Slot09F, Slot0A0, Slot0A1, Slot0A2, Slot0A3, Slot0A4, Slot0A5, Slot0A6, Slot0A7, Slot0A8, Slot0A9, Slot0AA, Slot0AB, Slot0AC, Slot0AD, Slot0AE, Slot0AF, Slot0B0, Slot0B1, Slot0B2, Slot0B3, Slot0B4, Slot0B5, Slot0B6, Slot0B7, Slot0B8, Slot0B9, Slot0BA, Slot0BB, Slot0BC, Slot0BD, Slot0BE, Slot0BF, Slot0C0, Slot0C1, Slot0C2, Slot0C3, Slot0C4, Slot0C5, Slot0C6, Slot0C7, Slot0C8, Slot0C9, Slot0CA, Slot0CB, Slot0CC, Slot0CD, Slot0CE, Slot0CF, Slot0D0, Slot0D1, Slot0D2, Slot0D3, Slot0D4, Slot0D5, Slot0D6, Slot0D7, Slot0D8, Slot0D9, Slot0DA, Slot0DB, Slot0DC, Slot0DD, Slot0DE, Slot0DF, Slot0E0, Slot0E1, Slot0E2, Slot0E3, Slot0E4, Slot0E5, Slot0E6, Slot0E7, Slot0E8, Slot0E9, Slot0EA, Slot0EB, Slot0EC, Slot0ED, Slot0EE, Slot0EF, Slot0F0, Slot0F1, Slot0F2, Slot0F3, Slot0F4, Slot0F5, Slot0F6, Slot0F7, Slot0F8, Slot0F9, Slot0FA, Slot0FB, Slot0FC, Slot0FD, Slot0FE, Slot0FF, Slot100, Slot101, Slot102, Slot103, Slot104, Slot105, Slot106, Slot107, Slot108, Slot109, Slot10A, Slot10B, Slot10C, Slot10D, Slot10E, Slot10F, Slot110, Slot111, Slot112, Slot113, Slot114, Slot115, Slot116, Slot117, Slot118, Slot119, Slot11A, Slot11B, Slot11C, Slot11D, Slot11E: GUESS(low) STANDIN
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+struct Handle74c080
+{
+    std::uint32_t value;
+};
+
+extern Handle74c080 g_invalidHandle_219e55c;
+void HandleMount_784240(const Handle74c080& handle, bool flag);
+
+struct UpdateData74c080
+{
+    float time;
+    std::uint32_t flags;  // 04
+};
+
+struct Object74c080
+{
+    void Update_ee0930(UpdateData74c080& data);
+};
+
+extern float g_updateTime_219e5f0;
+void Notify_ec1dd0(std::uint32_t kind, std::uint32_t value);
+
+struct PlayerCharacter_74c080
+{
+    virtual void Slot000();
+    virtual void Slot001();
+    virtual void Slot002();
+    virtual void Slot003();
+    virtual void Slot004();
+    virtual void Slot005();
+    virtual void Slot006();
+    virtual void Slot007();
+    virtual void Slot008();
+    virtual void Slot009();
+    virtual void Slot00A();
+    virtual void Slot00B();
+    virtual void Slot00C();
+    virtual void Slot00D();
+    virtual void Slot00E();
+    virtual void Slot00F();
+    virtual void Slot010();
+    virtual void Slot011();
+    virtual void Slot012();
+    virtual void Slot013();
+    virtual void Slot014();
+    virtual void Slot015();
+    virtual void Slot016();
+    virtual void Slot017();
+    virtual void Slot018();
+    virtual void Slot019();
+    virtual void Slot01A();
+    virtual void Slot01B();
+    virtual void Slot01C();
+    virtual void Slot01D();
+    virtual void Slot01E();
+    virtual void Slot01F();
+    virtual void Slot020();
+    virtual void Slot021();
+    virtual void Slot022();
+    virtual void Slot023();
+    virtual void Slot024();
+    virtual void Slot025();
+    virtual void Slot026();
+    virtual void Slot027();
+    virtual void Slot028();
+    virtual void Slot029();
+    virtual void Slot02A();
+    virtual void Slot02B();
+    virtual void Slot02C();
+    virtual void Slot02D();
+    virtual void Slot02E();
+    virtual void Slot02F();
+    virtual void Slot030();
+    virtual void Slot031();
+    virtual void Slot032();
+    virtual void Slot033();
+    virtual void Slot034();
+    virtual void Slot035();
+    virtual void Slot036();
+    virtual void Slot037();
+    virtual void Slot038();
+    virtual void Slot039();
+    virtual void Slot03A();
+    virtual void Slot03B();
+    virtual void Slot03C();
+    virtual void Slot03D();
+    virtual void Slot03E();
+    virtual void Slot03F();
+    virtual void Slot040();
+    virtual void Slot041();
+    virtual void Slot042();
+    virtual void Slot043();
+    virtual void Slot044();
+    virtual void Slot045();
+    virtual void Slot046();
+    virtual void Slot047();
+    virtual void Slot048();
+    virtual void Slot049();
+    virtual void Slot04A();
+    virtual void Slot04B();
+    virtual void Slot04C();
+    virtual void Slot04D();
+    virtual void Slot04E();
+    virtual void Slot04F();
+    virtual void Slot050();
+    virtual void Slot051();
+    virtual void Slot052();
+    virtual void Slot053();
+    virtual void Slot054();
+    virtual void Update085();  // 55
+    virtual void Slot056();
+    virtual void Slot057();
+    virtual void Slot058();
+    virtual void Slot059();
+    virtual void Slot05A();
+    virtual void Slot05B();
+    virtual void Slot05C();
+    virtual void Slot05D();
+    virtual void Slot05E();
+    virtual void Slot05F();
+    virtual void Slot060();
+    virtual void Slot061();
+    virtual void Slot062();
+    virtual void Slot063();
+    virtual void Slot064();
+    virtual void Slot065();
+    virtual void Slot066();
+    virtual void Slot067();
+    virtual void Slot068();
+    virtual void Slot069();
+    virtual void Slot06A();
+    virtual void Slot06B();
+    virtual void Slot06C();
+    virtual void Slot06D();
+    virtual void Slot06E();
+    virtual Object74c080* Get3D(bool firstPerson);  // 6F
+    virtual void Slot070();
+    virtual void Slot071();
+    virtual void Slot072();
+    virtual void Slot073();
+    virtual void Slot074();
+    virtual void Slot075();
+    virtual void Slot076();
+    virtual void Slot077();
+    virtual void Slot078();
+    virtual void Slot079();
+    virtual void Slot07A();
+    virtual void Slot07B();
+    virtual void Slot07C();
+    virtual void Slot07D();
+    virtual void Slot07E();
+    virtual void Slot07F();
+    virtual void Slot080();
+    virtual void Slot081();
+    virtual void Slot082();
+    virtual void Slot083();
+    virtual void Slot084();
+    virtual void Slot085();
+    virtual void Slot086();
+    virtual void Slot087();
+    virtual void Slot088();
+    virtual void Slot089();
+    virtual void Slot08A();
+    virtual void Slot08B();
+    virtual void Slot08C();
+    virtual void Slot08D();
+    virtual void Slot08E();
+    virtual void Slot08F();
+    virtual void Slot090();
+    virtual void Slot091();
+    virtual void Slot092();
+    virtual void Slot093();
+    virtual void Slot094();
+    virtual void Slot095();
+    virtual void Slot096();
+    virtual void Slot097();
+    virtual void Slot098();
+    virtual void Slot099();
+    virtual void Slot09A();
+    virtual void Slot09B();
+    virtual void Slot09C();
+    virtual void Slot09D();
+    virtual void Slot09E();
+    virtual void Slot09F();
+    virtual void Slot0A0();
+    virtual void Slot0A1();
+    virtual void Slot0A2();
+    virtual void Slot0A3();
+    virtual void Slot0A4();
+    virtual void Slot0A5();
+    virtual void Slot0A6();
+    virtual void Slot0A7();
+    virtual void Slot0A8();
+    virtual void Slot0A9();
+    virtual void Slot0AA();
+    virtual void Slot0AB();
+    virtual void Slot0AC();
+    virtual void Slot0AD();
+    virtual void Slot0AE();
+    virtual void Slot0AF();
+    virtual void Slot0B0();
+    virtual void Slot0B1();
+    virtual void Slot0B2();
+    virtual void Slot0B3();
+    virtual void Slot0B4();
+    virtual void Slot0B5();
+    virtual void Slot0B6();
+    virtual void Slot0B7();
+    virtual void Slot0B8();
+    virtual void Slot0B9();
+    virtual void Slot0BA();
+    virtual void Slot0BB();
+    virtual void Slot0BC();
+    virtual void Slot0BD();
+    virtual void Slot0BE();
+    virtual void Slot0BF();
+    virtual void Slot0C0();
+    virtual void Slot0C1();
+    virtual void Slot0C2();
+    virtual void Slot0C3();
+    virtual void Slot0C4();
+    virtual void Slot0C5();
+    virtual void Slot0C6();
+    virtual void Slot0C7();
+    virtual void Slot0C8();
+    virtual void Slot0C9();
+    virtual void Slot0CA();
+    virtual void Slot0CB();
+    virtual void Slot0CC();
+    virtual void Slot0CD();
+    virtual void Slot0CE();
+    virtual void Slot0CF();
+    virtual void Slot0D0();
+    virtual void Slot0D1();
+    virtual void Slot0D2();
+    virtual void Slot0D3();
+    virtual void Slot0D4();
+    virtual void Slot0D5();
+    virtual void Slot0D6();
+    virtual void Slot0D7();
+    virtual void Slot0D8();
+    virtual void Slot0D9();
+    virtual void Slot0DA();
+    virtual void Slot0DB();
+    virtual void Slot0DC();
+    virtual void Slot0DD();
+    virtual void Slot0DE();
+    virtual void Slot0DF();
+    virtual void Slot0E0();
+    virtual void Slot0E1();
+    virtual void Slot0E2();
+    virtual void Slot0E3();
+    virtual void Slot0E4();
+    virtual void Slot0E5();
+    virtual void Slot0E6();
+    virtual void Slot0E7();
+    virtual void Slot0E8();
+    virtual void Slot0E9();
+    virtual void Slot0EA();
+    virtual void Slot0EB();
+    virtual void Slot0EC();
+    virtual void Slot0ED();
+    virtual void Slot0EE();
+    virtual void Slot0EF();
+    virtual void Slot0F0();
+    virtual void Slot0F1();
+    virtual void Slot0F2();
+    virtual void Slot0F3();
+    virtual void Slot0F4();
+    virtual void Slot0F5();
+    virtual void Slot0F6();
+    virtual void Slot0F7();
+    virtual void Slot0F8();
+    virtual void Slot0F9();
+    virtual void Slot0FA();
+    virtual void Slot0FB();
+    virtual void Slot0FC();
+    virtual void Slot0FD();
+    virtual void Slot0FE();
+    virtual void Slot0FF();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot10A();
+    virtual void Slot10B();
+    virtual void Slot10C();
+    virtual void Slot10D();
+    virtual void Slot10E();
+    virtual void Slot10F();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117();
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual void Slot11A();
+    virtual void Slot11B();
+    virtual void Slot11C();
+    virtual void Slot11D();
+    virtual void Slot11E();
+    virtual void Update287();  // 11F
+
+    void Function74c080();  // compared: 0x74c080
+    bool IsInRagdollState_687c20();
+    bool IsOnMount_285a30();
+    Handle74c080 GetMountHandle_6d3120();
+    void Refresh_7dd0f0();
+    void Finish_6b5240();
+
+    std::uint8_t unk08[0xc0];
+    std::uint32_t flagsC8;  // C8
+    std::uint32_t unkCC;
+};
+static_assert(0xc8 == offsetof(PlayerCharacter_74c080, flagsC8), "flag word offset");

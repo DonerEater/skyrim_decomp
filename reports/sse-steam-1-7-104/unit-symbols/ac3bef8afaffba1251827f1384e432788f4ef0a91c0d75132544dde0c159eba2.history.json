@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac3bef8afaffba1251827f1384e432788f4ef0a91c0d75132544dde0c159eba2.json",
+  "versions": [
+    {
+      "sha256": "ac3bef8afaffba1251827f1384e432788f4ef0a91c0d75132544dde0c159eba2",
+      "base": null,
+      "added": [
+        "?Function2cd300@@YAXPEAVNiAVObject@@@Z",
+        "?RefreshParticlesInTree@NiAVObject@@SAXPEAV1@@Z"
+      ]
+    }
+  ]
+}

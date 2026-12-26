@@ -10,10 +10,5 @@
 // Turns a file name into the path of the animation file of that name; false when the name cannot be split.
 bool MakeAnimationPath549180(const char* a_file, Path549180& a_path)
 {
-    Path549180 folder;
-    if (SplitPathec10e0(a_file, a_path, folder)) {
-        a_path.Append3bacf0(g_animationSuffix549180);
-        return true;
-    }
-    return false;
+    return SplitAndAddEnding(a_file, a_path);
 }

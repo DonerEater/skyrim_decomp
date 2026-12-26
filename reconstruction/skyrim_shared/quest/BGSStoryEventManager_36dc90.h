@@ -1,13 +1,16 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; declarations of unmapped/leaves/Unk5331e0_5331e0.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSStoryEventManager, BSTSingletonImplicit: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSStoryEventManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // registeredEvents, registeredEventIDs, events, eventArrayLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// singleton, StoryEventArray, StoryEventIdTable, StoryEventLock, data, capacity, size, sentinel, entries, owningThread, lockCount, unk*: GUESS(low)
+// StoryEventArray: GUESS(low); derives from Unk5331e0 (unmapped/leaves/Unk5331e0_5331e0.h), which gives access to the elements by number
+// singleton, StoryEventIdTable, StoryEventLock, capacity, size, sentinel, entries, owningThread, lockCount, unk*: GUESS(low)
 #pragma once
 
 #include <cstdint>
+
+#include "../../unmapped/leaves/Unk5331e0_5331e0.h"
 
 template <class T>
 struct BSTSingletonImplicit
@@ -15,10 +18,9 @@ struct BSTSingletonImplicit
 };
 
 // Growable array header: storage pointer, capacity and element count.
-struct StoryEventArray
+struct StoryEventArray : Unk5331e0
 {
-    // 00
-    void* data;
+    // 00: values, held by the base
     // 08
     std::uint32_t capacity;
     // 0C

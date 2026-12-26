@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function7544b0@PlayerCharacter@@SAXE@Z": {
+      "rva": 7685296,
+      "size": 41
+    },
+    "?g_flag3244d00@@3_NA": {
+      "rva": 52710656,
+      "size": null
+    },
+    "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA": {
+      "rva": 52575840,
+      "size": null
+    },
+    "?Function624de0@BGSSaveLoadManager@@QEAA_NXZ": {
+      "rva": 6442464,
+      "size": null
+    },
+    "?singleton@Main@@2PEAV1@EA": {
+      "rva": 52626736,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function7544b0@PlayerCharacter@@SAXE@Z",
+        "rva": "0x7544b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag3244d00@@3_NA",
+        "rva": "0x3244d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "rva": "0x3223e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function624de0@BGSSaveLoadManager@@QEAA_NXZ",
+        "rva": "0x624de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?singleton@Main@@2PEAV1@EA",
+        "rva": "0x3230530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

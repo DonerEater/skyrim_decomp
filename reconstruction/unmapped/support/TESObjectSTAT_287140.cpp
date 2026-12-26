@@ -1,13 +1,15 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
-// SPDX-License-Identifier: CC0-1.0
-// 0x287140 TESObjectSTAT::Create
-// CI hash: 0x287140 ?Create@TESObjectSTAT@@QEAAPEAV1@XZ
+// Source exposure: mixed (the executable's run-time type information; community declarations; a sibling body named in the unit header, found by the origin check after drafting; the pinned image listing; through MemoryManager.h, community declarations and symbol-file names; through ConcreteFormFactory.h and IFormFactory.h, community declarations and CrashLogger PDB names; through BSFixedString.h and TESForm.h, community declarations and Address Library names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0x287140 ConcreteFormFactory<TESObjectSTAT, 34>::CreateImpl
+// CI hash: 0x287140 ?CreateImpl@?$ConcreteFormFactory@VTESObjectSTAT@@$0CC@@@UEAAPEAVTESForm@@XZ
 // Adapted bodies: none
 #include "TESObjectSTAT_287140.h"
 
-// Constructs a new TESObjectSTAT instance from the engine memory manager.
-TESObjectSTAT* TESObjectSTAT::Create()
+// Makes a new static form.
+template <>
+TESForm* ConcreteFormFactory<TESObjectSTAT, 34>::CreateImpl()
 {
     return new TESObjectSTAT();
 }

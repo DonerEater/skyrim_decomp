@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 map's function name; the pinned image listing and its RTTI; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 map's function name and prototype; the pinned image listing and its RTTI; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; the handle smart pointer copied from the shared header skyrim_shared/refs/BSPointerHandleLookup.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::SetupSpecialIdle, AIProcess::StopCurrentIdle, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, AIProcess::unk18, AIProcess::unk100, AIProcess::unk108, AIProcess::target, AIProcess::unk118: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -11,7 +11,7 @@
 // TESCondition::IsTrue, BSFixedString::Copy, ActionInput, BGSDefaultObjectManager::GetDefaultObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsKnockedDown: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the task's symbol map binds this name at the callee
 // TESActionData, BGSActionData: EXE_RTTI
-// ActorState1::unk00, ActorState1::unk25, Actor::unk30, Actor::unkCC, Actor::CanPlayIdle673760, Actor::Function673d00, Actor::IsPostAnimationLocked, TESForm::unk18, TESIdleForm::unk28, TESIdleForm::unk58, TESIdleForm::PassesOwnConditions: GUESS(low)
+// ActorState1::unk00, ActorState1::unk25, Actor::unk30, Actor::unkCC, Actor::CanPlayIdle673760, Actor::Function673d00, Actor::IsPostAnimationLocked, TESForm::unk18, TESIdleForm::unk28, TESIdleForm::unk58, OptionalConditionsHold: GUESS(low)
 // ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, Setting::unk00: GUESS(low)
 // AIProcess::Function703360, AIProcess::SetIdleTimer, IdleTargetSource, IdleTargetSource::GetIdleTarget, SlotNN: GUESS(low)
 // HighProcessData::unk000, HighProcessData::unk320, HighProcessData::unk34C, HighProcessData::unk457: GUESS(low)
@@ -23,6 +23,13 @@
 // BSPointerHandleSmartPointer, HandleManager17ebe0, HandleManager17ebe0::GetSmartPointer: STANDIN GUESS(low); the names the same shared header gives these lookups
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:941 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The header's BSHandleRefObject::DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT); that body was not opened. The handle smart pointer and its lookup body are copied from this project's shared header skyrim_shared/refs/BSPointerHandleLookup.h, with the release's decremented count named. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
 #pragma once
 
@@ -258,18 +265,15 @@ public:
     void* head;  // 00
 };
 
+// An optional condition list passes when it is absent or when it holds for the two references.
+inline bool OptionalConditionsHold(TESCondition* list, TESObjectREFR* runOn, TESObjectREFR* targetRef)
+{
+    return !list || list->IsTrue(runOn, targetRef);
+}
+
 class TESIdleForm : public TESForm
 {
 public:
-    // True unless the idle's own condition list rejects this pair of references.
-    bool PassesOwnConditions(TESObjectREFR* runOn, TESObjectREFR* targetRef)
-    {
-        if (TESCondition* const rules = &conditions) {
-            return rules->IsTrue(runOn, targetRef);
-        }
-        return true;
-    }
-
     // 20
     TESCondition conditions;
     // 28
@@ -511,7 +515,8 @@ inline bool CanStartSpecialIdle(Actor* actor, TESIdleForm* idle)
 class AIProcess
 {
 public:
-    bool SetupSpecialIdle(Actor* actor, std::uint32_t action, TESIdleForm* idle, bool checkConditions, bool skipStop, TESObjectREFR* idleTarget);  // compared: 0x6f0a20
+    // The 2013 map's prototype takes the actor by reference and the action as a default-object index.
+    bool SetupSpecialIdle(Actor& actor, std::uint32_t action, TESIdleForm* idle, bool checkConditions, bool skipStop, TESObjectREFR* idleTarget);  // compared: 0x6f0a20
     void StopCurrentIdle(Actor* actor, bool forceIdleStop);  // external
     bool Function703360(Actor* actor, std::uint32_t action, TESActionData* actionData, bool checkConditions);  // external
 

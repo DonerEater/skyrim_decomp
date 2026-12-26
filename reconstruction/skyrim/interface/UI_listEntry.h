@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_listEntry: EXE_RTTI
-// a_content, Draw, Tick, HitTest, MoveCentre, Refresh, SetFocus, a_focus, Unknown10, Unknown11, UpdateContent, SetContent, content, unk60, unk88, unk8C, unk90, focusFade, unk144: GUESS(low)
+// a_content, Draw, Tick, HitTest, MoveCentre, Refresh, SetFocus, a_focus, Unknown10, Unknown11, UpdateContent, SetContent, content, unk60, unk88, unk8C, unk90, focused, highlight, focusFade, unk144: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -40,10 +40,13 @@ public:
     std::uint8_t  unk60[0x28];  // 60
     float         unk88;        // 88
     float         unk8C;        // 8C
-    std::uint8_t  unk90[0x98];  // 90
+    std::uint8_t  unk90[0x78];  // 90
+    bool          focused;      // 108
+    UIAnimation   highlight;    // 10C
     UIAnimation   focusFade;    // 128
     std::uint32_t unk144;       // 144
 };
 static_assert(offsetof(UI_listEntry, content) == 0x58, "UI_listEntry::content");
+static_assert(offsetof(UI_listEntry, highlight) == 0x10C, "UI_listEntry::highlight");
 static_assert(offsetof(UI_listEntry, focusFade) == 0x128, "UI_listEntry::focusFade");
 static_assert(sizeof(UI_listEntry) == 0x148, "UI_listEntry size");

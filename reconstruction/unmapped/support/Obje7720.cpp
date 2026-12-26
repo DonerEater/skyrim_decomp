@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe7720 Obje7720::g_unk331f268 (initializer)
-// CI hash: 0xe7720 ??__E?g_unk331f268@Obje7720@@2VObjef2640@@A@@YAXXZ
+// 0xe7720 Obje7720::rttiNiPSysBoundUpdateModifier (initializer)
+// CI hash: 0xe7720 ??__E?rttiNiPSysBoundUpdateModifier@Obje7720@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje7720.h"
 
-static char g_arg1_e7720 = 0;
-static char g_arg2_e7720 = 0;
-Objef2640 Obje7720::g_unk331f268(&g_arg1_e7720, &g_arg2_e7720);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje7720::rttiNiPSysBoundUpdateModifier(s_NiPSysBoundUpdateModifier, &Obje75e0::rttiNiPSysModifier);

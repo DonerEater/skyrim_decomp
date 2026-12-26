@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x827600",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "skill test, equip slot, slot check, score, then a new melee item; same form as AddRangedWeapon"
+      ],
+      "still_differs": "which local holds the result flag and which the lock",
+      "suspected_cause": "guess: the result flag is declared in another scope",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

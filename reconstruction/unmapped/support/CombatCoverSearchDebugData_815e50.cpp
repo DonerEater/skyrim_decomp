@@ -3,9 +3,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // SPDX-License-Identifier: CC0-1.0
-// CombatCoverSearchDebugData: CRASHLOGGER_PDB(59818@2026.10.24)
-// sub_1407678C0: GUESS(low)
+// CombatCoverSearchDebugData, sub_1407678C0: CRASHLOGGER_PDB(59818@2026.10.24)
 // 0x815e50 CombatCoverSearchDebugData::sub_1407678C0
+// CI hash: 0x815e50 ?sub_1407678C0@CombatCoverSearchDebugData@@QEAAXPEAVCoverSaveBuffer@@@Z
 #include "CombatCoverSearchDebugData_815e50.h"
 
 // Serializes combat cover search debug entries to the save buffer through a debug stream.
@@ -17,6 +17,7 @@ void CombatCoverSearchDebugData::sub_1407678C0(CoverSaveBuffer* buffer)
     CoverDebugStream stream(buffer);
     CoverDebugStreamBase* streamBase = &stream;
     const CoverDebugArray* arr = &entries18;
+    // NOTE: original tests the address of the member array for null, which cannot fail here.
     const std::uint32_t count = arr ? entries18.size10 : 0;
     buffer->SaveCount(count);
 

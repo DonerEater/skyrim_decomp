@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1096330",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the collector written over a growing array of root contacts",
+        "other recipes of the project"
+      ],
+      "still_differs": "only the padding in front of the loops differs",
+      "suspected_cause": "guess: another optimisation setting of this object file",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

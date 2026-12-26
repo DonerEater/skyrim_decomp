@@ -264,7 +264,7 @@ class SelfReviewGateTests(unittest.TestCase):
 
     def test_expected_functions_come_from_head_and_merge_base(self):
         bot = pr_bot.Bot(root=self.work)
-        bot.changed_files = lambda number: [dict(filename=UNIT, status='modified')]
+        bot.changed_files = lambda number, head=None: [dict(filename=UNIT, status='modified')]
         shown = {f'{HEAD}:{UNIT}': b'// 0x10 B::A\n// 0x20 B::C\n', f'{BASE}:{UNIT}': b'// 0x10 B::A\n'}
 
         def run(argv, check=True, input=None, **kwargs):
@@ -354,7 +354,7 @@ class SelfReviewGateTests(unittest.TestCase):
         merged = git('rev-parse', 'HEAD')
         bot = pr_bot.Bot(root=self.work)
         bot.gh_json = lambda *args, **kwargs: [[review(old)]]
-        bot.changed_files = lambda number: []
+        bot.changed_files = lambda number, head=None: []
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=merged)), ('ready', (old, 'ready', MODEL)))
         edit = commit('drafts/example.cpp', 'int draft;')
         git('revert', '--no-edit', edit)
@@ -387,7 +387,7 @@ class SelfReviewGateTests(unittest.TestCase):
         merged = git('rev-parse', 'HEAD')
         bot = pr_bot.Bot(root=self.work)
         bot.gh_json = lambda *args, **kwargs: [[review(old)]]
-        bot.changed_files = lambda number: []
+        bot.changed_files = lambda number, head=None: []
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=merged)), ('ready', (old, 'ready', MODEL)))
 
         # a merge that also edits the PR's unit: the file matches neither parent, so the reviewer has not seen it
@@ -419,7 +419,7 @@ class SelfReviewGateTests(unittest.TestCase):
         def status():
             bot = pr_bot.Bot(root=self.work)
             bot.gh_json = lambda *args, **kwargs: [[review(old)]]
-            bot.changed_files = lambda number: []
+            bot.changed_files = lambda number, head=None: []
             return bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD')))[0]
 
         code = '#include "A.h"\n\nint A::Get()\n{\n    return 1;\n}\n'
@@ -498,7 +498,7 @@ class SelfReviewGateTests(unittest.TestCase):
         def status(coverage=None, expected=None):
             bot = pr_bot.Bot(root=self.work)
             bot.gh_json = lambda *args, **kwargs: [[review(old, coverage=coverage)]]
-            bot.changed_files = lambda number: []
+            bot.changed_files = lambda number, head=None: []
             if expected is not None:
                 bot.self_review_expected = lambda pr: expected
             return bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD')))[0]
@@ -601,7 +601,7 @@ class SelfReviewGateTests(unittest.TestCase):
         git('merge', '-q', '--no-ff', '-m', 'Merge side', 'side')
         bot = pr_bot.Bot(root=self.work)
         bot.gh_json = lambda *args, **kwargs: [[review(old)]]
-        bot.changed_files = lambda number: []
+        bot.changed_files = lambda number, head=None: []
         self.assertEqual(bot.self_review_status(dict(PR, headRefOid=git('rev-parse', 'HEAD'))), ('stale', None))
 
 

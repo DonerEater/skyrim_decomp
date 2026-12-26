@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Template from the compiler's standard headers; the source is our own instantiation.
 // SPDX-License-Identifier: CC0-1.0
-// ContainerAllocator_126cb90, value_type, allocate, deallocate, construct, a_count, a_memory, a_values: GUESS(low); an allocator over the two memory functions
+// ContainerAllocator_126cb90, value_type, allocate, deallocate, construct, destroy, a_count, a_memory, a_values: GUESS(low); an allocator over the two memory functions
 // Entry_126cb90, Entry_1334ff0, Entry_1335190, Entry_1335270, Entry_1335350: GUESS(low) STANDIN; what the five vectors point to is unknown
 // SharedItem_1307290, MappedItem_12ff350, ItemMap_12ff350: GUESS(low) STANDIN; what the shared pointers and the map hold is unknown
 // TextBuffer_126cb90, heapText, length, inlineText: GUESS(low); a text with a few characters in place and a vector for longer ones
@@ -54,6 +54,13 @@ struct ContainerAllocator_126cb90
     void construct(U* a_memory, Args&&... a_values)
     {
         ::new (static_cast<void*>(a_memory)) U(std::forward<Args>(a_values)...);
+    }
+
+    // Ends the life of one element.
+    template <class U>
+    void destroy(U* a_memory)
+    {
+        a_memory->~U();
     }
 };
 

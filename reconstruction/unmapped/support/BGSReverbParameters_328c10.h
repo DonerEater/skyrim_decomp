@@ -1,112 +1,67 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// BGSReverbParameters, BGSReverbParameters::ReadFromFileStream_1402CD200: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_BGSReverbContext_tls_0x768, BGSReverbScope, BGSReverbScope::BGSReverbScope, BGSReverbScope::~BGSReverbScope, saved, BGSReverbBuffer, data, BGSReverbBuffer::BGSReverbBuffer, BGSReverbBuffer::~BGSReverbBuffer, BGSReverbFile, unknown, version, unknown29A, size, unknown2A4, swap, FormType, RecordType, Next, Read, BGSReverbTable, slots, readBounds, moreSlots, setName, table, BeginLoad, ReadScripts, ReadName, ReadParameters, BGSReverbData, decay, frequency, levels, unknown08, parameters, LimitValues, SwapWords: GUESS(low)
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources)
+// Code origin: original reconstruction from the pinned image listing; declarations as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BGSReverbParameters, BGSReverbParameters::Load, ReverbParams, BSIReverbType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their virtual functions, parameters and members
+// ReverbParams::SwapEndian: GUESS(low)
 #pragma once
+#include "unmapped/support/TESGlobal_3409a0.h"
 
-#include <intrin.h>
-
-extern __declspec(thread) unsigned g_BGSReverbContext_tls_0x768;
-
-struct BGSReverbScope
-{
-    unsigned saved;
-
-    explicit BGSReverbScope(unsigned tag) : saved(g_BGSReverbContext_tls_0x768)
-    {
-        g_BGSReverbContext_tls_0x768 = tag;
-    }
-
-    ~BGSReverbScope() { g_BGSReverbContext_tls_0x768 = saved; }
-};
-
-struct BGSReverbBuffer
-{
-    char* data;
-    BGSReverbBuffer(unsigned long long size, unsigned long long alignment);
-    ~BGSReverbBuffer();
-};
-
-struct BGSReverbFile
-{
-    unsigned char unknown[0x298];
-    unsigned short version;
-    unsigned char unknown29A[6];
-    unsigned size;
-    unsigned char unknown2A4[0x45];
-    bool swap;
-
-    unsigned FormType();
-    int RecordType();
-    bool Next();
-    bool Read(void* destination, unsigned length);
-};
-
-class BGSReverbParameters;
-
-struct BGSReverbTable
-{
-    void* slots[0x26];
-    void (*readBounds)(BGSReverbParameters*, BGSReverbFile*);
-    void* moreSlots[0xC];
-    void (*setName)(BGSReverbParameters*, const char*);
-};
-
-struct BGSReverbData
-{
-    unsigned short decay;
-    unsigned short frequency;
-    unsigned char levels[10];
-
-    void LimitValues()
-    {
-        if (decay > 20000)
-            decay = 20000;
-        else if (decay < 100)
-            decay = 100;
-        if (frequency > 20000)
-            frequency = 20000;
-        else if (frequency < 20)
-            frequency = 20;
-    }
-
-    void SwapWords()
-    {
-// Reverse the decay field's byte order.
-        decay = _byteswap_ushort(decay);
-// Reverse the frequency field's byte order.
-        frequency = _byteswap_ushort(frequency);
-    }
-};
-
-class BGSReverbParameters
+class BSIReverbType
 {
 public:
-    void ReadName(BGSReverbFile* file)
-    {
-        BGSReverbScope scope(101);
-        BGSReverbBuffer name(file->size, 8);
-        char* text = name.data;
-        file->Read(text, 512);
-        table->setName(this, text);
-    }
-
-    bool ReadParameters(BGSReverbFile* file)
-    {
-        if (file->swap && file->size < sizeof(parameters))
-            parameters.SwapWords();
-        bool result = file->Read(&parameters, sizeof(parameters));
-        if (file->swap)
-            parameters.SwapWords();
-        return result;
-    }
-
-    bool ReadFromFileStream_1402CD200(BGSReverbFile* file);
-    bool BeginLoad(BGSReverbFile*);
-    void ReadScripts(BGSReverbFile*);
-
-    BGSReverbTable* table;
-    unsigned char unknown08[0x20];
-    BGSReverbData parameters;
+    virtual std::int32_t DoGetRoomLevel() const = 0;        // 00
+    virtual std::int32_t DoGetRoomHFLevel() const = 0;      // 01
+    virtual float DoGetDecayTime() const = 0;               // 02
+    virtual float DoGetDecayHFRatio() const = 0;            // 03
+    virtual std::int32_t DoGetReflectionLevel() const = 0;  // 04
+    virtual float DoGetReflectionDelay() const = 0;         // 05
+    virtual std::int32_t DoGetReverbLevel() const = 0;      // 06
+    virtual float DoGetReverbDelay() const = 0;             // 07
+    virtual float DoGetDiffusion() const = 0;               // 08
+    virtual float DoGetDensity() const = 0;                 // 09
+    virtual float DoGetHFReference() const = 0;             // 0A
 };
+
+class BGSReverbParameters : public TESForm, public BSIReverbType
+{
+public:
+    struct ReverbParams
+    {
+        std::uint16_t decayTime;      // 00
+        std::uint16_t hfReference;    // 02
+        std::int8_t roomFilter;       // 04
+        std::int8_t roomHFFilter;     // 05
+        std::int8_t reflections;      // 06
+        std::int8_t reverb;           // 07
+        std::int8_t decayHFRatio;     // 08
+        std::int8_t reflectionDelay;  // 09
+        std::int8_t reverbDelay;      // 0A
+        std::int8_t diffusionPct;     // 0B
+        std::int8_t densityPct;       // 0C
+        std::uint8_t pad0D;           // 0D
+
+        void SwapEndian()
+        {
+            SwapEndian16(&decayTime);
+            SwapEndian16(&hfReference);
+        }
+    };
+
+    bool Load(TESFile* a_mod) override;                // 06
+    std::int32_t DoGetRoomLevel() const override;        // 00
+    std::int32_t DoGetRoomHFLevel() const override;      // 01
+    float DoGetDecayTime() const override;               // 02
+    float DoGetDecayHFRatio() const override;            // 03
+    std::int32_t DoGetReflectionLevel() const override;  // 04
+    float DoGetReflectionDelay() const override;         // 05
+    std::int32_t DoGetReverbLevel() const override;      // 06
+    float DoGetReverbDelay() const override;             // 07
+    float DoGetDiffusion() const override;               // 08
+    float DoGetDensity() const override;                 // 09
+    float DoGetHFReference() const override;             // 0A
+
+    ReverbParams data;    // 28
+    std::uint16_t pad36;  // 36
+};
+static_assert(offsetof(BGSReverbParameters, data) == 0x28, "BGSReverbParameters::data offset");
+static_assert(sizeof(BGSReverbParameters) == 0x38, "BGSReverbParameters size");

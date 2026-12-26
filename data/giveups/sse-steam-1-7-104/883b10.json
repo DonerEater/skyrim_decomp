@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x883b10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "attacker and target locks, heading tests, step from range minus distance, path request"
+      ],
+      "still_differs": "the frame has other saved locals; the statements agree as far as compared",
+      "suspected_cause": "guess: another form of the inlined controller lookup or of the lock than the shared one",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

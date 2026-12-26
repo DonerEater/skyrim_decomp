@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x538710",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Seven spellings of the hours value lookup and its found flag",
+        "Flags cleared at the call site",
+        "The float insert declared only, which restores the flag but changes the frame"
+      ],
+      "still_differs": "The target keeps a zero store and a byte found flag for the hours lookup, which hoists a float zero into a saved register; ours removes both. It also keeps the quest array size address in a register.",
+      "suspected_cause": "Dead store and jump threading of the found flag; the two insert callee bodies are not yet matched in this unit.",
+      "best_similarity": 66.1,
+      "similarity_basis": "aligned matching bytes 848/1283 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/538710.cpp"
+      }
+    }
+  ]
+}

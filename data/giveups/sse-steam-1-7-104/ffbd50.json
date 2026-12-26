@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xffbd50",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "mapped 0x128/0x138 to emitterObjs _data/_size and 0x160/0x162 to unk160/maxEmitterObj via community runtime data"
+      ],
+      "still_differs": "no draft compiled; element field meanings and the 0xCE0980 call shape unattributed",
+      "suspected_cause": "element layout hypothesis unproven; too many unknowns to draft faithfully in budget",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

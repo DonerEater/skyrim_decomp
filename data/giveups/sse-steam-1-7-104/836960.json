@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x836960",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "cost and already-cast tests, fleeing case, first offensive item by smart pointer"
+      ],
+      "still_differs": "which locals are kept over the calls and the release of the item pointer",
+      "suspected_cause": "guess: the first item comes from a differently shaped inline getter",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

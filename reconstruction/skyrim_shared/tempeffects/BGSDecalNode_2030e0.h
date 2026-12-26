@@ -1,15 +1,17 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSDecalNode, decals, isSkinned: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode, NiNode::NiNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator, BSTArrayBase, BSTArray, BSTArray::~BSTArray, _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayBase::BSTArrayBase: GUESS(low); CrashLogger calls the callee at 0xce0970 Zero4Bytes
-// BSTempEffect, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase::BSTArrayBase: GUESS(low)
+// BSTempEffect, NiPointer, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FixedStrings, GetSingleton, skinnedDecalNode, decalNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk08, unk110, pad0C, pad04: GUESS(low)
+// unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk110, pad0C, pad04: GUESS(low)
+// a_arrBufLen, a_name: GUESS(low) STANDIN; placeholder names
+// NiAVObject, SetName, T: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -65,6 +67,7 @@ class BSTArrayBase
 {
 public:
     BSTArrayBase();
+    // Nothing to release at this level.
     ~BSTArrayBase() {}
 
     std::uint32_t _size;  // 00

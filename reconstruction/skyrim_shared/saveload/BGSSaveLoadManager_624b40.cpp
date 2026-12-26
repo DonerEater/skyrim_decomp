@@ -1,26 +1,29 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except the array accessors, which follow CommonLibSSE-NG, and sub_140588F20, which follows the solved 0x624d70
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included header).
+// Code origin: drafted from the pinned image listing, except the bodies that the headers name under Adapted bodies; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x624b40 BGSSaveLoadManager::Function624b40
-// kNoId, key, name: GUESS(low)
-// Adapted bodies: BSTArray::empty, size, operator[] and back (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h, MIT); sub_140588F20 (reconstruction/unmapped/support/BGSSaveLoadManager_624d70.cpp, CC0-1.0)
+// Adapted bodies: none in this file; the headers name their own
 #include "BGSSaveLoadManager_624b40.h"
 
 namespace
 {
-    constexpr std::uint32_t kNoId = 0xFFFFFFFF;
+    // guess: stands for no character
+    constexpr std::uint32_t kNoCharacterID = 0xFFFFFFFF;
+    // guess: the value passed along with the name
+    constexpr std::uint32_t kNoSaveValue = 0xFFFFFFFF;
 }
 
 // guess: refreshes the save list when it is not ready, then takes the last entry's file name as the current name.
 void BGSSaveLoadManager::Function624b40()
 {
     if (!unk118 || unk0E0.characterID != 0) {
-        const CharacterKey key = { kNoId, 0 };
+        const CharacterKey key = { kNoCharacterID, 0 };
         Function6236e0(&key);
     }
     const char* name = nullptr;
     if (!saveGameList.empty()) {
-        name = saveGameList.back()->fileName._data;
+        name = saveGameList.back()->fileName.value;
     }
-    sub_140588F20(name, kNoId);
+    sub_140588F20(name, kNoSaveValue);
 }

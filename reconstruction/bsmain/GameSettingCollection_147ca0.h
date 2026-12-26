@@ -1,7 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the executable's RTTI).
 // Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// a_key, a_pos, a_val, a_setting: GUESS(low); parameter names
 // GameSettingCollection, GameSettingCollection::WriteAllSettings, SettingCollectionMap, SettingCollection, Setting: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
+// SettingCollection::ReadSetting, SettingCollection::ReadAllSettings: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GameSettingCollection::handle, settings, SettingMap, SettingMapEntry, GetFirstPos, GetNext, HashIndex, WriteSetting, unk fields: GUESS(low)
 #pragma once
 
@@ -74,11 +76,12 @@ public:
     virtual void Slot01();                         // 01
     virtual void Slot02();                         // 02
     virtual bool WriteSetting(Setting* a_setting); // 03 (0x18)
-    virtual void Slot04();                         // 04
+    virtual bool ReadSetting(Setting* a_setting);  // 04
     virtual void Slot05();                         // 05
     virtual void Slot06();                         // 06
     virtual void Slot07();                         // 07
     virtual bool WriteAllSettings();               // 08
+    virtual bool ReadAllSettings();                // 09
 
     std::uint8_t unk08[0x108];  // 08
     void*        handle;        // 110
@@ -89,6 +92,8 @@ static_assert(offsetof(SettingCollection, handle) == 0x110, "handle offset");
 class SettingCollectionMap : public SettingCollection
 {
 public:
+    bool ReadAllSettings() override;  // 09, compared: 0x147dc0
+
     SettingMap settings;  // 118
 };
 static_assert(sizeof(SettingCollectionMap) == 0x140, "SettingCollectionMap size");

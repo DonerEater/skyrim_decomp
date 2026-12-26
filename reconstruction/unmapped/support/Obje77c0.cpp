@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe77c0 Obje77c0::g_unk331f2b8 (initializer)
-// CI hash: 0xe77c0 ??__E?g_unk331f2b8@Obje77c0@@2VObjef2640@@A@@YAXXZ
+// 0xe77c0 Obje77c0::rttiNiPSysDragFieldModifier (initializer)
+// CI hash: 0xe77c0 ??__E?rttiNiPSysDragFieldModifier@Obje77c0@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje77c0.h"
 
-static char g_arg1_e77c0 = 0;
-static char g_arg2_e77c0 = 0;
-Objef2640 Obje77c0::g_unk331f2b8(&g_arg1_e77c0, &g_arg2_e77c0);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje77c0::rttiNiPSysDragFieldModifier(s_NiPSysDragFieldModifier, &g_baseRTTI331f530);

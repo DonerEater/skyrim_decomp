@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc47ed0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "3 measured forms of the destructor with two compilers"
+      ],
+      "still_differs": "the original has no table store; the draft has one unless a second function calls the implicit destructor",
+      "suspected_cause": "a caller in the same source file",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

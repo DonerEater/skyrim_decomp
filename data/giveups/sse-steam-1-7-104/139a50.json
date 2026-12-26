@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x139a50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "explicit instantiation of vector erase over the 0x58-byte element, task symbol set",
+        "point gets a written-out copy assignment used by the pair assignment",
+        "pair assignment copies through the constructors, then passes the three floats by value to a setter",
+        "pair assignment builds a copy through the constructors, then passes its three floats by value to a setter",
+        "pair copy constructor hands the point by value to a two-argument constructor",
+        "point copy constructor initialises its three floats directly instead of delegating"
+      ],
+      "still_differs": "same size; each pair of a tag and a point is read in another order",
+      "suspected_cause": "the assignment operator of the element",
+      "best_similarity": 94.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/139a50/1"
+      }
+    }
+  ]
+}

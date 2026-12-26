@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9617ede4d16fb20ab18321c647b2e1cbb6a4b4f72ab185efd8059f21c2c28982.json",
+  "versions": [
+    {
+      "sha256": "9617ede4d16fb20ab18321c647b2e1cbb6a4b4f72ab185efd8059f21c2c28982",
+      "base": null,
+      "added": [
+        "?Functionba4350@hkpTriggerVolume@@QEAAXXZ",
+        "?RemovePostSimulationListener@WorldView_ba4350@@QEAAXPEAVhkpWorldPostSimulationListener@@@Z",
+        "?ReleaseExtension_ba4820@@YAXPEAVWorldView_ba4350@@@Z",
+        "?removeReference@hkReferencedObject@@QEBAXXZ"
+      ]
+    }
+  ]
+}

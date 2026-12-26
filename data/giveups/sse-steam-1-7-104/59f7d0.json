@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x59f7d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "averaged twenty five clamped neighbours in plain nested loops",
+        "took a pointer to each sampled pixel before adding its three channels",
+        "looped the neighbour position itself from left to right of the current column",
+        "counted the samples from zero and offset them from left of the current column",
+        "added the sample number to the column before taking off the radius",
+        "added the row start after the clamped column; declared the height local before the width local",
+        "tested the column loop for reaching the width exactly"
+      ],
+      "still_differs": "the draft is 15 bytes longer; the column counter and the sample base use other registers",
+      "suspected_cause": "how the clamped column is computed",
+      "best_similarity": 49.7,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/59f7d0/1"
+      }
+    }
+  ]
+}

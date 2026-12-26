@@ -6,7 +6,8 @@
 // CI hash: 0xe6a430 ?GradeFore6a430@Ownere6a430@@SAHH@Z
 #include "Ownere6a430_e6a430.h"
 
-// Maps a selector to a small grade: 1 gives 4, 2 gives 3, 10 gives 2, 8, 9, 11, 12 and 100 give 1, anything else gives 0.
+// Maps a selector to a small grade: 1 gives 4, 2 gives 3, 10 gives 2, 8, 9, 11, 12 and 100 give 1, anything else
+// gives 0. Several selectors share the grade 1; what the grade is used for is not known.
 int Ownere6a430::GradeFore6a430(int a_selector)
 {
     switch (a_selector) {

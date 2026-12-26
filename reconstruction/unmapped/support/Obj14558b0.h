@@ -1,29 +1,52 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (type names in the pinned image; the pinned image listing; names from the included unmapped/support/Element1450310.h, unmapped/support/HookedVector_12735a0.h and unmapped/support/StdAllocator.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: Stamped as a twin of matched 0x1402900 (unmapped/support/Obj1402900): source copied, names replaced by placeholders; declarations added where its code needs them; parts it does not use are left out.
-// Obj14558b0, Obj14558b0::Function14558b0, Callee14532d0, Callee1441dd0, DataA14558b0, DataA14558b0::unk00, Member1_14558b0, DataA14558b0::unk1598, DataA14558b0::unk1599, a_arg1, a_arg2: GUESS(low) STANDIN; the owner class and the fields are not identified, only how the function uses them
+// Code origin: original. Template from the compiler's standard headers; the source is our own instantiation.
+// Obj14558b0, Part14532d0: GUESS(low) STANDIN; the element is typed by the two destructors it runs, the part by its own
+// first, last, end, count, inlineItems, unk0000, unk1598: GUESS(low)
+// Item1598: from unmapped/support/HookedVector_12735a0.h, labelled there
+// Element1450310: from unmapped/support/Element1450310.h, labelled there
+// Vector14558b0: GUESS(low); a short name for the instance
+// std::vector, std::vector::_Destroy: OBSERVED; from the standard header <vector>
+// bnet::impl::StdAllocator: from unmapped/support/StdAllocator.h, labelled there
 #pragma once
+
+#include <cstddef>
 #include <cstdint>
+#include <vector>
 
-struct DataA14558b0;
+#include "Element1450310.h"
+#include "HookedVector_12735a0.h"
+#include "StdAllocator.h"
 
-struct Member1_14558b0
+// The second part of an element. guess: an array that keeps up to eight items in place and moves them to the heap when more
+// are added.
+struct Part14532d0
 {
-};
+    ~Part14532d0();  // external: 0x14532d0, not reconstructed here
 
-struct DataA14558b0
+    Element1450310* first;  // 00
+    Element1450310* last;   // 08
+    Element1450310* end;    // 10
+    std::size_t count;      // 18
+    // The items in place: a union, because only those that were added are alive.
+    union
+    {
+        Element1450310 inlineItems[8];  // 20
+    };
+};
+static_assert(sizeof(Part14532d0) == 0x3A0, "Part14532d0 size");
+
+// An element of the vector. What it describes is not known.
+struct Obj14558b0
 {
-    std::uint64_t unk00[691];  // 00
-    Member1_14558b0 unk1598;  // 1598
-    std::uint8_t unk1599[927];  // 1599
+    Item1598 unk0000;     // 0000
+    Part14532d0 unk1598;  // 1598
 };
+static_assert(offsetof(Obj14558b0, unk1598) == 0x1598, "Obj14558b0::unk1598 offset");
+static_assert(sizeof(Obj14558b0) == 0x1938, "Obj14558b0 size");
 
-void Callee14532d0(void*);  // declared only
-void Callee1441dd0(void*);  // declared only
+// guess: a vector of the network library, which gives its containers an allocator of its own.
+using Vector14558b0 = std::vector<Obj14558b0, bnet::impl::StdAllocator<Obj14558b0>>;
 
-// The class that owns the function is not identified; this one has a placeholder name.
-class Obj14558b0
-{
-public:
-    void Function14558b0(DataA14558b0* a_arg1, DataA14558b0* a_arg2);
-};
+// Destroys the elements from the first up to, not including, the last. The null test is that of destroy in StdAllocator.h.
+extern template void Vector14558b0::_Destroy(Obj14558b0*, Obj14558b0*);  // compared: 0x14558b0

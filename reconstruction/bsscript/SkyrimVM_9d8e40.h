@@ -1,12 +1,15 @@
-// Source exposure: mixed (pinned image listing and labelled declarations).
+// Source exposure: mixed (pinned image listing and labelled declarations; the FO3 sibling body cited below, no reuse of it known).
 // Code origin: original reconstruction and declaration view.
-// Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+// Adapted bodies: none known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known. It also reports AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext and ScopedSpinLock::~ScopedSpinLock as similar to the FO4 sibling bodies cited below; those files were not opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ac0000_c_o2.cpp:484 resembles ScopedSpinLock::~ScopedSpinLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // BSSpinLock, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock::Lock, BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkyrimVM::QueueWait, g_memoryContext_tls_0x768, AutoMemContext::previous, ScriptRegistryContext, ScopedSpinLock, unknown layout padding: GUESS(low)
+// SkyrimVM::QueueWait, GetMemoryContext, g_memoryContext_tls_0x768, AutoMemContext::previous, ScriptRegistryContext, ScopedSpinLock, unknown layout padding: GUESS(low)
 // GetCurrentThreadId: OBSERVED
 // SkyrimVM::queuedWaitEventLock, SkyrimVM::queuedWaitCalls: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock::owningThread, BSSpinLock::lockCount, WaitCall and its fields, BSScript::IVirtualMachine and its virtual declarations, BSJobs::JobList, VMHandle, VMTypeID, VMStackID, BSFixedString, BSScrapArray, BSTSmartPointer, script types in the virtual declarations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -21,11 +24,14 @@ extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
 enum : std::uint32_t { ScriptRegistryContext = 20 };
 
+// The memory context the calling thread works in at present.
+inline std::uint32_t GetMemoryContext() { return g_memoryContext_tls_0x768; }
+
 class AutoMemContext
 {
 public:
     explicit AutoMemContext(std::uint32_t context) :
-        previous(g_memoryContext_tls_0x768)
+        previous(GetMemoryContext())
     {
         g_memoryContext_tls_0x768 = context;
     }

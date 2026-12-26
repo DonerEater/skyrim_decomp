@@ -1,56 +1,119 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; names from the image's run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
-// Functione0c4b0, Reference_e0c4b0, unknown_e0c4b0, count_e0c4b0, Handle_e0c4b0, tagged_e0c4b0, payload_e0c4b0, Receiver_e0c4b0, Callback_e0c4b0, methods_e0c4b0, gap_e0c4b0, source_e0c4b0, Manager_e0c4b0, actions_e0c4b0, Context_e0c4b0, prefix_e0c4b0, argument_e0c4b0, State_e0c4b0, leading_e0c4b0, context_e0c4b0, reserved_e0c4b0, primary_e0c4b0, unused_e0c4b0, fallback_e0c4b0, mode_e0c4b0, alternate_e0c4b0, rest_e0c4b0, override_e0c4b0, Init_e0c4b0, Update_e0c4b0, manager_e0c4b0: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// StringDHcfcc30, StringDatacfcc30: declared and labelled in the included header
+// GMemoryHeap: EXE_RTTI
+// GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Functione0c4b0, LoadProcess_e0c4b0, Stream_e0c4b0, Name_e0c4b0, ReadString, AddName, target, mode, sprite, movie, otherStream, heap, g_heap3275ae0, position, dataSize, buffer, unk members and Slot members, Target_e0c4b0, Movie_e0c4b0, Sprite_e0c4b0, dataBits, frame, ownStream: GUESS(low); the function is in a table of tag loaders
 #pragma once
 
+#include "StringDHcfcc30.h"
+
 #include <intrin.h>
+
+#include <cstddef>
 #include <cstdint>
 
-struct Reference_e0c4b0 {
-    void* unknown_e0c4b0;
-    long count_e0c4b0;
+class GMemoryHeap
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot0A();
+    virtual void Slot0B();
+    virtual void Free(void* a_memory);  // 0C
 };
 
-struct Handle_e0c4b0 {
-    std::uintptr_t tagged_e0c4b0;
-    std::uintptr_t payload_e0c4b0;
+extern GMemoryHeap* g_heap3275ae0;
+
+// The merged string with the destructor that this function runs inline.
+class Name_e0c4b0 : public StringDHcfcc30
+{
+public:
+    explicit Name_e0c4b0(void* a_heap) : StringDHcfcc30(a_heap) {}
+    ~Name_e0c4b0()
+    {
+        // The two low bits of the pointer are flags.
+        StringDatacfcc30* data = reinterpret_cast<StringDatacfcc30*>(dataBits & ~static_cast<std::uintptr_t>(3));
+        // Strings are shared between threads.
+        if (_InterlockedExchangeAdd(&data->refCount, -1) == 1) {
+            g_heap3275ae0->Free(data);
+        }
+    }
 };
 
-struct Receiver_e0c4b0;
-using Callback_e0c4b0 = void (*)(Receiver_e0c4b0*, Handle_e0c4b0*, void*);
-struct Receiver_e0c4b0 {
-    Callback_e0c4b0* methods_e0c4b0;
-    char gap_e0c4b0[0x30];
-    void* source_e0c4b0;
+struct Target_e0c4b0
+{
+    std::uint64_t unk00[3];  // 00
+    void*         frame;     // 18
 };
 
-struct Manager_e0c4b0 {
-    void (**actions_e0c4b0)(Manager_e0c4b0*, Reference_e0c4b0*);
+class Movie_e0c4b0
+{
+public:
+    virtual void Slot00();
+    virtual void AddName(const Name_e0c4b0& a_name, void* a_frame);  // 01
+
+    std::uint64_t unk08[6];  // 08
+    void*         heap;      // 38
+};
+static_assert(offsetof(Movie_e0c4b0, heap) == 0x38, "Movie_e0c4b0::heap offset");
+
+class Sprite_e0c4b0
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot0A();
+    virtual void Slot0B();
+    virtual void Slot0C();
+    virtual void Slot0D();
+    virtual void Slot0E();
+    virtual void AddName(const Name_e0c4b0& a_name, void* a_frame);  // 0F
 };
 
-struct Context_e0c4b0 {
-    char prefix_e0c4b0[0x18];
-    void* argument_e0c4b0;
+struct Stream_e0c4b0
+{
+    void ReadString(Name_e0c4b0* a_name);  // callee at 0xd795c0
+
+    std::uint8_t  unk000[0x4C];   // 000
+    std::uint32_t position;       // 04C
+    std::uint32_t dataSize;       // 050
+    std::uint64_t unk058;         // 058
+    std::uint8_t* buffer;         // 060
+    std::uint8_t  unk068[0x2E0];  // 068
 };
 
-struct State_e0c4b0 {
-    char leading_e0c4b0[0x18];
-    Context_e0c4b0* context_e0c4b0;
-    char reserved_e0c4b0[0x18];
-    Receiver_e0c4b0* primary_e0c4b0;
-    char unused_e0c4b0[8];
-    char fallback_e0c4b0[0x348];
-    unsigned mode_e0c4b0;
-    Receiver_e0c4b0* alternate_e0c4b0;
-    char rest_e0c4b0[0x48];
-    void* override_e0c4b0;
+struct LoadProcess_e0c4b0
+{
+    std::uint64_t  unk000[3];   // 000
+    Target_e0c4b0* target;      // 018
+    std::uint64_t  unk020[3];   // 020
+    Movie_e0c4b0*  movie;       // 038
+    std::uint64_t  unk040;      // 040
+    Stream_e0c4b0  ownStream;   // 048
+    std::uint32_t  mode;        // 390; 1 while a sprite is read
+    Sprite_e0c4b0* sprite;      // 398
+    std::uint64_t  unk3A0[9];   // 3A0
+    Stream_e0c4b0* otherStream; // 3E8
 };
+static_assert(offsetof(LoadProcess_e0c4b0, mode) == 0x390, "LoadProcess_e0c4b0::mode offset");
+static_assert(offsetof(LoadProcess_e0c4b0, otherStream) == 0x3E8, "LoadProcess_e0c4b0::otherStream offset");
 
-extern "C" {
-    void Init_e0c4b0(Handle_e0c4b0*, void*);
-    void Update_e0c4b0(void*, Handle_e0c4b0*);
-    extern Manager_e0c4b0* manager_e0c4b0;
-}
-
-void Functione0c4b0(State_e0c4b0* state);
+void Functione0c4b0(LoadProcess_e0c4b0* a_process);  // compared: 0xe0c4b0

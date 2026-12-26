@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb82f10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "totals added in place to owner and record",
+        "helpers taking the info record by value (worse)"
+      ],
+      "still_differs": "the target reads the four constraint-info totals once; the draft rereads three from the stack record after the owner's stores",
+      "suspected_cause": "aliasing between owner and record stores; the CrashLogger prototype lists one parameter where the function takes three; no shared constraint model",
+      "best_similarity": 88.8,
+      "similarity_basis": "aligned matching bytes of the best compare (414 of 466)",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/b82f10/1"
+      }
+    }
+  ]
+}

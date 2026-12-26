@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x181f50",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "match with a new marker-array class and the shared BSTArray (dropped at the pre-submit screen)"
+      ],
+      "still_differs": "none in bytes; the callee at 0x18d300 and the marker array are already modelled differently on main",
+      "suspected_cause": "three models of the marker array (FreeFunction_18d300.h, ExtraUsedMarkers_1820a0.h) need folding first",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

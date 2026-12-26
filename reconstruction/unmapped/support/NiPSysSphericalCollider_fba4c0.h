@@ -2,23 +2,26 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // NiPSysSphericalCollider: CRASHLOGGER_PDB(59818@2026.10.24)
-// SphereColliderVec3, SphereColliderMat3, SphereColliderBase, g_sphereColliderZeroVec, g_sphereColliderIdentityMat: GUESS(low)
+// SphereColliderVec3, SphereColliderMat3, SphereColliderBase, g_sphereColliderZeroVec, g_sphereColliderIdentityMat, SphereColliderRawVec3, x, y, z, m, unk08, colliderObj40, radius48, flags4C, scaledRadius50, lastPos54, worldRot60, worldPos84, worldScale90, invWorldRot94, invWorldPosB8, invWorldScaleC4, a_bounce, a_spawnOnCollide, a_dieOnCollide, a_spawnModifier, a_colliderObj, a_radius, a_rhs: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+// A point that starts as the global zero vector.
 struct SphereColliderVec3
 {
     float x;
     float y;
     float z;
 
+    // Copies the global zero vector.
     SphereColliderVec3();
 };
 
 extern SphereColliderVec3 g_sphereColliderZeroVec;
 
+// Copies the global zero vector into the point.
 inline SphereColliderVec3::SphereColliderVec3()
     : x(g_sphereColliderZeroVec.x)
     , y(g_sphereColliderZeroVec.y)

@@ -4,6 +4,7 @@
 // RegisterLoader, CreateFromStream, SaveToStream, Copy, CreateArray, DeleteArray, Interpolate, Equal, FillDerivedVals: SYMBOLS(tesv-2013-map); the map has these names on NiFloatKey, identity with these functions unproven
 // NiAnimationKey::RegisterSupportedFunctions: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name from include/NiAnimationKey.h, where the base class has it
 // NiFloatKey_f6ea40: GUESS(low); the class behind it is told by the equality function the unit registers, 0xf6ec60, which NiFloatKey_f6eb80.h gives to NiFloatKey
+// NiFloatKeyautoloader, NiFloatKeyautoloaderresult, theNiFloatKeyautoloader: SYMBOLS(tesv-2013-map); as in the merged NiBezPosKey_e67e0.h
 // stream, count, keys, destination, source, time, key0, key1, result, keySize, content, type: GUESS(low)
 #pragma once
 
@@ -26,3 +27,13 @@ protected:
     static bool Equal(const void* key0, const void* key1);  // callee at 0xf6ec60, declared only
     static void FillDerivedVals(NiAnimationKey* keys, unsigned int count, unsigned char keySize);  // callee at 0xf6ef20, declared only
 };
+
+// The result of the registration.
+extern int NiFloatKeyautoloaderresult;  // 0x331eccc
+
+// Registers the loader while the program starts.
+struct NiFloatKeyautoloader
+{
+    NiFloatKeyautoloader() { NiFloatKeyautoloaderresult = NiFloatKey_f6ea40::RegisterLoader(); }
+};
+extern NiFloatKeyautoloader theNiFloatKeyautoloader;  // compared initializer: 0xe5dc0

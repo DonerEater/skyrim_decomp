@@ -17,6 +17,21 @@ parse, but on a PR with functions they count as `incomplete`. For a large PR you
 across several fresh subagents by whole units and merge their Coverage lines into one result. Each is still
 the author's own pre-filter.
 
+After a fix you do not have to read every part again. A part may stand at the new head when all of this holds:
+
+- its result was `ready`, from a brief whose rules have not changed since;
+- none of its units changed since the head it was read at (`.cpp` or `.h`, added, edited, renamed or deleted);
+- no file changed since then, a header of the PR or from `main` alike, is included by its units, directly or
+  through other headers;
+- it did not depend on anything else that changed, such as `AGENTS.md`, `docs/code-rules.md`, `PROVENANCE.md`
+  or a definition in another unit.
+
+If in doubt, read the part again. New fresh-context subagents read every other unit of the PR, including every
+new or changed one, and every other changed file in the PR diff, so that each file in the result was read as it
+is now. Merge the results into one comment with the new head: keep the standing parts' Coverage statuses, check
+counts and advisory findings, and add one `- Advisory:` line naming the units carried over and the first 8
+characters of the head they were read at.
+
 For `not-ready`, fix the blocking findings, push, start a new fresh-context subagent and post its
 new result. Reviewers wait for `ready` for the current head. An older result still applies if
 every subsequent commit did one of these:
@@ -39,6 +54,21 @@ as an advisory finding). Check the PR head before and after reading the diff and
 State your exact model ID honestly. You must not claim to be independent or the project's reviewer.
 If you cannot identify your model, say so instead of inventing an ID.
 
+A string literal is an exception (docs/authorizations.md, #4950); `extern const char` stays the default. Allowed:
+the empty string; an accepted open-source library's own text (`// literal: LIBRARY`); short functional text (keys,
+identifiers, extensions, path parts, format specifiers) whose characters or length the compiled code itself uses, after
+the `extern` form was tried and did not match (`// literal: OBSERVED; <reason>`). Under String literals count as
+blocking any added literal that is prose (dialogue, book, quest, UI or other), script or shader source, part of a
+table or bulk list, used only by address, a placeholder or spelled another way, and any whose comment's reason the
+function does not show. A `static_assert` message, an `#include` path and the `"C"` of `extern "C"` are not
+literals under this rule (`tools/literal_policy.py` exempts them): do not count them there. Game text or a
+description of target instructions in one is still a blocking finding.
+A table a function fills: references only, any length; values of the game's data, at most 8
+entries in one table, not split (`docs/authorizations.md`, #5173). A longer table of such values, or one split
+to stay within 8, is a blocking finding. A code from the program's own enum (a result or kind number the code computes
+or tests, not a form ID or other identifier taken from the game's data) is an enumerator value, not a code of the game's
+data; a default-object slot number the code looks up at run time is an enumerator value.
+
 For each check below, replace the placeholder with a count or "none found". Add public file paths
 and function RVAs where relevant. Check for placeholder or copied target literals, attributes
 justified solely by a byte match (e.g. noinline or forced inlining), missing or conflicting
@@ -46,6 +76,8 @@ SIBLING/SYMBOLS/CRASHLOGGER_PDB labels and original-vs-adapted headers. An inlin
 `// noexcept:` comment citing a terminate state in the target's exception data and a GUESS(low)
 helper name is evidence-backed, not byte-only (docs/code-rules.md, R38); do not count it. Check any target-instruction
 descriptions, game-derived names in drafts and unsupported claims against the allowed sources.
+A `// Update 1:` line says why a unit is Havok code and how the usual compiler, 19.00.23918, differed. Count it as blocking
+when either statement is false, unsupported or names only a register difference (docs/authorizations.md).
 
 Read every function listed under Coverage. Give each one a status: ok (read, no finding), advisory,
 blocking, or unchanged (allowed only where the list says so: the unit already had it on main and the

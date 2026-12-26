@@ -52,9 +52,13 @@ def file_problems(name, new, old):
     return header_budget_problems(shown, header, old_header) + edited_header_problems(shown, new, header)
 
 
-def check(root, base, head):
-    return [problem for name in changed_units(root, base, head)
-            for problem in file_problems(name, blob(root, head, name), blob(root, base, name))]
+def check(root, base, head, *, read_texts=None):
+    names = changed_units(root, base, head)
+    if read_texts is None:
+        return [problem for name in names
+                for problem in file_problems(name, blob(root, head, name), blob(root, base, name))]
+    new, old = read_texts(head, names), read_texts(base, names)
+    return [problem for name in names for problem in file_problems(name, new[name], old[name])]
 
 
 def main(argv=None):

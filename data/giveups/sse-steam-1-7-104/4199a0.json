@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4199a0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "free step in a helper that does not throw",
+        "texture pointers with reset and with assignment from null"
+      ],
+      "still_differs": "The target reserves one more stack slot and has six states without an action in its exception data.",
+      "suspected_cause": "The global array that is freed first is probably a class of its own whose scopes leave the empty states.",
+      "best_similarity": 0.91,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

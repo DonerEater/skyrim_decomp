@@ -1,86 +1,47 @@
-// Source exposure: mixed (community PDB declarations; compared functions from the pinned image).
-// Code origin: original implementation based on the pinned game build.
-// SPDX-License-Identifier: CC0-1.0
-// NiParticleMeshes, NiParticleMeshes::SetSelectiveUpdateFlags_140C89470: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiParticles, NiAVObject, NiParticleMeshesData, SetSelectiveUpdateFlags, modelData, meshRoot, flags: GUESS(low)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the sibling source named below; the pinned image listing; through BSGeometry.h, community declarations and CrashLogger PDB names; through NiAVObject.h, community declarations, CrashLogger PDB names, sibling sources and Address Library names; through NiObject.h, community declarations)
+// Code origin: original; written from the pinned image listing, names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niparticlemeshes.cpp:89 (similar body: NiParticleMeshes::SetSelectiveUpdateFlags, CC0-1.0; found by a review after drafting, nothing adapted)
+// NiParticleMeshes::SetSelectiveUpdateFlags: CRASHLOGGER_PDB(59818@2026.10.24); the public name ends in an address, which is dropped
+// NiParticleMeshes, NiParticles, NiParticleMeshesData, NiParticlesData: EXE_RTTI
+// m_spParticleMeshes: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in NiParticleMeshesData_f152b0.h
+// NiParticles::particleData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// unk10, unk160, meshes, kSelectiveUpdateRigid, a_selectiveUpdate, a_selectiveUpdateTransforms, a_rigid: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 
-class NiAVObject
+#include "gamebryo/nimain/BSGeometry.h"
+
+class NiParticlesData : public NiObject
 {
 public:
-    virtual ~NiAVObject();  // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_selectiveUpdateTransforms, bool& a_rigid);  // 2B (0x158)
-
-    std::uint8_t unk08[0xEC];  // 08
-    std::uint32_t flags;  // F4
+    std::uint8_t unk10[0x80];  // 10
 };
-static_assert(offsetof(NiAVObject, flags) == 0xF4, "flags offset");
 
-struct NiParticleMeshesData
-{
-    std::uint8_t unk00[0x90];  // 00
-    NiAVObject* meshRoot;  // 90
-};
-static_assert(offsetof(NiParticleMeshesData, meshRoot) == 0x90, "meshRoot offset");
-
-class NiParticles
+class NiParticleMeshesData : public NiParticlesData
 {
 public:
-    virtual ~NiParticles();
-    void SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_selectiveUpdateTransforms, bool& a_rigid);
-
-    std::uint8_t unk08[0x150];  // 08
-    NiParticleMeshesData* modelData;  // 158
+    NiPointer<NiAVObject> m_spParticleMeshes;  // 90; NiObject in NiParticleMeshesData_f152b0.h, here the type whose virtual function is called
 };
-static_assert(offsetof(NiParticles, modelData) == 0x158, "modelData offset");
+static_assert(offsetof(NiParticleMeshesData, m_spParticleMeshes) == 0x90, "NiParticleMeshesData::m_spParticleMeshes offset");
 
+class NiParticles : public BSGeometry
+{
+public:
+    NiPointer<NiParticlesData> particleData;  // 158
+    std::uint64_t              unk160;     // 160
+};
+static_assert(sizeof(NiParticles) == 0x168, "NiParticles size");
+
+// A particle object whose particles are drawn from one mesh.
 class NiParticleMeshes : public NiParticles
 {
 public:
-    void SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_selectiveUpdateTransforms, bool& a_rigid);  // compared: 0xf15e40
+    // The bit of NiAVObject::flags that marks a rigid object: the flag this override also reports as false.
+    static constexpr std::uint32_t kSelectiveUpdateRigid = 1u << 4;
+
+    void SetSelectiveUpdateFlags(bool& a_selectiveUpdate, bool a_selectiveUpdateTransforms, bool& a_rigid) override;  // 2B
 };

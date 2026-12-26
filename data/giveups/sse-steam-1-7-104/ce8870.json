@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xce8870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "six address and size spellings",
+        "bool free-flag helper (closed the flag test)"
+      ],
+      "still_differs": "the target rebuilds the lower block data address from its header; spellings fold it back or compare headers instead",
+      "suspected_cause": "a block-header accessor of the heap class not yet modelled; needs the method on the merged MemoryHeap_cecc40.h",
+      "best_similarity": 71.68,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

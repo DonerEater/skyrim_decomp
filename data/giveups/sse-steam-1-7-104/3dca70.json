@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3dca70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "table walk from the matched scatter table unit, unique append to a scratch array",
+        "visitor by reference, list walked between empty-aware begin and end, mismatch tested first",
+        "walk helpers made members of the map, as in the matched scatter table unit",
+        "one list is handled by a helper",
+        "list helper takes the visitor"
+      ],
+      "still_differs": "the draft is 21 bytes longer; the registers and the layout of the loops differ",
+      "suspected_cause": "the walk helper of the map",
+      "best_similarity": 66.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3dca70/1"
+      }
+    }
+  ]
+}

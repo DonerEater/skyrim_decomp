@@ -908,7 +908,11 @@ def render_unit(unit, drafted_by=None, repo=None):
         '\n\n'.join(defs),
         '',
     ]
-    return unit['header'], '\n'.join(header), unit['compiled'], '\n'.join(source)
+    header_text_, source_text = '\n'.join(header), '\n'.join(source)
+    # VS 2005 has no <cstdint> (or <stdint.h>), so a unit on its recipes starts without it unless it is needed.
+    if recipe and '/msvc-14.00.50727-' in recipe and not re.search(r'\bstd::u?int\d', header_text_ + source_text):
+        header_text_ = header_text_.replace('#include <cstdint>\n', '')
+    return unit['header'], header_text_, unit['compiled'], source_text
 
 
 def base_form_lines(p):

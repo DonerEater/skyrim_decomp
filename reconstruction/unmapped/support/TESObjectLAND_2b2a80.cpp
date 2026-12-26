@@ -14,9 +14,9 @@ bool TESObjectLAND::AllocateLoadedData()
 {
     TESObjectLANDLoadScope scope;
     if (loaded) {
-        if (TESObjectLANDLoadReplace) {
+        if (TESObjectLANDLoadReplace_tls_0x5d9) {
             TESObjectLANDLoadRelease(this);
-            TESObjectLANDLoadReplaced = true;
+            TESObjectLANDLoadReplaced_tls_0x5da = true;
         } else {
             return false;
         }
@@ -38,7 +38,7 @@ bool TESObjectLAND::AllocateLoadedData()
             loaded->colors[quadrant][vertex].x = 255;
             loaded->colors[quadrant][vertex].y = 255;
             loaded->colors[quadrant][vertex].z = 255;
-// The entire weight array is cleared for every vertex.
+            // NOTE: original clears the weights of all quadrants and vertices once per vertex, not only this vertex's own.
             std::memset(loaded->weights, 0, sizeof(loaded->weights));
         }
         std::memset(loaded->textures[quadrant], 0, sizeof(loaded->textures[quadrant]));

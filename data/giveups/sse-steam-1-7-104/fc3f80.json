@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfc3f80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "initializers",
+        "assignments",
+        "member classes",
+        "shared pointers"
+      ],
+      "still_differs": "everything except the place of one moved instruction",
+      "suspected_cause": "the type of the two fields that are cleared first",
+      "best_similarity": 85.11,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

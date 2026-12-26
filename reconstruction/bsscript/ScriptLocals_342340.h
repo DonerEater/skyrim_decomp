@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ScriptLocals, ScriptLocals::localList: CRASHLOGGER_PDB(59818@2026.10.24)
 // ScriptLocals::SetVariableValue, ScriptLocals::GetVariableValue, ScriptLocals::unk00, ScriptVariable, ScriptVariable::id, ScriptVariable::value, VariableList342340, VariableList342340::item, VariableList342340::next, VariableList342340::IsEmpty: GUESS(low)
-// VariableInfo342340, VariableInfo342340::id, VariableInfo342340::unk00, t_infoOwner342340, t_info342340, t_infoData342340, t_infoIndex342340, t_valueOwner3423d0, t_valueID3423d0, t_value3423d0, kNoInfoIndex342340, a_id, a_value: GUESS(low)
+// VariableInfo342340, VariableInfo342340::id, VariableInfo342340::unk00, t_infoOwner_tls_0x628, t_info_tls_0x618, t_infoData_tls_0x608, t_infoIndex_tls_0x610, t_valueOwner_tls_0x638, t_valueID_tls_0x614, t_value_tls_0x630, kNoInfoIndex342340, a_id, a_value: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -38,15 +38,15 @@ struct VariableInfo342340
 constexpr std::int32_t kNoInfoIndex342340 = -1;
 
 // The cache of the last variable description looked up on this thread.
-extern __declspec(thread) ScriptLocals* t_infoOwner342340;
-extern __declspec(thread) VariableInfo342340* t_info342340;
-extern __declspec(thread) void* t_infoData342340;
-extern __declspec(thread) std::int32_t t_infoIndex342340;
+extern __declspec(thread) ScriptLocals* t_infoOwner_tls_0x628;
+extern __declspec(thread) VariableInfo342340* t_info_tls_0x618;
+extern __declspec(thread) void* t_infoData_tls_0x608;
+extern __declspec(thread) std::int32_t t_infoIndex_tls_0x610;
 
 // The cache of the last variable read on this thread.
-extern __declspec(thread) ScriptLocals* t_valueOwner3423d0;
-extern __declspec(thread) std::uint32_t t_valueID3423d0;
-extern __declspec(thread) ScriptVariable* t_value3423d0;
+extern __declspec(thread) ScriptLocals* t_valueOwner_tls_0x638;
+extern __declspec(thread) std::uint32_t t_valueID_tls_0x614;
+extern __declspec(thread) ScriptVariable* t_value_tls_0x630;
 
 // A partial view of the variables of a running script.
 class ScriptLocals

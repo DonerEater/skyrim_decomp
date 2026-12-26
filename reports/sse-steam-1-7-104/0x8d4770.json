@@ -1,0 +1,339 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "a8118bd44165d5ce1184b4ef487b6e2f77eb17589d30a85a43daaca74d2b2447",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/combat/BSTArrayAllocatorFunctor_873e50.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorExpression.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorSavedData.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTreeActionEquipmentSelector_87a740.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTreeUseCover_8d4770.cpp",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTreeUseCover_8d4770.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h",
+          "reconstruction/skyrim/ai/combat/CombatBlackboardFlag_b04e0.h",
+          "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+          "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "26b475c5d8c43afe1ae2e2e283b0f7d90b0998e6",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "21d155d7541eafbf9c5e72f19bcaa382dc4414f3",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "408894c72479b5e32f3586afe625b0bab958c7ee552b9c56d9295dfdac896a6e",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "be75737b2cd557df49dfbf45071101ab092b82a8162fd2b994a187b405c18647",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51994616575,
+    "rva": "0x8d4770",
+    "schema": 2,
+    "source_sha256": "563e0b76352def4b2bb90fa8a8595e8d4438d188a6032e9d6c68bd13b4a37459",
+    "status": "pass",
+    "symbols": [
+      "?BuildTree@CombatBehaviorTreeUseCover@@UEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "408894c72479b5e32f3586afe625b0bab958c7ee552b9c56d9295dfdac896a6e",
+      "normalized_sha256": "be75737b2cd557df49dfbf45071101ab092b82a8162fd2b994a187b405c18647",
+      "rva": 9258864,
+      "size": 1925
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeUseCover_8d4770.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x8d4770",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "4a47befcab44aadbc1a2a9136620fe267555049bd330ecc7d63bd08f5174e5b2",
+          "code_sections": 24,
+          "object_sha256": "a8118bd44165d5ce1184b4ef487b6e2f77eb17589d30a85a43daaca74d2b2447"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 584,
+          "code_bytes_exact": 1341,
+          "code_bytes_total": 1925,
+          "eh": {
+            "bytes": 776,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 85,
+            "ref_fields": 85,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 45,
+              "unwind_map_entry": 34
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 92,
+          "funclet_bytes_exact": 346,
+          "funclet_bytes_total": 438,
+          "funclet_end_evidence": {
+            "compared-code": 5,
+            "int3-padding": 1,
+            "pdata-end": 9,
+            "pdata-start": 8
+          },
+          "funclet_ranges": [
+            [
+              23814478,
+              32
+            ],
+            [
+              23814510,
+              12
+            ],
+            [
+              23814522,
+              12
+            ],
+            [
+              23814534,
+              12
+            ],
+            [
+              23814546,
+              12
+            ],
+            [
+              23814558,
+              32
+            ],
+            [
+              23814590,
+              12
+            ],
+            [
+              23814602,
+              32
+            ],
+            [
+              23814634,
+              12
+            ],
+            [
+              23814646,
+              12
+            ],
+            [
+              23814658,
+              29
+            ],
+            [
+              23814687,
+              12
+            ],
+            [
+              23814699,
+              29
+            ],
+            [
+              23814728,
+              12
+            ],
+            [
+              23814740,
+              29
+            ],
+            [
+              23814769,
+              12
+            ],
+            [
+              23814781,
+              29
+            ],
+            [
+              23814810,
+              12
+            ],
+            [
+              23814822,
+              29
+            ],
+            [
+              23814851,
+              12
+            ],
+            [
+              23814863,
+              12
+            ],
+            [
+              23814875,
+              29
+            ],
+            [
+              23814904,
+              12
+            ]
+          ],
+          "funclet_sections": 23,
+          "relocations_by_type": {
+            "REL32": 160,
+            "REL32_1": 9
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 96,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 10
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9258864,
+          "size": 1925,
+          "symbol": "?BuildTree@CombatBehaviorTreeUseCover@@UEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeUseCover_8d4770.cpp",
+          "source_revision": "563e0b76352def4b2bb90fa8a8595e8d4438d188a6032e9d6c68bd13b4a37459"
+        },
+        "symbol_map_sha256": "026ee330d0527ea234b81bb939114ff624bfee4bb94ac2673562907f67d6c640",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8d4770"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeUseCover_8d4770.cpp",
+    "digest": "563e0b76352def4b2bb90fa8a8595e8d4438d188a6032e9d6c68bd13b4a37459",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/combat/BSTArrayAllocatorFunctor_873e50.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorExpression.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorSavedData.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTreeActionEquipmentSelector_87a740.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNodeObject2_8d4770.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTreeUseCover_8d4770.cpp",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTreeUseCover_8d4770.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h",
+      "reconstruction/skyrim/ai/combat/CombatBlackboardFlag_b04e0.h",
+      "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+      "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/026ee330d0527ea234b81bb939114ff624bfee4bb94ac2673562907f67d6c640.json",
+    "sha256": "026ee330d0527ea234b81bb939114ff624bfee4bb94ac2673562907f67d6c640"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

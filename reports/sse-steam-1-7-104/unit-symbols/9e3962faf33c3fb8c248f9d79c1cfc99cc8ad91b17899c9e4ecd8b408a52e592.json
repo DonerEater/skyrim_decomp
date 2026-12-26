@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-vjoccaix-c2jx5vt7-vzr6vyab-tgckygox-b6zvpaln-qdyn47zu-mkdq": {
+      "rva": 946112,
+      "size": 213
+    },
+    "?ms_registered_331f091@NiStepPosKey_e6fc0@@2_NA": {
+      "rva": 53604497,
+      "size": null
+    },
+    "?NiStepPosKeyautoloaderresult@@3HA": {
+      "rva": 53604492,
+      "size": null
+    },
+    "?CreateFromStream_f93010@NiStepPosKey_e6fc0@@SAPEAVNiAnimationKey@@AEAVNiStream@@I@Z": {
+      "rva": 16330768,
+      "size": null
+    },
+    "?ms_loaders_331de00@NiAnimationKeyTables_e67e0@@2PAP6APEAVNiAnimationKey@@AEAVNiStream@@I@ZA": {
+      "rva": 53599744,
+      "size": null
+    },
+    "?SaveToStream_f93120@NiStepPosKey_e6fc0@@SAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z": {
+      "rva": 16331040,
+      "size": null
+    },
+    "?ms_saves_331e940@NiAnimationKeyTables_e67e0@@2PAP6AXAEAVNiStream@@PEAVNiAnimationKey@@I@ZA": {
+      "rva": 53602624,
+      "size": null
+    },
+    "?Copy_f93180@NiStepPosKey_e6fc0@@SAXPEAVNiAnimationKey@@PEBV2@@Z": {
+      "rva": 16331136,
+      "size": null
+    },
+    "?ms_copies_331e4c0@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@PEBV2@@ZA": {
+      "rva": 53601472,
+      "size": null
+    },
+    "?CreateArray_f931a0@NiStepPosKey_e6fc0@@SAPEAVNiAnimationKey@@I@Z": {
+      "rva": 16331168,
+      "size": null
+    },
+    "?ms_arrays_331e5e0@NiAnimationKeyTables_e67e0@@2PAP6APEAVNiAnimationKey@@I@ZA": {
+      "rva": 53601760,
+      "size": null
+    },
+    "?DeleteArray_f93260@NiStepPosKey_e6fc0@@SAXPEAVNiAnimationKey@@@Z": {
+      "rva": 16331360,
+      "size": null
+    },
+    "?ms_deletes_331e700@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@@ZA": {
+      "rva": 53602048,
+      "size": null
+    },
+    "?ComputeMaxCurvature_f93490@NiStepPosKey_e6fc0@@SAMPEAVNiAnimationKey@@I@Z": {
+      "rva": 16331920,
+      "size": null
+    },
+    "?ms_curves_331df20@NiAnimationKeyTables_e67e0@@2PAP6AMPEAVNiAnimationKey@@I@ZA": {
+      "rva": 53600032,
+      "size": null
+    },
+    "?Interpolate_f934a0@NiStepPosKey_e6fc0@@SAXMPEBVNiAnimationKey@@0PEAX@Z": {
+      "rva": 16331936,
+      "size": null
+    },
+    "?ms_interps_331e040@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA": {
+      "rva": 53600320,
+      "size": null
+    },
+    "?InterpolateD1_f934f0@NiStepPosKey_e6fc0@@SAXMPEBVNiAnimationKey@@0PEAX@Z": {
+      "rva": 16332016,
+      "size": null
+    },
+    "?ms_interpd1s_331e160@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA": {
+      "rva": 53600608,
+      "size": null
+    },
+    "?InterpolateD2_f93530@NiStepPosKey_e6fc0@@SAXMPEBVNiAnimationKey@@0PEAX@Z": {
+      "rva": 16332080,
+      "size": null
+    },
+    "?ms_interpd2s_331e280@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA": {
+      "rva": 53600896,
+      "size": null
+    },
+    "?Equal_f93610@NiStepPosKey_e6fc0@@SA_NAEBVNiAnimationKey@@0@Z": {
+      "rva": 16332304,
+      "size": null
+    },
+    "?ms_equals_331e3a0@NiAnimationKeyTables_e67e0@@2PAP6A_NAEBVNiAnimationKey@@0@ZA": {
+      "rva": 53601184,
+      "size": null
+    },
+    "?FillDerivedVals_f93620@NiStepPosKey_e6fc0@@SAXPEAVNiAnimationKey@@IE@Z": {
+      "rva": 16332320,
+      "size": null
+    },
+    "?ms_fillderived_331ea60@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@IE@ZA": {
+      "rva": 53602912,
+      "size": null
+    },
+    "?Insert_f932b0@NiStepPosKey_e6fc0@@SA_NMAEAPEAVNiAnimationKey@@AEAI@Z": {
+      "rva": 16331440,
+      "size": null
+    },
+    "?ms_inserts_331e820@NiAnimationKeyTables_e67e0@@2PAP6A_NMAEAPEAVNiAnimationKey@@AEAI@ZA": {
+      "rva": 53602336,
+      "size": null
+    },
+    "?ms_keysizes_331eb80@NiAnimationKeyTables_e67e0@@2PAEA": {
+      "rva": 53603200,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-vjoccaix-c2jx5vt7-vzr6vyab-tgckygox-b6zvpaln-qdyn47zu-mkdq",
+        "rva": "0xe6fc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_registered_331f091@NiStepPosKey_e6fc0@@2_NA",
+        "rva": "0x331f091",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NiStepPosKeyautoloaderresult@@3HA",
+        "rva": "0x331f08c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateFromStream_f93010@NiStepPosKey_e6fc0@@SAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
+        "rva": "0xf93010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_loaders_331de00@NiAnimationKeyTables_e67e0@@2PAP6APEAVNiAnimationKey@@AEAVNiStream@@I@ZA",
+        "rva": "0x331de00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveToStream_f93120@NiStepPosKey_e6fc0@@SAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
+        "rva": "0xf93120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_saves_331e940@NiAnimationKeyTables_e67e0@@2PAP6AXAEAVNiStream@@PEAVNiAnimationKey@@I@ZA",
+        "rva": "0x331e940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Copy_f93180@NiStepPosKey_e6fc0@@SAXPEAVNiAnimationKey@@PEBV2@@Z",
+        "rva": "0xf93180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_copies_331e4c0@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@PEBV2@@ZA",
+        "rva": "0x331e4c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CreateArray_f931a0@NiStepPosKey_e6fc0@@SAPEAVNiAnimationKey@@I@Z",
+        "rva": "0xf931a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_arrays_331e5e0@NiAnimationKeyTables_e67e0@@2PAP6APEAVNiAnimationKey@@I@ZA",
+        "rva": "0x331e5e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DeleteArray_f93260@NiStepPosKey_e6fc0@@SAXPEAVNiAnimationKey@@@Z",
+        "rva": "0xf93260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_deletes_331e700@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@@ZA",
+        "rva": "0x331e700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeMaxCurvature_f93490@NiStepPosKey_e6fc0@@SAMPEAVNiAnimationKey@@I@Z",
+        "rva": "0xf93490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_curves_331df20@NiAnimationKeyTables_e67e0@@2PAP6AMPEAVNiAnimationKey@@I@ZA",
+        "rva": "0x331df20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Interpolate_f934a0@NiStepPosKey_e6fc0@@SAXMPEBVNiAnimationKey@@0PEAX@Z",
+        "rva": "0xf934a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_interps_331e040@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA",
+        "rva": "0x331e040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InterpolateD1_f934f0@NiStepPosKey_e6fc0@@SAXMPEBVNiAnimationKey@@0PEAX@Z",
+        "rva": "0xf934f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_interpd1s_331e160@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA",
+        "rva": "0x331e160",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InterpolateD2_f93530@NiStepPosKey_e6fc0@@SAXMPEBVNiAnimationKey@@0PEAX@Z",
+        "rva": "0xf93530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_interpd2s_331e280@NiAnimationKeyTables_e67e0@@2PAP6AXMPEBVNiAnimationKey@@0PEAX@ZA",
+        "rva": "0x331e280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Equal_f93610@NiStepPosKey_e6fc0@@SA_NAEBVNiAnimationKey@@0@Z",
+        "rva": "0xf93610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_equals_331e3a0@NiAnimationKeyTables_e67e0@@2PAP6A_NAEBVNiAnimationKey@@0@ZA",
+        "rva": "0x331e3a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillDerivedVals_f93620@NiStepPosKey_e6fc0@@SAXPEAVNiAnimationKey@@IE@Z",
+        "rva": "0xf93620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_fillderived_331ea60@NiAnimationKeyTables_e67e0@@2PAP6AXPEAVNiAnimationKey@@IE@ZA",
+        "rva": "0x331ea60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert_f932b0@NiStepPosKey_e6fc0@@SA_NMAEAPEAVNiAnimationKey@@AEAI@Z",
+        "rva": "0xf932b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_inserts_331e820@NiAnimationKeyTables_e67e0@@2PAP6A_NMAEAPEAVNiAnimationKey@@AEAI@ZA",
+        "rva": "0x331e820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_keysizes_331eb80@NiAnimationKeyTables_e67e0@@2PAEA",
+        "rva": "0x331eb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

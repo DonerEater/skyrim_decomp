@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1537460",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "temporary NiPoint3 negation and sum, NiPointer arrow, camera projection call and accumulator eye position as a point"
+      ],
+      "still_differs": "nothing in bytes; the camera, the shadow scene node and the scene camera owner would be second models",
+      "suspected_cause": "needs a canonical NiCamera with the projection update and the shadow scene node off the declarations family",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes; a local pass with a stand-in",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/1537460/1"
+      }
+    }
+  ]
+}

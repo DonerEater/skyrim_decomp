@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10a0410",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "not drafted"
+      ],
+      "still_differs": "the unit would also emit the deleting destructor at 0x10a0540, which has no accepted unit",
+      "suspected_cause": "reconstruct 0x10a0540 first or together",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

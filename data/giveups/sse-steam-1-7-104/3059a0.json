@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3059a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "composed transform written with matrix and point operators; matrix product built through a nine-value constructor in row order",
+        "point assignment copies each component; matrix product factors written with the argument first",
+        "matrix product in row order kept in a named local before assignment",
+        "composed transform with matrix and point operators under the fast float recipe",
+        "operator form filling a named matrix element by element under the fast float recipe; element by element matrix product under the fast float recipe",
+        "element by element product with the argument factor first under the fast float recipe",
+        "matrix product as two nested loops under the fast float recipe; matrix elements assigned row by row under the fast float recipe"
+      ],
+      "still_differs": "the draft is 13 bytes longer and saves one more value",
+      "suspected_cause": "how the product of the two matrices is written",
+      "best_similarity": 33.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3059a0/1"
+      }
+    }
+  ]
+}

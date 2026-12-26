@@ -40,9 +40,9 @@ class Config:
     image: Path
     table: Path
     auto_deploy: bool
-    sample_limit: int
     low_disk_hook: list
     extra_env: dict
+    macos_interactive: bool = True
 
     @property
     def work(self):
@@ -64,7 +64,7 @@ class Config:
     def env(self):
         env = {**os.environ, **self.extra_env}
         env.update(SR_BOT_LOGIN=self.login, SR_BOT_ROOT=str(self.root), SR_BOT_SRC=str(self.source),
-                   SR_BOT_PIN=str(self.pin), SR_BOT_PYTHON=sys.executable, SR_BOT_DRY_RUN_LIMIT=str(self.sample_limit),
+                   SR_BOT_PIN=str(self.pin), SR_BOT_PYTHON=sys.executable,
                    SR_RUNNERS_CONFIG=str(self.runners), SR_TARGET_IMAGE=str(self.image),
                    SR_FUNCTION_TABLE=str(self.table), PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8',
                    PYTHONUTF8='1',  # Windows' default would write a tracked file as cp1252 when a tool names no encoding
@@ -97,16 +97,16 @@ def load_config(path):
         raise ValueError('auto_deploy must be true or false')
     if auto_deploy and source == root:
         raise ValueError('auto_deploy requires a separate bot_source checkout')
-    limit = raw.get('dry_run_sample', 10)
-    if type(limit) is not int or limit < 1:
-        raise ValueError('dry_run_sample must be a positive integer')
+    macos_interactive = raw.get('macos_interactive', True)
+    if not isinstance(macos_interactive, bool):
+        raise ValueError('macos_interactive must be true or false')
     hook, extra = raw.get('low_disk_hook', []), raw.get('extra_env', {})
     if not isinstance(hook, list) or any(not isinstance(arg, str) or not arg for arg in hook):
         raise ValueError('low_disk_hook must be an argument list')
     if not isinstance(extra, dict) or any(not isinstance(value, str) for value in extra.values()):
         raise ValueError('extra_env must map names to strings')
     return Config(path, login, root, source, at_root('runners_config'), at_root('target_image'),
-                  at_root('function_table'), auto_deploy, limit, hook, extra)
+                  at_root('function_table'), auto_deploy, hook, extra, macos_interactive)
 
 
 def runners_template(platform):
@@ -145,7 +145,6 @@ runners_config = {json.dumps(str(runners_path), ensure_ascii=False)}
 target_image = ""  # your legally obtained, pinned image
 function_table = ".local/analysis/functions.jsonl"
 auto_deploy = false
-dry_run_sample = 10
 # Optional local command and arguments to run before startup.
 low_disk_hook = []
 
@@ -262,11 +261,15 @@ def check(config, platform=sys.platform, run=subprocess.run, which=shutil.which)
     return problems
 
 
-def service_definition(platform, name, argv, identity=''):
+def service_definition(platform, name, argv, identity='', *, macos_interactive=True):
     """The platform service definition. Arguments are kept out of a shell."""
     if platform == 'darwin':
-        return plistlib.dumps(dict(Label=name, ProgramArguments=argv, RunAtLoad=True,
-                                   KeepAlive=True, ThrottleInterval=DELAY))
+        # launchd throttles the CPU and disk use of a job that names no type, and its children inherit that: on a busy
+        # machine the compiles then get almost no time at all.
+        job = dict(Label=name, ProgramArguments=argv, RunAtLoad=True, KeepAlive=True, ThrottleInterval=DELAY)
+        if macos_interactive:
+            job['ProcessType'] = 'Interactive'
+        return plistlib.dumps(job)
     if platform.startswith('linux'):
         args = ' '.join(json.dumps(arg, ensure_ascii=False).replace('%', '%%').replace('$', '$$') for arg in argv)
         return (
@@ -378,7 +381,7 @@ def install(config, path, commands):
                 if sys.platform == 'win32' else '')
     argv = [task_python(sys.executable), '-u', str(SCRIPT), '--config', str(config.path),
             '--service-path', config.env().get('PATH', os.defpath), 'run']
-    payload = service_definition(sys.platform, config.name, argv, identity)
+    payload = service_definition(sys.platform, config.name, argv, identity, macos_interactive=config.macos_interactive)
     private_write(path, payload)
     for command in commands:
         subprocess.run(command, check=True, timeout=30)
@@ -474,10 +477,9 @@ def start_command(config, env):
             candidate = git('rev-parse', 'refs/remotes/origin/main')
             if candidate != pin:
                 if pr_bot_deploy.needs_deploy(config.source, pin, candidate, git_bin=executable, env=env):
-                    timeout = pr_bot_deploy.dry_run_timeout_from_env(env) + pr_bot_deploy.CHECKOUT_TIMEOUT + 300
                     subprocess.run([sys.executable, str(SCRIPT.with_name('pr_bot_deploy.py')),
                                     '--allow-stale', candidate],
-                                   cwd=config.root, env=env, check=True, timeout=timeout,
+                                   cwd=config.root, env=env, check=True, timeout=pr_bot_deploy.DEPLOY_TIMEOUT,
                                    stdout=sys.stdout, stderr=sys.stderr)
                     pin = config.pin.read_text(encoding='utf-8').strip()
                 else:
@@ -497,7 +499,7 @@ def start_command(config, env):
             '--restart-after', '3600', '--restart-on', str(config.pin), '--root', str(config.root)]
     if config.auto_deploy:
         # The bot pins a new origin/main itself and drains onto it; the restart-time deploy above then finds the
-        # pin current instead of replaying before the first poll.
+        # pin current.
         argv.extend(['--watch-main', str(WATCH_MAIN_EVERY)])
     return argv
 

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa80000",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the body of JsonCpp with size as a plain and as an inline function of the shared header",
+        "size only declared: same code, but other exception data"
+      ],
+      "still_differs": "the original calls size and yet knows its body; the draft takes the body in, or does not know it",
+      "suspected_cause": "guess: size was too large for inlining at this point of the original file; the assertion in it may be written differently",
+      "best_similarity": 47.67,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

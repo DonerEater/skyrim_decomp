@@ -4,6 +4,7 @@
 // CombatBehaviorContextSearch, COMBAT_SEARCH_PRIORITY, CombatBehaviorSearch, CombatBehaviorSearchInvestigateDoor, CombatBehaviorSearchLocation: EXE_RTTI STANDIN; names from the run-time type names of the image's node classes, declared only as far as the bodies need
 // CombatBehaviorContextSearch::SaveGame, CombatBehaviorSearch::Enter, CombatBehaviorSearch::LoadGame, CombatBehaviorSearch::SaveGame, CombatBehaviorSearch::Exit, CombatBehaviorSearchInvestigateDoor::Enter, CombatBehaviorSearchInvestigateDoor::Exit, CombatBehaviorSearchInvestigateDoor::SaveGame, CombatBehaviorSearchInvestigateDoor::LoadGame, CombatBehaviorSearchLocation::Enter, CombatBehaviorSearchLocation::Exit, CombatBehaviorSearchLocation::SaveGame, CombatBehaviorSearchLocation::LoadGame, CombatBehaviorContextSearch::Enter, CombatBehaviorContextSearch::Exit, CombatBehaviorContextSearch::LoadGame, BGSWorldLocation::LoadGame: GUESS(low); named after the node slots that call them
 // CombatBehaviorSearch::CombatBehaviorSearch, CombatBehaviorSearch::Update, CombatBehaviorSearch::object00, CombatBehaviorSearch::timer08, CombatBehaviorSearchInvestigateDoor::CombatBehaviorSearchInvestigateDoor, CombatBehaviorSearchInvestigateDoor::Update, CombatBehaviorSearchInvestigateDoor::object00, CombatBehaviorSearchInvestigateDoor::door, CombatBehaviorSearchInvestigateDoor::timer, CombatBehaviorSearchLocation::CombatBehaviorSearchLocation, CombatBehaviorSearchLocation::Update, CombatBehaviorSearchLocation::object00, CombatBehaviorSearchLocation::area, CombatBehaviorContextSearch::timer, CombatBehaviorContextSearch::priority, CombatBehaviorSearchPriority::CombatBehaviorSearchPriority, BGSWorldLocation::position, BGSWorldLocation::unk0C, CombatBehaviorSearchLocation::timer, CombatBehaviorSearchLocation::point: GUESS(low); the offsets, sizes, order and constants are from the listing
+// CombatBehaviorContextSearch::Function8c67c0, CombatBehaviorContextSearch::Function8d0670: GUESS(low)
 // BGSWorldLocation, BGSWorldLocation::space: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatBehaviorSearchPriority: GUESS(low) STANDIN; the base is inferred from the constructors, which all do the same
 #pragma once
@@ -30,6 +31,9 @@ public:
 
     AITimer                timer;     // 00
     COMBAT_SEARCH_PRIORITY priority;  // 08
+
+    bool          Function8c67c0();  // callee at 0x8c67c0, declared only
+    std::uint32_t Function8d0670() const;  // callee at 0x8d0670, declared only
 };
 
 // guess: the search behaviors share it; each hands its priority to the search context when it is built

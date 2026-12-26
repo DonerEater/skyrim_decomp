@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd405a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "proxy tested first, then the object; an early return for each case"
+      ],
+      "still_differs": "the original tests the object again where the draft does not, and writes the empty result in another order",
+      "suspected_cause": "guess: an inline getter of the weak pointer that the draft does not have",
+      "best_similarity": 58.91,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "30 spellings in 5 rounds"
+      ],
+      "still_differs": "the original has its own copy of the exit that returns null",
+      "suspected_cause": "the inlined weak pointer class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

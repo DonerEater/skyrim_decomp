@@ -1,7 +1,7 @@
 // Source exposure: mixed (CrashLogger PDB names and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
-// QueuedFile, QueuedFile::ctor, BSTask, IOTask: CRASHLOGGER_PDB(59818@2026.10.24)
+// QueuedFile, QueuedFile::ctor, QueuedFile::~QueuedFile, BSTask, IOTask: CRASHLOGGER_PDB(59818@2026.10.24)
 // QueuedFileRef_fc7900, g_taskCount_fc7900, g_tlsMemContext_fc7900, SetParent, refCount, unk0C, taskData, memContext, parent, unk28, unk30, ptr: GUESS(low)
 #pragma once
 
@@ -61,6 +61,7 @@ class QueuedFile : public IOTask
 {
 public:
     QueuedFile(std::uint8_t a_priority, void* a_parent);  // compared: 0xfc7900
+    ~QueuedFile() override;                             // external: 0xfc79a0
 
     void SetParent(void* a_parent);  // external: 0xfc8190
 

@@ -1,0 +1,381 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "b1498ee8082eb5ae1a701c3e24d10f08255775565fa3a08cc8c73dd6d67c1761",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/skyrim/ai/combat/BSTArrayAllocatorFunctor_873e50.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorExpression.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorSavedData.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTreeRangedMovement_8c4bd0.cpp",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTreeRangedMovement_8c4bd0.h",
+          "reconstruction/skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h",
+          "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+          "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "26b475c5d8c43afe1ae2e2e283b0f7d90b0998e6",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "21d155d7541eafbf9c5e72f19bcaa382dc4414f3",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "366958fa1c528ae52237284776fcd418d460d239938d7a1c9b62cc1202c14958",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "87a68b4e93e780ac4d15ab9638f2308c2abf072d941cd93a208614be54051945",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 51994616575,
+    "rva": "0x8c4bd0",
+    "schema": 2,
+    "source_sha256": "19c808ca456d66917b1516467057d965fb79a9180af4af0028f1b65e3d67e1d8",
+    "status": "pass",
+    "symbols": [
+      "?BuildTree@CombatBehaviorTreeRangedMovement@@UEAAXXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "366958fa1c528ae52237284776fcd418d460d239938d7a1c9b62cc1202c14958",
+      "normalized_sha256": "87a68b4e93e780ac4d15ab9638f2308c2abf072d941cd93a208614be54051945",
+      "rva": 9194448,
+      "size": 3201
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeRangedMovement_8c4bd0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6 and claude-sonnet-5-6",
+  "function_id": "sse-steam-1-7-104-0x8c4bd0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "c379b5ef419d842d0a0e3daa2f0021c068c1da32c8a41af4268adb3f105a7807",
+          "code_sections": 36,
+          "object_sha256": "b1498ee8082eb5ae1a701c3e24d10f08255775565fa3a08cc8c73dd6d67c1761"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 996,
+          "code_bytes_exact": 2205,
+          "code_bytes_total": 3201,
+          "eh": {
+            "bytes": 1160,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 131,
+            "ref_fields": 131,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 72,
+              "unwind_map_entry": 53
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 140,
+          "funclet_bytes_exact": 500,
+          "funclet_bytes_total": 640,
+          "funclet_end_evidence": {
+            "compared-code": 13,
+            "int3-padding": 1,
+            "pdata-end": 11,
+            "pdata-start": 10
+          },
+          "funclet_ranges": [
+            [
+              23807593,
+              32
+            ],
+            [
+              23807625,
+              12
+            ],
+            [
+              23807637,
+              32
+            ],
+            [
+              23807669,
+              12
+            ],
+            [
+              23807681,
+              12
+            ],
+            [
+              23807693,
+              32
+            ],
+            [
+              23807725,
+              12
+            ],
+            [
+              23807737,
+              12
+            ],
+            [
+              23807749,
+              12
+            ],
+            [
+              23807761,
+              12
+            ],
+            [
+              23807773,
+              12
+            ],
+            [
+              23807785,
+              32
+            ],
+            [
+              23807817,
+              12
+            ],
+            [
+              23807829,
+              12
+            ],
+            [
+              23807841,
+              32
+            ],
+            [
+              23807873,
+              12
+            ],
+            [
+              23807885,
+              32
+            ],
+            [
+              23807917,
+              12
+            ],
+            [
+              23807929,
+              12
+            ],
+            [
+              23807941,
+              32
+            ],
+            [
+              23807973,
+              12
+            ],
+            [
+              23807985,
+              12
+            ],
+            [
+              23807997,
+              12
+            ],
+            [
+              23808009,
+              32
+            ],
+            [
+              23808041,
+              12
+            ],
+            [
+              23808053,
+              12
+            ],
+            [
+              23808065,
+              12
+            ],
+            [
+              23808077,
+              32
+            ],
+            [
+              23808109,
+              12
+            ],
+            [
+              23808121,
+              12
+            ],
+            [
+              23808133,
+              12
+            ],
+            [
+              23808145,
+              32
+            ],
+            [
+              23808177,
+              12
+            ],
+            [
+              23808189,
+              32
+            ],
+            [
+              23808221,
+              12
+            ]
+          ],
+          "funclet_sections": 35,
+          "relocations_by_type": {
+            "REL32": 273,
+            "REL32_1": 11
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 112,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 12
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9194448,
+          "size": 3201,
+          "symbol": "?BuildTree@CombatBehaviorTreeRangedMovement@@UEAAXXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeRangedMovement_8c4bd0.cpp",
+          "source_revision": "19c808ca456d66917b1516467057d965fb79a9180af4af0028f1b65e3d67e1d8"
+        },
+        "symbol_map_sha256": "8c636d45ed9c4b3db0db750e5da2e442867fe05bb5f5f8f42af6b0d71a4772dc",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x8c4bd0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorTreeRangedMovement_8c4bd0.cpp",
+    "digest": "19c808ca456d66917b1516467057d965fb79a9180af4af0028f1b65e3d67e1d8",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/skyrim/ai/combat/BSTArrayAllocatorFunctor_873e50.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorExpression.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorSavedData.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorThread.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTreeNode_8752f0.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTreeRangedMovement_8c4bd0.cpp",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTreeRangedMovement_8c4bd0.h",
+      "reconstruction/skyrim/ai/combat/CombatBehaviorTree_8c4bd0.h",
+      "reconstruction/skyrim_shared/pathfinding/BSPathingStart.h",
+      "reconstruction/skyrim_shared/saveload/BGSSaveGameBuffer.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/8c636d45ed9c4b3db0db750e5da2e442867fe05bb5f5f8f42af6b0d71a4772dc.json",
+    "sha256": "8c636d45ed9c4b3db0db750e5da2e442867fe05bb5f5f8f42af6b0d71a4772dc"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

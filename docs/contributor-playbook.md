@@ -14,7 +14,7 @@ as orders of magnitude.
 | Hand-matching | minutes to hours per function | hand-match one function per shape, produce the rest |
 | Self-review reading, new self-contained units | about 2 to 3 thousand tokens per function, usually one pass | prefer families that add new units |
 | Self-review reading, edits to units already on `main` | about 3 to 9 thousand tokens per function, often 3 or 4 passes | the reviewer judges the whole old unit, debt included |
-| Self-review subagent | about 100 to 150 thousand tokens per shard of about 150 functions | check mechanically first; reread only the shards that changed |
+| Self-review subagent | about 100 to 150 thousand tokens per shard of about 150 functions | check mechanically first; unchanged `ready` parts may [stand](self-review.md) |
 | Shared header edit | every accepted function that includes it is recompiled and rechecked | leave such functions out, or budget for it |
 | A push | a CI run and a bot pass | fix locally, push a finished batch once |
 | A not-ready review round | a full fresh review | catch with checks and scripts what a script can catch |
@@ -187,9 +187,9 @@ batch, not once per function.
 - **Cheap self-reviews.** Run every mechanical check first. Split by whole units at about 150
   functions per reviewer. Name the template groups so the reviewer reads one member per group in full
   and compares the others against it (one batch of 91 generated units took about 84 thousand tokens
-  this way; measure it on your own family before budgeting around it). A
-  fix round re-reviews only the shards whose files changed; a commit that only removes units needs no
-  new review at all.
+  this way; measure it on your own family before budgeting around it). After
+  a fix, [self-review.md](self-review.md) says which parts may stand; a commit that only removes units
+  needs no new review at all.
 - **Do not rerun what did not change.** Cache passing compares by the unit's code with comments
   stripped, so a comment-only edit does not trigger a recompare. Read a long run's log instead of
   rerunning it.
@@ -248,7 +248,30 @@ explaining it away in a comment.
 - Float constants stored into integer fields as raw bits (1.0 written as its integer bit pattern).
   Type the field `float` and write the literal.
 - String literals copied from the game, or placeholder text. Declare an `extern const char` for the
-  referent instead.
+  referent instead; that is the default wherever the code only uses the address. The narrow exception
+  (`docs/authorizations.md`, #4950; `tools/literal_policy.py` checks the added lines):
+  - Allowed: the empty string; an accepted open-source library's own text under its recorded notice; short
+    functional text (keys, identifiers, extensions, path parts, format specifiers) whose characters or length
+    the compiled code itself uses, when the `extern` form was tried and did not match. Say so in the PR text.
+  - Refused: dialogue, book, quest, UI or other prose; script or shader source; string tables and bulk lists;
+    text used only by address; placeholders; disguised spellings (character or integer constants, `\x` escapes,
+    split strings). Building a string character by character is refused even for allowed text: a unit that needs
+    it needs a maintainer.
+  - The submit screen still refuses path text with a backslash pair, a leading `/` or a drive letter: declare
+    such text `extern`.
+  - At most 32 characters each, 8 distinct and 128 characters in total per function; above that, ask a
+    maintainer. Library text has no limit.
+  - A table a function fills: references only, any length; values of the game's data, at most 8
+    entries in one table, not split (`docs/authorizations.md`, #5173). A code from the program's own enum (a result
+    or kind number the code computes or tests, not a form ID or other identifier taken from the game's data) is an
+    enumerator value, not a code of the game's data; a default-object slot number the code looks up at run time is an
+    enumerator value.
+  - Alone on the line above the literal, one of: `// literal: OBSERVED; length folded`,
+    `; compared inline`, `; copied inline`, `; empty string`, or `// literal: LIBRARY` (the unit's
+    `.h` or `.cpp` has a `COMMUNITY` label of a library with a licence notice, `LIBRARY_NOTICES` in
+    `tools/lint_reconstruction.py`; a names-only source such as CommonLibSSE does not count).
+  - Literals merged before the rule are not precedent; turn an address-only one into an `extern` when you next
+    touch the unit.
 
 **Labels and provenance**
 
@@ -299,10 +322,16 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   the result is `ready`, so the bot never sees it without one. A PR you open by hand: open it as a
   draft too. CI does not compile a draft: the CI hash runs when the PR is marked ready, so your
   local `compare` is the only byte check until then. Mark it ready once, after the review is posted.
+- A merge can leave some of your functions out. The bot then puts the `unfixed-functions` label on the
+  merged PR, and its comment there lists them with the reasons. Have your agent check for the label, and
+  fix those functions in a follow-up PR if you wish; nothing requires it:
+  `gh pr list --repo <owner>/<repo> --state merged --author @me --label unfixed-functions`.
+  An hourly job removes the label once each of them is matched or your claim on it has lapsed or been released
+  ([claims](go.md#6-claim-the-whole-batch-first)). Keep the claim active while you work on them.
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.
-- After you merge `main` into the branch, your self-review is stale until a ready one names the new
-  head.
+- Merging `main` into the branch keeps your self-review valid as long as the merge leaves the PR's own files
+  unchanged. If it changes one of them, post a ready one for the new head ([self-review.md](self-review.md)).
 - A `// CI hash:` line counts only when it sits wholly inside the first 8192 characters of the
   file. Split a unit that would push one past it.
 - A PR that edits a unit whose accepted functions already fail the second host is blocked as a

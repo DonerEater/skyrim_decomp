@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 map's function name; the pinned image listing and its RTTI; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 map's function name and prototype; the pinned image listing and its RTTI; this project's shared handle header; FNV sibling and F3 sibling bodies named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; the handle smart pointer copied from the shared header skyrim_shared/refs/BSPointerHandleLookup.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6f0a20 AIProcess::SetupSpecialIdle
@@ -7,10 +7,10 @@
 
 // Builds the action data for a special idle (or the bare action when no idle is given) and starts it
 // on the actor; returns whether it started.
-bool AIProcess::SetupSpecialIdle(Actor* actor, std::uint32_t action, TESIdleForm* idle, bool checkConditions, bool skipStop, TESObjectREFR* idleTarget)
+bool AIProcess::SetupSpecialIdle(Actor& actor, std::uint32_t action, TESIdleForm* idle, bool checkConditions, bool skipStop, TESObjectREFR* idleTarget)
 {
     bool result = false;
-    if (high && CanStartSpecialIdle(actor, idle)) {
+    if (high && CanStartSpecialIdle(&actor, idle)) {
         ObjectRefHandle noHandle = { kNullHandle };
         RefrPointer17ed00 heldTarget(noHandle);
         TESObjectREFR* actionTarget = idleTarget;
@@ -20,26 +20,26 @@ bool AIProcess::SetupSpecialIdle(Actor* actor, std::uint32_t action, TESIdleForm
             actionTarget = unk100 ? unk100->GetIdleTarget() : idleTarget;
         }
 
-        if (idle && (!actor->CanPlayIdle673760(idle) || (checkConditions && !idle->PassesOwnConditions(actor, idleTarget)))) {
+        if (idle && (!actor.CanPlayIdle673760(idle) || (checkConditions && !OptionalConditionsHold(&idle->conditions, &actor, idleTarget)))) {
             return false;
         }
 
         if (idle || high->unk455) {
-            TESActionData actionData(2, actor, static_cast<BGSAction*>(BGSDefaultObjectManager::GetDefaultObject(action)), actionTarget);
+            TESActionData actionData(2, &actor, static_cast<BGSAction*>(BGSDefaultObjectManager::GetDefaultObject(action)), actionTarget);
             if (idle) {
                 actionData.animEvent.Copy(idle->animEventName);
                 actionData.animObjIdle = idle;
             }
-            if (idle && actor->Function673d00() && !skipStop) {
-                if (actor->GetFormID() != kSpecialActorID || idle->GetFormID() != kSpecialIdleID) {
-                    StopCurrentIdle(actor, false);
+            if (idle && actor.Function673d00() && !skipStop) {
+                if (actor.GetFormID() != kSpecialActorID || idle->GetFormID() != kSpecialIdleID) {
+                    StopCurrentIdle(&actor, false);
                 }
                 high->unk456 = true;
-                const bool started = Function703360(actor, action, &actionData, checkConditions);
+                const bool started = Function703360(&actor, action, &actionData, checkConditions);
                 high->unk455 = false;
                 result = started;
             } else {
-                const bool started = Function703360(actor, action, &actionData, checkConditions);
+                const bool started = Function703360(&actor, action, &actionData, checkConditions);
                 result = started;
                 if (started && (actionData.sequence || actionData.animObjIdle)) {
                     high->unk455 = false;

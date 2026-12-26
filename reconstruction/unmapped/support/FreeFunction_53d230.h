@@ -1,34 +1,30 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community declarations, names from the image's run-time type information through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
-// Function53d230, Entry_53d230, List_53d230, Adapter_53d230, Reserve_53d230, Assign_53d230, g_listOps_53d230, g_baseOps_53d230, storage, entries, count, state, ops, list: GUESS(low)
+// SPDX-License-Identifier: CC0-1.0
+// BGSStoryEvent: declared and labelled in the included header
+// IAllocatorFunctor, array_reserve, BSTArrayHeapAllocator: declared in unmapped/represented/BSTArrayReserve.h
+// Function53d230, StoryEventArray53d230, StoryEventCount53d230, AppendIndex, size: GUESS(low)
 #pragma once
 
-struct Entry_53d230 {
-    unsigned char storage[0x38];
+#include "../../skyrim_shared/quest/BGSStoryEvent_532790.h"
+#include "../represented/BSTArrayReserve.h"
+
+#include <cstddef>
+#include <cstdint>
+
+// The element count, as the merged bscore/BSTArrayAppendBase.h declares it for its own functor class.
+struct StoryEventCount53d230
+{
+    // Makes room for one more element and returns its index, or -1 when there is no memory.
+    std::uint32_t AppendIndex(const array_reserve::IAllocatorFunctor& a_functor, std::uint32_t a_capacity, std::uint32_t a_elementSize);  // callee at 0xce0a20
+
+    std::uint32_t size;  // 00
 };
 
-struct List_53d230 {
-    Entry_53d230* entries;
-    unsigned count;
-    unsigned char state[4];
-    void* storage;
+// The queue of story events.
+struct StoryEventArray53d230 : array_reserve::BSTArrayHeapAllocator, StoryEventCount53d230
+{
 };
+static_assert(sizeof(StoryEventArray53d230) == 0x18, "StoryEventArray53d230 size");
 
-extern const void* const g_listOps_53d230[];
-extern const void* const g_baseOps_53d230[];
-
-struct Adapter_53d230 {
-    const void* const* ops;
-    List_53d230* list;
-
-    ~Adapter_53d230()
-    {
-        ops = g_baseOps_53d230;
-    }
-};
-
-unsigned Reserve_53d230(void**, Adapter_53d230&&, unsigned, unsigned);
-void Assign_53d230(Entry_53d230*, const Entry_53d230*);
-
-unsigned Function53d230(List_53d230* list, const Entry_53d230* entry);
+std::uint32_t Function53d230(StoryEventArray53d230* a_events, const BGSStoryEvent& a_event);  // compared: 0x53d230

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xff08d0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "several forms, not listed",
+        "a made-up large destructor body was not tried"
+      ],
+      "still_differs": "The target calls the deleting destructor of the queue entry as a separate function, ours is always inlined. Best: 339 of 298 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

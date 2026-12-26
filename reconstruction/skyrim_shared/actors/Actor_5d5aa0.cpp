@@ -20,6 +20,8 @@ namespace
     };
 }
 
+// Dispels the enchantment of every worn item on this actor's own magic target. An actor
+// without inventory changes has nothing to visit.
 void Actor::DispelWornItemEnchantments()
 {
     DispelWornItemEnchantsVisitor visitor(&magicTarget);

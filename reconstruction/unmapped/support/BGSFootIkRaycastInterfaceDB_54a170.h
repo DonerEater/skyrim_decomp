@@ -2,16 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // BGSFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24)
-// FootIkMemManager, FootIkBase, FootIkSingletonBase, FootIkMapEntry, FootIkTableCore, FootIkHashTable, FootIkMapWrapper, FootIkArrayAllocBase, FootIkArrayCountBase, FootIkArray, InitFootIkMemMgr, AllocFootIkMem, InitTable, Reserve, g_footIkSingleton, g_footIkSentinel, g_footIkMemMgr, g_footIkMemMgrState, map10, array40: GUESS(low)
+// FootIkMemManager, FootIkBase, FootIkSingletonBase, FootIkMapEntry, FootIkTableCore, FootIkHashTable, FootIkMapWrapper, FootIkArrayAllocBase, FootIkArrayCountBase, FootIkArray, InitFootIkMemMgr, AllocFootIkMem, InitTable, Reserve, g_footIkSingleton, g_footIkSentinel, g_footIkMemMgr, g_footIkMemMgrState, map10, array40, g_footIkInterface, g_footIkStorage, CreateSingleton: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <type_traits>
 
 class BGSFootIkRaycastInterfaceDB;
 struct FootIkMemManager;
 
 extern BGSFootIkRaycastInterfaceDB* g_footIkSingleton;    // 0x31df418
+extern BGSFootIkRaycastInterfaceDB* g_footIkInterface;    // 0x325bb88
 extern std::uint8_t                 g_footIkSentinel;     // 0x20b3bd0
 extern FootIkMemManager             g_footIkMemMgr;       // 0x369a810
 extern std::uint32_t                g_footIkMemMgrState;  // 0x369ac98
@@ -169,11 +171,17 @@ class BGSFootIkRaycastInterfaceDB
 public:
     BGSFootIkRaycastInterfaceDB();  // compared: 0x54a170
 
+    // Makes the one object in its static storage, unless it exists, and hands it to the animation code.
+    static void CreateSingleton();  // compared: 0x54a6e0
+
     FootIkMapWrapper map10;    // 10
     FootIkArray      array40;  // 40
 };
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, map10) == 0x10, "map10 offset");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, array40) == 0x40, "array40 offset");
+
+// The memory that the one object lives in.
+extern std::aligned_storage_t<sizeof(BGSFootIkRaycastInterfaceDB), alignof(BGSFootIkRaycastInterfaceDB)> g_footIkStorage;  // 0x32047e0
 
 template <class T>
 inline FootIkSingletonBase<T>::FootIkSingletonBase()

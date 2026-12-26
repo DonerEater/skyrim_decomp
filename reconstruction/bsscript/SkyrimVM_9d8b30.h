@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Lock, userLogMapLock, userLogMap, SkyrimScript::Logger: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SkyrimVM, BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24)
-// SpinLockGuard, owningThread, lockCount, CloseUserLog, UserLogMap, UserLogEntry, Find, HashLogName, name, logger, next, capacity, freeCount, sentinel, entries, ReleaseUserLogName, ScriptAllocationScope, allocationContext_tls_0x768: GUESS(low)
+// SpinLockGuard, owningThread, lockCount, CloseUserLog, OpenUserLog, UserLogMap, UserLogEntry, Find, HashLogName, name, logger, next, capacity, freeCount, sentinel, entries, ReleaseUserLogName, ScriptAllocationScope, allocationContext_tls_0x768: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -56,6 +56,7 @@ class SkyrimVM
 {
 public:
     void CloseUserLog(const char* const& a_name);
+    bool OpenUserLog(const char* const& a_name);  // callee at 0x9d8910, declared only
 
 private:
     std::uint8_t unk0000[0x8908];  // 0000

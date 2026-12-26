@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x884660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "path update, timed check of the end place, squared distance against the scaled radius"
+      ],
+      "still_differs": "the order in which the squared distance and the actor radius are computed",
+      "suspected_cause": "guess: the distance is an inline vector helper with its own locals",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

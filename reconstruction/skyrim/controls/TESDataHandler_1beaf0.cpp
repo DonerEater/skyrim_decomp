@@ -1,40 +1,26 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names and layout).
-// Code origin: original, from the pinned image listing; names and offsets also from the CrashLogger PDB.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSSimpleList.h, community declarations, Fallout 4 symbol-file names and sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1beaf0 TESDataHandler::DuplicateCheckedFiles
+// CI hash: 0x1beaf0 ?DuplicateCheckedFiles@TESDataHandler@@QEAAXXZ
 // Adapted bodies: none
 #include "TESDataHandler_1beaf0.h"
 
 namespace
 {
-    // Saves and restores the thread-local memory allocation context across a scope.
-    struct AllocContextScope
-    {
-        std::uint32_t saved;
-
-        explicit AllocContextScope(std::uint32_t a_context)
-            : saved(g_allocContext_tls_0x768)
-        {
-            g_allocContext_tls_0x768 = a_context;
-        }
-
-        ~AllocContextScope()
-        {
-            g_allocContext_tls_0x768 = saved;
-        }
-    };
+const std::uint32_t kFileContext = 0x64;
+const std::uint32_t kFileCacheSize = 0x4000;
 }
 
-// Duplicates every checked TESFile in the handler's file list with a 0x4000-byte cache.
+// Opens a second copy of every checked file, for reading beside the first.
 void TESDataHandler::DuplicateCheckedFiles()
 {
-    AllocContextScope scope(0x64U);
-    for (FileListNode* node = &files;
-         node != nullptr && (node->next != nullptr || node->item != nullptr);
-         node = node->next) {
-        TESFile* file = node->item;
+    AutoMemContext context(kFileContext);
+    for (BSSimpleList<TESFile*>* node = &files; node && !node->IsEmpty(); node = node->m_pkNext) {
+        TESFile* const file = node->m_item;
         if (file->IsChecked()) {
-            file->Duplicate(0x4000U);
+            file->Duplicate(kFileCacheSize);
         }
     }
 }

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSScaleformExternalTexture::~BSScaleformExternalTexture, the same body as in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSScaleformExternalTexture.h:18 (MIT).
+// BSScaleformExternalTexture::SetTexture: from bsscaleform/BSScaleformExternalTexture_116f4f0.h, labelled there
 // BSScaleformExternalTexture, BSScaleformExternalTexture::ReleaseTexture, gamebryoTexture, renderTarget, filePath: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, NiPointer, NiRefObject: from the included headers, labelled there
@@ -22,6 +23,7 @@ class BSScaleformExternalTexture
 public:
     ~BSScaleformExternalTexture();
     void ReleaseTexture();  // callee at 0x116f480
+    void SetTexture(NiTexture* a_texture);  // callee at 0x116f4f0, declared only
 
     NiPointer<NiTexture> gamebryoTexture;  // 00
     std::uint32_t        renderTarget;     // 08

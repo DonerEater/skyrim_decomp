@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x798d30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "direct body",
+        "local reference to the array before or after the count read",
+        "static and array-member append helpers",
+        "permuter (pool exhausted)"
+      ],
+      "still_differs": "the message-count load and the array address come out in swapped order; the closest form needs a once-used local reference",
+      "suspected_cause": "an engine array add member whose argument shape is unknown",
+      "best_similarity": 96.1,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

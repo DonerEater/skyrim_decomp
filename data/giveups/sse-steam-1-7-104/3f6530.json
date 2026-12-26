@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3f6530",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "handle copies",
+        "a named count",
+        "lambda",
+        "functor and by-value forms",
+        "a hand-written table"
+      ],
+      "still_differs": "The instructions agree, but the smart pointer and one saved register swap stack slots, so the unwind data differs. Best: 194 of 194 bytes long, no usable score (unwind-info-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the handle as a local, as a by-value parameter and inside the inner scope",
+        "the lookup through the smart pointer and through the manager"
+      ],
+      "still_differs": "only the home slots of the reference and of one saved register are swapped",
+      "suspected_cause": "one more local that ends up unused takes a place in the frame first",
+      "best_similarity": 0.92,
+      "similarity_basis": "aligned instruction sequence similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

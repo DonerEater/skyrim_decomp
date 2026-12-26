@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11b2560",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "default priority read into a local first",
+        "branches swapped",
+        "no-throw mark moved to the thread naming call"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. Only a no-throw mark on the priority callee (0x11b2690) gives the right exception table; a store of zero to the thread id near the end has no visible purpose",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

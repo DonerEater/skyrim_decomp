@@ -1,76 +1,25 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// BGSArtObject, BGSArtObject::Load: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_BGSArtContext_tls_0x768, BGSArtScope, BGSArtScope::BGSArtScope, BGSArtScope::~BGSArtScope, saved, BGSArtBuffer, data, BGSArtBuffer::BGSArtBuffer, BGSArtBuffer::~BGSArtBuffer, BGSArtFile, unknown, version, unknown29A, size, unknown2A4, swap, RecordType, Next, Read, BGSArtTable, slots, readBounds, moreSlots, setName, table, BeginLoad, ReadScripts, BGSArtForm, BGSArtModel, unknown08, modelData, kind, LoadModel, LoadSwaps: GUESS(low)
+// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources)
+// Code origin: original reconstruction from the pinned image listing; declarations as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BGSArtObject, BGSArtObject::Load, Data, artType, data, pad6C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Data::SwapEndian: GUESS(low)
 #pragma once
+#include "unmapped/support/TESGlobal_3409a0.h"
 
-#include <intrin.h>
-
-extern __declspec(thread) unsigned g_BGSArtContext_tls_0x768;
-
-struct BGSArtScope
-{
-    unsigned saved;
-
-    explicit BGSArtScope(unsigned tag) : saved(g_BGSArtContext_tls_0x768)
-    {
-        g_BGSArtContext_tls_0x768 = tag;
-    }
-
-    ~BGSArtScope() { g_BGSArtContext_tls_0x768 = saved; }
-};
-
-struct BGSArtBuffer
-{
-    char* data;
-    BGSArtBuffer(unsigned long long size, unsigned long long alignment = 8);
-    ~BGSArtBuffer();
-};
-
-struct BGSArtFile
-{
-    unsigned char unknown[0x298];
-    unsigned short version;
-    unsigned char unknown29A[6];
-    unsigned size;
-    unsigned char unknown2A4[0x45];
-    bool swap;
-
-    int RecordType();
-    bool Next();
-    bool Read(void* destination, unsigned length);
-};
-
-class BGSArtObject;
-
-struct BGSArtTable
-{
-    void* slots[0x26];
-    void (*readBounds)(BGSArtObject*, BGSArtFile*);
-    void* moreSlots[0xC];
-    void (*setName)(BGSArtObject*, const char*);
-};
-
-struct BGSArtForm
-{
-    BGSArtTable* table;
-    unsigned char unknown08[0x28];
-};
-
-struct BGSArtModel
-{
-    unsigned char modelData[0x38];
-
-    void LoadModel(BGSArtFile*);
-    void LoadSwaps(char*, unsigned, unsigned);
-};
-
-class BGSArtObject : public BGSArtForm, public BGSArtModel
+class BGSArtObject : public TESBoundObject, public TESModelTextureSwap
 {
 public:
-    bool Load(BGSArtFile* file);
-    void BeginLoad(BGSArtFile*);
-    void ReadScripts(BGSArtFile*);
-    unsigned long kind;
+    struct Data
+    {
+        void SwapEndian() { SwapEndian32(&artType); }
+
+        std::uint32_t artType;  // 0
+    };
+
+    bool Load(TESFile* a_mod) override;  // 06
+
+    Data data;            // 68
+    std::uint32_t pad6C;  // 6C
 };
+static_assert(offsetof(BGSArtObject, data) == 0x68, "BGSArtObject::data offset");
+static_assert(sizeof(BGSArtObject) == 0x70, "BGSArtObject size");

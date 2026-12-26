@@ -655,3 +655,8 @@ and its declared aliases, and nothing else of that form in a passing report.
 Some cases still stop with the old "long hex run" error: an internal function with such a name or with an
 unresolved reference to one, an unresolved reference that only a funclet makes, and a declared alias whose
 lambda name the object does not hold.
+
+A failure that names a compiler-made constant, whose name spells its value (`__xmm@` + 32 hex digits), made the
+engines write no report either, so a function that did not match looked like a broken host. When an engine stops
+on its leak check of the `detail` field, `tools/verifier/verify_function.py` runs the same engine again with every
+long hex run in failure texts replaced by `<hex>`. Only a fail report is taken from that second run, never a pass.

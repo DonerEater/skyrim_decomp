@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe25450",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "destructor written out empty; destructor defaulted in the source file"
+      ],
+      "still_differs": "both forms store the class's own virtual table pointer first, which the original does not",
+      "suspected_cause": "the original destructor was written by the compiler, which needs the constructor 0xe24970 in the same file; that one does not match yet",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

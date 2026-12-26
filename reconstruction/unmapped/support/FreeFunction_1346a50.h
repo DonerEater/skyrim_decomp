@@ -1,37 +1,30 @@
-// Source exposure: mixed (pinned image listing).
-// Code origin: written from the pinned image listing; independent reconstruction.
-// Adapted bodies: none
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function1346a50: GUESS(low)
-// FunctionTiny13463C0: GUESS(low)
-// FunctionTiny1281E30: GUESS(low)
-// TinyLeafObj1346a50: STANDIN GUESS(low)
-// TinyLeafSub1346a50: STANDIN GUESS(low)
-// TinyLeafTail1346a50: STANDIN GUESS(low)
+// Buffer13463c0, Buffer1281e30: declared and labelled in the included headers
+// Function1346a50, Owner1346a50, Lines1346a50, unk00, first, inlineText, second, lines: GUESS(low)
 #pragma once
+
+#include "Buffer1281e30.h"
+#include "Buffer13463c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-struct TinyLeafTail1346a50
+// Two growable buffers; the first one is followed by its room for text held in place.
+struct Lines1346a50
 {
-    std::uint8_t unk_00[0x18];
+    Buffer1281e30 first;             // 00
+    char          inlineText[0x20];  // 20
+    Buffer13463c0 second;            // 40
 };
+static_assert(offsetof(Lines1346a50, second) == 0x40, "Lines1346a50::second offset");
 
-struct TinyLeafSub1346a50
+struct Owner1346a50
 {
-    std::uint8_t unk_00[0x40];
-    TinyLeafTail1346a50 tail;
+    std::uint64_t unk00[2];  // 00
+    Lines1346a50  lines;     // 10
 };
+static_assert(offsetof(Owner1346a50, lines) == 0x10, "Owner1346a50::lines offset");
 
-struct TinyLeafObj1346a50
-{
-    std::uint8_t unk_00[0x10];
-    TinyLeafSub1346a50 sub;
-};
-static_assert(offsetof(TinyLeafObj1346a50, sub) == 0x10, "TinyLeafObj1346a50 sub offset");
-
-extern void FunctionTiny13463C0(TinyLeafTail1346a50* tail);
-extern void FunctionTiny1281E30(TinyLeafSub1346a50* sub);
-
-void Function1346a50(TinyLeafObj1346a50* self);
+void Function1346a50(Owner1346a50* a_owner);  // compared: 0x1346a50

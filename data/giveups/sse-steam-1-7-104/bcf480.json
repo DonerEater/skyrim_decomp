@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbcf480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 80 spellings: early returns",
+        "inline helpers",
+        "guard variants",
+        "smart pointers",
+        "count types"
+      ],
+      "still_differs": "The compiler adds the thread-local offset to the base once, the target keeps the offset in its own register, which shifts the saved registers. Best: 230 of 222 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

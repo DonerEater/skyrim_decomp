@@ -20,12 +20,18 @@ struct MapMarkerTarget
 
 struct MapMarkerHost
 {
-    std::uint8_t unk00[0xA0];     // 00
-    std::uint8_t sectionA0[0x70];  // A0
-    std::uint8_t section110[0x8];  // 110
+    std::uint8_t unk00[0x88];       // 00
+    std::uint8_t section88[0x18];   // 88
+    std::uint8_t sectionA0[0x28];   // A0
+    std::uint8_t sectionC8[0x28];   // C8
+    std::uint8_t sectionF0[0x20];   // F0
+    std::uint8_t section110[0x18];  // 110
+    std::uint8_t section128[0x28];  // 128
+    std::uint8_t section150[0x8];   // 150
 };
 static_assert(offsetof(MapMarkerHost, sectionA0) == 0xA0, "section A0 offset");
 static_assert(offsetof(MapMarkerHost, section110) == 0x110, "section 110 offset");
+static_assert(offsetof(MapMarkerHost, section150) == 0x150, "section 150 offset");
 
 extern MapMarkerTarget* g_mapMarkerTarget;
 extern MapMarkerHost* g_mapMarkerHost;

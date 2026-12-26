@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community headers; the sibling parts of the included NiPointer.h are not used; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -12,10 +12,14 @@
 // CI hash: 0x50e550 ?ReleaseEntries@?$EntryDB@UDBTraits@BGSBttDB@@@BSResource@@QEAAX_N@Z
 // 0x513f00 BSResource::EntryDB<BGSBtrDB::DBTraits>::ReleaseEntries
 // CI hash: 0x513f00 ?ReleaseEntries@?$EntryDB@UDBTraits@BGSBtrDB@@@BSResource@@QEAAX_N@Z
+// 0x51f510 BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>::ReleaseEntries
+// CI hash: 0x51f510 ?ReleaseEntries@?$EntryDB@UDBTraits@BGSTerrainVisibilityDataDB@@@BSResource@@QEAAX_N@Z
 // 0xbc7f40 BSResource::EntryDB<BShkbHkxDB::DBTraits>::ReleaseEntries
 // CI hash: 0xbc7f40 ?ReleaseEntries@?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@QEAAX_N@Z
 // 0xfcb2f0 BSResource::EntryDB<BSModelDB::DBTraits>::ReleaseEntries
 // CI hash: 0xfcb2f0 ?ReleaseEntries@?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@QEAAX_N@Z
+// 0xfd83c0 BSResource::EntryDB<BSTextureDB::DBTraits>::ReleaseEntries
+// CI hash: 0xfd83c0 ?ReleaseEntries@?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@QEAAX_N@Z
 // 0x1176780 BSResource::EntryDB<ScaleformFile::DBTraits>::ReleaseEntries
 // CI hash: 0x1176780 ?ReleaseEntries@?$EntryDB@UDBTraits@ScaleformFile@@@BSResource@@QEAAX_N@Z
 // Adapted bodies: none from outside the project; PopFront follows its matched 0x1175db0 (see EntryDB_246390.h).
@@ -34,12 +38,14 @@ void BSResource::EntryDB<Traits>::ReleaseEntries(bool a_all)
     }
 }
 
-// The compared databases, each with two release queues; the body is in the template.
+// The compared databases; most have two release queues, the terrain visibility data has 16 and the textures have 32; the body is in the template.
 template void BSResource::EntryDB<LipSynchAnimDB::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<BGSBtoDB::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<BGSBttDB::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<BGSBtrDB::DBTraits>::ReleaseEntries(bool);
+template void BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<BShkbHkxDB::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<BSModelDB::DBTraits>::ReleaseEntries(bool);
+template void BSResource::EntryDB<BSTextureDB::DBTraits>::ReleaseEntries(bool);
 template void BSResource::EntryDB<ScaleformFile::DBTraits>::ReleaseEntries(bool);

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a51458f3477ada695c394f026b09497c7e6d582c105fc17839002a33f61c2b24.json",
+  "versions": [
+    {
+      "sha256": "a51458f3477ada695c394f026b09497c7e6d582c105fc17839002a33f61c2b24",
+      "base": null,
+      "added": [
+        "?Slot05@Owner1482bb0_1482144@@UEAAX_K@Z"
+      ]
+    }
+  ]
+}

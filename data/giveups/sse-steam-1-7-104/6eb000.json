@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6eb000",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "one search helper with a defaulted start",
+        "two search overloads",
+        "hand-written element copy constructor (matches, refused as steering)"
+      ],
+      "still_differs": "the element is copied as one wide move instead of two member copies; the first search is not inlined with a defaulted start",
+      "suspected_cause": "the original element type or array add takes the element in a form not yet modelled",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "five other forms of the element copy"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. It needs a memberwise assignment operator that no Skyrim source has",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

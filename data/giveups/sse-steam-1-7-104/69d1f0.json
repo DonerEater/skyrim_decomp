@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x69d1f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "one shared form of the test (6 bytes short)",
+        "five one-bit member versions (3 bytes longer)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The stored-inside bit of the small array is tested in two different spellings",
+      "suspected_cause": "merged 0x3659e0 has the same pair of spellings",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3f2180",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "four plain removals of the prompt call (4 bytes short each)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The prompt setter is called with an empty text, so its storing half can never run and is not covered by the compare",
+      "suspected_cause": "the sibling bodies call the setter at that place",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

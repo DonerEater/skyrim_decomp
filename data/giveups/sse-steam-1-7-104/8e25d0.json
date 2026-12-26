@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8e25d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "partition step of a quicksort as a member of the array"
+      ],
+      "still_differs": "The last swap uses other registers, and the result is put in its register at another place.",
+      "suspected_cause": "A sort template with the swap written in another way.",
+      "best_similarity": 0.83,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

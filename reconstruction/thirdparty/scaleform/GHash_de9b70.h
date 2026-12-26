@@ -104,7 +104,7 @@ public:
 
     TableType* table;  // 00
 
-private:
+protected:
     template <class K>
     SPInt FindIndexAlt(const K& a_key) const
     {

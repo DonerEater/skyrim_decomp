@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0caf94b030d19d92ee60be45f8bbe4131e7447e98e44767bdb6cb5c6d9c37803.json",
+  "versions": [
+    {
+      "sha256": "0caf94b030d19d92ee60be45f8bbe4131e7447e98e44767bdb6cb5c6d9c37803",
+      "base": null,
+      "added": [
+        "?Functionaea620@hkbClipGenerator@@QEBAMXZ",
+        "?GetHkaDefaultAnimationControl_140A0D770@hkbClipGenerator@@QEBAMXZ"
+      ]
+    }
+  ]
+}

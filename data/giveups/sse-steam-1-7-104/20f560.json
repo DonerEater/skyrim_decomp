@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x20f560",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "wrote the tree lookup as a template with a binary search per level",
+        "placed the node count word at the right offset",
+        "declared the result and level first and halved the upper bound in place",
+        "tested not below after the equality exit and updated the leaf bounds by choice",
+        "used the same chosen-bound update in the inner levels as in the leaf",
+        "compared the stored key against the searched key in the inner levels",
+        "moved the inner key search into a helper that returns from the loop on an equal key"
+      ],
+      "still_differs": "the draft is 20 bytes longer; the search inside a node keeps its key and bounds in another way",
+      "suspected_cause": "the search helper used in each node",
+      "best_similarity": 69.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/20f560/1"
+      }
+    }
+  ]
+}

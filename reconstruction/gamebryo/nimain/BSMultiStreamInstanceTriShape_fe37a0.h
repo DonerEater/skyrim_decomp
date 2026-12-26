@@ -1,14 +1,21 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; CrashLogger PDB names and layout; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing, except the attach queue, which follows the cited sibling; names as labelled below.
 // BSMultiStreamInstanceTriShape, BSMultiStreamInstanceTriShape::RemoveGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // InstanceGroup, instanceGroups, _data, _size, activeGroupCount, NiRefObject, BSMultiBoundAABB, BSMultiBoundShape, NiObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_refObjectCount331c620, g_groupLock332e210, g_geometryRenderer331d7c0, GeometryRenderer331d7c0, ReleaseVertexBuffer, GroupLockGuard, held, RendererSlot00, RendererSlot1E, vertexBuffer, unk0C, unk10, unk18, unk48, unk178, unk00, unk0C, unk14, refCount: GUESS(low)
-// Adapted bodies: none
+// BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue, GroupAttachTask, GroupAttachTask::shape, GroupAttachTask::group, GroupAttachTask::handles, GroupAttachQueue::RemoveAt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GroupAttachQueue, GroupAttachQueue::_sizeInfo, GroupAttachQueue::Discard, InstanceHandleArray, g_groupAttachQueue332e1f8, tail, moveCount, slot: GUESS(low)
+// ArraySize202c90: from bscore/ErasableArray202c90.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cc0000_4_f4.cpp:189 BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue (CC0-1.0)
+// Adapted bodies: GroupAttachQueue::RemoveAt from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../../bscore/ErasableArray202c90.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
@@ -19,6 +26,7 @@ extern volatile long g_refObjectCount331c620;
 extern long g_groupLock332e210;
 
 class VertexBuffer;
+struct InstanceHandleArray;
 
 // The render-side object that owns vertex buffers; only slot 0x1F is used here.
 class GeometryRenderer331d7c0
@@ -142,6 +150,50 @@ public:
     };
     static_assert(0x58 == sizeof(InstanceGroup), "instance group size");
 
+    // One finished group that waits to be attached to its shape.
+    struct GroupAttachTask
+    {
+        // 00
+        BSMultiStreamInstanceTriShape* shape;
+        // 08
+        InstanceGroup* group;
+        // 10
+        InstanceHandleArray* handles;
+    };
+    static_assert(0x18 == sizeof(GroupAttachTask), "attach task size");
+
+    // The array of waiting groups.
+    struct GroupAttachQueue
+    {
+        GroupAttachTask& operator[](std::uint32_t slot) { return _data[slot]; }
+
+        // Drops one task; the last one takes its place.
+        void RemoveAt(std::uint32_t slot)
+        {
+            const std::uint32_t tail = _sizeInfo.count - slot - 1;
+            const std::uint32_t moveCount = tail < 1 ? tail : 1;
+            _sizeInfo.Move(_data, slot, _sizeInfo.count - moveCount, moveCount, sizeof(GroupAttachTask));
+            --_sizeInfo.count;
+        }
+
+        // Frees the group of a task that will not run and drops the task.
+        void Discard(std::uint32_t slot)
+        {
+            delete _data[slot].group;
+            RemoveAt(slot);
+        }
+
+        GroupAttachTask* _data;
+        std::uint32_t _capacity;
+        std::uint32_t unk0C;
+        // 10
+        ArraySize202c90 _sizeInfo;
+    };
+
+    // Drops the waiting groups of one shape, or of one handle list, and frees them.
+    static void RemoveFromGroupAttachQueue(BSMultiStreamInstanceTriShape* shape);  // compared: 0xfe3d60
+    static void RemoveFromGroupAttachQueue(InstanceHandleArray* handles);  // compared: 0xfe3e90
+
     virtual ~BSMultiStreamInstanceTriShape();
     virtual void RemoveGroup(std::uint32_t groupIndex);
 
@@ -168,3 +220,6 @@ public:
 static_assert(0x160 == offsetof(BSMultiStreamInstanceTriShape, instanceGroups), "group array offset");
 static_assert(0x198 == offsetof(BSMultiStreamInstanceTriShape, activeGroupCount), "active group count offset");
 static_assert(0x1A0 == sizeof(BSMultiStreamInstanceTriShape), "BSMultiStreamInstanceTriShape size");
+
+// The groups that wait to be attached, guarded by the group lock.
+extern BSMultiStreamInstanceTriShape::GroupAttachQueue g_groupAttachQueue332e1f8;

@@ -167,6 +167,40 @@ class Heavy(unittest.TestCase):
             self.assertEqual(order, ['binding', 'staged check'])
             self.assertEqual(local_load.busy(1, tmp), 0)
 
+    def test_background_checks_together_leave_a_slot_to_a_compile(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            held, done, granted = threading.Semaphore(0), threading.Event(), []
+
+            def check_run():
+                try:
+                    with local_load.heavy('check', cap=3, directory=tmp, want=3, foreground=False, wait=0.2,
+                                          poll=0.01, log=lambda _: None) as slots:
+                        granted.append(slots)
+                        held.release()
+                        done.wait(10)
+                except local_load.LoadGuardError:
+                    granted.append(0)
+                    held.release()
+
+            threads = [threading.Thread(target=check_run) for _ in range(2)]
+            for t in threads:
+                t.start()
+            for _ in threads:
+                self.assertTrue(held.acquire(timeout=5))
+            try:
+                self.assertEqual(sum(granted), 2)
+                with local_load.heavy('compile', cap=3, directory=tmp, wait=0.2, poll=0.01) as slots:
+                    self.assertEqual(slots, 1)
+            finally:
+                done.set()
+                for t in threads:
+                    t.join(5)
+
+    def test_a_cap_of_one_still_admits_background_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with local_load.heavy('check', cap=1, directory=tmp, want=3, foreground=False, wait=0.2) as slots:
+                self.assertEqual(slots, 1)
+
     def test_the_wait_ends_with_an_error(self):
         with tempfile.TemporaryDirectory() as tmp:
             with local_load.heavy('a', cap=1, directory=tmp):

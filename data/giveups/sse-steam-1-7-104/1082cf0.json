@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1082cf0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a plain copy of the material",
+        "a wrapped material type",
+        "a copy that keeps the value for no material"
+      ],
+      "still_differs": "the target stores the material through one more step than a plain copy needs",
+      "suspected_cause": "guess: a material class whose copy tests for the value that means none",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 // BSVisitControl, kContinue, kStop, TraverseScenegraphObjects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkNiCollisionObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkNiCollisionObject::Unk_2A, bhkNiCollisionObject::Unk_2B, bhkNiCollisionObject::Unk_2C, bhkNiCollisionObject::Unk_2D, bhkNiCollisionObject::Unk_2E, bhkNiCollisionObject::Unk_2F, bhkNiCollisionObject::Unk_30, bhkNiCollisionObject::flags, kAnimTargeted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_value, a_extra, a_enable: GUESS(low)
 // ClearCollisionFlagVisitor, object, visitor: GUESS(low)
 // result, node, count, child, collision, havok: GUESS(low)
 #pragma once
@@ -27,7 +28,7 @@ public:
     virtual void Unk_2B();  // 2B
     virtual void Unk_2C();  // 2C
     virtual void Unk_2D();  // 2D
-    virtual void Unk_2E();  // 2E
+    virtual void Unk_2E(std::uint32_t a_value, std::uint32_t a_extra, bool a_enable);  // 2E
     virtual void Unk_2F();  // 2F
     virtual bool Unk_30();  // 30
 

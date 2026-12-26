@@ -15,7 +15,7 @@
 #include "BSNavmesh.h"
 
 void NavmeshEdgeHelper2(void* a_mesh, std::uint16_t a_triangleIndex, std::uint32_t a_edgeIndex, std::uint64_t* a_first, std::uint64_t* a_second);
-void NavmeshEdgeHelper3(void* a_mesh, std::uint16_t a_triangleIndex, std::uint32_t a_edgeIndex, std::uint64_t* a_first, std::uint64_t* a_second, std::uint64_t* a_third);
+bool NavmeshEdgeHelper3(void* a_mesh, std::uint16_t a_triangleIndex, std::uint32_t a_edgeIndex, std::uint64_t* a_first, std::uint64_t* a_second, std::uint64_t* a_third);
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the
 // deleting destructor that is compared (cookbook rule 14).
@@ -38,9 +38,9 @@ void BSNavmesh::Function11dfcc0(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a
     NavmeshEdgeHelper2(a_cursor->mesh, a_cursor->triangleIndex, a_cursor->edgeIndex, &a_out->first, &a_out->second);
 }
 
-void BSNavmesh::Function11e0100(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out)
+bool BSNavmesh::Function11e0100(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out)
 {
-    NavmeshEdgeHelper3(a_cursor->mesh, a_cursor->triangleIndex, a_cursor->edgeIndex, &a_out->first, &a_out->second, &a_out->third);
+    return NavmeshEdgeHelper3(a_cursor->mesh, a_cursor->triangleIndex, a_cursor->edgeIndex, &a_out->first, &a_out->second, &a_out->third);
 }
 
 BSNavmeshTriangleDoorPortal* BSNavmesh::Function11e01e0(std::uint16_t a_index) const

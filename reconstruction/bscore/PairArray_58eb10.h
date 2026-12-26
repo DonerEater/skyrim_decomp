@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Pair58eb10, Pair58eba0, Pair58ec30, Pair5963d0, Pair596460, Pair93b810, Paircf24c0, Part10d6a0, Partce7b10, Parteb1100, Part125ad10: GUESS(low) STANDIN; only the sizes and the destructors are known
-// PairArray, PairArray::~PairArray, PairArrayAllocator, PairArrayAllocator::Free, PairArrayCount, data, capacity, unk0C, count, first, second: GUESS(low); the layout is the engine's heap array
+// PairArray, PairArray::~PairArray, PairArray::Clear, PairArrayAllocator, PairArrayAllocator::Free, PairArrayCount, data, capacity, unk0C, count, first, second: GUESS(low); the layout is the engine's heap array
 // unk00, unk08, unk10, unk18, unk20, unk28, unk38: GUESS(low)
 #pragma once
 
@@ -32,6 +32,21 @@ class PairArray : public PairArrayAllocator, public PairArrayCount
 {
 public:
     ~PairArray()
+    {
+        if (data) {
+            const std::uint32_t elementCount = count;
+            T* element = static_cast<T*>(data);
+            for (std::uint32_t i = 0; i < elementCount; ++i) {
+                element->~T();
+                ++element;
+            }
+            Free();
+            count = 0;
+        }
+    }
+
+    // Empties a living array: the same steps as the destructor.
+    void Clear()
     {
         if (data) {
             const std::uint32_t elementCount = count;

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbb5200",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared SIMD transform with its identity constructor",
+        "array indexing operator",
+        "inverted branch",
+        "19.00.23918, 19.00.24247 and 19.16 noeh recipes",
+        "permuter 50 s"
+      ],
+      "still_differs": "only how the all-ones bone index is put in a register before the loop: ours derives it from the zero loop counter, the target loads the constant",
+      "suspected_cause": "compiler rematerialisation choice or the stored index value type; also needs a transform comparison member on bshavok/hkReferencedObject_af3a50.h",
+      "best_similarity": 98.81,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

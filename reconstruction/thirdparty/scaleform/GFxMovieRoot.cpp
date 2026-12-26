@@ -114,7 +114,7 @@ void GFxMovieRoot::SetModalClip(GFxASCharacter* clip, std::uint32_t controllerId
         if (old) {
             --old->refCount;
             if (old->refCount <= 0) {
-                old->Destroy();
+                old->~GFxCharacterHandle();
                 gGlobalHeap->Free(old);
             }
         }
@@ -133,7 +133,7 @@ void GFxMovieRoot::SetModalClip(GFxASCharacter* clip, std::uint32_t controllerId
     if (old) {
         --old->refCount;
         if (old->refCount <= 0) {
-            old->Destroy();
+            old->~GFxCharacterHandle();
             gGlobalHeap->Free(old);
         }
     }

@@ -9,6 +9,7 @@
 // plane, halfExtents, center: GUESS(low); named after what a bounded plane needs, only their offsets are certain
 // kVersionLengthScale, kOldLengthScale, ScaleVector, a_vector, a_scale: GUESS(low)
 // bhkShape, bhkShapeCinfo, a_stream: from bshavok/bhkConvexTransformShape_10acb20.h, labelled there
+// SaveBinary: from bshavok/bhkConvexTransformShape_10acb20.h, labelled there
 // SwapEndian, NiStream, hkVector4: from bshavok/bhkOrientHingedBodyAction_10c07b0.h, bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there
 // a_created: GUESS(low)
 #pragma once
@@ -44,5 +45,6 @@ class bhkPlaneShape : public bhkHeightFieldShape
 {
 public:
     void LoadBinary(NiStream& a_stream) override;          // 18, compared: 0x10b1730
+    void SaveBinary(NiStream& a_stream) override;          // 1B, compared: 0x10b1820
     bhkPlaneShapeCinfo* Unk_2F(bool& a_created) override;  // 2F
 };

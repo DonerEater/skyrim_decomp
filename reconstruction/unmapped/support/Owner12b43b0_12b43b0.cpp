@@ -6,7 +6,8 @@
 // CI hash: 0x12b43b0 ?Function12b43b0@Owner12b43b0@@SAIH@Z
 #include "Owner12b43b0_12b43b0.h"
 
-// guess: returns the index plus one for the indices 0 to 10, and 12 for 11 and every other value.
+// Returns a_index + 1 for the indices 0 to 10 and 12 for every other value, negative ones included. What the
+// index counts is not known.
 std::uint32_t Owner12b43b0::Function12b43b0(std::int32_t a_index)
 {
     switch (a_index) {

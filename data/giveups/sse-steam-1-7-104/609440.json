@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x609440",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 measured rounds"
+      ],
+      "still_differs": "the original uses one register for both loop indexes, the draft keeps a second copy",
+      "suspected_cause": "the loop form of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

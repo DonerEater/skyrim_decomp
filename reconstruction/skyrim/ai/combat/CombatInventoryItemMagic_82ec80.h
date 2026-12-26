@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatInventoryItemMagic, CombatInventoryItemMagic::CheckBusy: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatInventoryItem::CalculateScore, CombatInventoryItem::Clone, CombatInventoryItem::CheckBusy, CombatInventoryItem::item, CombatInventoryItem::itemScore, CombatInventoryItem::itemSlot, CombatInventoryItemSlot, CombatInventoryItemSlot::equipSlot, CombatInventoryItemSlot::slot, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared on CombatInventoryItemMagic because the shared header CombatInventoryItem.h stops at slot 0B and declares no members, as in the merged CombatInventoryItemShield_82df60.h; slot 0E checked against the CombatInventoryItemMagic vftable
+// CombatInventoryItem::CalculateScore, CombatInventoryItem::Clone, CombatInventoryItem::CheckBusy, a_controller: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared on CombatInventoryItemMagic because the shared header CombatInventoryItem.h stops at slot 0B, as in the merged CombatInventoryItemShield_82df60.h; slot 0E checked against the CombatInventoryItemMagic vftable
 // TESForm, TESObjectREFR, Actor, ActorHandle, MagicItem, MagicCaster, MagicCaster::currentSpell, MagicCaster::GetCastingSource, MagicSystem::CastingSource, MagicSystem::CastingSource::kRightHand, TESObjectREFR::GetMagicCaster: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetMagicCaster is slot 5C and GetCastingSource slot 15 there; only the members the compared code uses are declared
 // Actor::GetIsDualCasting: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSEquipSlot, BGSEquipSlot::Function1536e0: GUESS(low); the merged unit skyrim_shared/forms/BGSEquipSlot_1536e0.h uses the same names
 // CombatController, CombatController::attackerHandle, CombatController::handleCount, CombatController::cachedAttacker: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the PDB types the cached actor as NiPointer<Actor>, read here as a plain pointer because the compared code takes no reference
-// CombatController::unk00, CombatController::unk2C, CombatController::GetAttackerRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, a_source, TESForm::unk08, TESObjectREFR::Slot01..Slot5B, MagicCaster::Slot00..Slot14, MagicCaster::unk08, CombatInventoryItem::unk1C: STANDIN GUESS(low); the lock and controller follow the shared header CombatActorRef.h, whose Actor cannot gain the slot this function calls
+// CombatController::unk00, CombatController::unk2C, CombatController::GetAttackerRef, CombatActorRef, CombatActorRef::handle, CombatActorRef::actor, CombatActorLock, CombatActorLock::hold, CombatActorLock::actor, a_source, TESForm::unk08, TESObjectREFR::Slot01..Slot5B, MagicCaster::Slot00..Slot14, MagicCaster::unk08: STANDIN GUESS(low); the lock and controller follow the shared header CombatActorRef.h, whose Actor cannot gain the slot this function calls
 // BSPointerHandleManagerInterface, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
@@ -232,12 +232,6 @@ static_assert(offsetof(CombatController, attackerHandle) == 0x28, "CombatControl
 static_assert(offsetof(CombatController, handleCount) == 0xC8, "CombatController::handleCount offset");
 static_assert(offsetof(CombatController, cachedAttacker) == 0xD0, "CombatController::cachedAttacker offset");
 
-struct CombatInventoryItemSlot
-{
-    BGSEquipSlot* equipSlot;  // 00
-    std::uint32_t slot;       // 08
-};
-
 class CombatInventoryItemMagic : public CombatInventoryItem
 {
 public:
@@ -246,11 +240,4 @@ public:
     virtual float                CalculateScore(CombatController* a_controller);  // 0C
     virtual CombatInventoryItem* Clone();                                         // 0D
     virtual bool                 CheckBusy(CombatController* a_controller);       // 0E
-
-    // CommonLibSSE-NG declares these on CombatInventoryItem; the shared header declares no members.
-    TESForm*                item;       // 10
-    float                   itemScore;  // 18
-    std::uint32_t           unk1C;      // 1C
-    CombatInventoryItemSlot itemSlot;   // 20
 };
-static_assert(offsetof(CombatInventoryItemMagic, itemSlot) == 0x20, "CombatInventoryItemMagic::itemSlot offset");

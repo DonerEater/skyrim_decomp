@@ -1,12 +1,21 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; compared functions from the pinned image; declarations/TESForm.h and bscore/AutoMemContext.h, labelled there; locations in the Fallout siblings reported by the origin check, not opened).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::LoadGame, TESForm::AddChange, LookupByID, TESFullName, BSFixedString, cellFlags, cellGameFlags, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::LoadGame, BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormBuffer, BGSLoadFormBuffer::formID, ::size, ::uncompressedSize, ::form, ::changeFlags: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm, TESForm::LoadGame, TESForm::AddChange, LookupByID, TESFullName, BSFixedString, cellFlags, cellGameFlags, extraList, ExtraDataList, TESObjectCELL, fullName, a_owner, a_size, a_string, a_aligned, a_alignment, a_data, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24); its prototype lists no parameter, the compared function takes the form buffer and reads its change flags
+// BGSLoadGameBuffer::LoadDataEndian, BGSLoadFormBuffer, BGSLoadFormBuffer::formID, ::size, ::uncompressedSize, ::form, ::changeFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager, MemoryManager::Allocate, MemoryManager::EnsureInit, ExtraDataList::SetOwnerForm, SeenData, IntSeenData, IntSeenData::IntSeenData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// BSFixedString::Set, BGSLoadGameBuffer::LoadString, ExtraDataList::GetSeenData, ExtraDataList::SetSeenData, SeenData::SaveGame, SeenData::LoadGame: GUESS(low)
-// TestBit, gMemoryManager, gMemoryManagerState, kCellLoadContext, kFullNameContext, kSavedCellFlags, kMaxSavedNameLength, kInteriorCellFlag, kFlagsChangeBit, kFullNameChangeBit, kOwnershipChangeBit: GUESS(low)
+// BSFixedString::Set: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// BGSLoadGameBuffer, buffer, unk10, unk18, unk1C, unk20, bufferPosition: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk00, unk2A, unk30, unk34, unk44, nextSection, seenBits, sectionX, sectionY: GUESS(low)
+// a_bit, a_endian, a_flags, a_formID, a_out, a_state, a_x, a_y: GUESS(low)
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// BGSLoadGameBuffer::LoadString, ExtraDataList::GetSeenData, ExtraDataList::SetSeenData, SeenData::SaveGame, SeenData::LoadGame: GUESS(low)
+// BGSSaveFormBuffer, GetMemoryManager, TestBit, gMemoryManager, gMemoryManagerState, kCellLoadContext, kFullNameContext, kSavedCellFlags, kMaxSavedNameLength, kInteriorCellFlag, kFlagsChangeBit, kFullNameChangeBit, kOwnershipChangeBit: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c13f0.cpp:26 resembles SeenData::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x538c40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "counted quests found in three story teller lists with an index search helper",
+        "moved the three list tests into a helper returning one boolean; made the search index unsigned with a named not-found value",
+        "stored the position first, then reset it on a different entry read through an accessor",
+        "chose the position or the not-found value in one expression after the accessor",
+        "used a signed position with the reset on a different entry; advanced the loop counter while reading the entry",
+        "kept the position in its own local and chose it or the not-found value; reversed the choice and returned the entry by reference from the accessor",
+        "took the counter into a position local, then reset the result on a different entry"
+      ],
+      "still_differs": "the draft is ten bytes longer; the index search has another form",
+      "suspected_cause": "the index search helper of the array",
+      "best_similarity": 29.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/538c40/1"
+      }
+    }
+  ]
+}

@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe7800 Obje7800::g_unk331f2d8 (initializer)
-// CI hash: 0xe7800 ??__E?g_unk331f2d8@Obje7800@@2VObjef2640@@A@@YAXXZ
+// 0xe7800 Obje7800::rttiNiPSysEmitterCtlrData (initializer)
+// CI hash: 0xe7800 ??__E?rttiNiPSysEmitterCtlrData@Obje7800@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje7800.h"
 
-static char g_arg1_e7800 = 0;
-static char g_arg2_e7800 = 0;
-Objef2640 Obje7800::g_unk331f2d8(&g_arg1_e7800, &g_arg2_e7800);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje7800::rttiNiPSysEmitterCtlrData(s_NiPSysEmitterCtlrData, &g_rttiNiObject);

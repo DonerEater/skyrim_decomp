@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7820d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the crime number compared first or last, the loop on the node or on its item"
+      ],
+      "still_differs": "only the places of two parameters differ",
+      "suspected_cause": "a guess: the declaration order of locals that the drafts do not have",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

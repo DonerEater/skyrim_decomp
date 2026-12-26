@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe7570 Obje7570::g_unk331f190 (initializer)
-// CI hash: 0xe7570 ??__E?g_unk331f190@Obje7570@@2VObjef2640@@A@@YAXXZ
+// 0xe7570 Obje7570::rttiBSStripParticleSystem (initializer)
+// CI hash: 0xe7570 ??__E?rttiBSStripParticleSystem@Obje7570@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje7570.h"
 
-static char g_arg1_e7570 = 0;
-static char g_arg2_e7570 = 0;
-Objef2640 Obje7570::g_unk331f190(&g_arg1_e7570, &g_arg2_e7570);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje7570::rttiBSStripParticleSystem(s_BSStripParticleSystem, &Obje7480::rttiNiParticleSystem);

@@ -1,12 +1,20 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Obje77c0, g_unk331f2b8, g_arg1_e77c0, g_arg2_e77c0: GUESS(low) STANDIN; owner class and pointed-to globals are unknown (stand-ins for the two Objef2640 constructor arguments)
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original declarations using the existing NiRTTI header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiRTTI: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysDragFieldModifier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); class name in Offsets_NiRTTI.h.
+// Obje77c0: STANDIN GUESS(medium); only the type descriptor of NiPSysDragFieldModifier is represented.
+// s_NiPSysDragFieldModifier, rttiNiPSysDragFieldModifier: GUESS(medium); named for the class identified by the constructor argument.
+// g_baseRTTI331f530: GUESS(low); the base type descriptor is external.
 #pragma once
-#include "Objef2640.h"
+
+#include "../../gamebryo/nimain/NiRTTI_805e0.h"
+
+extern const char s_NiPSysDragFieldModifier[];
+extern NiRTTI g_baseRTTI331f530;
 
 class Obje77c0
 {
 public:
-    static Objef2640 g_unk331f2b8;
+    static NiRTTI rttiNiPSysDragFieldModifier;
 };

@@ -7,11 +7,15 @@
 // Adapted bodies: BSTArray::push_back follows BSTArray::Add from the sibling source named above
 #include "BSTArray_7c00f0.h"
 
-// Grows the array by one and copies the item into the new slot.
+// Grows the array by one and copies the item into the new slot, word by word. The result of the growth step is not tested.
 std::uint32_t BSTArray<Element7c00f0, BSTArrayHeapAllocator>::push_back(const Element7c00f0& a_item)
 {
     const std::uint32_t index =
         BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(), sizeof(Element7c00f0));
-    new (static_cast<Element7c00f0*>(QBuffer()) + index) Element7c00f0(a_item);
+    Element7c00f0& slot = static_cast<Element7c00f0*>(QBuffer())[index];
+    slot.unk00 = a_item.unk00;
+    slot.unk04 = a_item.unk04;
+    slot.unk08 = a_item.unk08;
+    slot.unk0C = a_item.unk0C;
     return index;
 }

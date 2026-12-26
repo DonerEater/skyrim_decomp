@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x691050",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "38 variants: threshold as sum, product, named margin and double locals",
+        "nested and joined tests",
+        "chained assignments",
+        "a named condition"
+      ],
+      "still_differs": "The test that keeps the torch: the target works in double precision with a branch and leaves both flags alone when it fails, ours stores false or uses a conditional move. Best: 457 of 455 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "ternary minimum (fixed the clamp)",
+        "greater-or-equal branch structure (fixed the indoor order)"
+      ],
+      "still_differs": "the compiler merges the two outdoor threshold tests into one select and folds the held-torch flag into the final call",
+      "suspected_cause": "statement shape not found; needs a Calendar GetHour declaration in skyrim_shared/world/Calendar.h and a larger shared character model",
+      "best_similarity": 44.6,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

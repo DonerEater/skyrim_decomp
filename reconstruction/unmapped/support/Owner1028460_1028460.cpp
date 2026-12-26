@@ -6,7 +6,8 @@
 // Adapted bodies: none.
 #include "Owner1028460_1028460.h"
 
-// guess: tells whether a numeric code belongs to a fixed set of 26 codes; every other code gives false.
+// Tells whether a_code is one of the 26 codes listed in the switch; every other code gives false. What the set
+// of codes stands for is not known.
 bool Owner1028460::Function1028460(std::int32_t a_code)
 {
     switch (a_code) {

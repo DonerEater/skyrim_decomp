@@ -6,7 +6,8 @@
 // CI hash: 0xc64da0 ?Function0B@hkDataArrayNative@@UEAAHH@Z
 #include "hkDataArrayNative_c64da0.h"
 
-// Returns the element at the given position read as a 32-bit value according to the stored kind: signed or unsigned 8-bit and 16-bit values are widened, 32-bit kinds are returned as stored, and any other kind gives 0.
+// Returns the element at the given position read as a 32-bit value according to the stored kind: signed or
+// unsigned 8-bit and 16-bit values are widened, 32-bit kinds are returned as stored, and any other kind gives 0.
 int hkDataArrayNative::Function0B(int position)
 {
     const void* element = data + stride * position;

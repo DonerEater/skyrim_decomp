@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe9260",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "shared EntryHandle51a180 handle and BSTArray RemoveFast (matches with a packed name helper)",
+        "three plain field compares (loses the match)"
+      ],
+      "still_differs": "the target compares the file name checksum and extension as one 64-bit value; matching needs a helper that packs them",
+      "suspected_cause": "the original file-info type probably keeps those two fields as one 64-bit member or union; the community and CrashLogger layouts show two fields",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

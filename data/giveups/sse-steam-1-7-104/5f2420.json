@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5f2420",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "No throw specifications on the emptiness test, helper, pop and destructor",
+        "Inline, out of class and non inlined definitions of the emptiness test",
+        "Class delete operators on the response, list node and Dialogue",
+        "A clear with a null delete callback"
+      ],
+      "still_differs": "All code bytes match; the exception tables differ: ours has one instruction range entry at the emptiness test call, the target has none.",
+      "suspected_cause": "The terminate state was made while a call could still throw but the test was treated as non throwing (cookbook rule 26 family, unsolved).",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes 244/244 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/5f2420.cpp"
+      }
+    }
+  ]
+}

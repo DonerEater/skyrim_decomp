@@ -211,8 +211,28 @@ class PrClaimTests(unittest.TestCase):
         self.assertEqual(first.take(1), (claim, False))
         with self.assertRaisesRegex(pr_claims.ClaimError, 'limit 1'):
             first.take(2)
+        self.assertEqual(first.take(2, over_cap=True)[0].holder, 'first')  # a priority PR
         self.api.now += timedelta(hours=24)
         self.assertEqual(first.take(2)[0].holder, 'first')
+
+    def test_below_the_cap_only_the_target_timeline_matters(self):
+        first = self.manager('first', cap=2)
+        first.take(1)
+        with patch.object(first, 'pages', wraps=first.pages) as pages:
+            first.take(2)
+        self.assertEqual([call.args[0].split('/')[-1] for call in pages.call_args_list],
+                         ['issues?state=open&assignee=first&per_page=100', 'timeline?per_page=100'])
+        self.assertIn('/issues/2/', pages.call_args_list[-1].args[0])
+
+    def test_restart_probes_a_peer_claim_again(self):
+        self.second.take(1)
+        with tempfile.TemporaryDirectory() as path, contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(self.first, 'inspect', wraps=self.first.inspect) as inspect:
+            bot = self.claim_bot(path, [self.row(1)])
+            for _ in range(2):
+                pr_bot.poll(bot, 60, workers=1, sleep=lambda _: None, rounds=2, clock=lambda: 0)
+            self.assertEqual(inspect.call_count, 2)
+        self.assertEqual(self.api.writes, [(1, 'POST', 'second')])
 
     def test_merge_rechecks_assignment_after_other_merge_checks(self):
         bot = pr_bot.Bot()
@@ -230,6 +250,29 @@ class PrClaimTests(unittest.TestCase):
             with self.assertRaisesRegex(pr_claims.ClaimError, 'lost or expired'):
                 bot.merge_pr(1, 'a' * 40, 'title', 'body', judged=None)
             runner.assert_not_called()
+
+    def test_merge_retry_runs_all_checks_and_stops_on_lost_claim(self):
+        bot = pr_bot.Bot()
+        bot.pr_claims = self.first
+        head = 'a' * 40
+        bot.gh_json = Mock(return_value=dict(headRefOid=head, state='OPEN', mergeable='UNKNOWN'))
+        bot.check_head = Mock()
+        bot.refuse_repeats_from_main = Mock()
+        bot.refuse_unreviewed = Mock()
+        bot.main_watch.red_sha = Mock(return_value=None)
+
+        def handover(_delay):
+            self.first.release(1)
+            self.second.take(1)
+
+        with bot.claim_pr({'number': 1}), patch.object(pr_bot.time, 'sleep', handover), \
+                patch.object(pr_bot.bounded_run, 'run', return_value=subprocess.CompletedProcess(
+                    [], 1, b'', b'merge refused')) as merge:
+            with self.assertRaisesRegex(pr_claims.ClaimError, 'lost or expired'):
+                bot.merge_pr(1, head, 'title', 'body', judged=[])
+        for check in (bot.check_head, bot.refuse_repeats_from_main, bot.refuse_unreviewed, bot.main_watch.red_sha):
+            self.assertEqual(check.call_count, 2)
+        merge.assert_called_once()
 
     def test_claim_recheck_also_guards_ci_worker_writes(self):
         bot = pr_bot.Bot()
@@ -521,10 +564,10 @@ class OperatorTests(unittest.TestCase):
             if argv[1:3] == ['auth', 'status']:
                 self.assertNotIn('GH_TOKEN', kwargs['env'])
                 return subprocess.CompletedProcess(argv, 0, str(accounts).encode(), b'')
-            if argv[-1] == f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100':
+            if f'repos/{pr_bot.REPOSITORY}/collaborators?per_page=100' in argv:
                 return subprocess.CompletedProcess(argv, 1, b'', b'not allowed to list collaborators')
             endpoint = f'repos/{pr_bot.REPOSITORY}/collaborators/second-maintainer/permission'
-            self.assertEqual(argv, ['gh', 'api', endpoint])
+            self.assertEqual(argv, ['gh', 'api', endpoint, '-i'])
             return subprocess.CompletedProcess(argv, 0, json.dumps(access).encode(), b'')
 
         with (patch.dict(os.environ, {'GH_TOKEN': 'fake', 'SR_MAINTAINERS': maintainers}, clear=True),

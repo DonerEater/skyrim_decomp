@@ -4,6 +4,11 @@
 // BSResource::LooseFileAsyncStream, LooseFileStreamBase, LooseFileAsyncBase, LooseFileAsyncBase::FunctorType, BSSystemFileAsyncFunctor: EXE_RTTI; the image keeps the LooseFile classes in an unnamed namespace
 // StreamBase, AsyncStream, StreamBase::DoOpen, StreamBase::DoClose: declared and labelled in the included merged AsyncArchiveStream_eca6c0.h
 // LooseFileAsyncBase::functor: GUESS(low); offsets from the image, purposes unknown
+// LooseFileAsyncBase::unk08, LooseFileAsyncBase::unk44, LooseFileStreamBase::unk08, LooseFileStreamBase::unk20: GUESS(low)
+// LooseFileStreamBase::prefix, LooseFileStreamBase::fileName: GUESS(low); from the constructor at 0xed5460 and its caller at 0xed44c0
+// LooseFileAsyncBase::openCount, LooseFileStreamBase::Functioned6b20, a_writable, a_arg2: GUESS(low); from the use in DoOpen
+// kWritable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); StreamBase::Flags there
+// LooseFileAsyncStream::DoOpen, LooseFileAsyncStream::DoClose: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); overrides of the stream slots of those names
 // BSResource::LooseFileAsyncStream::~LooseFileAsyncStream: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -19,12 +24,19 @@ public:
 
 namespace BSResource
 {
+    constexpr long kWritable = 1 << 0;  // the bit of a stream's flags that says it can be written
+
     struct LooseFileStreamBase
     {
     public:
         virtual ~LooseFileStreamBase();  // callee at 0xed5610, declared only
 
-        std::uint64_t unk08[0x5];  // 08
+        std::int32_t Functioned6b20(bool a_writable, bool a_arg2);  // callee at 0xed6b20, declared only
+
+        std::uint64_t unk08;      // 08
+        const char* prefix;       // 10; the text of a pooled string
+        const char* fileName;     // 18; the text of a pooled string
+        std::uint64_t unk20[0x2];  // 20
     };
     static_assert(sizeof(LooseFileStreamBase) == 0x30, "LooseFileStreamBase size");
 
@@ -38,7 +50,10 @@ namespace BSResource
         };
 
         FunctorType   functor;     // 00
-        std::uint64_t unk08[0x8];  // 08
+        std::uint64_t unk08[0x7];  // 08
+        // volatile: DoOpen increments it with an interlocked operation
+        volatile long openCount;   // 40
+        std::uint32_t unk44;       // 44
     };
     static_assert(sizeof(LooseFileAsyncBase) == 0x48, "LooseFileAsyncBase size");
 

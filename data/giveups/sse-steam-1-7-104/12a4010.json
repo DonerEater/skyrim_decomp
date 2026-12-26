@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12a4010",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the callback of Callback.h on the stack, its status made by the declared constructor at 0x12abc90",
+        "the same with that constructor marked noexcept"
+      ],
+      "still_differs": "the candidate first makes the callback's base class, then its status; the target shows no such step",
+      "suspected_cause": "guess: the base class of the callback leaves its table unset; Callback.h is merged and was not changed",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,14 +1,17 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (names and declarations from community headers; sibling declarations; base classes, sizes and
 // 0x24a090 compared function
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESCameraState::GetRotation, TESCameraState::GetTranslation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCameraState::Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefCountedState, refCount, NextStateHandle, ptr: GUESS(low) STANDIN
-// unknown08: GUESS(low)
+// unknown08, unknown18: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_c_o2.cpp:153 resembles NiQuaternion::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstdint>
+#include <cstddef>
+class TESCamera;
 
 // RefCountedState: GUESS(low) STANDIN; intrusive-counted state with its counter at +8
 class RefCountedState
@@ -44,6 +47,25 @@ public:
     float x;  // 04
     float y;  // 08
     float z;  // 0C
+
+    void FromEulerAnglesXYZ(float a_pitch, float a_roll, float a_yaw);
+
+    NiQuaternion& operator*=(const NiQuaternion& a_rhs)
+    {
+        float nw = w * a_rhs.w - x * a_rhs.x - y * a_rhs.y - z * a_rhs.z;
+        float nx = w * a_rhs.x + x * a_rhs.w + y * a_rhs.z - z * a_rhs.y;
+        float ny = w * a_rhs.y + y * a_rhs.w + z * a_rhs.x - x * a_rhs.z;
+        float nz = w * a_rhs.z + z * a_rhs.w + x * a_rhs.y - y * a_rhs.x;
+        w = nw; x = nx; y = ny; z = nz;
+        return *this;
+    }
+
+    NiQuaternion operator*(const NiQuaternion& a_rhs) const
+    {
+        NiQuaternion result = *this;
+        result *= a_rhs;
+        return result;
+    }
 };
 static_assert(sizeof(NiQuaternion) == 0x10, "NiQuaternion size");
 
@@ -63,6 +85,9 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* a_buf);  // compared: 0x24a060
     virtual void Update(NextStateHandle& a_nextState);  // compared: 0x24a090
 
-    std::uint8_t unknown08[0x18];  // 08
+    std::uint8_t unknown08[0x8];  // 08
+    TESCamera* camera;            // 10
+    std::uint64_t unknown18;      // 18
 };
 static_assert(sizeof(TESCameraState) == 0x20, "TESCameraState size");
+static_assert(offsetof(TESCameraState, camera) == 0x10, "TESCameraState camera offset");

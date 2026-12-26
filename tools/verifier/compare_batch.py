@@ -40,9 +40,12 @@ CONFIRM_MAX_AGE = 2 * 86400  # seconds after which a kept confirm run, and with 
 IN_FLIGHT = 2
 
 
-def spec_key(task, files, host_id):
+def spec_key(task, files, host_id, *, expected_files=None):
     """Digest of everything the host would be given for this unit, including the sources' hashes."""
     spec = pipeline.unit_spec(task, files, host_id)
+    # Check the very hashes used for the mark. A sibling copy can outlast the group's last input check.
+    if expected_files is not None and spec['files'] != expected_files:
+        raise pipeline.PipelineError('confirmation inputs changed while copying the result')
     return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
 
 
@@ -143,14 +146,15 @@ def confirm_done(task_dir, task, files, host_id=None):
     return None
 
 
-def mark_confirm(task_dir, task, files, host_id, code):
+def mark_confirm(task_dir, task, files, host_id, code, *, expected_files=None):
     """Record that the confirm run of `task_dir` finished with `code` on `host_id`; only a verdict counts."""
     mark = Path(task_dir) / CONFIRM_MARK
     if code not in (0, 1):
         mark.unlink(missing_ok=True)
         return
     tmp = mark.with_name(f'{CONFIRM_MARK}.{uuid.uuid4().hex[:6]}.tmp')
-    tmp.write_text(json.dumps({'key': spec_key(task, files, host_id), 'host': host_id, 'exit': code}))
+    key = spec_key(task, files, host_id, expected_files=expected_files)
+    tmp.write_text(json.dumps({'key': key, 'host': host_id, 'exit': code}))
     tmp.replace(mark)
 
 

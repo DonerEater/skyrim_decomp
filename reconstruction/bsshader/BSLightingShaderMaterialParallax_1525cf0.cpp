@@ -1,13 +1,10 @@
-// Source exposure: mixed (pinned image and published community declarations).
+// Source exposure: mixed (the pinned image listing; published community declarations; through BSLightingShaderMaterialBase_1528000.h, published reconstruction references and sibling sources)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSShaderMaterial, BSLightingShaderMaterialBase, BSLightingShaderMaterial, BSLightingShaderMaterialSnow, BSLightingShaderMaterialHairTint, BSLightingShaderMaterialFacegenTint, BSLightingShaderMaterialParallax, NiRefObject, NiPointer, Create, CopyMembers, DoIsCopy, ComputeCRC32, GetDefault, GetFeature, GetType, OnLoadTextureSet, ClearTextures, ReceiveValuesFromRootMaterial, GetTextures, SaveBinary, LoadBinary, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, texture, Reset, DecRefCount, heightTexture, DeleteThis: GUESS(low) STANDIN; intrusive ownership observed in both cleanup passes.
-// Creator entry, allocation size, base-constructor call and complete initialization: OBSERVED
-// Code origin: original creators and heap wrapper; declarations and constructor shapes adapted from existing reconstruction/bsshader material units. Adapted bodies: constructor initialization only.
+// BSLightingShaderMaterialParallax: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// The base constructor call and the initialization of the members: OBSERVED
+// Code origin: original constructor; its shape follows the existing reconstruction/bsshader material units. Adapted bodies: none.
 // CI hash: 0x1525cf0 ??0BSLightingShaderMaterialParallax@@QEAA@XZ
 // 0x1525cf0 BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax
-// CI hash: 0x15260f0 ?GetTextures@BSLightingShaderMaterialParallax@@UEAAIPEAPEAVNiRefObject@@@Z
-// 0x15260f0 BSLightingShaderMaterialParallax::GetTextures
 /*
 MIT License
 
@@ -33,12 +30,5 @@ SOFTWARE.
 */
 #include "BSLightingShaderMaterialParallax_1525cf0.h"
 
+// Starts without a height texture.
 BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax() {}
-
-
-unsigned int BSLightingShaderMaterialParallax::GetTextures(NiRefObject** textures)
-{
-    unsigned int count = BSLightingShaderMaterialBase::GetTextures(textures);
-    if (heightTexture.texture) textures[count++] = heightTexture.texture;
-    return count;
-}

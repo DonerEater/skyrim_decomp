@@ -17,7 +17,7 @@ public:
     void ForwardMeshGrid();
     void* Functionb65800() const;
     static void Function11dfcc0(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out);
-    static void Function11e0100(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out);
+    static bool Function11e0100(const NavmeshCursor* a_cursor, NavmeshEdgeOut* a_out);
     BSNavmeshTriangleDoorPortal* Function11e01e0(std::uint16_t a_index) const;
     BSNavmeshTriangleDoorPortal* Function11e02a0(std::uint16_t a_index) const;
     std::int32_t Function11e02c0(std::uint16_t a_triangleIndex) const;

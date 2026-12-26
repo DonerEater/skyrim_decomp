@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d8920",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: cofactor matrix, determinant test, scale or clear with nested loops",
+        "source entries read into locals first, zeros written entry by entry",
+        "locals declared in the order the target loads them",
+        "determinant written with the source entry first in each product",
+        "cofactor products written in row order operands",
+        "a local copy of the source matrix in place of nine float locals",
+        "locals declared column by column; entries read through an array reference"
+      ],
+      "still_differs": "the draft is one byte shorter; same steps, other registers",
+      "suspected_cause": "the order in which the matrix elements are read",
+      "best_similarity": 50.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5d8920/1"
+      }
+    }
+  ]
+}

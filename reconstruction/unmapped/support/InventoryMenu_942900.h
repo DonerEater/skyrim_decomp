@@ -1,9 +1,12 @@
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; skyrim/interface/Console_909ad0.h labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // InventoryMenu, InventoryMenu::Ctor, InventoryMenu::InventoryMenu: CRASHLOGGER_PDB(59818@2026.10.24)
-// InventoryMenuBase, InventoryMenuMovie, InventoryMenuMovieTable, InventoryMenuValue, InventoryMenuStorage, InventoryMenuCount, InventoryMenuArray, InventoryMenuLoader, InventoryMenuControls, InventoryMenuBlur, g_InventoryMenuLoader, g_InventoryMenuControls, g_InventoryMenuBlur, g_InventoryMenuName, g_InventoryMenuRoot, g_InventoryMenuProperty, g_InventoryMenuEvent, InventoryMenuNotify, InventoryMenuRefresh, Load, GetVariable, GetMember, IsManaged, ReleaseValue, Push, Increment, table, slots, movie, depth, flags, interfacePtr, type, object, root, items, count, first, second, active, index, available, reserved, unk08, unk20, selected, entries, capacity: GUESS(low)
+// InventoryMenuBase, InventoryMenuMovie, InventoryMenuMovieTable, InventoryMenuValue, InventoryMenuStorage, InventoryMenuCount, InventoryMenuArray, InventoryMenuLoader, InventoryMenuControls, InventoryMenuBlur, g_InventoryMenuLoader, g_InventoryMenuControls, g_InventoryMenuBlur, g_InventoryMenuName, g_InventoryMenuRoot, g_InventoryMenuProperty, g_InventoryMenuEvent, InventoryMenuNotify, InventoryMenuRefresh, operator new, operator delete, Load, GetVariable, GetMember, IsManaged, ReleaseValue, Push, Increment, table, slots, movie, depth, flags, interfacePtr, type, object, root, items, count, first, second, active, index, available, reserved, unk08, unk20, selected, entries, capacity: GUESS(low)
+// a_menu, a_size, result: GUESS(low) STANDIN; placeholder names
 #pragma once
+
+#include <cstddef>
 
 class InventoryMenu;
 struct InventoryMenuValue;
@@ -34,6 +37,7 @@ protected:
     unsigned char unk20[0x10];
 };
 
+// A value of the menu movie.
 struct InventoryMenuValue
 {
     void* interfacePtr;
@@ -41,16 +45,19 @@ struct InventoryMenuValue
 // NOTE: Movie lookups supply the payload. An empty value owns no object.
     void* object;
 
+    // An empty value holds nothing.
     inline InventoryMenuValue() : interfacePtr(nullptr), type(0) {}
 
     static bool GetMember(void*, void*, const char*, InventoryMenuValue*, bool);
     static void ReleaseValue(void*, InventoryMenuValue*, void*);
 
+    // Says whether the movie holds the value and has to take it back.
     bool IsManaged() const
     {
         return (type >> 6) & 1;
     }
 
+    // Gives a managed value back to the movie.
     inline ~InventoryMenuValue()
     {
         if (IsManaged()) {
@@ -106,6 +113,8 @@ void InventoryMenuRefresh();
 class InventoryMenu : public InventoryMenuBase
 {
 public:
+    static void* operator new(std::size_t a_size);
+    static void  operator delete(void* a_menu);
     InventoryMenu();
 
 private:

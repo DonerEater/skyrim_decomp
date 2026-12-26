@@ -6,7 +6,8 @@
 // CI hash: 0x1020580 ?Map1020580@Owner1020580@@SAHH@Z
 #include "Owner1020580_1020580.h"
 
-// Returns the paired value for seven known input values and returns every other input unchanged.
+// Replaces seven input values by a paired one (0x1C by 0x1D, 0x47 by 0x48, 0x4A by 0x4B, 0x4D by 0x4E, 0x57 by
+// 0x5B, 0x58 by 0x5D, 0x62 by 0x63) and returns every other input unchanged.
 std::int32_t Owner1020580::Map1020580(std::int32_t a_value)
 {
     switch (a_value) {

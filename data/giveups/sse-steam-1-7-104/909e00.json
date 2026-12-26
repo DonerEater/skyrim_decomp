@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x909e00",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "the shared form, reference and handle classes with a counted copy in one retain step or written out"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: 380 of 385 bytes with own declarations of a plain copy; it matched only with the reduced form and reference classes of the merged CombatGroup_81f390.h and a second declaration of the handle manager",
+      "suspected_cause": "no merged header has both a pointer whose copy is counted and the full form class; draft it again once one has",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

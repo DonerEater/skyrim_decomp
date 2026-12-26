@@ -6,7 +6,7 @@
 // BSTArrayAppendBase, IAllocatorFunctor: labelled in bscore/BSTArrayAppendBase.h
 // QueueResponse, values: GUESS(low)
 // ListStorage_5fa200, ListSize_5fa200, CopiedList_5fa200, Free_ce0ed0, Allocate_ce09f0, AppendIndex, CopyElement_5fa200, Append, Construct, data, capacity, size, unk0C, unk04: GUESS(low)
-// Function5fa200, a_status, a_form, a_values, a_manager, a_request, a_unk00, a_name, a_result, a_other, a_place, a_value, a_index, a_count, a_allocator, a_capacity, a_stride: GUESS(low)
+// Function5fa200, a_status, a_form, a_values, a_manager, a_request, a_unk00, a_name, a_result, a_other, a_place, a_value, a_index, a_count, count, a_allocator, a_capacity, a_stride: GUESS(low)
 // Adapted bodies: none.
 #pragma once
 
@@ -66,9 +66,10 @@ class CopiedList_5fa200 : public ListStorage_5fa200, public ListSize_5fa200
 public:
     CopiedList_5fa200(const CopiedList_5fa200& a_other)
     {
+        const std::uint32_t count = a_other.size;
         {
             array_reserve::BSTArrayAllocatorFunctor<ListStorage_5fa200> allocator(*this);
-            Allocate_ce09f0(allocator, a_other.size, sizeof(T));
+            Allocate_ce09f0(allocator, count, sizeof(T));
         }
         for (const T& value : a_other) {
             Append(value);

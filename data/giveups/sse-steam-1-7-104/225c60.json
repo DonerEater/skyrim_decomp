@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x225c60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "first draft; the node name compared with an external string, no game text"
+      ],
+      "still_differs": "everything agrees but the test of the name, which the draft makes with a call",
+      "suspected_cause": "the test needs the text itself, which the source may not hold",
+      "best_similarity": 43.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/225c60/1"
+      }
+    }
+  ]
+}

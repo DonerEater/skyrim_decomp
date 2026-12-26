@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x11cf840 MovementAgentPathFollowerStandard::Func11_1410BD2B0
 // Adapted bodies: none.
+// CI hash: 0x11cf840 ?Func11_1410BD2B0@MovementAgentPathFollowerStandard@@QEAAXAEAUMovementPathWriter@@@Z
 #include "MovementAgentPathFollowerStandard_11cf840.h"
 
 // Write the follower's settings and serialize its path groups with a shared context.
@@ -19,7 +20,7 @@ void MovementAgentPathFollowerStandard::Func11_1410BD2B0(MovementPathWriter& wri
     writer.table->scalar(&writer, parameters[5]);
     writer.table->scalar(&writer, parameters[6]);
 
-    MovementPathHandle handle(&linked);
+    MovementPathHandle handle(this);
     writer.table->reference(&writer, handle);
     writer.table->scalar(&writer, components[0]);
     writer.table->scalar(&writer, components[1]);

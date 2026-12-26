@@ -1,20 +1,26 @@
 name: Infrastructure checks
 on:
   push:
-    # Branch changes are covered by the PR run. Every main revision keeps its full checks.
+    # Branch changes are covered by the PR run. The newest main revision always gets its full checks.
     branches: [main]
   pull_request:
     # Reconstruction-only PRs are covered by pr-check (scope + hash); nothing here reads them.
     paths-ignore: ['reconstruction/**']
-# A newer push to the same branch or PR supersedes an older run. Main keeps one run per
-# commit so every main SHA still gets its own result.
+# A newer push to a PR supersedes its older run. On main a started run finishes, so a steady stream of
+# merges still gets results, and only the newest waiting commit is kept: it holds all the ones before it.
+# The commits in between show as cancelled, which says nothing about main (pr_bot.red_run).
+# A squash commit that is not checked (see `changes`) has a group of its own: in main's group it would
+# cancel the waiting commit and then check nothing.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (startsWith(github.event.head_commit.message, 'Reconstruct ') && github.sha) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
   changes:
+    # The bot's squash commit (pr_bot.squash_message) can have stale or missing records until its record
+    # commit follows, so its check could fail for that alone and hold every merge. The next commit is checked.
+    if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'Reconstruct ')
     uses: ./.github/workflows/pr-paths.yml
   check:
     needs: changes
@@ -28,15 +34,17 @@ jobs:
       # run seed the repository and the checkout below fetches only what is newer. Only objects and
       # refs are cached (never .git/config, which holds the job token), and git verifies every
       # object it reads, so a stale or partial entry costs time, never correctness.
-      - id: week
-        run: echo "id=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # One entry per day: every commit since the entry is fetched and indexed again by each run, and main
+      # gains hundreds a day.
+      - id: day
+        run: echo "id=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - id: gitcache
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             .git/objects
             .git/refs
-          key: git-history-${{ steps.week.outputs.id }}
+          key: git-history-${{ steps.day.outputs.id }}
           restore-keys: git-history-
       - if: steps.gitcache.outputs.cache-matched-key != ''
         run: |
@@ -58,7 +66,7 @@ jobs:
           path: |
             .git/objects
             .git/refs
-          key: git-history-${{ steps.week.outputs.id }}
+          key: git-history-${{ steps.day.outputs.id }}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.13'
@@ -105,7 +113,7 @@ jobs:
           name: checked-site
           path: dist
   # Every main push saves one scan cache (about 12 MB) and nothing ever expires them, so they crowd
-  # the repository's 10 GB cache budget and push out the weekly git-history cache. A restore only
+  # the repository's 10 GB cache budget and push out the git-history cache. A restore only
   # ever takes the newest entry, so a few recent ones are all that can be hit. This job holds the
   # cache-delete permission alone and checks out nothing: no pull request code runs in it.
   cache-cleanup:

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x540780",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "walked the table with the shared iterator shape and an index search in the visitor",
+        "searched with a helper that stores the position and resets it on a different entry, writing the empty id otherwise",
+        "chose the position or the not-found value in one expression",
+        "reversed the choice between the not-found value and the position",
+        "kept a counting loop with the reversed choice and wrote the empty id in its own branch",
+        "combined the reversed choice after advancing with the separate empty id branch",
+        "counting loop that stores the position and resets it on a different entry"
+      ],
+      "still_differs": "the draft is 26 bytes shorter; the index search and the case without a result differ",
+      "suspected_cause": "the index search helper of the array",
+      "best_similarity": 53.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/540780/1"
+      }
+    }
+  ]
+}

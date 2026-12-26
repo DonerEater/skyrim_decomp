@@ -9,14 +9,25 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #include "CombatInventoryItemStaff.h"
 
+#include "../../../skyrim_shared/forms/TESForm.h"
+
+// The staff's form, as far as this function reads it.
+class StaffForm82f150 : public TESForm
+{
+public:
+    std::uint8_t  unk20[0x70];  // 20
+    std::uint64_t value;        // 90
+};
+static_assert(offsetof(StaffForm82f150, value) == 0x90, "StaffForm82f150::value offset");
+
 // Body from the pinned image listing; names are stand-ins.
 // 0x82f150 CombatInventoryItemStaff::Function82f150
 // Adapted bodies: none
 std::uint64_t CombatInventoryItemStaff::Function82f150()
 {
-    OwnerView* owner = static_cast<OwnerView*>(member10);
-    if (owner) {
-        return owner->value;
+    const StaffForm82f150* const form = static_cast<StaffForm82f150*>(item);
+    if (form) {
+        return form->value;
     }
     return 0;
 }

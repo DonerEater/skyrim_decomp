@@ -1,5 +1,6 @@
-// Source exposure: mixed.
-// Code origin: original reconstruction from the pinned image listing
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers; the sibling source, through the included NiPointer.h; the public Fallout 4 sibling, named by the origin check only).
+// Code origin: original reconstruction from the pinned image listing; the smart pointer is that of reconstruction/gamebryo/nimain/NiPointer.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp:122 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // 0x240f50 BSPointerHandleManagerInterface::GetHandle
 // 0x18ff80 BSPointerHandleManagerInterface<TESObjectREFR, BSPointerHandleManager>::GetSmartPointer
 #include "BSPointerHandleManagerInterface.h"

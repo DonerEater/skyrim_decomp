@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb2e070",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "41 spellings in 5 runs with two compilers"
+      ],
+      "still_differs": "only the register of the entry count",
+      "suspected_cause": "an inlined accessor for the end of the block",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

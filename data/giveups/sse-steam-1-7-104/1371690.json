@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1371690",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 15 spellings of the request function: the order of the locals, helpers for the checks, other forms of the returns"
+      ],
+      "still_differs": "only the choice of registers for two values that live through the function",
+      "suspected_cause": "guess: one more local or helper in the original, not found",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

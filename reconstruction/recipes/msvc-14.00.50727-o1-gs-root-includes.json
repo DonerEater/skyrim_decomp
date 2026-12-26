@@ -1,0 +1,20 @@
+{
+  "compiler": {
+    "binary_sha256": "a602c3079c2e5e426012b9f088126b47eaca6c46c249ddf0fc952f14db8a5aca",
+    "version": "14.00.50727.762 for x64 (toolset dir 14.00.50727, VS 2005 compiler cabinets of the Windows SDK Update for Windows Vista image)"
+  },
+  "flags": [
+    "/nologo",
+    "/c",
+    "/O1",
+    "/MD",
+    "/GS",
+    "/EHsc",
+    "/GR",
+    "/fp:precise",
+    "/Gy",
+    "/Ireconstruction"
+  ],
+  "sdk": "10.0.19041.0",
+  "host": "Windows 11 x86-64 (native)"
+}

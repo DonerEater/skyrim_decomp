@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x313810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "map walk over occupied slots, counted pointer per reference, nearest search",
+        "position built from the map with a flagged skip loop; skip loop stores the occupancy test in its flag",
+        "table walk adapted from the matched scatter table unit; nearest test written as a helper with a point difference and early return",
+        "visitor read after the checks; difference built through a constructor; counted pointer declared empty then assigned",
+        "element read into a plain pointer before the counted pointer is built",
+        "walk helpers made members of the map, as in the matched scatter table unit",
+        "walk position set before its flag; walk written as a counted loop form; walk helper made an ordinary member function"
+      ],
+      "still_differs": "the draft stores the counted pointer and raises its count in another order; one constant is held in another register",
+      "suspected_cause": "how the counted pointer is made from the entry",
+      "best_similarity": 87.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/313810/1"
+      }
+    }
+  ]
+}

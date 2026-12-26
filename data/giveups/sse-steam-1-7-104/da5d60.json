@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xda5d60",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Drafted with four values in an array and built without the stack check"
+      ],
+      "still_differs": "The original has a stack check that this draft lacks.",
+      "suspected_cause": "Guess: the original was built with the stack check and without exception handling.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// NiSequence::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24); parameters as its prototype lists them, the compared function does not read the second
 // NiSequence, NiObject, NiStream: CRASHLOGGER_PDB(59818@2026.10.24)
-// stream helpers, primitive array layout: GUESS(low)
+// NiSeqBinaryStream, ReadFn, unk00, currentPos, unk0C, readFn, istr, NiSeqStringArray, vftable, data, maxSize, size, esize, growBy: GUESS(low)
+// ReadStreamUint32, elemSize, ReadFixedString, LoadLinkID, SetSize, SetAt, name10, names18, unk30, field50: GUESS(low)
+// a_this, a_buffer, a_bytes, a_componentSizes, a_numComponents, a_out, a_size, a_index, a_value, a_stream: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -33,6 +36,14 @@ struct NiStream {
 };
 static_assert(offsetof(NiStream, istr) == 0x298, "");
 
+// Reads one 32-bit value from the stream and advances its position by what was read.
+inline void ReadStreamUint32(NiStream& a_stream, std::uint32_t& a_value)
+{
+    std::uint32_t elemSize = sizeof(std::uint32_t);
+    NiSeqBinaryStream* istr = a_stream.istr;
+    istr->currentPos += istr->readFn(istr, &a_value, sizeof(std::uint32_t), &elemSize, 1);
+}
+
 struct NiSeqStringArray {
     void* vftable;
     const char** data;
@@ -43,6 +54,7 @@ struct NiSeqStringArray {
 
     void SetSize(std::uint32_t a_size);
 
+    // Stores one name, growing the size and keeping the count of non-null entries.
     void SetAt(std::uint32_t a_index, const char* a_value)
     {
         if (a_index >= size) {
@@ -81,7 +93,7 @@ struct NiSequence : NiObject {
     std::uint8_t unk30[0x20];
     std::uint32_t field50;
 
-    void LoadBinary(NiStream& a_stream);
+    void LoadBinary(NiStream& a_stream, std::uint64_t);  // compared: 0xf86d80
 };
 static_assert(offsetof(NiSequence, name10) == 0x10, "");
 static_assert(offsetof(NiSequence, names18) == 0x18, "");

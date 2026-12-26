@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function225f90, a_object, a_target, a_count, a_skipDecals, gDecalPrefix225f90, kDecalPrefixLength225f90: GUESS(low)
 // NiAVObject, NiNode, NiNode::children, AsNode, NiAVObject::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ChildArray, ChildArray::operator[], a_index, entries, capacity, firstFree, Slot01, Slot02, unk00, unk08, unk18: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:274 resembles ChildArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>

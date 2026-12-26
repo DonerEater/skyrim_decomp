@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1263b90",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a range copy of the item type of 0x144a620, which then has no copy: the bytes agree, but the declaration is wrong",
+        "an item with a copy: 0x144a620 differs"
+      ],
+      "still_differs": "no item type was found that fits this copy and the moving growth at 0x144a620; both use the same vector type",
+      "suspected_cause": "guess: the library makes the moved item in a static helper of an allocator or trait class; which class that is was not found",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

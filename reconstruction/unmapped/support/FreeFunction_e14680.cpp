@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_e14680.h"
 
-// Locks the queue, pops the head node if present, releases its handle, and unlocks the queue.
+// Locks the queue, pops the head node if present, sets the event of that node, and unlocks the queue.
 void Functione14680(QueueHolder_e14680* a_holder)
 {
     QueueState_e14680* const queue = a_holder->queue;
@@ -20,7 +20,7 @@ void Functione14680(QueueHolder_e14680* a_holder)
             queue->head = nullptr;
             queue->tail = nullptr;
         }
-        CloseHandle(node->handle);
+        SetEvent(node->handle);
     }
     LeaveCriticalSection(queue);
 }

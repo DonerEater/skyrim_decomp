@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through EntryDB_246130.h, community headers and a sibling body).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSResource, EntryDB_42eed0: EXE_RTTI; the database class of the type descriptors, with a suffix because another unit already has a partial view of it
@@ -14,7 +14,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <emmintrin.h>
 #include <intrin.h>
 
 namespace BSResource

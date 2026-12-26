@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x426ca0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "for and while loop",
+        "iterator declared before or inside the outer test",
+        "end test folded into the outer test",
+        "permuter 150 s"
+      ],
+      "still_differs": "calls, branches and the loop body agree; the target frame is larger, keeps one more conditional destruction flag for the iterator temporary of the loop test, and reads the array size before the null tests",
+      "suspected_cause": "one more iterator temporary in the original; also the shared spin-lock guard has an out-of-line constructor while this function inlines it",
+      "best_similarity": 70.75,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

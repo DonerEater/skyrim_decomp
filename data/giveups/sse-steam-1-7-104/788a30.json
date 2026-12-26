@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x788a30",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a visible find of the array, a find by pointer, the lock guards in one block and in three"
+      ],
+      "still_differs": "the original calls the find of the arrays and shares one end between its branches; the drafts expand the find",
+      "suspected_cause": "a guess: the find is defined in another file and the branches share one lock object",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

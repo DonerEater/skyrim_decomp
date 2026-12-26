@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x252ec0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "for and while forms",
+        "functor forms",
+        "several remove helpers",
+        "a cached count",
+        "the no-exceptions flag"
+      ],
+      "still_differs": "The calls and logic agree; the target keeps the array size in a register through the loop, ours reads it from memory. Best: 292 of 321 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

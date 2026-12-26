@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7af3e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "lookup and erase helpers with the queued change struct; deferred case as the else branch",
+        "queued change assigned by element index; size held in a local in the lookup",
+        "lookup picks not-found or the position in one choice; lookup advances its counter before the comparison",
+        "shared plain-call append and removal helpers with a lookup that reads the element into a local",
+        "count passed by reference, element assigned through a reference, counter advanced first",
+        "growth step takes the address of the count member; lookup keeps the size in a local",
+        "queued change through the array's own append with the helper lookup"
+      ],
+      "still_differs": "the two searches use other registers, and the queued change is stored differently",
+      "suspected_cause": "the append step for elements of 16 bytes",
+      "best_similarity": 59.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7af3e0/1"
+      }
+    }
+  ]
+}

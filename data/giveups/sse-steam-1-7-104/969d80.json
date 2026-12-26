@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x969d80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 measured rounds"
+      ],
+      "still_differs": "the pointer to the call arguments sits in another scratch register",
+      "suspected_cause": "a different argument accessor",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x29a750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shared array append, entry lookup loop, scoped allocation context",
+        "array size read before the buffer in the lookup; fast floating-point recipe",
+        "lookup keeps its result in a local; append takes the array",
+        "lookup takes the array as its argument",
+        "lookup walks with the engine array position type",
+        "lookup loop stops once its result is set",
+        "range walk through begin and end accessors that are empty for an empty array"
+      ],
+      "still_differs": "the draft keeps other values in registers during the entry search, and its search loop is laid out differently",
+      "suspected_cause": "the search helper of the location's entry list",
+      "best_similarity": 68.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/29a750/1"
+      }
+    }
+  ]
+}

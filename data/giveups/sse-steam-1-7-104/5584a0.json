@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5584a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "held smart pointer, distance fade and clamps written with ternaries",
+        "larger of radius and minimum by a clamp held in a local",
+        "default recipe with a square root intrinsic",
+        "first child lookup that tests for an empty array first, radius updated in place",
+        "null test on the held object instead of the plain pointer",
+        "plain pointer read before the holder; point difference in both orders, minimum or scale first, both orders of the sum",
+        "radius raised to the minimum in place, with a strict and a non-strict test",
+        "conditional on the scaled radius below or above the minimum, both orders of the sum",
+        "library maximum and intrinsic maximum, both orders of the sum"
+      ],
+      "still_differs": "the draft is 18 bytes longer; the step that takes the larger of two radii differs",
+      "suspected_cause": "how the larger of the scaled radius and the minimum is chosen",
+      "best_similarity": 62.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/5584a0/1"
+      }
+    }
+  ]
+}

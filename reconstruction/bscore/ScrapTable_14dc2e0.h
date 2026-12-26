@@ -85,3 +85,10 @@ struct Tag14e2a80;
 struct Tag14e2b00;
 struct Tag14e2b80;
 struct Tag14e2c00;
+
+// One constructor per table, instantiated in the matching .cpp.
+extern template ScrapTableOwner<Tag14dc2e0>::ScrapTableOwner();  // compared: 0x14dc2e0
+extern template ScrapTableOwner<Tag14e2a80>::ScrapTableOwner();  // compared: 0x14e2a80
+extern template ScrapTableOwner<Tag14e2b00>::ScrapTableOwner();  // compared: 0x14e2b00
+extern template ScrapTableOwner<Tag14e2b80>::ScrapTableOwner();  // compared: 0x14e2b80
+extern template ScrapTableOwner<Tag14e2c00>::ScrapTableOwner();  // compared: 0x14e2c00

@@ -1,132 +1,84 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing and CrashLogger PDB layout.
-// SPDX-License-Identifier: CC0-1.0
-// NiColorInterpolator, NiColorInterpolator::Collapse, NiColorData, NiColorA, NiColorKey: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiColorRefObject, NiColorDataPtr, g_invalidColorA, NiColorKeyType: GUESS(low)
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through NiStream_19e930.h, NiInterpolator.h and NiKeyBasedInterpolator.h, community declarations; through NiFloatKey_f6eb80.h, community declarations, CrashLogger PDB names, sibling sources and symbol-file names; through NiStreamValue.h, community declarations and CrashLogger PDB names; through NiPointer.h, community declarations and sibling sources)
+// Code origin: original; written from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: NiColorData::GetAnim, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiColorData.cpp:21, MIT; NiColorData::IncRefCount and NiColorData::DecRefCount, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp, MIT.
+// NiColorInterpolator, NiColorInterpolator::Collapse, NiColorData, colorValue, colorData, lastIndex, numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24)
+// kLinear, kStep, NiColorData::KeyAt, NiColorData::SameColor, a_keys, a_index, a_keySize, a_left, a_right, g_unsetColor20cf2d0, collapse, i, value: GUESS(low); the name of the constant is the one gamebryo/nimain/NiQuatTransform.h uses
+// NiColorData::IncRefCount, ::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there in NiRefObject
+// NiColorData::GetAnim, a_numKeys, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
+#include <intrin.h>
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-enum class NiColorKeyType : std::uint32_t
-{
-    kNoInterp = 0,
-    kLinear = 1,
-    kBez = 2,
-    kTCB = 3,
-    kEuler = 4,
-    kStep = 5
-};
+#include "gamebryo/nianimation/NiFloatKey_f6eb80.h"
+#include "gamebryo/nianimation/NiKeyBasedInterpolator.h"
+#include "unmapped/support/NiPointer.h"
 
-struct NiColorA
-{
-    float r; // 00
-    float g; // 04
-    float b; // 08
-    float a; // 0C
+// The colour of a pose that is not set: every channel is -FLT_MAX.
+extern const NiColorA g_unsetColor20cf2d0;
 
-    bool operator==(const NiColorA& a_rhs) const
-    {
-        return r == a_rhs.r && g == a_rhs.g && b == a_rhs.b && a == a_rhs.a;
-    }
-};
-static_assert(sizeof(NiColorA) == 0x10, "NiColorA size");
-
-extern const NiColorA g_invalidColorA; // external global at 0x20cf2d0
-
-struct NiColorKey
-{
-    float    time;  // 00
-    NiColorA value; // 04
-};
-static_assert(sizeof(NiColorKey) == 0x14, "NiColorKey size");
-static_assert(offsetof(NiColorKey, value) == 0x04, "NiColorKey::value offset");
-
-class NiColorRefObject
+// Colour keys of one interpolation type. keySize is the distance between two keys.
+class NiColorData : public NiObject
 {
 public:
-    virtual ~NiColorRefObject();
-    virtual void DeleteThis(); // 01 (+0x08)
-
+    // The two steps of the reference count that every engine object has; the shared NiRefObject declares only the count.
     void IncRefCount()
     {
-        // Atomically increment reference count.
-        _InterlockedIncrement(&refCount);
+        // volatile: the interlocked intrinsic takes a volatile pointer; objects are shared between threads
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
     }
 
     void DecRefCount()
     {
-        // Atomically decrement reference count and delete on zero.
-        const long count = _InterlockedDecrement(&refCount);
+        // volatile: the interlocked intrinsic takes a volatile pointer; objects are shared between threads
+        const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
         if (count == 0) {
             DeleteThis();
         }
     }
 
-    long refCount; // 08
-};
-static_assert(sizeof(NiColorRefObject) == 0x10, "NiColorRefObject size");
-static_assert(offsetof(NiColorRefObject, refCount) == 0x08, "NiColorRefObject::refCount offset");
+    // The two types in which a run of equal keys holds one value.
+    static constexpr std::uint32_t kLinear = 1;
+    static constexpr std::uint32_t kStep = 5;
 
-class NiColorData : public NiColorRefObject
-{
-public:
-    std::uint32_t  numKeys; // 10
-    NiColorKey*    keys;    // 18
-    NiColorKeyType keyType; // 20
-    std::uint8_t   keySize; // 24
-
-    NiColorKey* GetAnim(std::uint32_t& a_numKeys, NiColorKeyType& a_type, std::uint8_t& a_size) const
+    // Hands out the key array with the number, the type and the size of its keys.
+    NiColorKey* GetAnim(std::uint32_t& a_numKeys, std::uint32_t& a_type, std::uint8_t& a_keySize) const
     {
         a_numKeys = numKeys;
-        a_type = keyType;
-        a_size = keySize;
+        a_type = type;
+        a_keySize = keySize;
         return keys;
     }
-};
-static_assert(sizeof(NiColorData) == 0x28, "NiColorData size");
-static_assert(offsetof(NiColorData, numKeys) == 0x10, "NiColorData::numKeys offset");
-static_assert(offsetof(NiColorData, keys) == 0x18, "NiColorData::keys offset");
-static_assert(offsetof(NiColorData, keyType) == 0x20, "NiColorData::keyType offset");
-static_assert(offsetof(NiColorData, keySize) == 0x24, "NiColorData::keySize offset");
 
-class NiColorDataPtr
-{
-public:
-    operator NiColorData*() const { return ptr; }
-    NiColorData* operator->() const { return ptr; }
-
-    NiColorDataPtr& operator=(NiColorData* a_rhs)
+    static const NiColorKey* KeyAt(const NiColorKey* a_keys, std::uint32_t a_index, std::uint8_t a_keySize)
     {
-        if (ptr != a_rhs) {
-            if (a_rhs != nullptr) {
-                a_rhs->IncRefCount();
-            }
-            NiColorData* old = ptr;
-            ptr = a_rhs;
-            if (old != nullptr) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
+        return reinterpret_cast<const NiColorKey*>(reinterpret_cast<const std::uint8_t*>(a_keys) + a_index * a_keySize);
     }
 
-    NiColorData* ptr; // 00
-};
-static_assert(sizeof(NiColorDataPtr) == 0x08, "NiColorDataPtr size");
+    static bool SameColor(const NiColorA& a_left, const NiColorA& a_right)
+    {
+        return a_left.red == a_right.red && a_left.green == a_right.green && a_left.blue == a_right.blue &&
+               a_left.alpha == a_right.alpha;
+    }
 
-class NiColorInterpolator
+    std::uint32_t numKeys;  // 10
+    NiColorKey*   keys;     // 18
+    std::uint32_t type;     // 20
+    std::uint8_t  keySize;  // 24
+};
+static_assert(sizeof(NiColorData) == 0x28, "NiColorData size");
+
+class NiColorInterpolator : public NiKeyBasedInterpolator
 {
 public:
-    virtual ~NiColorInterpolator();
-    virtual void Collapse(); // compared: 0xf62a10
+    void Collapse() override;  // 31
 
-    std::uint8_t   unk08[0x10]; // 08
-    NiColorA       colorValue;  // 18
-    NiColorDataPtr colorData;   // 28
-    std::uint32_t  lastIndex;   // 30
+    NiColorA               colorValue;  // 18
+    NiPointer<NiColorData> colorData;   // 28
+    std::uint32_t          lastIndex;   // 30
 };
-static_assert(sizeof(NiColorInterpolator) == 0x38, "NiColorInterpolator size");
-static_assert(offsetof(NiColorInterpolator, colorValue) == 0x18, "NiColorInterpolator::colorValue offset");
 static_assert(offsetof(NiColorInterpolator, colorData) == 0x28, "NiColorInterpolator::colorData offset");
+static_assert(sizeof(NiColorInterpolator) == 0x38, "NiColorInterpolator size");

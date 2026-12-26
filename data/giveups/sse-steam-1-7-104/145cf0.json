@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x145cf0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read only"
+      ],
+      "still_differs": "not drafted",
+      "suspected_cause": "record-load family; the shared reader type keeps its cursor and size as filler and is modelled twice; AlchemyItem.h is a stub",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "4 local builds, then stopped"
+      ],
+      "still_differs": "The target reads each value from memory around the byte swap. Best: 237 of 276 bytes long, no score",
+      "suspected_cause": "known byte-swap wall of the record loaders",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

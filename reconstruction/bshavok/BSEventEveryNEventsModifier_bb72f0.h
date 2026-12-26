@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its RTTI).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, its RTTI and its reflection data; a Fallout 4 sibling declaration through hkbEventQueue.h).
 // Code origin: original reconstruction from the pinned image listing; declarations from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSEventEveryNEventsModifier: EXE_RTTI; the vtable of this class holds the function that calls 0xbb72f0
@@ -6,13 +6,15 @@
 // a_message: GUESS(low)
 // Functionbb72f0: GUESS(low); CrashLogger gives 0xbb72f0 only an address-based name on this class; the merged unit of its caller 0xbb7090 declares it as a free helper without the context argument
 // a_context: GUESS(low); the behaviour context, as in the Activate slot of the node classes
-// unk50, unk58, unk60, unk68, unk70, unk71, unk72, unk74, unk78: GUESS(low); named by offset as in the merged Clone unit of this class; unk70, unk71 and unk78 are signed because the compared code widens them as signed
-// hkbContext, hkbCharacter, hkbBehaviorGraph, character, behaviorGraph, pseudoRandomGenerator: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code reads are declared
+// eventToCheckFor, eventToSend, numberOfEventsBeforeSend, minimumNumberOfEventsBeforeSend, randomizeNumberOfEvents, numberOfEventsSeen, calculatedNumberOfEventsBeforeSend: OBSERVED; member names, types and offsets in the image's reflection data
+// HandleEvent, a_event: GUESS(low); virtual slot 6, which hands an event to the modifier
+// hkbContext, hkbCharacter, hkbBehaviorGraph, hkbEvent, hkbEventProperty: from the included hkbEventQueue.h, labelled there
 // hkPseudoRandomGenerator, NextInRange, unk00, current, a_count, kMultiplier, kIncrement: STANDIN GUESS(low); a linear congruential generator
 // generator, graph: GUESS(low)
 #pragma once
 
 #include "BSLimbIKModifier_bb8880.h"
+#include "hkbEventQueue.h"
 
 constexpr std::uint32_t kMultiplier = 1664525;
 constexpr std::uint32_t kIncrement = 1013904223;
@@ -32,47 +34,26 @@ public:
 };
 static_assert(offsetof(hkPseudoRandomGenerator, current) == 0x04, "hkPseudoRandomGenerator::current offset");
 
-class hkbBehaviorGraph
-{
-public:
-    std::uint8_t             unk00[0x78];            // 00
-    hkPseudoRandomGenerator* pseudoRandomGenerator;  // 78
-};
-static_assert(offsetof(hkbBehaviorGraph, pseudoRandomGenerator) == 0x78, "hkbBehaviorGraph::pseudoRandomGenerator offset");
-
-class hkbCharacter
-{
-public:
-    std::uint8_t      unk00[0x58];    // 00
-    hkbBehaviorGraph* behaviorGraph;  // 58
-};
-static_assert(offsetof(hkbCharacter, behaviorGraph) == 0x58, "hkbCharacter::behaviorGraph offset");
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
-};
-
 class BSEventEveryNEventsModifier : public hkbModifier
 {
 public:
     bool Unk_0A(hkStringPtr& a_message) override;      // 0A, 0xbb7240
     void Functionbb72f0(const hkbContext& a_context);  // 0xbb72f0
 
-    std::int32_t  unk50;  // 50
-    std::uint64_t unk58;  // 58
-    std::int32_t  unk60;  // 60
-    std::uint64_t unk68;  // 68
-    std::int8_t   unk70;  // 70
-    std::int8_t   unk71;  // 71
-    std::uint8_t  unk72;  // 72
-    std::uint32_t unk74;  // 74
-    std::int8_t   unk78;  // 78
+    // Virtual, slot 6; the merged base class gives that slot no arguments, so it is not declared as an override.
+    void HandleEvent(const hkbContext& a_context, const hkbEvent& a_event);  // compared: 0xbb70c0
+
+    hkbEventProperty eventToCheckFor;                    // 50
+    hkbEventProperty eventToSend;                        // 60
+    std::int8_t      numberOfEventsBeforeSend;           // 70
+    std::int8_t      minimumNumberOfEventsBeforeSend;    // 71
+    bool             randomizeNumberOfEvents;            // 72
+    std::int32_t     numberOfEventsSeen;                 // 74
+    std::int8_t      calculatedNumberOfEventsBeforeSend; // 78
 };
-static_assert(offsetof(BSEventEveryNEventsModifier, unk50) == 0x50, "BSEventEveryNEventsModifier::unk50 offset");
-static_assert(offsetof(BSEventEveryNEventsModifier, unk60) == 0x60, "BSEventEveryNEventsModifier::unk60 offset");
-static_assert(offsetof(BSEventEveryNEventsModifier, unk70) == 0x70, "BSEventEveryNEventsModifier::unk70 offset");
-static_assert(offsetof(BSEventEveryNEventsModifier, unk71) == 0x71, "BSEventEveryNEventsModifier::unk71 offset");
-static_assert(offsetof(BSEventEveryNEventsModifier, unk78) == 0x78, "BSEventEveryNEventsModifier::unk78 offset");
+static_assert(offsetof(BSEventEveryNEventsModifier, eventToCheckFor) == 0x50, "BSEventEveryNEventsModifier::eventToCheckFor offset");
+static_assert(offsetof(BSEventEveryNEventsModifier, eventToSend) == 0x60, "BSEventEveryNEventsModifier::eventToSend offset");
+static_assert(offsetof(BSEventEveryNEventsModifier, numberOfEventsBeforeSend) == 0x70, "BSEventEveryNEventsModifier::numberOfEventsBeforeSend offset");
+static_assert(offsetof(BSEventEveryNEventsModifier, minimumNumberOfEventsBeforeSend) == 0x71, "BSEventEveryNEventsModifier::minimumNumberOfEventsBeforeSend offset");
+static_assert(offsetof(BSEventEveryNEventsModifier, calculatedNumberOfEventsBeforeSend) == 0x78, "BSEventEveryNEventsModifier::calculatedNumberOfEventsBeforeSend offset");
 static_assert(sizeof(BSEventEveryNEventsModifier) == 0x80, "BSEventEveryNEventsModifier size");

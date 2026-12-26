@@ -201,11 +201,86 @@ def run_once(task, host, files, task_dir, dest):
         try:
             host.fetch(dest)
         except (boatctl.BoatError, runners.RunnerError):
+            # Without the archive, a folded SSH exit or a lost timeout marker could
+            # turn a host fault into a finding about the source.
+            if code in (0, 1, 3, 4):
+                raise
             shutil.rmtree(dest, ignore_errors=True)
             dest.mkdir(parents=True, exist_ok=True)
         snapshot.rename(dest / 'src')
     (dest / 'remote.txt').write_text(out)
     return recorded_exit(dest, code)
+
+
+def compile_inputs(spec):
+    """Binding may change the names and private map, never the files the compiler saw."""
+    return dict(spec, files={k: v for k, v in spec['files'].items() if k != pipeline.PRIVATE_SYMBOLS},
+                functions=[dict(fn, symbol=None) for fn in spec['functions']])
+
+
+def recompare_local(task, host, files, dest):
+    """Rerun every check on this attempt's local object after binding. None asks for a new build."""
+    import verify_function
+
+    prior = host.last_spec
+    if (not prior or prior['symbols'] != pipeline.PRIVATE_SYMBOLS or prior['unit_spec_schema'] != 1
+            or not dest.resolve().is_relative_to(verify_function.PRIVATE_ROOT.resolve())):
+        return None
+    spec = pipeline.unit_spec(task, files, host.label)
+    if compile_inputs(spec) != compile_inputs(prior):
+        return None
+    obj = dest / 'candidate.obj'
+    result = json.loads((dest / 'result.json').read_text())
+    if result['object_sha256'] != pipeline.sha256_file(obj):
+        raise PipelineError('local object changed before binding completed')
+    started = time.monotonic()
+    rows, worst = [], 0
+    for fn in task['functions']:
+        folder = dest / hex(fn['rva'])
+        description = folder / 'task-file.json'
+        # The host's relative paths referred to its now removed run directory. Keep its
+        # original build record and task pins, changing only the function's bound name.
+        request = json.loads(description.read_text())
+        if (request['task']['rva'], request['task']['size']) != (fn['rva'], fn['size']):
+            raise PipelineError('local build returned the wrong function')
+        request['task']['symbol'] = fn['symbol']
+        request.update(recipe=str(files[task['recipe']]), symbols=str(task['symbols_local']),
+                       manifest=str(files['builds/target.json']))
+        description.write_text(json.dumps(request, indent=2) + '\n')
+        report_path = folder / 'report.json'
+        try:
+            code, summary = verify_function.run(description, obj, folder / 'build-record.json',
+                                                host.host['image'], report_path, folder / 'diagnostics.json')
+        except Exception as exc:
+            # An uncaught exception here would give attempt exit 1, the status for a
+            # mismatch, while the first comparison's report might still be present.
+            raise PipelineError(f'local comparator stopped during binding: {type(exc).__name__}') from exc
+        (folder / 'diagnostics.task.json').unlink(missing_ok=True)
+        (folder / 'summary.txt').write_text(summary + '\n')
+        if code not in (0, 1):
+            raise PipelineError('local comparator did not complete after binding')
+        report = json.loads(report_path.read_text())
+        # The first report can name the same object and map even though its symbol is now stale. Only these fields are
+        # held to the task: a report of the internal engine adds the function's private identity to them.
+        expected = dict(build_id=task['build_id'], rva=fn['rva'], size=fn['size'], symbol=fn['symbol'])
+        if (any(report['function'].get(key) != value for key, value in expected.items()) or report['result'] != ('pass' if code == 0 else 'fail')
+                or report['candidate']['object_sha256'] != result['object_sha256']
+                or report['symbol_map_sha256'] != spec['files'][pipeline.PRIVATE_SYMBOLS]
+                or report.get('recipe', {}).get('recipe_sha256') != spec['files'][task['recipe']]
+                or report['source']['source_revision'] != result['source_revision']
+                or report['target']['image_sha256'] != report['target']['expected_image_sha256']):
+            raise PipelineError('local comparison inputs changed during binding')
+        rows.append(dict(rva=fn['rva'], result=report['result'], reason=report['reason']))
+        worst = max(worst, code)
+    result['functions'] = rows
+    result['timings']['recompare'] = round(time.monotonic() - started, 3)
+    (dest / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+    (dest / 'unit-exit.txt').write_text(f'{worst}\n')
+    with (dest / 'remote.txt').open('a') as log:
+        log.write('re-compared local object after binding\n')
+        for row in rows:
+            log.write(f'0x{row["rva"]:x} {row["result"]} {row["reason"]}\n')
+    return worst
 
 
 def snapshot_sources(task, files, snapshot):
@@ -445,7 +520,7 @@ def alias_lines(task, dest, results):
 
 
 def attempt(task_dir, tier='first', qdir=None, model=None, agent=None, profile=None, rules=(), advisory=True, retry=True, force_retry=False,
-            auto=True, correct=False, verbose=True, max_attempt_bytes=None):
+            auto=True, correct=False, verbose=True, max_attempt_bytes=None, reuse_local_object=False):
     started = time.monotonic()
     task = pipeline.load_task(task_dir)
     import draft_worktrees
@@ -511,26 +586,34 @@ def attempt(task_dir, tier='first', qdir=None, model=None, agent=None, profile=N
             and (dest / 'candidate.obj').is_file() and (code != COMPARATOR_ERROR_EXIT or comparator_errored(task, dest))):
         recompared = False
 
-        def recompare():
-            """Same source, new names: compile and compare again so this invocation reports real results."""
+        def recompare(*, may_reuse=False):
+            """Same source, new names: compare again so this invocation reports real results."""
             nonlocal task, files, closure, code, recompared
             task = pipeline.load_task(task_dir)
             files, closure = pipeline.unit_manifest(task)
             with_host_tools(files, host)
             host.task = task
-            code = run_once(task, host, files, task_dir, dest)
+            # Host alignment and any later alignment-derived hints depend on the old
+            # names. Rebuild in those cases so none of their files survive a rebind.
+            reused = None
+            if (may_reuse and runner and runner['backend'] == 'local'
+                    and not host.align and code in (0, 1)):
+                with runners.slot(runner['host_id'], runner['max_parallel'], log=host.log) as waited:
+                    host.waited += waited
+                    reused = recompare_local(task, host, files, dest)
+            code = run_once(task, host, files, task_dir, dest) if reused is None else reused
             recompared = True
 
         try:
             with local_load.heavy('attempt binding'):
                 report = bind.bind(task_dir, dest / 'candidate.obj', config.get('image'), config.get('objdump'))
-        except (OSError, ValueError) as exc:
+        except ValueError as exc:
             report = None
             bind_lines.append('  ' + agent_advice.explain(f'binding failed: {exc}', 'attempt'))
         if report is not None:
             final, hint_lines = report, []
             if report['changed']:
-                recompare()
+                recompare(may_reuse=reuse_local_object)
             if auto and (report['unbound_references'] or report['unbound_thread_locals'] or correct) \
                     and (dest / 'candidate.obj').is_file() and code in (0, 1, COMPARATOR_ERROR_EXIT):
                 # The alignment is read from the newest run, whose function symbols are bound, so the host
@@ -542,7 +625,7 @@ def attempt(task_dir, tier='first', qdir=None, model=None, agent=None, profile=N
                         final = auto_hints.merge_reports(report, second)
                         if second['changed']:
                             recompare()
-                except (OSError, ValueError, KeyError, TypeError) as exc:
+                except (ValueError, KeyError, TypeError) as exc:
                     hint_lines = [f'  auto hints: not derived ({type(exc).__name__}: {exc})']
             bind_lines += hint_lines + bind.describe(final, task_dir)
             if recompared:
@@ -833,6 +916,8 @@ def main():
                    "recipe's alternative flag sets (data/recipe-alternatives.json); the retry costs one more unit build per alternative")
     p.add_argument('--no-auto-hints', action='store_true', help='do not derive bind hints from the instruction alignment '
                    'for references that stay unbound after binding')
+    p.add_argument('--reuse-local-object', action='store_true',
+                   help='when only bindings change, compare the same local object again without recompiling')
     p.add_argument('--hints-by-alignment', action='store_true', help='also write hints for names bound by position that the '
                    'instruction alignment contradicts (a near-miss whose hints were lost); hides a wrong global in the source, '
                    'so it is for studies, not drafting')
@@ -874,7 +959,7 @@ def main():
             p.error('--rule takes cookbook rule numbers such as 48 or 48,12')
         return attempt(a.task_dir, a.tier, a.queue_dir, a.model, a.agent, a.profile, rules, not a.no_advisory, not a.no_retry, a.retry_any,
                        not a.no_auto_hints, a.hints_by_alignment, a.verbose or bool(os.environ.get('CI')),
-                       max_attempt_bytes=a.max_attempt_bytes)
+                       max_attempt_bytes=a.max_attempt_bytes, reuse_local_object=a.reuse_local_object)
     except (PipelineError, boatctl.BoatError, runners.RunnerError, wq.QueueError, OSError, ValueError, KeyError, TypeError) as exc:
         print(f'attempt: {agent_advice.explain(exc, "attempt")}', file=sys.stderr)
         return 2

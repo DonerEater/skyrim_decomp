@@ -80,6 +80,16 @@ def sha256_bytes(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
+def publish_text(path, text):
+    """A killed export or a full volume must not leave a partial file for the next reader."""
+    tmp = path.with_name(f'{path.name}.{os.getpid()}.tmp')
+    try:
+        tmp.write_text(text)
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 # ---------------------------------------------------------------------------------------------
 # Image facts the comparator also sees: .pdata, unwind info, DIR64 base relocations, imports.
 
@@ -284,28 +294,38 @@ def next_boundary(img, end):
     return img.pdata_begins[i] if i < len(img.pdata_begins) else end + 0x10000
 
 
-def switch_tables(img, rva, code_end, referenced):
+def switch_tables(img, rva, code_end, referenced, following=False):
     """End of the switch tables MSVC places after the code in the function's section, or code_end.
 
     A dword table is a run of two or more image-relative entries into [rva, code_end), starting at
     the next 4-byte boundary after int3 or nop alignment. A byte index table follows it when the function
     references the byte after the dword table (`referenced`: data targets the analysis saw); its
-    length is not encoded anywhere, so it runs to int3 padding or the next .pdata entry.
+    length is not encoded anywhere, so it runs to int3 padding, a referenced aligned address or the next
+    .pdata entry. A function with several switches has the next dword table behind that, at an aligned
+    address it references (#5326); `following` takes those too, for a caller that needs the size and not
+    one contiguous table. Returns (end, number of dword entries).
     """
     limit = next_boundary(img, code_end)
-    start = (code_end + 3) & ~3
-    if start + 8 > limit or not is_table_alignment(img.read(code_end, start - code_end)):
-        return code_end, 0
-    pos, entries = start, 0
-    while pos + 4 <= limit and rva <= struct.unpack('<I', img.read(pos, 4))[0] < code_end:
-        pos += 4
-        entries += 1
-    if entries < 2:
-        return code_end, 0
-    if pos in referenced:
-        while pos < limit and img.read(pos, 1)[0] < entries:
-            pos += 1
-    return pos, entries
+    end, total = code_end, 0
+    while True:
+        start = (end + 3) & ~3
+        if start + 8 > limit or total and start not in referenced or not is_table_alignment(img.read(end, start - end)):
+            return end, total
+        pos, entries = start, 0
+        while pos + 4 <= limit and rva <= struct.unpack('<I', img.read(pos, 4))[0] < code_end:
+            pos += 4
+            entries += 1
+        if entries < 2:
+            return end, total
+        total += entries
+        if pos in referenced:
+            first = pos
+            while (pos < limit and img.read(pos, 1)[0] < entries
+                    and not (pos > first and not pos & 3 and pos in referenced)):
+                pos += 1
+        end = pos
+        if not following:
+            return end, total
 
 
 def tables_in_range(img, rva, end, referenced):
@@ -488,7 +508,7 @@ class Community:
         else:
             rows = community_ids.scan(str(self.root))
             cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.write_text(json.dumps(rows))
+            publish_text(cache, json.dumps(rows))
         self.by_ae = {}
         for ae, se, kind, name, how, src in rows:
             self.by_ae.setdefault(ae, []).append({'name': name, 'kind': kind, 'how': how, 'source': src,
@@ -632,6 +652,28 @@ def project_locator(project_dir):
                 alias.unlink()
 
 
+# Known faults by a fixed part of the log line. The log's own words are never quoted: a PR status can show this
+# message, and Ghidra names accounts and paths in ways no censor is sure to catch.
+GHIDRA_FAULTS = (
+    ('Unable to lock project', 'the project is locked (is another Ghidra using it?)'),
+    ('NotOwnerException', 'the project belongs to another account'),
+    ('Project is owned by', 'the project belongs to another account'),
+    ('Requested project program file(s) not found', 'the program is not in the project'),
+    ('VersionException', 'the project or program needs another Ghidra version'),
+    ('UnsupportedClassVersionError', 'the Java version does not suit this Ghidra'),
+    ('java.lang.OutOfMemoryError', 'Java ran out of memory (see maxmem in the config)'),
+)
+
+
+def ghidra_log_cause(log):
+    """The first known fault the log names, in our own words."""
+    for line in Path(log).read_text(errors='replace').splitlines():
+        for mark, cause in GHIDRA_FAULTS:
+            if mark in line:
+                return cause
+    return 'no known cause, read the log'
+
+
 def run_ghidra(cfg, selector, out_dir, mode, log):
     env = dict(os.environ, JAVA_HOME=cfg['java_home'], GHIDRA_HEADLESS_MAXMEM=cfg.get('maxmem', '8G'))
     t0 = time.monotonic()
@@ -641,7 +683,7 @@ def run_ghidra(cfg, selector, out_dir, mode, log):
                selector, str(out_dir), mode]
         rc = subprocess.call(cmd, stdout=fh, stderr=subprocess.STDOUT, env=env)
     if rc != 0 or not (Path(out_dir) / 'meta.tsv').is_file():
-        raise SystemExit(f'Ghidra failed (exit {rc}); see {log}')
+        raise SystemExit(f'Ghidra failed (exit {rc}): {ghidra_log_cause(log)}; see {log}')
     return time.monotonic() - t0
 
 
@@ -880,7 +922,8 @@ def classify(img, addrlib, communities, rva, gmeta, grefs):
                                 'thunk (adjustor, EH helper) or a wrong size')
     # A switch's tables follow the code inside the function's section, so they belong to its size.
     data_targets = {r['target'] for r in grefs if r['ref_type'] in ('DATA', 'READ')}
-    table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs})
+    table_end, tables = switch_tables(img, rva, rva + size, {r['target'] for r in grefs},
+                                      following=True)
     if not tables:
         tables = tables_in_range(img, rva, rva + size, data_targets)
     size = table_end - rva
@@ -1599,8 +1642,8 @@ def write_pack(pack_dir, fact, target, addrlib, comms, gdir, timing, img):
                                        target['build_id'])
     files.update(aid_files)
     aid_lines += table_aids(pack, img)
-    (pack_dir / 'pack.json').write_text(json.dumps(pack, indent=2, default=hex) + '\n')
     (pack_dir / 'README.md').write_text(render_pack_readme(pack) + '\n'.join(aid_lines))
+    publish_text(pack_dir / 'pack.json', json.dumps(pack, indent=2, default=hex) + '\n')
     return pack
 
 
@@ -1768,20 +1811,24 @@ def render_pack_readme(p):
     return '\n'.join(lines)
 
 
-def shared_unit_functions(root=None):
-    """Index accepted functions by translation unit so edits re-open their matches."""
+def shared_unit_functions(root=None, *, functions=None, units=None, symbol_maps=None):
+    """Index accepted functions by unit. Keep their map paths separately from the task's public fields."""
     root = Path(root or REPO)
     out = defaultdict(list)
-    progress = progress_io.load(root / 'data/progress.json')
+    if functions is None:
+        functions = progress_io.load(root / 'data/progress.json')['functions']
     found = {}
-    # In bulk: one record at a time, in inventory order, unpacks most shards many times over.
-    for path, text in record_store.read_many(root, {fn['report'] for fn in progress['functions'] if fn.get('report')}):
+    # Only the record names its unit. Read every report, but retain just the units being exported.
+    for path, text in record_store.read_many(root, {fn['report'] for fn in functions if fn.get('report')},
+                                             unit_fields=True):
         record = json.loads(text)
         run = (record.get('runs') or [{}])[0].get('report', {})
         unit = (record.get('source') or {}).get('compiled') or (run.get('source') or {}).get('path')
-        if unit:
+        if unit and (units is None or unit in units):
             found[path] = unit, run.get('function', {}).get('symbol')
-    for fn in progress['functions']:
+            if symbol_maps is not None:
+                symbol_maps[path] = record.get('symbol_map', {}).get('path')
+    for fn in functions:
         path = fn.get('report')
         if path in found:
             unit, symbol = found[path]
@@ -1790,37 +1837,54 @@ def shared_unit_functions(root=None):
     return out
 
 
-def regression_symbols(shared, build_id, root=None):
-    """Keep each regression's reference namespace and explicit alias declarations."""
+CONSTANT_PREFIXES = ('__real@', '__xmm@')
+
+
+def regression_symbols(shared, build_id, root=None, *, symbol_maps=None, constants=None):
+    """Keep each regression's reference namespace and explicit alias declarations.
+
+    A constant's name is made from its value, so the image can hold it at several addresses (a named
+    global, a table element, the compiler's own literal). `constants` holds {name: addresses} as the
+    packs of the task give them; the maps' addresses are added to it, and a name with two or more stays
+    out of the result, so that bind places it by position.
+    """
+    constants = {} if constants is None else constants
     root = Path(root or REPO)
     paths = []
     for fn in shared:
-        record = json.loads(record_store.read_text(root / fn['record']))
-        path = record.get('symbol_map', {}).get('path') or f'reports/{build_id}/symbol-map.json'
+        if symbol_maps is None:
+            record = json.loads(record_store.read_text(root / fn['record']))
+            path = record.get('symbol_map', {}).get('path')
+        else:
+            path = symbol_maps[fn['record']]
+        path = path or f'reports/{build_id}/symbol-map.json'
         if path not in paths:
             paths.append(path)
-    symbols, folds, provenance, ambiguous_vftables = {}, [], [], set()
+    symbols, folds, provenance, ambiguous = {}, [], [], set()
     for path in paths:
         payload = json.loads(record_store.read_text(root / path))
         for name, entry in payload['symbols'].items():
             previous = symbols.get(name)
-            if previous is not None and {k: v for k, v in previous.items() if k != 'size'} != {
+            if name.startswith(CONSTANT_PREFIXES):
+                constants.setdefault(name, set()).add(entry['rva'])
+            elif previous is not None and {k: v for k, v in previous.items() if k != 'size'} != {
                     k: v for k, v in entry.items() if k != 'size'}:
                 if not name.startswith('??_7'):
                     raise ValueError(f'regression symbol {name} has conflicting bindings')
                 # A vftable can have multiple image copies. Resolve its address from each function's references.
-                ambiguous_vftables.add(name)
+                ambiguous.add(name)
             if previous is None or previous.get('size') is None:
                 symbols[name] = entry
             provenance.append({'name': name, 'from': path})
         for group in payload.get('folds', []):
             if not any(set(group) == set(known) for known in folds):
                 folds.append(group)
-    for name in ambiguous_vftables:
-        symbols.pop(name)
-    folds = [[name for name in group if name not in ambiguous_vftables] for group in folds]
+    ambiguous.update(name for name, addresses in constants.items() if len(addresses) > 1)
+    for name in ambiguous:
+        symbols.pop(name, None)
+    folds = [[name for name in group if name not in ambiguous] for group in folds]
     return symbols, [group for group in folds if len(group) > 1], [
-        entry for entry in provenance if entry['name'] not in ambiguous_vftables]
+        entry for entry in provenance if entry['name'] not in ambiguous]
 
 
 AREA_PREFIXES = (('Ni', 'netimmerse'), ('BS', 'bsengine'), ('TES', 'forms'), ('BGS', 'forms'))
@@ -1849,7 +1913,8 @@ def area_for(cls, classes=None):
     return None
 
 
-def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts, attempts_per_function=None, *, shared=()):
+def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts, attempts_per_function=None, *,
+               shared=(), symbol_maps=None, inventory=None):
     if not (REPO / unit_cpp).exists() and (REPO / f'reconstruction/recipes/{recipe}-reconstruction.json').is_file():
         from reconstruction_includes import root_recipe
         recipe = Path(root_recipe(REPO, f'reconstruction/recipes/{recipe}.json')).stem
@@ -1859,7 +1924,7 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
     if (tdir / 'task.json').is_file():
         # Re-exporting must not discard symbols a Drafter already bound.
         old = {f['rva']: f.get('symbol') for f in json.loads((tdir / 'task.json').read_text())['functions']}
-    functions, symbols, provenance = [], {}, []
+    functions, symbols, provenance, constants = [], {}, [], {}
     for p in packs:
         ident = p['identity']
         functions.append({
@@ -1869,10 +1934,16 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
             'name_origin': ident['name_origin'], 'verdict': p['verdict'],
             'pack': f'.local/packs/{p["build_id"]}/{p["rva_hex"]}'})
         for r in p['references']:
+            if r['symbol'] and r['symbol'].startswith(CONSTANT_PREFIXES):
+                constants.setdefault(r['symbol'], set()).add(r['target_rva'])
             if r['symbol'] and r['symbol'] not in symbols:
                 symbols[r['symbol']] = {'rva': r['target_rva'], 'size': None}
                 provenance.append({'name': r['symbol'], 'rva': hex(r['target_rva']), 'from': r['resolution']})
-    regression, folds, origins = regression_symbols(shared, target['build_id'])
+    regression, folds, origins = regression_symbols(shared, target['build_id'], symbol_maps=symbol_maps,
+                                                    constants=constants)
+    ambiguous = {name for name, addresses in constants.items() if len(addresses) > 1}
+    symbols = {name: entry for name, entry in symbols.items() if name not in ambiguous}
+    provenance = [entry for entry in provenance if entry['name'] not in ambiguous]
     # A unit's accepted records can use private reference names frozen in immutable unit maps.
     # A global map alone loses those names and their explicitly declared aliases.
     symbols.update(regression)
@@ -1903,10 +1974,12 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
                        'unit_already_records': shared,
                        'class_material': [f'.local/packs/{target["build_id"]}/class/{c}' for c in classes],
                        'brief': f'.local/tasks/{task_id}/BRIEF.md'}}
-    (tdir / 'task.json').write_text(json.dumps(task, indent=2) + '\n')
     smap_path = tdir / 'symbols.json'
     if smap_path.is_file():
         smap = json.loads(smap_path.read_text())
+        # An earlier export may have left one address of an ambiguous constant; bind places it again.
+        for name in ambiguous:
+            smap['symbols'].pop(name, None)
         for k, v in symbols.items():
             smap['symbols'].setdefault(k, v)
         for group in folds:
@@ -1916,9 +1989,10 @@ def write_task(task_id, unit_cpp, recipe, packs, target, task_root, max_attempts
         smap = {'schema': 1, 'build_id': target['build_id'], 'symbols': symbols, 'folds': folds,
                 '_provenance': {'generator': 'tools/ghidra/export_pack.py', 'entries': provenance,
                                 'note': 'bind adds task and reference symbols from the compiled object'}}
-    smap_path.write_text(json.dumps(smap, indent=2) + '\n')
     (tdir / 'README.md').write_text(render_task_readme(task, packs))
-    (tdir / 'BRIEF.md').write_text(render_brief(task, packs))
+    (tdir / 'BRIEF.md').write_text(render_brief(task, packs, inventory))
+    publish_text(smap_path, json.dumps(smap, indent=2) + '\n')
+    publish_text(tdir / 'task.json', json.dumps(task, indent=2) + '\n')
     return tdir
 
 
@@ -2140,7 +2214,7 @@ def write_class_material(task_dirs, target, img, addrlib, comms, shared_name='_s
     return shared
 
 
-def render_brief(task, packs):
+def render_brief(task, packs, inventory=None):
     """At most 25 lines a Drafter brief can point to: functions smallest first, packs, risks."""
     by_rva = {p['rva_hex']: p for p in packs}
     compared = sorted((f for f in task['functions'] if f.get('role') != 'regression'),
@@ -2196,7 +2270,7 @@ def render_brief(task, packs):
     risks.append('- Class and member names are COMMUNITY (unverified); enclosing-definition names may be wrong.')
     risks.append('- Declare other classes as minimal stand-ins in your header; do not edit other units.')
     lines += risks
-    extra = evidence_brief_lines(task) + brief_sections(cls, packs, compared)
+    extra = evidence_brief_lines(task, inventory) + brief_sections(cls, packs, compared)
     return '\n'.join(lines[:25] + extra) + '\n'
 
 
@@ -3202,13 +3276,18 @@ def cmd_packs(args):
                 moved += [(p['rva_hex'], task_id, 'dropped') for p in flagged]
                 print(f'task {task_id}: dropped ' + ', '.join(p['rva_hex'] for p in flagged))
     task_dirs = []
-    shared_by_unit = shared_unit_functions()
+    functions = progress_io.load(REPO / 'data/progress.json')['functions']
+    inventory = {fn['id']: fn for fn in functions}
+    named = {unit for items in by_task.values() for _, unit in items}
+    symbol_maps = {}
+    shared_by_unit = shared_unit_functions(functions=functions, units=None if None in named else named,
+                                           symbol_maps=symbol_maps)
     for task_id, items in by_task.items():
         units = {u for _, u in items if u}
         if len(units) > 1:
             raise SystemExit(f'task {task_id}: one task is one unit, got {sorted(units)}')
         cls = items[0][0]['identity']['owning_class'] or 'Unknown'
-        existing = sorted((REPO / 'reconstruction').rglob(f'{cls}.cpp'))
+        existing = [] if units else sorted((REPO / 'reconstruction').rglob(f'{cls}.cpp'))
         # A class already reconstructed keeps its unit: one pair per class (reconstruction/README.md).
         if not units and not existing and area_for(cls) is None:
             raise SystemExit(f'task {task_id}: no area rule covers class {cls}; name the unit in the list file '
@@ -3220,7 +3299,7 @@ def cmd_packs(args):
         task_dirs.append(write_task(task_id, unit, recipes[task_id], [p for p, _ in items], target, root,
                                     budgets.get(task_id, args.max_attempts),
                                     None if task_id in budgets else args.attempts_per_function,
-                                    shared=shared_by_unit.get(unit, ())))
+                                    shared=shared_by_unit.get(unit, ()), symbol_maps=symbol_maps, inventory=inventory))
     if args.class_material:
         shared = write_class_material(task_dirs, target, img, addrlib, comms, args.shared_classes_name)
         for rva in packs:
@@ -3231,13 +3310,12 @@ def cmd_packs(args):
             # header list reads, so briefs are written again once it exists.
             task = json.loads((d / 'task.json').read_text())
             mine = [packs[int(f['rva'], 16)] for f in task['functions'] if int(f['rva'], 16) in packs]
-            (d / 'BRIEF.md').write_text(render_brief(task, mine))
+            (d / 'BRIEF.md').write_text(render_brief(task, mine, inventory))
     for group, ids in groups.items():
         write_group(REPO / '.local/tasks' / group, [REPO / '.local/tasks' / group / i for i in ids])
     # The findings file these tasks cite gets a table naming each unit, so tools/check_labels.py can
     # match a unit's Evidence line without a hand edit.
     if not args.no_evidence_tables:
-        inventory = progress_rows()
         cited = list(dict.fromkeys(ev for d in task_dirs
                                   for ev in task_evidence(json.loads((d / 'task.json').read_text()), inventory)))
         for ev in write_unit_tables(cited):

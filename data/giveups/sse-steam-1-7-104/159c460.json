@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x159c460",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 42 variants: declaration order",
+        "size types",
+        "helper forms",
+        "argument types"
+      ],
+      "still_differs": "One load comes one instruction too early. Best: 269 of 269 bytes long, 100 of 269 compared bytes",
+      "suspected_cause": "not recorded",
+      "best_similarity": 37.17,
+      "similarity_basis": "compared code bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

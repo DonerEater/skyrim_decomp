@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; FO4 PDB layout; the pinned image listing).
+// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation through the included header; CrashLogger PDB names; FO4 PDB layout; the pinned image listing).
 // Code origin: original; the pinned image listing and PDB layout only
 // SPDX-License-Identifier: CC0-1.0
 // 0xabb490 hkSubString::operator==

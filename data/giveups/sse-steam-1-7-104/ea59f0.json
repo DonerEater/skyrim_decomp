@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xea59f0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "map of the standard library with the pluggable allocator, which makes the compiler emit both functions"
+      ],
+      "still_differs": "The code is the same, but the exception data of the target has another form.",
+      "suspected_cause": "Another exception handling option for this file.",
+      "best_similarity": 1.0,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

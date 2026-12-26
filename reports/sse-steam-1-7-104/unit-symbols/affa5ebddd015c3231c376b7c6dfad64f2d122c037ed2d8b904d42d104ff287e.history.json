@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/affa5ebddd015c3231c376b7c6dfad64f2d122c037ed2d8b904d42d104ff287e.json",
+  "versions": [
+    {
+      "sha256": "affa5ebddd015c3231c376b7c6dfad64f2d122c037ed2d8b904d42d104ff287e",
+      "base": null,
+      "added": [
+        "?Functionadd880@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0hkbClipGenerator_aeb630@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

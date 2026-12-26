@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb3a290",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "both compilers, and about ninety spellings with member functions, temporaries and free helpers",
+        "other orders of the two sums and of the scaling"
+      ],
+      "still_differs": "The center of the box is built in the first vector register, the target builds it in the second.",
+      "suspected_cause": "The way the vector type passes its values differs from the original.",
+      "best_similarity": 43.37,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

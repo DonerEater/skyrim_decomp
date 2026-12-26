@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3d9f50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reference swaps in the partition; temporary versus named comparator; cast temporaries passed to Find"
+      ],
+      "still_differs": "calls and loops line up; callee-saved registers are split differently between the home area and pushes; 21 bytes longer",
+      "suspected_cause": "two small address-taken locals of the original not found; also needs data handler form arrays, a story teller array family and a shared quicksort",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x271c30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Locals moved to function and loop scope in several subsets",
+        "Field by field zeroing of the entry record",
+        "All flag recipes and one permuter run"
+      ],
+      "still_differs": "Two byte swap cases are reloaded through memory in the target but forwarded in ours, and the target gives every local its own frame slot, 32 bytes more than ours.",
+      "suspected_cause": "The endian reload wall of cookbook note 3222c0 plus stack slot sharing between case scopes.",
+      "best_similarity": 54.95,
+      "similarity_basis": "aligned matching bytes 555/1010 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/271c30.cpp"
+      }
+    }
+  ]
+}

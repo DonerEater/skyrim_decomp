@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations).
+// Source exposure: mixed (the pinned image listing; community declarations; sibling bodies named by the origin check only).
 // Code origin: original declarations from the accesses of the CreateClone units that include this header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPoint3, NiColor, NiColorA, NiQuaternion, x, y, z, w, r, g, b, a: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,8 +6,11 @@
 // a_translate, a_rotate, a_scale, a_size, a_rhs: GUESS(low)
 // g_unsetPoint20cf2c0, g_zeroPoint331c458, g_unitXPoint20ced48, g_unsetTranslate20cf250, g_unsetColor20cf2d0, g_opaqueBlack20ceee0: GUESS(low)
 // g_unsetQuaternion331ec90, g_identityRotation331dde8, g_unsetFloat1a5590c, g_unsetScale1a53380, g_unsetBool1a55908: GUESS(low)
+// NiPoint3::operator==: GUESS(low)
 // Adapted bodies: none known. The origin check reports the short bodies below as similar to sibling lines.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14038ed20.cpp:24 resembles NiColorA::NiColorA (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:25 resembles NiColorA::NiColorA (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:23768 resembles NiColorA::NiColorA (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -31,6 +34,8 @@ public:
         z = a_rhs.z;
         return *this;
     }
+
+    bool operator==(const NiPoint3& a_rhs) const { return x == a_rhs.x && y == a_rhs.y && z == a_rhs.z; }
 
     float x;  // 00
     float y;  // 04

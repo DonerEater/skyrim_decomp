@@ -17,11 +17,11 @@ void ScriptLocals::SetVariableValue(std::uint32_t a_id, double a_value)
         node = node->next;
         if (variable->id == a_id) {
             variable->value = a_value;
-            if (t_infoOwner342340 == this && t_info342340 && t_info342340->id == a_id) {
-                t_infoOwner342340 = nullptr;
-                t_info342340 = nullptr;
-                t_infoData342340 = nullptr;
-                t_infoIndex342340 = kNoInfoIndex342340;
+            if (t_infoOwner_tls_0x628 == this && t_info_tls_0x618 && t_info_tls_0x618->id == a_id) {
+                t_infoOwner_tls_0x628 = nullptr;
+                t_info_tls_0x618 = nullptr;
+                t_infoData_tls_0x608 = nullptr;
+                t_infoIndex_tls_0x610 = kNoInfoIndex342340;
             }
             return;
         }
@@ -32,8 +32,8 @@ void ScriptLocals::SetVariableValue(std::uint32_t a_id, double a_value)
 double ScriptLocals::GetVariableValue(std::uint32_t a_id)
 {
     ScriptVariable* variable = nullptr;
-    if (t_valueOwner3423d0 == this && t_valueID3423d0 == a_id) {
-        variable = t_value3423d0;
+    if (t_valueOwner_tls_0x638 == this && t_valueID_tls_0x614 == a_id) {
+        variable = t_value_tls_0x630;
     }
     if (!variable) {
         for (VariableList342340* node = localList; node && !node->IsEmpty(); node = node->next) {
@@ -43,8 +43,8 @@ double ScriptLocals::GetVariableValue(std::uint32_t a_id)
             }
         }
     }
-    t_valueOwner3423d0 = this;
-    t_valueID3423d0 = a_id;
-    t_value3423d0 = variable;
+    t_valueOwner_tls_0x638 = this;
+    t_valueID_tls_0x614 = a_id;
+    t_value_tls_0x630 = variable;
     return variable ? variable->value : 0.0;
 }

@@ -6,8 +6,9 @@
 // CI hash: 0x11854f0 ?SetBitRange@Owner11854f0@@SAXPEAI_K1@Z
 #include "Owner11854f0_11854f0.h"
 
-// Sets a_count bits starting at bit a_first of a_words: the first word gets the bits from the start bit upward, whole
-// words between get all bits, the last word gets the bits up to the end bit; a range inside one word gets the overlap.
+// Sets a_count bits starting at bit a_first of a_words: the first word gets the bits from the start bit upward,
+// whole words between get all bits, the last word gets the bits up to the end bit; a range inside one word gets
+// the overlap. a_count has to be at least 1, because the last bit is computed as a_first + a_count - 1.
 void Owner11854f0::SetBitRange(std::uint32_t* a_words, std::size_t a_first, std::size_t a_count)
 {
     std::size_t lastBit = a_first + a_count - 1;

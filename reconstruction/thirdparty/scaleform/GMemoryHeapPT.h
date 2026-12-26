@@ -1,13 +1,14 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; a sibling body named below, found by the origin check after drafting; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14203be90.cpp:78 (similar body: Locker::~Locker, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // GMemoryHeapPT: GUESS(low)
-// GHeapCriticalSection, GHeapLock, GHeapListNode, GHeapList, GHeapEngine, GHeapRoot, GHeapStats, GHeapRootStats, GHeapUserStats, GHeapStatsTarget: STANDIN GUESS(low)
-// GMemoryHeapPT::AddRef, GMemoryHeapPT::VisitRootSegments, GMemoryHeapPT::CheckIntegrityInternal, GMemoryHeapPT::ReleaseCachedMem, GMemoryHeapPT::DestroyItself, GMemoryHeapPT::GetTotalFootprint, GMemoryHeapPT::GetTotalUsedSpace, GMemoryHeapPT::GetUserDebugStats, GMemoryHeapPT::GetRootStats: CRASHLOGGER_PDB(59818@2026.10.24)
+// GHeapCriticalSection, GHeapLock, GHeapListNode, GHeapList, GHeapEngine, GHeapRoot, GHeapStats, GHeapUserStats: STANDIN GUESS(low)
+// GMemoryHeapPT::VisitRootSegments, GMemoryHeapPT::CheckIntegrityInternal, GMemoryHeapPT::ReleaseCachedMem, GMemoryHeapPT::DestroyItself, GMemoryHeapPT::GetTotalFootprint, GMemoryHeapPT::GetTotalUsedSpace, GMemoryHeapPT::GetUserDebugStats: CRASHLOGGER_PDB(59818@2026.10.24)
 // EnterCriticalSection, LeaveCriticalSection: Windows API names
 // Locker, lock, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// prev, next, root, cs, Lock, Unlock, GetFirst, GetNext, IsNull, unk00, unk08, unk18, unk24, unk28, unk30, unk38, unk3C, unk40, unk48, unk98, unkC0, unkC8, unkD0, unk168, unk1F8, unk200, unk208, unk228, unk230, unk250, unk258, unk878, unk880, unk888, selfSize, refCount, childHeaps, heapLock, engine, rootLock, userFootprint, userUsed, seg168, seg230, Slot00, Slot11, Slot12, Slot15, Slot21, Slot23, Slot29, Slot31, Slot33, Slot34, g_heapRoot, g_heapStatsTarget, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
-// Adapted bodies: none
+// prev, next, root, cs, Lock, Unlock, GetFirst, GetNext, IsNull, unk00, unk08, unk18, unk24, unk28, unk30, unk38, unk3C, unk98, unkC0, unkC8, unkD0, unk168, unk1F8, unk200, unk208, unk228, unk230, unk250, unk258, unk878, unk880, unk888, selfSize, refCount, childHeaps, heapLock, engine, rootLock, userFootprint, userUsed, seg168, seg230, Slot00, Slot11, Slot12, Slot15, g_heapRoot, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
+// Adapted bodies: the two functions of GHeapLock::Locker are those of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GAtomic.cpp:8,14 (MIT)
 #pragma once
 
 #include <cstddef>
@@ -80,20 +81,6 @@ struct GHeapStats
     std::uint64_t unk18;
 };
 
-struct GHeapRootStats
-{
-    std::uint64_t unk00;
-    std::uint64_t unk08;
-    std::uint64_t unk10;
-    std::uint64_t unk18;
-    std::uint64_t unk20;
-    std::uint64_t unk28;
-    std::uint64_t unk30;
-    std::uint64_t unk38;
-    std::uint64_t unk40;
-    std::uint64_t unk48;
-};
-
 struct GHeapUserStats
 {
     std::uint8_t  unk00[0x40];
@@ -135,19 +122,15 @@ public:
     virtual void          Slot26();
     virtual void          Slot27();
     virtual void          Slot28();
-    virtual void          DestroyItself();                         // vtable +0xE8, compared: 0x117df50
+    virtual void          DestroyItself();                         // vtable +0xE8
     virtual void          Slot30();
     virtual void          ReleaseCachedMem();                      // vtable +0xF8, compared: 0x117e160
     virtual void          Slot32();
     virtual void          CheckIntegrityInternal();                // vtable +0x108, compared: 0x117dec0
     virtual void          GetUserDebugStats(GHeapUserStats* stats);  // vtable +0x110, compared: 0x117dff0
 
-    // Increments the heap reference count under the root lock.
-    void AddRef();                                                 // compared: 0x117c0e0
     // Visits root segments and sub-allocators under the root lock.
     void VisitRootSegments(void* visitor);                         // compared: 0x117dda0
-    // Populates root allocator statistics and forwards them to the stats target.
-    void GetRootStats(GHeapRootStats* stats);                      // compared: 0x117d320
 
     std::uint64_t selfSize;
     // volatile: CommonLibSSE-NG (CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) declares GMemoryHeap::_refCount volatile
@@ -192,50 +175,9 @@ static_assert(offsetof(GHeapRoot, unk878) == 0x878, "unk878 sits at 0x878");
 static_assert(offsetof(GHeapRoot, unk880) == 0x880, "unk880 sits at 0x880");
 static_assert(offsetof(GHeapRoot, rootLock) == 0x888, "rootLock sits at 0x888");
 
-class GHeapStatsTarget
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34(GHeapRootStats* stats);  // vtable +0x110
-};
-
 inline bool GHeapList::IsNull(const GMemoryHeapPT* p) const
 {
     return p == static_cast<const GMemoryHeapPT*>(&root);
 }
 
-extern GHeapRoot*        g_heapRoot;
-extern GHeapStatsTarget* g_heapStatsTarget;
+extern GHeapRoot* g_heapRoot;

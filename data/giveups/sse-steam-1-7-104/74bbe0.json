@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x74bbe0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Bounds helper, ternary and early return forms of the child lookup",
+        "Many spellings of the global scene graph access and the actor cast",
+        "Many spellings of the collision filter word, including bit fields",
+        "All flag recipes; the default is best"
+      ],
+      "still_differs": "Two small hunks: the order and registers of the scene graph global load after the null test, and a filter mask that the compiler always widens by the constant layer bits.",
+      "suspected_cause": "Allocation order of two short lived values, plus a constant fold that needs the layer to be unknown at that phase, perhaps a link time constant.",
+      "best_similarity": 95.65,
+      "similarity_basis": "aligned matching bytes 857/896 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/74bbe0.cpp"
+      }
+    }
+  ]
+}

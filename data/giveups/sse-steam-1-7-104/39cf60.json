@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x39cf60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "record and name lists compared until the first difference; fast floating-point recipe",
+        "index tested before the flag; string comparison result kept in a local",
+        "name stage written as a guarded block returning the flag only on agreement",
+        "flag checked inside the name stage; comparison turned into a flag by a conditional",
+        "name loop runs on the string order and sets the flag afterwards; string order kept outside the loop and checked with the flag after it",
+        "order declared before the loop, flag test keyed on the result flag",
+        "flag accumulates each name comparison; names compared through a one-line helper that returns their order"
+      ],
+      "still_differs": "the draft treats the outcome of the name comparison and the final flag in another form",
+      "suspected_cause": "the helper that compares two name lists",
+      "best_similarity": 88.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/39cf60/1"
+      }
+    }
+  ]
+}

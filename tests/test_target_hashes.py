@@ -161,6 +161,30 @@ class TargetHashTest(unittest.TestCase):
         # Padding behind a jump is no path.
         self.assertEqual(fields(lea(0) + jmp(3) + bytes.fromhex('0f1f00') + read), [(3, fx.REL32), (14, fx.ADDR32NB)])
 
+    def test_an_address_the_image_base_is_added_to_afterwards_is_inferred(self):
+        # #5327: `lea rdx, [<image base>]; lea rsi, [rax+<table rva>]; add rsi, rdx; ret`.
+        try:
+            import iced_x86  # noqa: F401
+        except ImportError:
+            self.skipTest('local generator dependency iced-x86==1.21.0 not installed')
+        fields = lambda code: [(a, k) for a, _, k in h.layout(h.target_section(code, 0x1000))]
+        base = bytes.fromhex('488d15') + struct.pack('<i', -0x1007)
+        plain = lambda value: bytes.fromhex('488db0') + struct.pack('<i', value)
+        add, ret = bytes.fromhex('4801d6'), b'\xc3'
+        self.assertEqual(fields(base + plain(0x2000000) + add + ret), [(3, fx.REL32), (10, fx.ADDR32NB)])
+        # The other way round: `add rdx, rsi`.
+        self.assertEqual(fields(base + plain(0x2000000) + bytes.fromhex('4801f2') + ret),
+                         [(3, fx.REL32), (10, fx.ADDR32NB)])
+        # A member offset, a register written in between, no add, and no image base stay exact.
+        self.assertEqual(fields(base + plain(0x2000) + add + ret), [(3, fx.REL32)])
+        self.assertEqual(fields(base + plain(0x2000000) + bytes.fromhex('4889c6') + add + ret), [(3, fx.REL32)])
+        self.assertEqual(fields(base + plain(0x2000000) + ret), [(3, fx.REL32)])
+        self.assertEqual(fields(plain(0x2000000) + add + ret), [])
+        # Loaded on one of two paths only: `jz over the lea`.
+        self.assertEqual(fields(base + bytes.fromhex('7407') + plain(0x2000000) + add + ret), [(3, fx.REL32)])
+        # The same with the path that has the `lea` walked first: `jz L1; jmp L2; L1: lea; L2: add`.
+        self.assertEqual(fields(base + bytes.fromhex('7402' 'eb07') + plain(0x2000000) + add + ret), [(3, fx.REL32)])
+
     def test_thread_local_epoch_offset_is_inferred_only_in_the_guard_shape(self):
         try:
             import iced_x86  # noqa: F401

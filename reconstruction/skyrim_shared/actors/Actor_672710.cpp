@@ -6,7 +6,7 @@
 // CI hash: 0x672710 ?Function672710@Actor_672710@@QEBA_NXZ
 #include "Actor_672710.h"
 
-// Returns a flag of the high process data, or false without a process.
+// Returns a flag of the high process data, or false when the actor has no process.
 bool Actor_672710::Function672710() const
 {
     if (currentProcess) {

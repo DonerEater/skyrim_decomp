@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BGSBodyPartData, BGSBodyPartData::~BGSBodyPartData, BGSBodyPartData::parts, BGSBodyPart, TESForm, TESModel, BGSPreloadable: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm::unk08, TESForm::formType, TESForm::unk1B, TESModel::unk08, BGSBodyPart::unk00, BGSBodyPartData::unk80: GUESS(low)
+// BGSBodyPartData::ClearParts: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -52,6 +53,7 @@ class BGSBodyPartData : public TESForm, public TESModel, public BGSPreloadable
 public:
     ~BGSBodyPartData() override;
 
+    inline void  ClearParts();  // defined where the destructor at 0x38c590 is
     BGSBodyPart* parts[6];  // 50
     std::uint64_t unk80;    // 80
 };

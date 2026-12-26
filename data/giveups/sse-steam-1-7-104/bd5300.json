@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd5300",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "searched community header, PDB facts and sibling sources for a name; checked class layout"
+      ],
+      "still_differs": "cannot express the needed reads as class members; not reconstructable in this unit",
+      "suspected_cause": "function is likely not a member of this class or has a different signature",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

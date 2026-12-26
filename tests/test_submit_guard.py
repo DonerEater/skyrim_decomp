@@ -399,9 +399,50 @@ class SubmitGuardTests(unittest.TestCase):
         self.assertIn('some/repo@abc1234 900, other/fork@def5678 1', body)
 
     def test_existing_functions_must_stay_in_updated_body(self):
+        (self.repo / 'reconstruction/test/Toy2.cpp').write_text('// 0x1 Toy::One\n')
         with self.assertRaisesRegex(contrib.Stop, 'repeat --task'):
             self.submit('toy-2')
         self.assertFalse(self.writes())
+
+    def test_a_function_the_branch_gave_up_leaves_the_updated_body(self):
+        unit = self.repo / 'reconstruction/test/Toy2.cpp'
+        self.pr['body'] = contrib.submission_body('| `0x1` | gone |\n| `0x2` | old |')
+        self.assertEqual(self.submit('toy-2')[0], contrib.OK)
+        self.assertNotIn('| `0x1` |', self.upload)
+        self.assertIn('no longer in this pull request: 0x1', self.ctx.log)
+        # Still claimed by the submitted unit, so its task has to be named.
+        self.calls.clear()
+        unit.write_text('// 0x1 Toy::One\n// 0x2 Toy::Two\n')
+        with self.assertRaisesRegex(contrib.Stop, r'repeat --task .*: 0x1$'):
+            self.submit('toy-2')
+        # Without a base the branch's other units are unknown, so nothing may be left out.
+        unit.write_text('// 0x2 Toy::Two\n')
+        with self.assertRaisesRegex(contrib.Stop, r'repeat --task .*: 0x1$'):
+            self.submit('toy-2', '--base', 'HEAD')
+        self.assertFalse(self.writes())
+
+    def test_a_base_narrower_than_main_releases_no_earlier_unit(self):
+        earlier = [('A', 'reconstruction/test/Toy1.cpp')]
+        with patch('contrib.changed_files', side_effect=lambda _ctx, base, head='HEAD', **_kw:
+                   earlier if base == 'origin/main' else []), \
+                patch('contrib.git_blob', side_effect=lambda _c, _r, name:
+                      b'// 0x1 Toy::One\n' if name.endswith('Toy1.cpp') else None), \
+                self.assertRaisesRegex(contrib.Stop, r'repeat --task .*: 0x1$'):
+            self.submit('toy-2', '--base', 'HEAD~1')
+        self.assertFalse(self.writes())
+
+    def test_submit_warns_about_a_left_out_header(self):
+        with patch('contrib.left_out_headers', return_value=['Shared.h stays out']):
+            self.assertIn('Shared.h stays out', self.submit('toy-1', '--dry-run')[1]['warnings'])
+
+    def test_branch_claims_reads_other_units_as_committed(self):
+        # An unselected unit is pushed as HEAD has it, whatever its file on disk says; its unchanged header counts too.
+        self.repo.joinpath('reconstruction/test/Toy2.cpp').write_text('// 0x2 Toy::Two\n')
+        files = [('M', 'reconstruction/test/Toy1.cpp'), ('M', 'reconstruction/test/Toy2.cpp'), ('A', 'drafts/x/3.cpp')]
+        blobs = {'reconstruction/test/Toy1.h': b'// 0x1 Toy::One\n// CI hash: 0x5 ?Z@@YAXXZ\n',
+                 'reconstruction/test/Toy1.cpp': b'// 0x3 Toy::X\n// CI hash: 0x4 ?Y@@YAXXZ\n'}
+        with patch('contrib.git_blob', side_effect=lambda _ctx, _ref, name: blobs.get(name)):
+            self.assertEqual(contrib.branch_claims(self.ctx, files, ['reconstruction/test/Toy2.cpp']), {0x1, 0x2, 0x3, 0x4})
 
     def test_lookup_failure_stops_before_push(self):
         self.gh.api.side_effect = contrib.Offline('unavailable')

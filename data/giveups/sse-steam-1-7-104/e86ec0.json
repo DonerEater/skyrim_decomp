@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe86ec0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Flush, then a maximum and a comparison with the capacity"
+      ],
+      "still_differs": "the original branches in another order around the comparison and the empty case",
+      "suspected_cause": "guess: the resize is an inline method with an early return",
+      "best_similarity": 55.17,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

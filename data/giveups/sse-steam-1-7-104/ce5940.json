@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xce5940",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "30 spellings in 6 rounds with 5 recipes"
+      ],
+      "still_differs": "the two words of the lock are cleared through a register in the draft",
+      "suspected_cause": "a build with other flags or another lock helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

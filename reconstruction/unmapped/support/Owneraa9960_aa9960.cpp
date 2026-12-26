@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; bshavok/hkMultiThreadCheck_aa96a0.h, unmapped/support/FreeFunction_ab37b0.h and generated/crashlogger_pdb/types/CRITICAL_SECTION.h, which draws on CrashLogger PDB types).
+// Source exposure: mixed (pinned image listing; bshavok/hkMultiThreadCheck_aa96a0.h, unmapped/support/FreeFunction_ab37b0.h and generated/crashlogger_pdb/types/CRITICAL_SECTION.h, which draws on CrashLogger PDB types; sibling declarations through the first).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json

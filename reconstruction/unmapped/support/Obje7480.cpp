@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe7480 Obje7480::g_unk331f120 (initializer)
-// CI hash: 0xe7480 ??__E?g_unk331f120@Obje7480@@2VObjef2640@@A@@YAXXZ
+// 0xe7480 Obje7480::rttiNiParticleSystem (initializer)
+// CI hash: 0xe7480 ??__E?rttiNiParticleSystem@Obje7480@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje7480.h"
 
-static char g_arg1_e7480 = 0;
-static char g_arg2_e7480 = 0;
-Objef2640 Obje7480::g_unk331f120(&g_arg1_e7480, &g_arg2_e7480);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje7480::rttiNiParticleSystem(s_NiParticleSystem, &g_rttiNiParticles);

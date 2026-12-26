@@ -1,36 +1,39 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original reconstruction from the pinned image listing
+// Source exposure: mixed (the executable's run-time type information; community declarations; a sibling body named below, found by the origin check after drafting; the pinned image listing; through TESQuest_3dacb0.h, CrashLogger PDB names and symbol-file names; through TESForm.h, community declarations and Address Library names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: shared header declarations/TESForm.h for TESForm.
-// BGSDialogueBranch, BGSDialogueBranch::InitItemImpl, BGSDialogueBranch::~BGSDialogueBranch, BGSDialogueBranch::InitializeData, BGSDialogueBranch::ClearData, BGSDialogueBranch::Load: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// field28, field30, field38, formType: GUESS(low)
-// GetCompileIndexForOwner38cd70, AddCompileIndex38cd70, LookupFormByID38cd70, FinishInitItem38cd70, ResolveFirst38cd70, TestBit: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
+// BGSDialogueBranch: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDialogueBranch::AddCompileIndex, ::GetFile, ::LookupByID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm there, declared on this class because the shared form header has none
+// BGSDialogueBranch::InitItemImpl, ::flags, ::quest, ::startingTopic, ::type, TESTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSDialogueBranch::unk24, ::unk3C, ::SetFormFlag, a_id, a_file, a_idx, a_formID, a_set, kQuestFormType, kTopicFormType, TestBit, a_word, a_bit, id, form: GUESS(low)
+// kInitializedBit: GUESS(low); the bit number of the community flag TESForm::RecordFlags::kInitialized
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
-#include "declarations/TESForm.h"
+#include <cstdint>
 
-struct ResolvedForm38
-{
-    std::uint8_t unk00[0x1A];
-    std::uint8_t formType;  // 1A
-};
+#include "bsscript/TESQuest_3dacb0.h"
+#include "skyrim_shared/forms/TESForm.h"
+
+class TESTopic;
 
 class BGSDialogueBranch : public TESForm
 {
 public:
-    virtual ~BGSDialogueBranch() ;  // 00
-    virtual void InitializeData() ;  // 04
-    virtual void ClearData() ;  // 05
-    virtual bool Load(TESFile* a_mod) ;  // 06
-    virtual void InitItemImpl();  // compared: 0x38cd70  // slot 13
+    void InitItemImpl() override;  // 13
 
-    std::uint8_t unk20[0x8];   // 20
-    std::uint64_t field28;     // 28
-    std::uint64_t field30;     // 30
-    std::uint32_t field38;     // 38
-    std::uint32_t unk3C;       // 3C
+    TESFile* GetFile(std::int32_t a_idx = -1) const;
+    static void AddCompileIndex(FormID& a_id, TESFile* a_file);
+    static TESForm* LookupByID(FormID a_formID);
+    void SetFormFlag(bool a_set);  // 0x1e60b0; accepted units also name it SetInitialized
+
+    std::uint32_t flags;      // 20
+    std::uint32_t unk24;      // 24
+    TESQuest* quest;          // 28; a form id until the form is set up
+    TESTopic* startingTopic;  // 30; a form id until the form is set up
+    std::int32_t type;        // 38
+    std::uint32_t unk3C;      // 3C
 };
+static_assert(offsetof(BGSDialogueBranch, quest) == 0x28, "BGSDialogueBranch::quest offset");
 static_assert(sizeof(BGSDialogueBranch) == 0x40, "BGSDialogueBranch size");

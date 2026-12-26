@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f49d9de17b0f00730f11b82fd725e6156d6a8028c036ee8cb173e4206811e831.json",
+  "versions": [
+    {
+      "sha256": "f49d9de17b0f00730f11b82fd725e6156d6a8028c036ee8cb173e4206811e831",
+      "base": null,
+      "added": [
+        "?Functionf08d00@NiSkinPartition@@SAHPEBUSkinPartitionWeight@@0@Z"
+      ]
+    }
+  ]
+}

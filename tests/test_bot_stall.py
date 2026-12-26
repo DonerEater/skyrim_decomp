@@ -100,6 +100,19 @@ class WatchdogTests(unittest.TestCase):
         self.assertEqual(self.look_until(60), 'stall watchdog: the host was asleep for about 15 min\n')
         self.assertEqual(self.said, [])
 
+    def test_each_sleep_is_told_once_however_the_monotonic_clock_counts_it(self):
+        slept, asleep = [], [0]
+        self.dog.slept = slept.append
+        self.dog.wall = lambda: 1000 + self.now + asleep[0]
+        self.look_until(60)
+        self.assertEqual(slept, [])
+        asleep[0] = 900  # the monotonic clock stood still
+        self.look_until(120)
+        self.assertEqual(slept, [900])
+        self.now += 1200  # Windows: both clocks ran on
+        self.look_until(self.now + bot_stall.LOOK_EVERY)
+        self.assertEqual(slept, [900, 1200])
+
     def test_the_boards_line_names_the_bot_the_part_and_the_time_only(self):
         calls = []
         board = bot_status.Board.__new__(bot_status.Board)
@@ -129,6 +142,9 @@ class StuckBoard:
         self.heard.set()
 
     def keep_work(self):
+        pass
+
+    def end(self, why):
         pass
 
 

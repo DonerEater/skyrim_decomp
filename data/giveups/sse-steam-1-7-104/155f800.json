@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x155f800",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Range bounds as ternary locals, reassigned parameters, if blocks, a small struct and inline loop tests",
+        "Loop forms with for, while, break and continue, and an iterator range",
+        "Group lookup and slot state as inline helpers",
+        "All flag recipes; the default is best"
+      ],
+      "still_differs": "The two loop invariant range bounds are spilled to swapped incoming home slots, and the list walk latch reloads them in another order, 3 bytes shorter.",
+      "suspected_cause": "Spill slot assignment and reload placement; calls, control flow, constants and referents agree.",
+      "best_similarity": 93.79,
+      "similarity_basis": "aligned matching bytes 1088/1160 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/155f800.cpp"
+      }
+    }
+  ]
+}

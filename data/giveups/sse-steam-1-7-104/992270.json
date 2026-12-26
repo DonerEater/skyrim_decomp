@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x992270",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the pointer copied in the initializer list",
+        "a copy constructor that assigns",
+        "a move constructor and a by-value parameter",
+        "a raw pointer parameter",
+        "assignment in the constructor body",
+        "one 16-bit flag field, two bytes and two bools in the base class"
+      ],
+      "still_differs": "the held pointer is stored a second time after the count increment, which this source never does",
+      "suspected_cause": "guess: the smart pointer copy constructor of the original stores through another helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8f3030",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "about 11 forms of the fallback time stamp (constructor, member initialiser, early return, pointer set first, storage of the caller)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: only a fallback that is first cleared and then replaced matches",
+      "suspected_cause": "the original clears the default value before the lookup and replaces it when nothing is found; a store that never matters, so it was taken out",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

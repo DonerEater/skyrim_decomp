@@ -1,137 +1,135 @@
-// Source exposure: binary-analysis (pinned image listing and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; through BGSMaterialObject_321760.h, community headers and sibling decompilation names; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSequence, NiSequence::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiSeqObject, NiSeqTArrayBase, NiSeqObjectArray, NiSeqInterpArray, NiSeqTextKey, NiSeqTextKeyPtr, NiSeqAlloc: GUESS(low)
+// NiTArray, NiTPrimitiveArray, NiTObjectArray, NiTransformController: EXE_RTTI
+// NiTextKeyExtraData: GUESS(low); the class of the member textKeys
+// NiAlloc_eac790, NiFree_eaca30, g_niSequenceRTTI, AsSequence, CreateObject, Create, CreateFromFile, CreateFromStream, SetName: GUESS(low)
+// data, maxSize, size, count, growBy, SetSize, name, objectNames, controllers, textKeys, unk50, unk54: GUESS(low)
+// a_maxSize, a_growBy, a_size, a_name, a_path, a_index, a_out, a_stream, a_object, a_ptr, length, stream, sequence: GUESS(low)
+// NiObject, NiRTTI, NiStream, NiPointer: from BGSMaterialObject_321760.h, labelled there
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c30000_b_o2.cpp:1162 resembles NiSequence::SetName (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include <string.h>
 
-void* NiSeqAlloc(std::size_t size);
+#include "../../bscore/MemoryManager.h"
+#include "../../skyrim_shared/audio/BGSMaterialObject_321760.h"
 
-class NiSeqObject
+class NiTransformController;
+
+void* NiAlloc_eac790(std::size_t a_size);  // callee at 0xeac790
+void  NiFree_eaca30(void* a_ptr);          // callee at 0xeaca30
+
+extern const NiRTTI g_niSequenceRTTI;  // data at 0x331ef50
+
+// An array of the engine. The second argument of the original template, which allocates, is left out.
+template <class T>
+class NiTArray
 {
 public:
-    NiSeqObject();
-    virtual ~NiSeqObject();
-
-    std::uint8_t unk08[0x08];
-};
-static_assert(sizeof(NiSeqObject) == 0x10, "NiSeqObject size");
-
-class NiSeqTArrayBase
-{
-public:
-    NiSeqTArrayBase(std::uint32_t maxSize = 0, std::uint32_t growBy = 1)
+    // Starts empty, with room for a_maxSize items.
+    NiTArray(std::uint32_t a_maxSize = 0, std::uint32_t a_growBy = 1)
     {
-        size10 = static_cast<std::uint16_t>(maxSize);
-        maxSize12 = 0;
-        count14 = 0;
-        growBy16 = static_cast<std::uint16_t>(growBy);
-        if (size10 > 0)
-        {
-            data08 = NiSeqAlloc(static_cast<std::size_t>(size10) * sizeof(void*));
-        }
-        else
-        {
-            data08 = nullptr;
+        maxSize = static_cast<std::uint16_t>(a_maxSize);
+        size = 0;
+        count = 0;
+        growBy = static_cast<std::uint16_t>(a_growBy);
+        if (maxSize > 0) {
+            data = static_cast<T*>(NiAlloc_eac790(maxSize * sizeof(T)));
+        } else {
+            data = nullptr;
         }
     }
 
-    virtual ~NiSeqTArrayBase();
+    virtual ~NiTArray();
 
-    void* data08;
-    std::uint16_t size10;
-    std::uint16_t maxSize12;
-    std::uint16_t count14;
-    std::uint16_t growBy16;
+    // Changes the number of places.
+    void SetSize(std::uint32_t a_maxSize);
+
+    T*            data;     // 08
+    std::uint16_t maxSize;  // 10
+    std::uint16_t size;     // 12
+    std::uint16_t count;    // 14
+    std::uint16_t growBy;   // 16
 };
-static_assert(offsetof(NiSeqTArrayBase, data08) == 0x08, "NiSeqTArrayBase::data08 offset");
-static_assert(offsetof(NiSeqTArrayBase, size10) == 0x10, "NiSeqTArrayBase::size10 offset");
-static_assert(offsetof(NiSeqTArrayBase, count14) == 0x14, "NiSeqTArrayBase::count14 offset");
-static_assert(offsetof(NiSeqTArrayBase, growBy16) == 0x16, "NiSeqTArrayBase::growBy16 offset");
-static_assert(sizeof(NiSeqTArrayBase) == 0x18, "NiSeqTArrayBase size");
 
-class NiSeqObjectArray : public NiSeqTArrayBase
+// An array of plain values.
+template <class T>
+class NiTPrimitiveArray : public NiTArray<T>
+{
+};
+
+// An array of objects that need their destructor.
+template <class T>
+class NiTObjectArray : public NiTArray<T>
+{
+};
+
+// The text keys of an animation. A partial view: NiExtraData, the class between, is left out.
+class NiTextKeyExtraData : public NiObject
+{
+};
+
+// Transform controllers and the names of the objects that they move.
+class NiSequence : public NiObject
 {
 public:
-    NiSeqObjectArray()
-        : NiSeqTArrayBase()
+    // The engine heap; the creators test the allocation before they construct.
+    static void* operator new(std::size_t a_size) throw()
     {
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    virtual ~NiSeqObjectArray();
-    void SetSize(std::uint32_t size);
-};
-static_assert(sizeof(NiSeqObjectArray) == 0x18, "NiSeqObjectArray size");
-
-class NiSeqInterpArray : public NiSeqTArrayBase
-{
-public:
-    NiSeqInterpArray()
-        : NiSeqTArrayBase()
+    // Starts without a name, with room for twelve controllers.
+    NiSequence()
     {
+        name = nullptr;
+        objectNames.SetSize(12);
+        objectNames.growBy = 12;
+        controllers.SetSize(12);
+        controllers.growBy = 12;
+        textKeys = nullptr;
+        unk50 = 0;
     }
 
-    virtual ~NiSeqInterpArray();
-    void SetSize(std::uint32_t size);
-};
-static_assert(sizeof(NiSeqInterpArray) == 0x18, "NiSeqInterpArray size");
+    NiSequence(const char* a_name, std::uint32_t a_size, std::uint32_t a_growBy);  // compared: 0xf87640
+    ~NiSequence() override;
 
-class NiSeqTextKey
-{
-public:
-    virtual ~NiSeqTextKey();
-    virtual void DeleteThis();
+    static NiObject* CreateObject();  // compared: 0xf870d0
+    static NiObject* Create();        // compared: 0xf878d0, in NiSequence_f878d0.cpp
+    static void CreateFromFile(const char* a_path, std::uint32_t a_index, NiPointer<NiSequence>& a_out, const char* a_name);  // compared: 0xf87430
+    static void CreateFromStream(NiStream& a_stream, std::uint32_t a_index, NiPointer<NiSequence>& a_out, const char* a_name);  // compared: 0xf874e0
 
-    long refCount08;
-    std::uint32_t unk0C;
-};
-static_assert(offsetof(NiSeqTextKey, refCount08) == 0x08, "NiSeqTextKey::refCount08 offset");
-
-struct NiSeqTextKeyPtr
-{
-    NiSeqTextKeyPtr()
-        : ptr(nullptr)
+    // Replaces the name with a copy of a_name.
+    void SetName(const char* a_name)
     {
-    }
-
-    ~NiSeqTextKeyPtr();
-
-    void Reset()
-    {
-        NiSeqTextKey* prev = ptr;
-        if (prev)
-        {
-            ptr = nullptr;
-            // Release intrusive text-key reference count.
-            if (_InterlockedDecrement(&prev->refCount08) == 0)
-            {
-                prev->DeleteThis();
-            }
+        NiFree_eaca30(name);
+        name = nullptr;
+        if (a_name) {
+            const std::size_t length = strlen(a_name) + 1;
+            name = static_cast<char*>(NiAlloc_eac790(length));
+            strcpy_s(name, length, a_name);
         }
     }
 
-    NiSeqTextKey* ptr;
+    char*                                            name;         // 10
+    NiTPrimitiveArray<char*>                         objectNames;  // 18
+    NiTObjectArray<NiPointer<NiTransformController>> controllers;  // 30
+    NiPointer<NiTextKeyExtraData>                    textKeys;     // 48
+    std::uint32_t                                    unk50;        // 50
+    std::uint32_t                                    unk54;        // 54
 };
-static_assert(sizeof(NiSeqTextKeyPtr) == 0x08, "NiSeqTextKeyPtr size");
+static_assert(offsetof(NiSequence, controllers) == 0x30, "NiSequence::controllers offset");
+static_assert(sizeof(NiSequence) == 0x58, "NiSequence size");
 
-class NiSequence : public NiSeqObject
+// The object as a sequence; null when it is not one.
+inline NiSequence* AsSequence(NiObject* a_object)
 {
-public:
-    NiSequence(const char* name, std::uint32_t size, std::uint32_t growBy);  // compared: 0xf87640
-
-    char* name10;
-    NiSeqObjectArray array18;
-    NiSeqInterpArray array30;
-    NiSeqTextKeyPtr textKeys48;
-    std::uint32_t field50;
-    std::uint32_t unk54;
-};
-static_assert(offsetof(NiSequence, name10) == 0x10, "NiSequence::name10 offset");
-static_assert(offsetof(NiSequence, array18) == 0x18, "NiSequence::array18 offset");
-static_assert(offsetof(NiSequence, array30) == 0x30, "NiSequence::array30 offset");
-static_assert(offsetof(NiSequence, textKeys48) == 0x48, "NiSequence::textKeys48 offset");
-static_assert(offsetof(NiSequence, field50) == 0x50, "NiSequence::field50 offset");
+    if (!a_object) {
+        return nullptr;
+    }
+    return a_object->IsKindOf(g_niSequenceRTTI) ? static_cast<NiSequence*>(a_object) : nullptr;
+}

@@ -13,15 +13,6 @@
 // Adapted bodies: none.
 #include "ScrapHeapAllocator1d04c0.h"
 
-// The scrap heap of the calling thread; sets the manager up first when that has not been done.
-inline ScrapHeap* CurrentScrapHeap()
-{
-    if (g_memoryManagerState != 2) {
-        g_memoryManager.SetUpOnce(&g_memoryManagerState);
-    }
-    return g_memoryManager.GetThreadScrapHeap(0);
-}
-
 // Gives a block back to the calling thread's scrap heap.
 void ScrapHeapAllocator1d04c0::Free(void* a_block)
 {

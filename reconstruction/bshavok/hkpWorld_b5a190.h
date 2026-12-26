@@ -22,6 +22,8 @@
 #include <cstddef>
 #include <intrin.h>
 
+#include "hkAabb.h"
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
 // a timer command in the monitor stream: a name that starts with the command code, then a time stamp
@@ -129,12 +131,6 @@ struct hkContainerHeapAllocator
 
     static Allocator s_alloc;
     static hkMemoryAllocator& getAllocator() { return s_alloc; }
-};
-
-struct hkAabb
-{
-    __m128 min;  // 00
-    __m128 max;  // 10
 };
 
 // the array header every Havok array starts with; the capacity word also carries two flag bits

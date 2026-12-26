@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcc7d60",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "20 spellings in 4 rounds with 4 recipes"
+      ],
+      "still_differs": "the draft computes the end of the text once before the loop, the original in every turn",
+      "suspected_cause": "an end accessor of the text class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3b5590",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "nested and combined conditions",
+        "a result variable",
+        "an expiry helper in both directions",
+        "a calendar helper",
+        "a set-flag helper",
+        "fast floating point (removed extra branches)"
+      ],
+      "still_differs": "The order of two blocks (clearing the expired enemy mark and the resist-arrest time test) and the flag word being kept in a register. Best: 209 of 220 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

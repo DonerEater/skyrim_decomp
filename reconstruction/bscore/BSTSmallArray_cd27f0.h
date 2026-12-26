@@ -1,10 +1,12 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: adapted (BSTSmallArrayHeapAllocator::GetData); the rest is an original reconstruction from the pinned image listing; the release order follows the matched 0x7a4ce0 (reconstruction/skyrim/ai/movement/SmallArrayHolder7a4ce0_7a4ce0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTSmallArray, BSTSmallArrayHeapAllocator, BSTArrayBase, size, capacity, local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Free, GetData, InlineBytes, unk00, unk04, unkA0, array: GUESS(low)
 // SmallArrayHoldercd27f0, SmallArrayHolder1246f40, SmallArrayHolder1247d70: STANDIN GUESS(low); the classes that own the arrays are not known
 // Adapted bodies: BSTSmallArrayHeapAllocator::GetData, from the inline accessor CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:190 (MIT), as in the matched 0x7a4ce0; the name GetData is a guess and not taken from it.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_c_f4.cpp:53 resembles BSTSmallArrayHeapAllocator::GetData (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e6a160.cpp:89 resembles BSTSmallArray::~BSTSmallArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -13,6 +15,7 @@
 // The element count of an engine array.
 struct BSTArrayBase
 {
+    BSTArrayBase();   // callee at 0xce0970
     ~BSTArrayBase();  // callee at 0xce0ca0
 
     std::uint32_t size;  // 00
@@ -22,6 +25,9 @@ struct BSTArrayBase
 template <std::size_t InlineBytes>
 struct BSTSmallArrayHeapAllocator
 {
+    // Starts with the inline storage in use.
+    BSTSmallArrayHeapAllocator() : capacity(INT32_MIN) {}
+
     void Free();  // callee at 0xce2900
 
     // The elements, wherever they are kept.

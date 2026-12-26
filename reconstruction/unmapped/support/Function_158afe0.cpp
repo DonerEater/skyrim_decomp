@@ -1,6 +1,7 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; the listing of the caller for the fields of the copied block).
 // Code origin: original reconstruction from pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// No name of the unit was taken from the community headers that the first line records.
 // Labels: v2
 // 0x158afe0 Function_158afe0::Function158afe0
 // CI hash: 0x158afe0 ?Function158afe0@Function_158afe0@@QEAAXPEBUShaderData_158afe0@@@Z

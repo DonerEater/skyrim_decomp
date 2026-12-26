@@ -1,16 +1,24 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names; a Fallout 4 sibling declaration through hkbEventQueue.h).
 // Code origin: original reconstruction written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSRagdollContactListenerModifier: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // BSRagdollContactListenerModifier::Clone: GUESS(low); the body copies the object
-// unk50, unk58, unk60, unk68, unk70, unk78: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy)
+// contactEvent, bones, throwEvent, ragdollRigidBodies: OBSERVED; member names, types and offsets in the image's reflection data
+// hkbBoneIndexArray, hkpRigidBody: OBSERVED STANDIN; class names in the image's reflection data
+// unk50: GUESS(low); the pointer to the vftable of the second base class, copied like a member
+// Update, a_context, a_timestep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 5 of hkbNode
+// hkbEventProperty, hkbContext: from hkbEventQueue.h, labelled there
 // BSRagdollContactListenerModifier::BSRagdollContactListenerModifier (copy constructor): GUESS(low); not reconstructed here
 #pragma once
 
 #include "hkbModifier.h"
 #include "hkArray.h"
 #include "hkRefPtr.h"
+#include "hkbEventQueue.h"
 #include <cstddef>
+
+class hkbBoneIndexArray;
+class hkpRigidBody;
 
 class BSRagdollContactListenerModifier : public hkbModifier
 {
@@ -20,17 +28,16 @@ public:
 
     BSRagdollContactListenerModifier* Clone() const;
 
-    std::uint64_t                unk50;  // 50
-    std::uint32_t                unk58;  // 58
-    hkRefPtr<hkReferencedObject> unk60;  // 60
-    hkRefPtr<hkReferencedObject> unk68;  // 68
-    std::uint8_t                 unk70;  // 70
-    hkArray<void>                unk78;  // 78
+    void Update(const hkbContext& a_context, float a_timestep);  // virtual, slot 5; compared: 0xbb2370
+
+    std::uint64_t               unk50;               // 50
+    hkbEventProperty            contactEvent;        // 58
+    hkRefPtr<hkbBoneIndexArray> bones;               // 68
+    bool                        throwEvent;          // 70
+    hkArray<hkpRigidBody*>      ragdollRigidBodies;  // 78
 };
 static_assert(sizeof(BSRagdollContactListenerModifier) == 0x88, "BSRagdollContactListenerModifier size");
-static_assert(offsetof(BSRagdollContactListenerModifier, unk50) == 0x50, "BSRagdollContactListenerModifier::unk50 offset");
-static_assert(offsetof(BSRagdollContactListenerModifier, unk58) == 0x58, "BSRagdollContactListenerModifier::unk58 offset");
-static_assert(offsetof(BSRagdollContactListenerModifier, unk60) == 0x60, "BSRagdollContactListenerModifier::unk60 offset");
-static_assert(offsetof(BSRagdollContactListenerModifier, unk68) == 0x68, "BSRagdollContactListenerModifier::unk68 offset");
-static_assert(offsetof(BSRagdollContactListenerModifier, unk70) == 0x70, "BSRagdollContactListenerModifier::unk70 offset");
-static_assert(offsetof(BSRagdollContactListenerModifier, unk78) == 0x78, "BSRagdollContactListenerModifier::unk78 offset");
+static_assert(offsetof(BSRagdollContactListenerModifier, contactEvent) == 0x58, "BSRagdollContactListenerModifier::contactEvent offset");
+static_assert(offsetof(BSRagdollContactListenerModifier, bones) == 0x68, "BSRagdollContactListenerModifier::bones offset");
+static_assert(offsetof(BSRagdollContactListenerModifier, throwEvent) == 0x70, "BSRagdollContactListenerModifier::throwEvent offset");
+static_assert(offsetof(BSRagdollContactListenerModifier, ragdollRigidBodies) == 0x78, "BSRagdollContactListenerModifier::ragdollRigidBodies offset");

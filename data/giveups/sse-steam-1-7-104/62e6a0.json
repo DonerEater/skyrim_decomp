@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x62e6a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on its sibling 0x48d100 only",
+        "7 measured drafts: hash by reference and by value, flat body, iterators, lambda, extra parameter"
+      ],
+      "still_differs": "two stack home slots are swapped, that of the saved register and that of the hash",
+      "suspected_cause": "the function is a member of the class of the name, not of the factory manager",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

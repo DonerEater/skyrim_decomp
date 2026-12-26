@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8f6a70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 50 variants: matrix, dot product, vector lane and plain forms",
+        "statement orders",
+        "other recipes"
+      ],
+      "still_differs": "In the rotation around the vertical axis the target reads the offset's x and y again for each product, ours keeps them in registers. Best: 379 of 373 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

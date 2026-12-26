@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x937e70",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "two builds",
+        "the handled flag cleared again in the last branch (exact, but redundant, not kept)"
+      ],
+      "still_differs": "The redundant store of false in the last branch is missing. Best: 411 of 414 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

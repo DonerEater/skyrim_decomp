@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3eaaaa9f": {
+      "rva": 25315332,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "??$Cast@VFindMatchingEdgeFunctorUseHandles@@VRaisedEdgeCollector1242a30@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEAVRaisedEdgeCollector1242a30@@AEAUBSFastNavmeshEdgeLocation@@@Z": {
+      "rva": 19147312,
+      "size": 1982
+    },
+    "?FindExitEdge@BSNavmesh@@QEBAHGHAEBUNiPoint3@@0AEAU2@PEA_N2@Z": {
+      "rva": 18764480,
+      "size": null
+    },
+    "?fEpsilonSC@BSNavmeshRaycast@@2MB": {
+      "rva": 28091552,
+      "size": null
+    },
+    "?Function11e0100@BSNavmesh@@SA_NPEBUBSFastNavmeshEdgeHandle@@PEAU2@@Z": {
+      "rva": 18743552,
+      "size": null
+    },
+    "?Function11fd240@@YA_NAEBUNiPoint3@@00AEAM@Z": {
+      "rva": 18862656,
+      "size": null
+    },
+    "?ComputeTriangleZForLocation@BSNavmesh@@QEBA_NGAEBUNiPoint3@@AEAM@Z": {
+      "rva": 18758224,
+      "size": null
+    },
+    "?Add@?$BSTArray@UBSFastNavmeshEdgeLocation@@VBSScrapArrayAllocator@@@@QEAAIAEBUBSFastNavmeshEdgeLocation@@@Z": {
+      "rva": 19152016,
+      "size": null
+    },
+    "?Function11df7f0@BSNavmesh@@QEBA_NGHAEAUNiPoint3@@0@Z": {
+      "rva": 18741232,
+      "size": null
+    },
+    "?Function11fb290@@YA_NAEBUNiPoint3@@000AEAM@Z": {
+      "rva": 18854544,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3eaaaa9f",
+        "rva": "0x1824804",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$Cast@VFindMatchingEdgeFunctorUseHandles@@VRaisedEdgeCollector1242a30@@@BSNavmeshRaycast@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@@AEAVRaisedEdgeCollector1242a30@@AEAUBSFastNavmeshEdgeLocation@@@Z",
+        "rva": "0x1242a30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindExitEdge@BSNavmesh@@QEBAHGHAEBUNiPoint3@@0AEAU2@PEA_N2@Z",
+        "rva": "0x11e52c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fEpsilonSC@BSNavmeshRaycast@@2MB",
+        "rva": "0x1aca4a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11e0100@BSNavmesh@@SA_NPEBUBSFastNavmeshEdgeHandle@@PEAU2@@Z",
+        "rva": "0x11e0100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11fd240@@YA_NAEBUNiPoint3@@00AEAM@Z",
+        "rva": "0x11fd240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeTriangleZForLocation@BSNavmesh@@QEBA_NGAEBUNiPoint3@@AEAM@Z",
+        "rva": "0x11e3a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Add@?$BSTArray@UBSFastNavmeshEdgeLocation@@VBSScrapArrayAllocator@@@@QEAAIAEBUBSFastNavmeshEdgeLocation@@@Z",
+        "rva": "0x1243c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11df7f0@BSNavmesh@@QEBA_NGHAEAUNiPoint3@@0@Z",
+        "rva": "0x11df7f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11fb290@@YA_NAEBUNiPoint3@@000AEAM@Z",
+        "rva": "0x11fb290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

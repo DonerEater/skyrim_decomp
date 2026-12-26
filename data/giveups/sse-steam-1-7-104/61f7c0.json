@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x61f7c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "6 measured rounds"
+      ],
+      "still_differs": "one register copy of the data pointer after the loop",
+      "suspected_cause": "the array class of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

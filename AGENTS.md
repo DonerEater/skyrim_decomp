@@ -173,4 +173,5 @@ session history stay in their own agent's config, and out of files, commit messa
 | Accessed fields are typed members, no class is one opaque array, no code that can never matter | the self-review brief quotes the reviewer's rule, then the review; judgment, since approved units share the shapes |
 | Claim before the PR; a `ready` self-review for the head before review | the PR bot |
 | No game bytes, listings or private paths in anything published | `tools/leakgrep.py` and `tools/check.py` in CI |
+| No game text as a literal beyond the narrow exception (`docs/authorizations.md`, #4950) | `tools/literal_policy.py` on added lines in `unitgate.py` and the PR check; the kind of text: the self-review and the review |
 | Bulk work is one PR; report bottlenecks | nothing |

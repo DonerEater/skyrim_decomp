@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e9590",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Declaration order and scope of the collision root and the world pointer",
+        "Comparison spellings, inline world helpers and smart pointer forms for the body",
+        "Early exit and inverted branch forms; a one member struct for the root",
+        "All flag recipes; the default is best"
+      ],
+      "still_differs": "Only two pointer locals, the collision root and the cell Havok world, swap callee saved registers; the unwind data differs in those two save slots.",
+      "suspected_cause": "Pure register allocation tie (cookbook rule 12).",
+      "best_similarity": 94.96,
+      "similarity_basis": "aligned matching bytes 1056/1112 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2e9590.cpp"
+      }
+    }
+  ]
+}

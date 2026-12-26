@@ -1,9 +1,12 @@
-// Source exposure: mixed (local pinned-image analysis and labelled declarations).
+// Source exposure: mixed (local pinned-image analysis and labelled declarations; community declarations from CommonLibSSE-NG, CrashLogger PDB names).
 // Code origin: original reconstruction from the local listing and labelled declarations.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiCamera, NiAVObject, NiTransform, NiMatrix3, NiPoint3, WorldPtToScreenPt3, world, rotate, translate, scale: CRASHLOGGER_PDB(59818@2026.10.24)
 // SunOcclusionSource, LensFlareQueue, ScreenFlareCoord, PrepareLensFlares, GetSunPosition, GetActiveCount, g_sunSource, g_lensFlareQueue, g_sunViewDot, g_activeLensFlareCount, g_sunScreenCoord: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// NiRect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// left, right, top, bottom: CRASHLOGGER_PDB(59818@2026.10.24)
+// worldToCam, unrecovered150, port, unrecovered184: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -68,6 +71,16 @@ public:
 static_assert(offsetof(NiAVObject, world) == 0x7C, "world offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
+// The edges of a viewport.
+template <class T>
+struct NiRect
+{
+    T left;
+    T right;
+    T top;
+    T bottom;
+};
+
 class NiCamera : public NiAVObject
 {
 public:
@@ -76,10 +89,13 @@ public:
         float& xOut,
         float& yOut,
         float& zOut,
-        float zeroTolerance) const;
+        float zeroTolerance) const;  // compared: 0xef0fb0
 
     void PrepareLensFlares();  // compared: 0x152e220
 
-    unsigned char unrecovered110[0x78];
+    float         worldToCam[4][4];     // 110
+    unsigned char unrecovered150[0x24];  // 150
+    NiRect<float> port;                  // 174
+    unsigned char unrecovered184[4];     // 184
 };
 static_assert(sizeof(NiCamera) == 0x188, "NiCamera size");

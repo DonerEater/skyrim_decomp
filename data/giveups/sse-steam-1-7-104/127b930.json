@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x127b930",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 40 spellings in 6 measured runs"
+      ],
+      "still_differs": "only the loop for the text length: the original reads through the saved copy",
+      "suspected_cause": "another inlined string helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

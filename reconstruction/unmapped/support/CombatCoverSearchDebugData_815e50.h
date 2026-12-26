@@ -2,13 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none
 // SPDX-License-Identifier: CC0-1.0
-// CombatCoverSearchDebugData: CRASHLOGGER_PDB(59818@2026.10.24)
-// sub_1407678C0, CoverSaveBuffer, CoverDebugStreamBase, CoverDebugStream, CoverDebugNode, CoverDebugEntry, CoverDebugArray, CoverSearchDebugBase, SaveCoverField10: GUESS(low)
+// CombatCoverSearchDebugData, sub_1407678C0: CRASHLOGGER_PDB(59818@2026.10.24)
+// SaveCount, SaveDataEndian, SaveGame, VFunc00, VFunc01, VFunc02, VFunc03, VFunc04, WriteUInt32, WriteUInt16, VFunc07, VFunc08, VFunc09, VFunc10, WriteNodeID, unk00, unk08, unk0A, unk14, id00, node00, val08, val10, field10, field18, field1C, data00, size10, entries18, buffer, count, data, size, flags, val, id, stream, streamBase, arr, i, entry, node, nodeID, CoverSaveBuffer, CoverDebugStreamBase, CoverDebugStream, CoverDebugNode, CoverDebugEntry, CoverDebugArray, CoverSearchDebugBase, SaveCoverField10: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+// The save buffer that receives the data.
 class CoverSaveBuffer
 {
 public:
@@ -32,7 +33,7 @@ public:
     virtual void VFunc08();
     virtual void VFunc09();
     virtual void VFunc10();
-    virtual void WriteNodeID(std::uint32_t id);   // 11 (0x58)
+    virtual void WriteNodeID(std::uint32_t id);   // 0B (0x58)
 };
 
 class CoverDebugStream : public CoverDebugStreamBase
@@ -68,11 +69,6 @@ static_assert(offsetof(CoverDebugEntry, field1C) == 0x1C, "field1C offset");
 
 struct CoverDebugArray
 {
-    static std::uint32_t GetCount(const CoverDebugArray* arr)
-    {
-        return arr ? arr->size10 : 0;
-    }
-
     CoverDebugEntry* data00;
     std::uint8_t unk08[0x08];
     std::uint32_t size10;

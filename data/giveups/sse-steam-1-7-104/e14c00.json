@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe14c00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "stack size as a 32-bit and as a 64-bit member",
+        "flags and suspend count as volatile members, as an atomic wrapper and as plain members",
+        "thread creation in a member helper",
+        "exit code as a volatile member"
+      ],
+      "still_differs": "the original reads the stack size after it has stored the flags; the tries read it before the stores",
+      "suspected_cause": "guess: the flags are stored by a helper that keeps later reads behind it. A volatile stack size compiles to the same bytes, but no source gives a reason for it",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

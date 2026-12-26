@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd09a50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one character encoded into a local array, node made from both texts"
+      ],
+      "still_differs": "only the place where the hidden result address is stored, relative to the copy of this",
+      "suspected_cause": "guess: an unnamed value or another parameter form",
+      "best_similarity": 94.12,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

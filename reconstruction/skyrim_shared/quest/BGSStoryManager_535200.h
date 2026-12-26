@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // Ownedff9de0, Ownedff9de0::unk00, OwnedObject, Part5350d0, Part5350d0::unk00, SingletonSlot21a3700: GUESS(low) STANDIN
-// BGSStoryManager::unk08, BGSStoryManager::unk20, BGSStoryManager::unk28, BGSStoryManager::unk48, BGSStoryManager::unk50, BGSStoryManager::unk58: GUESS(low); offsets from the image, purposes unknown
-// BGSStoryManager: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// BGSStoryManager::unk08, BGSStoryManager::unk20, BGSStoryManager::unk28, BGSStoryManager::unk48, BGSStoryManager::unk50, BGSStoryManager::unk58, BGSStoryManager::root, BGSStoryManager::unk18: GUESS(low); offsets from the image, purposes unknown
+// BGSStoryManager, BGSStoryManagerBranchNode: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // g_instance21a3700: GUESS(low)
 #pragma once
 
@@ -45,12 +45,16 @@ public:
     ~SingletonSlot21a3700() { g_instance21a3700 = nullptr; }
 };
 
+class BGSStoryManagerBranchNode;
+
 class BGSStoryManager : public SingletonSlot21a3700
 {
 public:
     virtual ~BGSStoryManager();
 
-    std::uint8_t unk08[0x18];  // 08
+    std::uint8_t unk08[0x8];  // 08
+    BGSStoryManagerBranchNode* root;  // 10
+    std::uint8_t unk18[0x8];  // 18
     Part5350d0 unk20;  // 20
     std::uint8_t unk28[0x20];  // 28
     OwnedObject* unk48;  // 48

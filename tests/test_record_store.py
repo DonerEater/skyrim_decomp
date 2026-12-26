@@ -1,4 +1,6 @@
 import json
+import os
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -44,7 +46,8 @@ class RecordStoreTests(unittest.TestCase):
         rs._cache.clear()
         self.assertIn('0x1000.json has Windows line ends', ' '.join(rs.verify_build(self.build)))
         (self.build / '0x1004.json').write_bytes(b'{"new": 1}\n')
-        rs.fold(self.root, ['reports/b1/0x1004.json'])  # writing the pack for another record repairs it
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            rs.fold(self.root, ['reports/b1/0x1004.json'])  # writing the pack for another record repairs it
         self.assertEqual(rs.read_bytes(self.build / '0x1000.json'), b'{}\n')
         self.assertEqual(rs.verify_build(self.build), [])
 
@@ -89,6 +92,68 @@ class RecordStoreTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertEqual(dict(rs.read_many(self.root, paths)), expected)
 
+    def test_unit_index_tracks_the_shard_contents_and_live_loose_files(self):
+        names = ['0x1000.json', '0x1001.json']
+        paths = [f'reports/b1/{n}' for n in names]
+        pack = rs.pack_path(self.build, names[0])
+
+        def record(unit):
+            return json.dumps({'source': {'compiled': unit}, 'unused': 'full record'})
+
+        def scan(wanted=paths):
+            return {p: json.loads(t)['source']['compiled'] for p, t in
+                    rs.read_many(self.root, wanted, unit_fields=True)}
+
+        first = self.build / names[0]
+        first.write_text(record('A.cpp'))
+        rs.pack_build(self.build)
+        self.assertEqual(scan(), {paths[0]: 'A.cpp'})
+        # Same inode, length and timestamp as the first checkout.
+        before = pack.stat()
+        pack.write_bytes(rs.encode({names[0]: record('B.cpp')}))
+        self.assertEqual(pack.stat().st_size, before.st_size)
+        os.utime(pack, ns=(before.st_atime_ns, before.st_mtime_ns))
+        self.assertEqual(scan(), {paths[0]: 'B.cpp'})
+        first.write_text(record('C.cpp'))
+        (self.build / names[1]).write_text(record('D.cpp'))
+        self.assertEqual(scan(), {paths[0]: 'C.cpp', paths[1]: 'D.cpp'})
+        first.unlink()
+        self.assertEqual(scan(), {paths[0]: 'B.cpp', paths[1]: 'D.cpp'})
+        rs.pack_build(self.build)
+        self.assertEqual(scan(paths[:1]), {paths[0]: 'B.cpp'})
+        with mock.patch.object(rs.lzma, 'decompress', side_effect=AssertionError('cache miss')):
+            self.assertEqual(scan(), {paths[0]: 'B.cpp', paths[1]: 'D.cpp'})
+        self.assertEqual(dict(rs.read_many(self.root, paths))[paths[0]], record('B.cpp'))
+        pack.unlink()
+        self.assertEqual(scan(), {})
+
+    def test_unit_index_recovers_from_corruption_and_failed_publication(self):
+        rs.pack_build(self.build)
+        path = 'reports/b1/0x1000.json'
+
+        def scan():
+            return dict(rs.read_many(self.root, [path], unit_fields=True))
+
+        expected = scan()
+        directory = self.root / '.local/record-units-v1'
+        cached, = directory.iterdir()
+        good = cached.read_bytes()
+        for damaged in (good[:20], good[:-1] + bytes([good[-1] ^ 1])):
+            cached.write_bytes(damaged)
+            self.assertEqual(scan(), expected)
+            self.assertEqual(cached.read_bytes(), good)
+        cached.unlink()
+        with mock.patch.object(rs.os, 'replace', side_effect=OSError('disk full')):
+            self.assertEqual(scan(), expected)
+        self.assertEqual(list(directory.iterdir()), [])
+        self.assertEqual(scan(), expected)
+        pack = rs.pack_path(self.build, '0x1000.json')
+        pack.write_bytes(rs.lzma.compress(b'[]'))
+        self.assertEqual(scan(), dict(rs.read_many(self.root, [path])))
+        pack.write_bytes(b'bad shard')
+        with self.assertRaises(rs.lzma.LZMAError):
+            scan()
+
     def test_folding_many_shards_equals_packing_them_one_by_one(self):
         for n in range(40):
             (self.build / f'0x{n << 16 | 0x30:x}.json').write_text(f'{{"n": {n}}}\n', newline='\n')
@@ -97,7 +162,8 @@ class RecordStoreTests(unittest.TestCase):
         expected = {}
         for name, text in texts.items():
             expected.setdefault(rs.pack_path(self.build, name[len('reports/b1/'):]), {})[name[len('reports/b1/'):]] = text
-        packs = rs.fold(self.root, names)
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            packs = rs.fold(self.root, names)
         self.assertEqual({self.root / p for p in packs}, set(expected))
         for pack, entries in expected.items():
             self.assertEqual(pack.read_bytes(), rs.encode(entries))
@@ -109,7 +175,8 @@ class RecordStoreTests(unittest.TestCase):
             if pack.name == 'match-002.xz':
                 raise OSError('disk full')
             real(pack, entries)
-        with mock.patch.object(rs, '_write_file', write), self.assertRaisesRegex(OSError, 'disk full'):
+        with mock.patch.object(rs, '_write_file', write), mock.patch.object(rs, 'FOLD_AT', 1), \
+                self.assertRaisesRegex(OSError, 'disk full'):
             rs.fold(self.root, ['reports/b1/0x1000.json', 'reports/b1/0x20000.json'])
         self.assertTrue((self.build / '0x20000.json').is_file())
         self.assertEqual(rs.read_text(self.build / '0x1000.json'), self.files['0x1000.json'])
@@ -145,10 +212,50 @@ class RecordStoreTests(unittest.TestCase):
         rs.pack_build(self.build)
         (self.build / '0x1000.json').write_text('{"a": 2}\n', newline='\n')
         self.assertEqual(json.loads(rs.read_text(self.build / '0x1000.json')), {'a': 2})
-        out = rs.fold(self.root, ['reports/b1/0x1000.json', 'data/progress.json', 'reports/b1/0x1000.json'])
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            out = rs.fold(self.root, ['reports/b1/0x1000.json', 'data/progress.json', 'reports/b1/0x1000.json'])
         self.assertEqual(sorted(out), ['data/progress.json', 'reports/b1/packs/match-000.xz'])
         self.assertFalse((self.build / '0x1000.json').exists())
         self.assertEqual(json.loads(rs.read_text(self.build / '0x1000.json')), {'a': 2})
+
+    def test_fold_keeps_records_loose_until_enough_have_piled_up(self):
+        rs.pack_build(self.build)
+        pack = self.build / 'packs/match-000.xz'
+        before = pack.read_bytes()
+        (self.build / '0x1000.json').write_bytes(b'{"a": 2}\r\n')
+        (self.build / '0x1001.json').write_text('{"a": 3}\n', newline='\n')
+        names = ['reports/b1/0x1000.json', 'reports/b1/0x1001.json']
+        with mock.patch.object(rs, 'FOLD_AT', 3):
+            self.assertEqual(rs.fold(self.root, names), names)
+        self.assertEqual(pack.read_bytes(), before)
+        self.assertEqual((self.build / '0x1000.json').read_bytes(), b'{"a": 2}\n')
+        self.assertEqual(rs.verify_build(self.build), [])
+
+    def test_a_full_fold_takes_every_loose_record_and_lists_the_tracked_ones(self):
+        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
+        rs.pack_build(self.build)
+        (self.build / '0x1001.json').write_text('{"a": 3}\n', newline='\n')
+        subprocess.run(['git', '-C', str(self.root), 'add', 'reports'], check=True, capture_output=True)
+        (self.build / '0x1002.json').write_text('{"a": 4}\n', newline='\n')
+        with mock.patch.object(rs, 'FOLD_AT', 2):
+            out = rs.fold(self.root, ['reports/b1/0x1002.json'])
+        self.assertEqual(sorted(out), ['reports/b1/0x1001.json', 'reports/b1/packs/match-000.xz'])
+        self.assertEqual(rs.loose_records(self.build), {})
+        subprocess.run(['git', '-C', str(self.root), 'add', '--', *out], check=True, capture_output=True)
+
+    def test_a_full_fold_leaves_an_untracked_record_that_was_not_named(self):
+        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
+        rs.pack_build(self.build)
+        subprocess.run(['git', '-C', str(self.root), 'add', 'reports'], check=True, capture_output=True)
+        (self.build / '0x1000.json').write_text('{"a": "stray"}\n', newline='\n')
+        (self.build / '0x1001.json').write_text('{"a": 3}\n', newline='\n')
+        names = ['reports/b1/0x1001.json']
+        with mock.patch.object(rs, 'FOLD_AT', 2):
+            self.assertEqual(rs.fold(self.root, names), names)  # the stray does not count towards FOLD_AT
+        with mock.patch.object(rs, 'FOLD_AT', 1):
+            self.assertEqual(rs.fold(self.root, names), ['reports/b1/packs/match-000.xz'])
+        self.assertEqual(list(rs.loose_records(self.build)), ['0x1000.json'])
+        self.assertEqual(rs.load_shard(self.build / 'packs/match-000.xz')['0x1000.json'], self.files['0x1000.json'])
 
     def test_fold_of_identical_text_leaves_the_shard_untouched(self):
         rs.pack_build(self.build)

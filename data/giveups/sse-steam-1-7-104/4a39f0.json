@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4a39f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "compared type, radius and each per-type value through inline getters in one condition",
+        "returned one boolean expression of unequal tests",
+        "made the reference handle a small class with its own inequality test",
+        "tested equality in one condition with the handle class and returned false inside it",
+        "moved the missing-location test into its own early return",
+        "compared through a reference to the other location inside a null test",
+        "made the handle inequality take both handles by value"
+      ],
+      "still_differs": "the draft is two bytes shorter; the other location is held in another register",
+      "suspected_cause": "the comparison helper for the reference handles",
+      "best_similarity": 57.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4a39f0/1"
+      }
+    }
+  ]
+}

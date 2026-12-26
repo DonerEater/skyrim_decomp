@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11738a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "release step as static function, with and without a copy of the pointer",
+        "cast to the counted base"
+      ],
+      "still_differs": "The target tests the counted pointer for null a second time before the object is deleted.",
+      "suspected_cause": "The original smart pointer hands the object to a separate deleting function.",
+      "best_similarity": 0.98,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

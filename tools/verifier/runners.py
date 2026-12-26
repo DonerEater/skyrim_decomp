@@ -71,7 +71,7 @@ BACKENDS = ('boat', 'local', 'ssh', 'ci-hash')
 # either name addresses the same hash job.
 LOADERS = ('wine', 'native')
 HOST_ID = re.compile(r'[a-z0-9][a-z0-9-]{1,39}')
-TOOLSET_ID = re.compile(r'19\.\d+\.\d+')
+TOOLSET_ID = re.compile(r'(?:19|14)\.\d+\.\d+')
 # Everything on an ssh command line must survive PowerShell, cmd and POSIX shells unquoted.
 SAFE_TOKEN = re.compile(r'[A-Za-z0-9_:/\\.+=@-]+')
 RUN_NAME = re.compile(r'[a-z0-9][a-z0-9.-]{0,80}-[0-9a-f]{12}')
@@ -279,6 +279,14 @@ def missing_config():
                        'your config, and name a local or ssh host in "attempt" and "confirm"')
 
 
+INSTALLED = '.installed'  # written into a compiler folder once a PR bot's own install of it finished
+
+
+def bot_toolchain_dir(config, toolset):
+    """Where the PR bot installs a compiler for the runners config file `config` (tools/compiler_install.py)."""
+    return Path(config).resolve().parent / 'bot-toolchains' / f'msvc-{toolset}'
+
+
 def load(path=None, root=None):
     """The validated config, or None when there is no config file (for_attempt and for_confirm refuse that)."""
     path = Path(path) if path else config_path()
@@ -288,7 +296,13 @@ def load(path=None, root=None):
         raw = json.loads(path.read_text())
     except ValueError as exc:
         raise RunnerError(f'{path}: not JSON ({exc})') from None
-    return validate(raw, root)
+    config = validate(raw, root)
+    # What the PR bot installed for this config is a toolchain of its local host, unless the file names one.
+    for host in config['hosts'].values():
+        if host['backend'] == 'local':
+            for marker in bot_toolchain_dir(path, '*').parent.glob(f'msvc-*/{INSTALLED}'):
+                host['toolchains'].setdefault(marker.parent.name.removeprefix('msvc-'), str(marker.parent))
+    return config
 
 
 def legacy_image(root=None):
@@ -437,6 +451,7 @@ class LocalTransport:
             wine = shutil.which('wine64', path=env.get('PATH')) or shutil.which('wine', path=env.get('PATH'))
             if wine:
                 wine_env.ensure_prefix(wine, self.host['wineprefix'], env)
+                wine_env.keep_server(wine, env)
 
     def put(self, paths, remote_dir):
         for path in paths:
@@ -595,6 +610,7 @@ class AgentHost:
         self.waited = 0.0
         self.facts = None
         self._run = None
+        self.last_spec = None
         # When set and the host names an llvm-objdump, the run also aligns the failing functions there
         # (tools/verifier/host_agent.py), so the caller reads the summaries instead of computing them.
         self.align = False
@@ -610,6 +626,8 @@ class AgentHost:
         spec = pipeline.unit_spec(self.task, files, self.label)
         if self.fresh_prep:
             spec['fresh_prep'] = True
+        # Bind a name-only recompare to the actual snapshot sent to this host.
+        self.last_spec = spec
         return make_bundle(stage, name, {f'repo/{rel}': src for rel, src in files.items()},
                            {'repo/.unit/spec.json': json.dumps(spec, sort_keys=True).encode()})
 
@@ -987,8 +1005,11 @@ def for_toolset(config, host, toolset, probe_fn=None):
     for name, other in config['hosts'].items():
         if other['backend'] in ('local', 'ssh') and supports(other, toolset) and probe_fn(other):
             return other
+    setup = toolsets.SETUP.get(toolset)  # only these compilers have a setup command
+    how = (f'install it with tools/contrib.py setup --toolchain {" ".join(setup)}, after a person has '
+           'read the licence, and name' if setup else 'name')
     raise RunnerError(f'{toolsets.ToolsetMissing(toolset)}: no configured runner host has a toolchain for compiler {toolset} '
-                      f'(runners.json "toolchains" on a local or ssh host; tools/verifier/setup_toolchain_u2.sh)')
+                      f'({how} its folder in "toolchains" of a local or ssh host in runners.json; docs/pr-bot-service.md)')
 
 
 def for_attempt(config=None, report=None, toolset=None):

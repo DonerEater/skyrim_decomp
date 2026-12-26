@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c6028d33e7476595b49a77cabe8d1d69cce49e9e0c1641299ab5acadb780fe49.json",
+  "versions": [
+    {
+      "sha256": "c6028d33e7476595b49a77cabe8d1d69cce49e9e0c1641299ab5acadb780fe49",
+      "base": null,
+      "added": [
+        "?beginStepMultithreaded@hkbWorld@@QEAAXM@Z",
+        "?Functionada580@hkbWorld@@QEAAXM@Z",
+        "?Functionadade0@hkbWorld@@QEAAXM@Z"
+      ]
+    }
+  ]
+}

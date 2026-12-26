@@ -1,16 +1,37 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names; a Fallout 4 sibling declaration through hkbEventQueue.h).
 // Code origin: original reconstruction written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDirectAtModifier: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // BSDirectAtModifier::Clone: GUESS(low); the body copies the object
-// unk50, unk52, unk54, unk56, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk80, unk84, unk88, unk8C, unk90, unk94, unk98, unk9C, unkA0, unkA8, unkB0, unkC0, unkD0: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy)
+// directAtTarget, sourceBoneIndex, startBoneIndex, endBoneIndex, limitHeadingDegrees, limitPitchDegrees, offsetHeadingDegrees, offsetPitchDegrees, onGain, offGain, targetLocation, userInfo, directAtCamera, directAtCameraX, directAtCameraY, directAtCameraZ, active, currentHeadingOffset, currentPitchOffset, timeStep, pSkeletonMemory, hasTarget, directAtTargetLocation, boneChainIndices: OBSERVED; member names, types and offsets in the image's reflection data
+// BSDirectAtModifierInterface: CRASHLOGGER_PDB(59818@2026.10.24); an opaque type there
+// FindTarget, a_hasTarget, a_targetLocation, a_userInfo, g_directAtModifierInterface3267360: GUESS(low); the object at 0x3267360 that Update asks
+// GetBoneChain, a_skeleton, a_startBone, a_endBone, a_chainOut: GUESS(low); as in the merged hkbTwistModifier_b194d0.h
+// hkBool: from hkBool.h, labelled there
+// Update, a_context, a_timestep: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 5 of hkbNode
+// hkbContext: from hkbEventQueue.h, labelled there
 // BSDirectAtModifier::BSDirectAtModifier (copy constructor): GUESS(low); not reconstructed here
 #pragma once
 
 #include "hkbModifier.h"
 #include "hkArray.h"
+#include "hkBool.h"
+#include "hkbEventQueue.h"
 #include "hkVector4.h"
 #include <cstddef>
+
+// Asks the game where a character should look.
+class BSDirectAtModifierInterface
+{
+public:
+    virtual ~BSDirectAtModifierInterface();                                                                                      // 00
+    virtual void FindTarget(const hkbContext& a_context, bool* a_hasTarget, hkVector4* a_targetLocation, std::uint32_t a_userInfo);  // 01
+};
+
+extern BSDirectAtModifierInterface* g_directAtModifierInterface3267360;
+
+// Lists the bones from one bone of a skeleton down to another. Callee at 0xbf2560, declared only.
+hkBool GetBoneChain(const hkaSkeleton* a_skeleton, std::int16_t a_startBone, std::int16_t a_endBone, hkArray<std::int16_t>& a_chainOut);
 
 class BSDirectAtModifier : public hkbModifier
 {
@@ -20,53 +41,55 @@ public:
 
     BSDirectAtModifier* Clone() const;
 
-    std::uint8_t  unk50;  // 50
-    std::uint16_t unk52;  // 52
-    std::uint16_t unk54;  // 54
-    std::uint16_t unk56;  // 56
-    std::uint32_t unk58;  // 58
-    std::uint32_t unk5C;  // 5C
-    std::uint32_t unk60;  // 60
-    std::uint32_t unk64;  // 64
-    std::uint32_t unk68;  // 68
-    std::uint32_t unk6C;  // 6C
-    hkVector4     unk70;  // 70
-    std::uint32_t unk80;  // 80
-    std::uint8_t  unk84;  // 84
-    std::uint32_t unk88;  // 88
-    std::uint32_t unk8C;  // 8C
-    std::uint32_t unk90;  // 90
-    std::uint8_t  unk94;  // 94
-    std::uint32_t unk98;  // 98
-    std::uint32_t unk9C;  // 9C
-    std::uint32_t unkA0;  // A0
-    std::uint64_t unkA8;  // A8
-    std::uint8_t  unkB0;  // B0
-    hkVector4     unkC0;  // C0
-    hkArray<void> unkD0;  // D0
+    void Update(const hkbContext& a_context, float a_timestep);  // virtual, slot 5; compared: 0xbb6790
+
+    bool                  directAtTarget;         // 50
+    std::int16_t          sourceBoneIndex;        // 52
+    std::int16_t          startBoneIndex;         // 54
+    std::int16_t          endBoneIndex;           // 56
+    float                 limitHeadingDegrees;    // 58
+    float                 limitPitchDegrees;      // 5C
+    float                 offsetHeadingDegrees;   // 60
+    float                 offsetPitchDegrees;     // 64
+    float                 onGain;                 // 68
+    float                 offGain;                // 6C
+    hkVector4             targetLocation;         // 70
+    std::uint32_t         userInfo;               // 80
+    bool                  directAtCamera;         // 84
+    float                 directAtCameraX;        // 88
+    float                 directAtCameraY;        // 8C
+    float                 directAtCameraZ;        // 90
+    bool                  active;                 // 94
+    float                 currentHeadingOffset;   // 98
+    float                 currentPitchOffset;     // 9C
+    float                 timeStep;               // A0
+    void*                 pSkeletonMemory;        // A8
+    bool                  hasTarget;              // B0
+    hkVector4             directAtTargetLocation; // C0
+    hkArray<std::int16_t> boneChainIndices;       // D0
 };
 static_assert(sizeof(BSDirectAtModifier) == 0xE0, "BSDirectAtModifier size");
-static_assert(offsetof(BSDirectAtModifier, unk50) == 0x50, "BSDirectAtModifier::unk50 offset");
-static_assert(offsetof(BSDirectAtModifier, unk52) == 0x52, "BSDirectAtModifier::unk52 offset");
-static_assert(offsetof(BSDirectAtModifier, unk54) == 0x54, "BSDirectAtModifier::unk54 offset");
-static_assert(offsetof(BSDirectAtModifier, unk56) == 0x56, "BSDirectAtModifier::unk56 offset");
-static_assert(offsetof(BSDirectAtModifier, unk58) == 0x58, "BSDirectAtModifier::unk58 offset");
-static_assert(offsetof(BSDirectAtModifier, unk5C) == 0x5C, "BSDirectAtModifier::unk5C offset");
-static_assert(offsetof(BSDirectAtModifier, unk60) == 0x60, "BSDirectAtModifier::unk60 offset");
-static_assert(offsetof(BSDirectAtModifier, unk64) == 0x64, "BSDirectAtModifier::unk64 offset");
-static_assert(offsetof(BSDirectAtModifier, unk68) == 0x68, "BSDirectAtModifier::unk68 offset");
-static_assert(offsetof(BSDirectAtModifier, unk6C) == 0x6C, "BSDirectAtModifier::unk6C offset");
-static_assert(offsetof(BSDirectAtModifier, unk70) == 0x70, "BSDirectAtModifier::unk70 offset");
-static_assert(offsetof(BSDirectAtModifier, unk80) == 0x80, "BSDirectAtModifier::unk80 offset");
-static_assert(offsetof(BSDirectAtModifier, unk84) == 0x84, "BSDirectAtModifier::unk84 offset");
-static_assert(offsetof(BSDirectAtModifier, unk88) == 0x88, "BSDirectAtModifier::unk88 offset");
-static_assert(offsetof(BSDirectAtModifier, unk8C) == 0x8C, "BSDirectAtModifier::unk8C offset");
-static_assert(offsetof(BSDirectAtModifier, unk90) == 0x90, "BSDirectAtModifier::unk90 offset");
-static_assert(offsetof(BSDirectAtModifier, unk94) == 0x94, "BSDirectAtModifier::unk94 offset");
-static_assert(offsetof(BSDirectAtModifier, unk98) == 0x98, "BSDirectAtModifier::unk98 offset");
-static_assert(offsetof(BSDirectAtModifier, unk9C) == 0x9C, "BSDirectAtModifier::unk9C offset");
-static_assert(offsetof(BSDirectAtModifier, unkA0) == 0xA0, "BSDirectAtModifier::unkA0 offset");
-static_assert(offsetof(BSDirectAtModifier, unkA8) == 0xA8, "BSDirectAtModifier::unkA8 offset");
-static_assert(offsetof(BSDirectAtModifier, unkB0) == 0xB0, "BSDirectAtModifier::unkB0 offset");
-static_assert(offsetof(BSDirectAtModifier, unkC0) == 0xC0, "BSDirectAtModifier::unkC0 offset");
-static_assert(offsetof(BSDirectAtModifier, unkD0) == 0xD0, "BSDirectAtModifier::unkD0 offset");
+static_assert(offsetof(BSDirectAtModifier, directAtTarget) == 0x50, "BSDirectAtModifier::directAtTarget offset");
+static_assert(offsetof(BSDirectAtModifier, sourceBoneIndex) == 0x52, "BSDirectAtModifier::sourceBoneIndex offset");
+static_assert(offsetof(BSDirectAtModifier, startBoneIndex) == 0x54, "BSDirectAtModifier::startBoneIndex offset");
+static_assert(offsetof(BSDirectAtModifier, endBoneIndex) == 0x56, "BSDirectAtModifier::endBoneIndex offset");
+static_assert(offsetof(BSDirectAtModifier, limitHeadingDegrees) == 0x58, "BSDirectAtModifier::limitHeadingDegrees offset");
+static_assert(offsetof(BSDirectAtModifier, limitPitchDegrees) == 0x5C, "BSDirectAtModifier::limitPitchDegrees offset");
+static_assert(offsetof(BSDirectAtModifier, offsetHeadingDegrees) == 0x60, "BSDirectAtModifier::offsetHeadingDegrees offset");
+static_assert(offsetof(BSDirectAtModifier, offsetPitchDegrees) == 0x64, "BSDirectAtModifier::offsetPitchDegrees offset");
+static_assert(offsetof(BSDirectAtModifier, onGain) == 0x68, "BSDirectAtModifier::onGain offset");
+static_assert(offsetof(BSDirectAtModifier, offGain) == 0x6C, "BSDirectAtModifier::offGain offset");
+static_assert(offsetof(BSDirectAtModifier, targetLocation) == 0x70, "BSDirectAtModifier::targetLocation offset");
+static_assert(offsetof(BSDirectAtModifier, userInfo) == 0x80, "BSDirectAtModifier::userInfo offset");
+static_assert(offsetof(BSDirectAtModifier, directAtCamera) == 0x84, "BSDirectAtModifier::directAtCamera offset");
+static_assert(offsetof(BSDirectAtModifier, directAtCameraX) == 0x88, "BSDirectAtModifier::directAtCameraX offset");
+static_assert(offsetof(BSDirectAtModifier, directAtCameraY) == 0x8C, "BSDirectAtModifier::directAtCameraY offset");
+static_assert(offsetof(BSDirectAtModifier, directAtCameraZ) == 0x90, "BSDirectAtModifier::directAtCameraZ offset");
+static_assert(offsetof(BSDirectAtModifier, active) == 0x94, "BSDirectAtModifier::active offset");
+static_assert(offsetof(BSDirectAtModifier, currentHeadingOffset) == 0x98, "BSDirectAtModifier::currentHeadingOffset offset");
+static_assert(offsetof(BSDirectAtModifier, currentPitchOffset) == 0x9C, "BSDirectAtModifier::currentPitchOffset offset");
+static_assert(offsetof(BSDirectAtModifier, timeStep) == 0xA0, "BSDirectAtModifier::timeStep offset");
+static_assert(offsetof(BSDirectAtModifier, pSkeletonMemory) == 0xA8, "BSDirectAtModifier::pSkeletonMemory offset");
+static_assert(offsetof(BSDirectAtModifier, hasTarget) == 0xB0, "BSDirectAtModifier::hasTarget offset");
+static_assert(offsetof(BSDirectAtModifier, directAtTargetLocation) == 0xC0, "BSDirectAtModifier::directAtTargetLocation offset");
+static_assert(offsetof(BSDirectAtModifier, boneChainIndices) == 0xD0, "BSDirectAtModifier::boneChainIndices offset");

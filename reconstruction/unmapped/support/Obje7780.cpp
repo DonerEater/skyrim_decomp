@@ -1,11 +1,10 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original initialization using the existing NiRTTI declaration.
 // SPDX-License-Identifier: CC0-1.0
-// 0xe7780 Obje7780::g_unk331f298 (initializer)
-// CI hash: 0xe7780 ??__E?g_unk331f298@Obje7780@@2VObjef2640@@A@@YAXXZ
+// 0xe7780 Obje7780::rttiNiPSysColorModifier (initializer)
+// CI hash: 0xe7780 ??__E?rttiNiPSysColorModifier@Obje7780@@2VNiRTTI@@A@@YAXXZ
 // Adapted bodies: none.
 #include "Obje7780.h"
 
-static char g_arg1_e7780 = 0;
-static char g_arg2_e7780 = 0;
-Objef2640 Obje7780::g_unk331f298(&g_arg1_e7780, &g_arg2_e7780);
+// Link the class descriptor to its base during static initialization.
+NiRTTI Obje7780::rttiNiPSysColorModifier(s_NiPSysColorModifier, &Obje75e0::rttiNiPSysModifier);

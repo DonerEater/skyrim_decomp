@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc8b2d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a direct call of the next function"
+      ],
+      "still_differs": "the target ends in a jump to a jump inside the same function",
+      "suspected_cause": "a second entry that belongs to the function range",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1264230",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "copying a range or a whole growing vector, with a declared item destructor"
+      ],
+      "still_differs": "all else agrees; the target destroys items through a helper that takes a flag, the candidate calls the plain destructor",
+      "suspected_cause": "guess: the item destructor was implicit and too large to expand",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

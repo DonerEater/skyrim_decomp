@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12a5a10",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the callback of Callback.h on the stack with a status of six replies and one more; the numbers passed as a pointer and a count"
+      ],
+      "still_differs": "the target makes the callback's parameters by a call to 0x12ab870; the candidate makes them in place and first makes the base class",
+      "suspected_cause": "guess: the constructor of these parameters was compiled as a function of its own, and the base class leaves its table unset",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

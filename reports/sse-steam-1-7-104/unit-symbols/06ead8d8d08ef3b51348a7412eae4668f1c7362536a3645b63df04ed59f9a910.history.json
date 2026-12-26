@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/06ead8d8d08ef3b51348a7412eae4668f1c7362536a3645b63df04ed59f9a910.json",
+  "versions": [
+    {
+      "sha256": "06ead8d8d08ef3b51348a7412eae4668f1c7362536a3645b63df04ed59f9a910",
+      "base": null,
+      "added": [
+        "?Functionbafcd0@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0BSOffsetAnimationGenerator@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

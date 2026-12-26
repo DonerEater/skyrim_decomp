@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8bc3c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "return path made on first run, then watched; fast and precise float recipes",
+        "the location as a named local and as a temporary"
+      ],
+      "still_differs": "the size of the frame and one saved float; the original keeps one more local over the calls",
+      "suspected_cause": "guess: one more temporary location in the path request",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

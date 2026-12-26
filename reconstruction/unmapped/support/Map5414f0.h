@@ -5,12 +5,12 @@
 // ShareInto5414f0, T: GUESS(low)
 // Find, a_key, a_out, a_target, a_source, previous, incoming, hash, found, entry: GUESS(low)
 // HashKeyce25f0: from the included header bsinput/BSInputDevice_d6eeb0.h, labelled there; CommonLibSSE-NG calls it CRC32Calculator::SizeOf64
-// Shared5414f0, Shared14ca0d0, Shared14ca1a0, Part540f60: GUESS(low) STANDIN; members follow the calls and the size of the release
+// Shared5414f0, Shared9f1430, Shared14ca0d0, Shared14ca1a0, Part540f60: GUESS(low) STANDIN; members follow the calls and the size of the release
 // Shared14ca0d0::~Shared14ca0d0: GUESS(low); the merged unit FreeFunction_1491e00 compares the same address as a free function
-// unk00, unk08, unk10, unk38, unk50: GUESS(low)
+// unk00, unk08, unk10, unk38, unk40, unk50: GUESS(low)
 // BSTHashMap, table: from the included header bsscript/BSTScatterTableBase_9bad10.h, labelled there
 // BSTSmartPointer, BSIntrusiveRefCounted: from the included header bscore/BSTSmartPointer.h, labelled there
-// FirstPart14c7830, SecondPart14c7830, ScatterTable_3eb420, BSTArray_1c6510: from the included headers, labelled there
+// KeySet29c8f0, FirstPart14c7830, SecondPart14c7830, ScatterTable_3eb420, BSTArray_1c6510: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -22,6 +22,7 @@
 #include "../../bsinput/BSInputDevice_d6eeb0.h"
 #include "../../bsscript/BSTScatterTableBase_9bad10.h"
 #include "BSTArray_1c6510.h"
+#include "KeySet29c8f0_882c0.h"
 #include "ScatterTable_3eb420.h"
 
 // Makes a_target share the object that a_source holds and gives up the one it held. BSTSmartPointer.h declares no
@@ -87,6 +88,19 @@ public:
 static_assert(offsetof(Shared14ca1a0, unk10) == 0x10, "Shared14ca1a0::unk10 offset");
 static_assert(sizeof(Shared14ca1a0) == 0x28, "the size the release gives");
 
+// guess: a shared object that holds two sets of keys.
+class Shared9f1430 : public BSIntrusiveRefCounted
+{
+public:
+    std::uint64_t unk08;  // 08
+    KeySet29c8f0  unk10;  // 10
+    std::uint64_t unk38;  // 38
+    KeySet29c8f0  unk40;  // 40
+};
+static_assert(offsetof(Shared9f1430, unk10) == 0x10, "Shared9f1430::unk10 offset");
+static_assert(offsetof(Shared9f1430, unk40) == 0x40, "Shared9f1430::unk40 offset");
+static_assert(sizeof(Shared9f1430) == 0x68, "the size the release gives");
+
 // A map from an address to a shared object. It stands for the BSTHashMap instantiation itself.
 template <class T>
 class Map5414f0 : public BSTHashMap<const void*, BSTSmartPointer<T>>
@@ -95,6 +109,6 @@ public:
     using BSTHashMap<const void*, BSTSmartPointer<T>>::table;
 
     // Looks up a_key; on a hit, shares the stored object with a_out and returns true.
-    bool Find(const void* const& a_key, BSTSmartPointer<T>& a_out) const;  // compared: 0x5414f0, 0x14ca0d0 and 0x14ca1a0
+    bool Find(const void* const& a_key, BSTSmartPointer<T>& a_out) const;  // compared: 0x5414f0, 0x9f1430, 0x14ca0d0 and 0x14ca1a0
 };
 static_assert(sizeof(Map5414f0<Shared5414f0>) == 0x30, "Map5414f0 size");

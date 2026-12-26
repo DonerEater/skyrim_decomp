@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2cd820",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "5 measured rounds"
+      ],
+      "still_differs": "the memory context of the thread is loaded and written back unchanged around each job; the draft has no such store",
+      "suspected_cause": "a scope helper of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

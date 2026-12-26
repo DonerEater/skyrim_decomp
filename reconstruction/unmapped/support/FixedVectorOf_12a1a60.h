@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // FixedVectorOf: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); bnet::_impl::FixedVector there
 // HeapElements, HeapElements::first, HeapElements::last, HeapElements::limit, HeapElements::clear, DestroyElement, DestroyElements, FixedVectorOf::heap, FixedVectorOf::count, FixedVectorOf::local, FixedVectorOf::clear: GUESS(low)
+// FixedVectorOf::push_back, FixedVectorOf::Append, Iterator, a_element, a_first, a_last: GUESS(low)
 // Element126ef60, HeapBlock126ef60, MaybeValue: GUESS(low) STANDIN; so are their members. The element type is unknown, its fields are those its destructor at 0x126ef60 uses
+// std::size_t, std::uint32_t, std::uint64_t, std::uint8_t: the standard library's own names
 #pragma once
 
 #include <cstddef>
@@ -32,6 +34,14 @@ template <class T>
 class HeapElements
 {
 public:
+    // Starts without memory.
+    HeapElements() :
+        first(nullptr),
+        last(nullptr),
+        limit(nullptr)
+    {
+    }
+
     ~HeapElements();  // declared only; destroys the elements and gives the memory back
 
     bool empty() const { return first == last; }
@@ -53,7 +63,25 @@ template <class T, std::size_t N>
 class FixedVectorOf
 {
 public:
+    // Starts empty.
+    FixedVectorOf() :
+        count(0)
+    {
+    }
+
     ~FixedVectorOf() { clear(); }
+
+    // Not reconstructed here; guess: adds a copy of a_element at the end.
+    void push_back(const T& a_element);  // callee: 0x1420c00 (T HeaderView1420330, N 7)
+
+    // Adds an element for every item from a_first up to a_last, made from that item.
+    template <class Iterator>
+    void Append(Iterator a_first, Iterator a_last)
+    {
+        for (; a_first != a_last; ++a_first) {
+            push_back(T(*a_first));
+        }
+    }
 
     void clear()
     {

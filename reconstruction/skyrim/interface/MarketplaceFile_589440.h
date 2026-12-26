@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // MarketplaceFile, MarketplaceFileCollection: GUESS(low) STANDIN; the classes are MarketplaceContent and MarketplaceContentCollection, whose merged declarations have no typed members
 // PathText, PathText::Set, text, length, ContentInfo, CollectionInfo, Load, path: GUESS(low) STANDIN; the engine string, and two readers of the attributes of the file with that name
+// Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14: GUESS(low); the vtable position, in decimal
+// a_value, unk28, unk8A, unk8B: GUESS(low)
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, HasFlagE5, CheckFlagE5, HasFlag8A: GUESS(low)
 // flagDA, flagDB, flagDE, flagE3, flagE5, flag8A, flag8B, unk00, unk08, unk10, unk18, unk88, unk8C, unkD8, unkDC, unkDF, unkE4, unkE6: GUESS(low)
 // g_emptyText: GUESS(low) STANDIN
@@ -77,6 +79,14 @@ public:
     virtual bool Slot04();       // 04
     virtual void Slot05();       // 05
     virtual bool Slot06();       // 06
+    virtual void Slot07();              // 07
+    virtual void Slot08();              // 08
+    virtual void Slot09();              // 09
+    virtual void Slot10(bool a_value);  // 0A
+    virtual void Slot11(bool a_value);  // 0B
+    virtual void Slot12();              // 0C
+    virtual void Slot13();              // 0D
+    virtual void Slot14(bool a_value);  // 0E
 
     bool HasFlagE5();
     bool CheckFlagE5();
@@ -85,6 +95,9 @@ public:
     std::uint64_t unk10;  // 10
     std::uint64_t unk18;  // 18
     const char*   path;   // 20
+    std::uint8_t  unk28[0x62];  // 28
+    bool          unk8A;        // 8A
+    bool          unk8B;        // 8B
 };
 
 class MarketplaceFileCollection : public MarketplaceFile

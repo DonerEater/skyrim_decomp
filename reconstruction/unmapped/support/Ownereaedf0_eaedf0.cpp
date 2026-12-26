@@ -6,7 +6,9 @@
 // CI hash: 0xeaedf0 ?Functioneaedf0@Ownereaedf0@@QEAA_NH@Z
 #include "Ownereaedf0_eaedf0.h"
 
-// Returns true at once when the level equals the current one, whatever its value. Otherwise maps the level 0 to 6 to a thread priority and passes it to the thread, storing the level only when that call succeeds; returns false for a level outside 0 to 6 or when the call fails, otherwise true.
+// Returns true at once when the level equals the current one, whatever its value. Otherwise maps the level 0 to
+// 6 to a thread priority and passes it to the thread, storing the level only when that call succeeds; returns
+// false for a level outside 0 to 6 or when the call fails, otherwise true.
 bool Ownereaedf0::Functioneaedf0(std::int32_t a_level)
 {
     if (level != a_level) {

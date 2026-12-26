@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x150e860",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Room and portal loops inline and through a template helper; count passed by reference",
+        "Reference and pointer forms of the active light array; a local copy of the scene node",
+        "Continue style tests, early return, flag as a const reference and declaration order changes",
+        "The fast floating point and size recipes"
+      ],
+      "still_differs": "The scene node and the skip flag take each other register, and ours keeps the scene node live to the end where the target reloads it. Extra reloads make the candidate 14 bytes longer.",
+      "suspected_cause": "Register allocation priority between two parameters; calls, control flow, frame and exception data agree.",
+      "best_similarity": 82.52,
+      "similarity_basis": "aligned matching bytes 963/1167 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/150e860.cpp"
+      }
+    }
+  ]
+}

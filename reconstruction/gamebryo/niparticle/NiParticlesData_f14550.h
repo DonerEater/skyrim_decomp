@@ -5,7 +5,7 @@
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // NiParticlesData::CreateObject: GUESS(low); named after the matched NiBSPNode::CreateObject 0xf103c0, whose name is a guess too
-// ObjectBasef14550, unk10, a_size: GUESS(low) STANDIN; the direct base class is unidentified, the constructor is out of line
+// ObjectBasef14550, unk10, unk11, a_size: GUESS(low) STANDIN; the direct base class is unidentified, the constructor is out of line; unk10 is a bool as gamebryo/niparticle/NiParticlesData_f145f0.h has it
 #pragma once
 
 #include <cstddef>
@@ -17,7 +17,8 @@
 class ObjectBasef14550 : public NiObject
 {
 public:
-    std::uint8_t unk10[0x80];  // 10
+    bool         unk10;        // 10
+    std::uint8_t unk11[0x7F];  // 11
 };
 
 class NiParticlesData : public ObjectBasef14550

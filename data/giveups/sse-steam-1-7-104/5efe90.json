@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5efe90",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "Dialogue model with the response free helper and an external emptiness test",
+        "The deleting destructor line added to the same unit",
+        "A second call site as a lab, which keeps the call but is not an honest unit"
+      ],
+      "still_differs": "The target calls the Dialogue deleting destructor out of line; with only one delete site ours inlines it, 177 bytes long. A lab with a second site leaves a 3 byte register split in the first response loop.",
+      "suspected_cause": "The original file has other delete sites of Dialogue; matching needs one of those callers reconstructed in the same unit.",
+      "best_similarity": 55.83,
+      "similarity_basis": "aligned matching bytes 527/944 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/5efe90.cpp"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// papyrus::Quest::SetObjectiveCompleted, TESQuest::GetObjective, WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24)
+// papyrus::Quest::SetObjectiveCompleted, papyrus::Quest::IsObjectiveDisplayed, TESQuest::GetObjective, WritePapyrusLog: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESForm::formID, TESQuest, BGSQuestObjective, BGSQuestObjective::state, QUEST_OBJECTIVE_STATE, QUEST_OBJECTIVE_STATE::kDormant, QUEST_OBJECTIVE_STATE::kDisplayed, QUEST_OBJECTIVE_STATE::kCompleted, QUEST_OBJECTIVE_STATE::kCompletedDisplayed, QUEST_OBJECTIVE_STATE::kFailed, QUEST_OBJECTIVE_STATE::kFailedDisplayed: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
 // BGSQuestObjective::Function39b500: GUESS(low); the name the merged unit skyrim_shared/quest/TESQuest_3cffd0.h uses
@@ -84,5 +84,6 @@ namespace papyrus
     {
     public:
         static void SetObjectiveCompleted(VM* a_vm, std::uint32_t a_stackId, TESQuest* a_self, std::int32_t a_index, bool a_completed);
+        static bool IsObjectiveDisplayed(VM* a_vm, std::uint32_t a_stackId, TESQuest* a_self, std::uint32_t a_index);
     };
 }

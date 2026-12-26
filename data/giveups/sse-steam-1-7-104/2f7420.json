@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f7420",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "about 14 forms with the shared actor header"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: registers and the constructor of the controller; best 77 percent of the lines",
+      "suspected_cause": "needs a counted pointer that starts with an object, which does not go together with the shared header",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

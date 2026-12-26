@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; pinned-image observations).
 // Code origin: original reconstruction from the pinned-image listing and labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sky, GetSingleton, NiNode, TESWeather, Atmosphere, Clouds, ReferenceEffect, moonsRoot, overrideWeather, atmosphere, clouds, skyColor, mode, flags, currentReferenceEffect, lastReferenceEffect, red, green, blue, NiColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sky, GetSingleton, SetWeather, a_weather, a_override, a_accelerate, NiNode, TESWeather, Atmosphere, Clouds, ReferenceEffect, moonsRoot, overrideWeather, atmosphere, clouds, skyColor, mode, flags, currentReferenceEffect, lastReferenceEffect, red, green, blue, NiColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetSky: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetSingleton keeps the community name of the same role; CrashLogger calls this function GetSky.
 // g_sky31e0d80, interiorSkyTimer, unkNN: GUESS(low)
@@ -40,6 +40,9 @@ public:
 
     // The one sky, created on first use.
     static Sky* GetSingleton();
+
+    // Changes the weather. The merged unit skyrim_shared/sky/Sky_415440.h calls this function Function415440.
+    void SetWeather(TESWeather* a_weather, bool a_override, bool a_accelerate);  // callee at 0x415440
 
     // 08
     std::uint8_t unk08[0x8];

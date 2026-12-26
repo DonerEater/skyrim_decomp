@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8bb510",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "angle limit scaled first, then the attacker lock; precise and fast float recipes",
+        "a named thread local, and the shared controller helper"
+      ],
+      "still_differs": "only the place where the angle is scaled, relative to the thread lookup, and the thread address",
+      "suspected_cause": "guess: the scaling is part of an inline helper with the lookup in it",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

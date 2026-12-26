@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd6c480",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "depth counter, inner scope for the string buffer, text kept in the object"
+      ],
+      "still_differs": "the environment argument is read earlier and one more value is kept",
+      "suspected_cause": "guess: the environment is copied into a local",
+      "best_similarity": 86.81,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

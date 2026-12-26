@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the partial magic effect and dual-cast layouts follow the cited declarations.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// EffectSetting, EffectSettingData, TESFullName, BGSMenuDisplayObject, BGSKeywordForm, HasKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EffectSetting, EffectSettingData, TESFullName, BGSMenuDisplayObject, BGSKeywordForm, HasKeyword, keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDualCastData, BGSDualCastDataDEF, pProjectile, pExplosion, pHitEffectArt, pImpactDataSet, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSReferenceEffect, artObject, BGSExplosion, BGSProjectile, BGSArtObject, BGSImpactDataSet, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSettingData::associatedForm, archetype, projectileBase, explosion, hitEffectArt, impactDataSet, dualCastData, hitVisuals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -75,8 +75,10 @@ public:
     virtual bool HasKeyword(const BGSKeyword* keyword) const;
 
 private:
-    std::uint8_t padding08[0x10];
+    BGSKeyword** keywords;
+    std::uint32_t numKeywords;
 };
+static_assert(sizeof(BGSKeywordForm) == 0x18, "BGSKeywordForm size");
 
 class TESCondition
 {

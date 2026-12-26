@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x554990",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "same inline loop as 0x5547e0",
+        "result kept in a named bool and returned at the end"
+      ],
+      "still_differs": "which value is kept where; every operation and call is the same",
+      "suspected_cause": "same as 0x5547e0; one solution should serve both",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

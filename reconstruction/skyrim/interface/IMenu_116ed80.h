@@ -4,6 +4,7 @@
 // IMenu, FxDelegateHandler, FxDelegate, GFxMovieView, GPtr: EXE_RTTI
 // IMenu::uiMovie, IMenu::fxDelegate, GPtr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImplCore::~GRefCountImplCore, FxDelegate::Release: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxMovieView::IsAvailable, GFxMovieView::Invoke, GFxValue, a_pathToVar, a_methodName, a_result, a_args, a_numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountImplCore, GFxMovieView::Slot01 to Slot44, GFxMovieView::ReleaseMovie, IMenu::unk08, IMenu::unk18: GUESS(low)
 // GPtr::ptr: GUESS(low); names not taken from a source
 #pragma once
@@ -25,14 +26,22 @@ public:
     void Release();
 };
 
+class GFxValue;
+
 class GFxMovieView
 {
 public:
     virtual ~GFxMovieView();
     virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
+    virtual void Slot07(); virtual void Slot08(); virtual void Slot09();
+    // slot 0x0A
+    virtual bool IsAvailable(const char* a_pathToVar) const;
+    virtual void Slot0B(); virtual void Slot0C();
     virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
-    virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
+    virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16();
+    // slot 0x17
+    virtual bool Invoke(const char* a_methodName, GFxValue* a_result, const GFxValue* a_args, std::uint32_t a_numArgs);
+    virtual void Slot18();
     virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
     virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
     virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();

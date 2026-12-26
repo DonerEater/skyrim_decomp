@@ -9,11 +9,17 @@
 // CI hash: 0x9a3650 ??_G?$FavoriteItemHandler@VMagicItem@@UEvent@SpellAttack@@@@UEAAPEAXI@Z
 // 0x9a3870 FavoriteItemHandler<TESShout, ShoutAttack::Event>::`scalar deleting destructor'
 // CI hash: 0x9a3870 ??_G?$FavoriteItemHandler@VTESShout@@UEvent@ShoutAttack@@@@UEAAPEAXI@Z
-// CrashLogger calls these three dtor; the name above spells out the deleting form of the destructor.
+// 0x9a4870 FavoriteItemHandler<MagicItem, SpellAttack::Event>::~FavoriteItemHandler
+// CI hash: 0x9a4870 ??1?$FavoriteItemHandler@VMagicItem@@UEvent@SpellAttack@@@@UEAA@XZ
+// 0x9a48d0 FavoriteItemHandler<TESObjectWEAP, WeaponAttack::Event>::~FavoriteItemHandler
+// CI hash: 0x9a48d0 ??1?$FavoriteItemHandler@VTESObjectWEAP@@UEvent@WeaponAttack@@@@UEAA@XZ
+// 0x9a4930 FavoriteItemHandler<TESShout, ShoutAttack::Event>::~FavoriteItemHandler
+// CI hash: 0x9a4930 ??1?$FavoriteItemHandler@VTESShout@@UEvent@ShoutAttack@@@@UEAA@XZ
+// CrashLogger calls the first three dtor; the name above spells out the deleting form of the destructor.
 #include "FavoriteItemHandler_9a34a0.h"
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the
-// deleting destructors that are compared (cookbook rule 14).
+// destructors that are compared, deleting and plain (cookbook rule 14).
 template <class Item, class Event>
 FavoriteItemHandler<Item, Event>::FavoriteItemHandler()
 {

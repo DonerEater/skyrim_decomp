@@ -1,12 +1,18 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Obje74a0, g_unk331f130, g_arg1_e74a0, g_arg2_e74a0: GUESS(low) STANDIN; owner class and pointed-to globals are unknown (stand-ins for the two Objef2640 constructor arguments)
+// Source exposure: mixed (local listing, CommonLibSSE-NG type names and CrashLogger layout).
+// Code origin: original declarations using the existing NiRTTI header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiRTTI: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysEmitterCtlr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); class name in Offsets_NiRTTI.h.
+// Obje74a0: STANDIN GUESS(medium); only the type descriptor of NiPSysEmitterCtlr is represented.
+// s_NiPSysEmitterCtlr, rttiNiPSysEmitterCtlr: GUESS(medium); named for the class identified by the constructor argument.
 #pragma once
-#include "Objef2640.h"
+
+#include "Obje75b0.h"
+
+extern const char s_NiPSysEmitterCtlr[];
 
 class Obje74a0
 {
 public:
-    static Objef2640 g_unk331f130;
+    static NiRTTI rttiNiPSysEmitterCtlr;
 };

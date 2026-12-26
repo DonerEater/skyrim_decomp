@@ -6,6 +6,7 @@
 // NiRefObject, NiObject, NiPointer, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // partialLength, totalLength, pathData, percentData, flags, lastPathIdx, lastPctIdx, maxBankAngle, smoothing, followAxis, maxCurvature: SYMBOLS(fo4-pdb)
 // NiPosData, NiFloatData, keyCount, GetTotalLength, Functionf84370, Functioneaca30, Functioneac790, unk10, unk14, unk4A, unk054, unk7E, unk84, unk0C, unk18: GUESS(low)
+// keys, type, stride: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -39,7 +40,9 @@ class NiPosData : public NiObject
 public:
     std::uint32_t keyCount;   // 10
     std::uint32_t unk14;      // 14
-    std::uint8_t  unk18[0x8]; // 18
+    std::uint8_t* keys;       // 18
+    int           type;       // 20
+    std::uint8_t  stride;     // 24
 };
 static_assert(offsetof(NiPosData, keyCount) == 0x10, "keyCount offset");
 

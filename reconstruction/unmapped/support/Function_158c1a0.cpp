@@ -1,13 +1,15 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from pinned image listing. Stamped as a twin of Wave B exemplar 0x158afe0 (unmapped/support/Function_158afe0): source copied, names replaced by placeholders.
+// Source exposure: mixed (community headers; the pinned image listing; the listing of the caller for the fields of the copied block; source copied from unmapped/support/Function_158afe0).
+// Code origin: copy of unmapped/support/Function_158afe0, stamped as a twin of its function 0x158afe0 with the names replaced by placeholders.
 // SPDX-License-Identifier: CC0-1.0
+// No name of the unit was taken from the community headers that the first line records.
 // Labels: v2
 // 0x158c1a0 Function_158c1a0::Function158c1a0
 // CI hash: 0x158c1a0 ?Function158c1a0@Function_158c1a0@@QEAAXPEBUShaderData_158c1a0@@@Z
+// Adapted bodies: the body of 0x158afe0 in unmapped/support/Function_158afe0.
 #include "Function_158c1a0.h"
 #include <cstring>
 
-// guess: same compiled code as exemplar 0x158afe0 apart from relocated fields; its role here is not established.
+// guess: the same source as 0x158afe0 with its own names; its role here is not established.
 void Function_158c1a0::Function158c1a0(const ShaderData_158c1a0* a_src)
 {
     if (flag1A1 != 0) {

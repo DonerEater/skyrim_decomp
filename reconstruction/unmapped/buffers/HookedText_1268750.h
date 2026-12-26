@@ -1,14 +1,14 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; g_allocator3356368 comes from reconstruction/unmapped/support/Allocator3356368.h.
 // SPDX-License-Identifier: CC0-1.0
-// HookAllocator1268750, HookedText, HookedTextVector, Append, Get, Length, heap, length, inlineText, destroy, deallocate: GUESS(low) STANDIN; destroy and deallocate are the names std::vector asks for
+// HookAllocator1268750, HookedText, HookedTextVector, Clear, Append, Get, Length, heap, length, inlineText, destroy, deallocate: GUESS(low) STANDIN; destroy and deallocate are the names std::vector asks for
 // T, U, Room, a_object, a_block, a_other, a_text, a_count: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <vector>
 
-#include "unmapped/support/Allocator3356368.h"
+#include "../support/Allocator3356368.h"
 
 // Frees memory through the program's two memory hooks. Getting memory is left out: no function here does it.
 template <class T>
@@ -46,12 +46,20 @@ template <std::size_t Room>
 class HookedText
 {
 public:
-    HookedText(const HookedText& a_other) :
-        length(0)
+    HookedText() { Clear(); }
+
+    HookedText(const HookedText& a_other)
     {
+        Clear();
+        Append(a_other);
+    }
+
+    // Makes the text empty, the one in place and the one on the heap.
+    void Clear()
+    {
+        length = 0;
         inlineText[0] = 0;
         heap.clear();
-        Append(a_other);
     }
 
     void Append(const HookedText& a_other) { Append(a_other.Get(), a_other.Length()); }

@@ -1,12 +1,16 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations; names from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter::Function75ac60: GUESS(low)
 // TESObjectWEAP, Data, weaponData, animationType, IsMelee, Actor, PlayerCharacter, IsInCombat, GetEquippedWeapon, WeaponSwingCallBack, Function75ac60, Function756d20, Manager817110, Function817110, Function76f420, Function76d1d0, Event_76d1d0, g_dispatch817110, unknownB00, unread00, prefix000, a_leftHand, a_arg1, a_arg2, a_actor, a_flag, a_team, a_eventType, a_flag2, a_extra, a_source, a_event, weapon, event: GUESS(low); the other virtual slots are unnamed placeholders
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140eb0000_3_o2.cpp:709 (declares PlayerActionEntry and the two members of PlayerCharacter; no body taken here)
+// PlayerActionEntry, duration, object, next, playerActions, recentAction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+class TESObjectREFR;
 
 class TESObjectWEAP
 {
@@ -263,7 +267,6 @@ public:
 
     void WeaponSwingCallBack();
     TESObjectWEAP* GetEquippedWeapon(bool a_leftHand);
-    void Function756d20(std::int32_t a_arg1, std::int32_t a_arg2);
 };
 
 struct Event_76d1d0
@@ -282,14 +285,29 @@ extern Manager817110* g_dispatch817110;
 void* Function76f420();
 void Function76d1d0(void* a_source, const Event_76d1d0* a_event);
 
+// One recent action of the player: how long it counts, the handle of the reference it is about and the next action in the list.
+struct PlayerActionEntry
+{
+    float         duration;  // 00
+    std::uint32_t object;    // 04
+    std::int32_t  next;      // 08
+};
+static_assert(sizeof(PlayerActionEntry) == 0xC, "PlayerActionEntry size");
+
 class PlayerCharacter : public Actor
 {
 public:
     void Function75ac60();
+    // Takes an action and the reference it is about; it works on the action list below.
+    void Function756d20(std::int32_t a_arg1, TESObjectREFR* a_arg2);  // 0x756d20, compared in unmapped/support/PlayerCharacter_756d20.cpp
 
-    std::uint8_t unknown08[0xAF8];
+    std::uint8_t unknown08[0x7E4];
+    PlayerActionEntry playerActions[15];  // 7EC
+    std::int32_t recentAction;            // 8A0
+    std::uint8_t unknown8A4[0x25C];
     std::uint32_t unknownB00;
     std::uint8_t unknownB04[0xDC];
 };
+static_assert(offsetof(PlayerCharacter, recentAction) == 0x8A0, "PlayerCharacter::recentAction offset");
 static_assert(offsetof(PlayerCharacter, unknownB00) == 0xB00, "PlayerCharacter::unknownB00 offset");
 static_assert(sizeof(PlayerCharacter) == 0xBE0, "PlayerCharacter size");

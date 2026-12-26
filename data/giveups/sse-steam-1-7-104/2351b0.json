@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2351b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Cursor and iterator structs with and without destructors for the entry search",
+        "Predicate functors by value, a virtual matcher and a matcher by reference",
+        "Allocation operator exception specifications and constructor forms",
+        "Early returns inside the guard scope; all flag recipes"
+      ],
+      "still_differs": "Every code byte, the unwind data and the funclet agree; the target has 6 more states with no action and no instruction range.",
+      "suspected_cause": "Each inlined entry list search in the original seems to carry three empty states, likely from a find helper whose source shape is unknown.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes 1054/1054 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2351b0.cpp"
+      }
+    }
+  ]
+}

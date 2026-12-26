@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1073990",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "twelve floats",
+        "three rows",
+        "a rotation and a point",
+        "initializers"
+      ],
+      "still_differs": "everything except the place of one moved instruction",
+      "suspected_cause": "the type of the first member",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

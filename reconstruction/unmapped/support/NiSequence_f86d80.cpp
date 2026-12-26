@@ -2,24 +2,17 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
+// CI hash: 0xf86d80 ?LoadBinary@NiSequence@@QEAAXAEAUNiStream@@_K@Z
 // 0xf86d80 NiSequence::LoadBinary
 // Adapted bodies: none.
+// a_stream, count, i, item: GUESS(low)
 
 #include "NiSequence_f86d80.h"
 
-namespace {
-
-void ReadStreamUint32(NiStream& a_stream, std::uint32_t& a_value)
-{
-    std::uint32_t elemSize = sizeof(std::uint32_t);
-    NiSeqBinaryStream* istr = a_stream.istr;
-    istr->currentPos += istr->readFn(istr, &a_value, sizeof(std::uint32_t), &elemSize, 1);
-}
-
-} // namespace
 
 // Loads NiSequence fields, linked IDs, and the sequence name array from a binary stream.
-void NiSequence::LoadBinary(NiStream& a_stream)
+// The second parameter is the one the CrashLogger PDB prototype records; nothing here reads it.
+void NiSequence::LoadBinary(NiStream& a_stream, std::uint64_t)
 {
     NiObject::LoadBinary(a_stream);
 

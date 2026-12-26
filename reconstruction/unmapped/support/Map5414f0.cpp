@@ -8,6 +8,8 @@
 // CI hash: 0x14ca0d0 ?Find@?$Map5414f0@VShared14ca0d0@@@@QEBA_NAEBQEBXAEAV?$BSTSmartPointer@VShared14ca0d0@@@@@Z
 // 0x14ca1a0 Map5414f0<Shared14ca1a0>::Find
 // CI hash: 0x14ca1a0 ?Find@?$Map5414f0@VShared14ca1a0@@@@QEBA_NAEBQEBXAEAV?$BSTSmartPointer@VShared14ca1a0@@@@@Z
+// 0x9f1430 Map5414f0<Shared9f1430>::Find
+// CI hash: 0x9f1430 ?Find@?$Map5414f0@VShared9f1430@@@@QEBA_NAEBQEBXAEAV?$BSTSmartPointer@VShared9f1430@@@@@Z
 // Adapted bodies: Map7c82f0::Find, reconstruction/unmapped/support/Map7c82f0.cpp, MIT; its loop is that of UIntMap3df830::Find, reconstruction/bssystem/UIntMap3df830_3df830.cpp, CC0-1.0.
 // Names as labelled in the header.
 #include "Map5414f0.h"
@@ -36,5 +38,6 @@ bool Map5414f0<T>::Find(const void* const& a_key, BSTSmartPointer<T>& a_out) con
 }
 
 template bool Map5414f0<Shared5414f0>::Find(const void* const&, BSTSmartPointer<Shared5414f0>&) const;
+template bool Map5414f0<Shared9f1430>::Find(const void* const&, BSTSmartPointer<Shared9f1430>&) const;
 template bool Map5414f0<Shared14ca0d0>::Find(const void* const&, BSTSmartPointer<Shared14ca0d0>&) const;
 template bool Map5414f0<Shared14ca1a0>::Find(const void* const&, BSTSmartPointer<Shared14ca1a0>&) const;

@@ -1,193 +1,79 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; the executable's RTTI).
-// Code origin: original, from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// NiFloatInterpolator, NiFloatInterpolator::Collapse, NiFloatData, NiKeyBasedInterpolator, NiInterpolator, NiObject, NiRefObject: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
-// NiFloatKey, NiPointer, NiFloatData::numKeys, keys, type, keySize, NiFloatInterpolator::floatValue, floatData, g_invalidFloat, DeleteThis, refCount, fields: GUESS(low)
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through NiStream_19e930.h, NiInterpolator.h and NiKeyBasedInterpolator.h, community declarations; through NiFloatKey_f6eb80.h, community declarations, CrashLogger PDB names, sibling sources and symbol-file names; through NiStreamValue.h, community declarations and CrashLogger PDB names; through NiPointer.h, community declarations and sibling sources)
+// Code origin: original; written from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: NiFloatData::GetAnim, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiFloatData.cpp:21, MIT; NiFloatData::IncRefCount and NiFloatData::DecRefCount, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp, MIT.
+// NiFloatInterpolator, NiFloatInterpolator::Collapse, NiFloatData, floatValue, floatData, lastIndex, numKeys, keys, type, keySize: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_numKeys, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kLinear, kStep, NiFloatData::KeyAt, a_keySize, a_keys, a_index, count, g_unsetFloat1a5590c, collapse, i, value: GUESS(low); the name of the constant is the one gamebryo/nimain/NiQuatTransform.h uses
+// NiFloatData::IncRefCount, ::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there in NiRefObject
+// NiFloatData::GetAnim: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
+#include <intrin.h>
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-extern const float g_invalidFloat;
+#include "gamebryo/nianimation/NiFloatKey_f6eb80.h"
+#include "gamebryo/nianimation/NiKeyBasedInterpolator.h"
+#include "unmapped/support/NiPointer.h"
 
-class NiRefObject
+// The value of a pose that is not set: -FLT_MAX.
+extern const float g_unsetFloat1a5590c;
+
+// Float keys of one interpolation type. keySize is the distance between two keys, because each type has its own key class.
+class NiFloatData : public NiObject
 {
 public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
+    // The two steps of the reference count that every engine object has; the shared NiRefObject declares only the count.
     void IncRefCount()
     {
-        // Atomic reference count increment.
-        _InterlockedIncrement(reinterpret_cast<volatile long*>(&refCount));
+        // volatile: the interlocked intrinsic takes a volatile pointer; objects are shared between threads
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
     }
 
     void DecRefCount()
     {
-        // Atomic reference count decrement.
-        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0)
-        {
+        // volatile: the interlocked intrinsic takes a volatile pointer; objects are shared between threads
+        const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
+        if (count == 0) {
             DeleteThis();
         }
     }
 
-    // volatile: reference count updated atomically by interlocked operations.
-    volatile std::uint32_t refCount;  // 08
-    std::uint32_t          unk0C;     // 0C
-};
-static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-static_assert(offsetof(NiRefObject, refCount) == 0x08, "NiRefObject::refCount offset");
+    // The two types in which a run of equal keys holds one value.
+    static constexpr std::uint32_t kLinear = 1;
+    static constexpr std::uint32_t kStep = 5;
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_rhs)
+    // Hands out the key array with the number, the type and the size of its keys.
+    NiFloatKey* GetAnim(std::uint32_t& a_numKeys, std::uint32_t& a_type, std::uint8_t& a_keySize) const
     {
-        if (ptr != a_rhs)
-        {
-            if (a_rhs)
-            {
-                a_rhs->IncRefCount();
-            }
-            T* oldPtr = ptr;
-            ptr = a_rhs;
-            if (oldPtr)
-            {
-                oldPtr->DecRefCount();
-            }
-        }
-        return *this;
+        a_numKeys = numKeys;
+        a_type = type;
+        a_keySize = keySize;
+        return keys;
     }
 
-    operator T*() const
+    static const NiFloatKey* KeyAt(const NiFloatKey* a_keys, std::uint32_t a_index, std::uint8_t a_keySize)
     {
-        return ptr;
+        return reinterpret_cast<const NiFloatKey*>(reinterpret_cast<const std::uint8_t*>(a_keys) + a_index * a_keySize);
     }
 
-    T* operator->() const
-    {
-        return ptr;
-    }
-
-    T* ptr;  // 00
-};
-static_assert(sizeof(NiPointer<NiRefObject>) == 0x08, "NiPointer size");
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-};
-static_assert(sizeof(NiObject) == 0x10, "NiObject size");
-
-class NiObjectNET : public NiObject
-{
-};
-
-struct NiFloatKey
-{
-    NiFloatKey* GetKeyAt(std::uint32_t a_index, std::uint8_t a_keySize)
-    {
-        return reinterpret_cast<NiFloatKey*>(
-            reinterpret_cast<std::uint8_t*>(this) + static_cast<std::uint32_t>(a_keySize) * a_index);
-    }
-
-    float time;   // 00
-    float value;  // 04
-};
-static_assert(offsetof(NiFloatKey, value) == 0x04, "NiFloatKey::value offset");
-
-class NiFloatData : public NiObject
-{
-public:
     std::uint32_t numKeys;  // 10
-    std::uint32_t unk14;    // 14
     NiFloatKey*   keys;     // 18
     std::uint32_t type;     // 20
     std::uint8_t  keySize;  // 24
 };
-static_assert(offsetof(NiFloatData, numKeys) == 0x10, "numKeys offset");
-static_assert(offsetof(NiFloatData, keys) == 0x18, "keys offset");
-static_assert(offsetof(NiFloatData, type) == 0x20, "type offset");
-static_assert(offsetof(NiFloatData, keySize) == 0x24, "keySize offset");
-
-class NiInterpolator : public NiObject
-{
-public:
-    virtual void Slot25();                                                            // 25
-    virtual void Slot26();                                                            // 26
-    virtual void Slot27();                                                            // 27
-    virtual void Slot28();                                                            // 28
-    virtual bool Update(float a_time, NiObjectNET* a_interpTarget, float& a_value);   // 29 (+0x148)
-    virtual void Slot2A();                                                            // 2A
-    virtual void Slot2B();                                                            // 2B
-    virtual void Slot2C();                                                            // 2C
-    virtual void Slot2D();                                                            // 2D
-    virtual void Slot2E();                                                            // 2E
-    virtual void Slot2F();                                                            // 2F
-    virtual void Slot30();                                                            // 30
-    virtual void Slot31();                                                            // 31
-    virtual void Slot32();                                                            // 32
-    virtual void Slot33();                                                            // 33
-    virtual void Slot34();                                                            // 34
-    virtual void Slot35();                                                            // 35
-    virtual void Slot36();                                                            // 36
-    virtual bool AlwaysUpdate() const;                                                // 37 (+0x1B8)
-
-    float lastTime;  // 10
-};
-static_assert(sizeof(NiInterpolator) == 0x18, "NiInterpolator size");
-
-class NiKeyBasedInterpolator : public NiInterpolator
-{
-};
-static_assert(sizeof(NiKeyBasedInterpolator) == 0x18, "NiKeyBasedInterpolator size");
+static_assert(sizeof(NiFloatData) == 0x28, "NiFloatData size");
 
 class NiFloatInterpolator : public NiKeyBasedInterpolator
 {
 public:
-    void Collapse();  // compared: 0xf61890
+    void Collapse() override;  // 31
 
     float                  floatValue;  // 18
     NiPointer<NiFloatData> floatData;   // 20
-    std::uint32_t          lastIdx;     // 28
+    std::uint32_t          lastIndex;   // 28
 };
+static_assert(offsetof(NiFloatInterpolator, floatData) == 0x20, "NiFloatInterpolator::floatData offset");
 static_assert(sizeof(NiFloatInterpolator) == 0x30, "NiFloatInterpolator size");
-static_assert(offsetof(NiFloatInterpolator, floatValue) == 0x18, "floatValue offset");
-static_assert(offsetof(NiFloatInterpolator, floatData) == 0x20, "floatData offset");

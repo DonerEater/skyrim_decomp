@@ -197,6 +197,11 @@ class StickyLine(unittest.TestCase):
         decision = dict(blocked=None, merge=True, verdicts={0x10: 'matched', 0x20: 'fail:review'}, lesson_note=False)
         self.assertNotIn('Lesson note:', pr_bot.comment_body(self.HEAD, decision))
 
+    def test_a_header_the_host_did_not_recognise_is_not_a_near_miss(self):
+        decision = dict(blocked=None, merge=True, verdicts={0x10: 'matched', 0x20: 'fail:host2'}, lesson_note=False,
+                        host_why={0x20: {'host2': 'host-include'}})
+        self.assertNotIn('Lesson note:', pr_bot.comment_body(self.HEAD, decision))
+
     def test_a_blocked_pr_gets_no_thanks_and_no_ask(self):
         decision = dict(blocked='regression', merge=False, verdicts={0x20: 'fail:host2'}, lesson_note=True,
                         regressed=[0x20], regressed_hosts={})

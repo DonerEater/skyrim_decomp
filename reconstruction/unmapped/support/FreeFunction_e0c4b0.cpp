@@ -1,28 +1,21 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing; names from the image's run-time type information through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xe0c4b0 Functione0c4b0
-// Adapted bodies: none.
+// Adapted bodies: none
 #include "FreeFunction_e0c4b0.h"
 
-// Update and dispatch a temporary handle, then release its reference.
-void Functione0c4b0(State_e0c4b0* state)
+// Reads a name from the stream in use and gives it to the sprite or the movie that is being read.
+void Functione0c4b0(LoadProcess_e0c4b0* a_process)
 {
-    Handle_e0c4b0 handle;
-    Init_e0c4b0(&handle, state->primary_e0c4b0->source_e0c4b0);
-    Update_e0c4b0(state->override_e0c4b0 ? state->override_e0c4b0 : state->fallback_e0c4b0, &handle);
-
-    void* argument = state->context_e0c4b0->argument_e0c4b0;
-    if (state->mode_e0c4b0 == 1) {
-        auto receiver = state->alternate_e0c4b0;
-        receiver->methods_e0c4b0[15](receiver, &handle, argument);
+    Name_e0c4b0 name(a_process->movie->heap);
+    Stream_e0c4b0* stream = a_process->otherStream ? a_process->otherStream : &a_process->ownStream;
+    stream->ReadString(&name);
+    void* frame = a_process->target->frame;
+    if (a_process->mode == 1) {
+        a_process->sprite->AddName(name, frame);
     } else {
-        auto receiver = state->primary_e0c4b0;
-        receiver->methods_e0c4b0[1](receiver, &handle, argument);
+        a_process->movie->AddName(name, frame);
     }
-
-    auto reference = reinterpret_cast<Reference_e0c4b0*>(handle.tagged_e0c4b0 & ~std::uintptr_t(3));
-// Release the temporary reference atomically.
-    if (_InterlockedExchangeAdd(&reference->count_e0c4b0, -1) == 1)
-        manager_e0c4b0->actions_e0c4b0[12](manager_e0c4b0, reference);
 }

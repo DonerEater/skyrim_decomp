@@ -8,6 +8,7 @@
 // BGSMaterialObject::properties, NiRTTI::name, NiRTTI::baseRTTI, NiStream::a_buffer, NiStream::a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTLargeArray, NiTLargeArray::_data, NiTLargeArray::_capacity, NiTLargeArray::_freeIdx, NiTLargeArray::_size, NiTLargeArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSMaterialObject::LoadFileData, PropertyPointer321760, PropertyArray321760, Clear, AsProperty, g_niPropertyRTTI: GUESS(low) STANDIN
+// NiStream::Load3, a_path: GUESS(low); the slot after Load2, it reads a file by its path
 // kLoadContext, ptr, unk000, unk008, unk278, a_base, a_object, a_rhs: GUESS(low) STANDIN
 // AutoMemContext, NiRefObject, NiPointer, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: declared in the included headers
 // Adapted bodies: IsKindOf is treated as adapted; the sources below have a body of the same shape.
@@ -31,6 +32,7 @@ struct NiRTTI
 class NiObject : public NiRefObject
 {
 public:
+    NiObject();                             // callee at 0xedcbc0
     virtual const NiRTTI* GetRTTI() const;  // 02
 
     // True when the object's class is a_base or derives from it.
@@ -79,6 +81,7 @@ public:
     virtual ~NiStream();                                             // 00, callee at 0xee3be0
     virtual void Unk01();                                            // 01
     virtual bool Load2(const char* a_buffer, std::uint64_t a_size);  // 02, callee at 0xee4230
+    virtual bool Load3(const char* a_path);                          // 03, callee at 0xee4030
 
     std::uint8_t                       unk008[0x250];  // 008
     NiTLargeArray<NiPointer<NiObject>> topObjects;     // 258

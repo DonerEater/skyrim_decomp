@@ -8,10 +8,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from unittest import mock
 
@@ -35,6 +37,7 @@ echo "$(basename "$src")"
 case "${FAKE_MODE:-ok}" in
   ok)       echo "Note: including file: $here/reconstruction/synth/Synth.h";;
   relative) echo 'Note: including file: reconstruction\synth\Synth.h';;
+  lowered)  echo "Note: including file: $(echo "$here/reconstruction/synth" | tr A-Z a-z)/Synth.h";;
   escape)   echo 'Note: including file: ../escape.h';;
   relative_extra) echo 'Note: including file: reconstruction/synth/Synth.h'
             echo 'Note: including file: reconstruction/synth/Other.h';;
@@ -54,6 +57,20 @@ def sha(path):
 
 
 class Pure(unittest.TestCase):
+    def test_an_interrupted_comparison_does_not_supply_a_verdict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            args = ROOT, folder, folder / 'candidate.obj', folder / 'image', folder / 'diagnostics.json'
+            with mock.patch('verify_function.run', side_effect=KeyboardInterrupt), \
+                    mock.patch.object(subprocess, 'run') as cli:
+                with self.assertRaises(KeyboardInterrupt):
+                    ub.verify_built(*args)
+                cli.assert_not_called()
+            with mock.patch('verify_function.run', side_effect=OSError(28, 'No space left on device')), \
+                    mock.patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 2, '', 'error')) as cli:
+                self.assertEqual(ub.verify_built(*args), (2, 'error'))
+                self.assertIn(str(ROOT / 'tools/verifier/verify_function.py'), cli.call_args.args[0])
+
     def test_clean_env_removes_search_and_flag_variables(self):
         env = ub.clean_env({'PATH': '/bin', 'INCLUDE': 'x', 'CL': '/Ox', '_CL_': '/FIx.h', 'LIB': 'y',
                             'LIBPATH': 'z', 'EXTERNAL_INCLUDE': 'w', 'HOME': '/h'})
@@ -137,6 +154,43 @@ class Pure(unittest.TestCase):
         paths = [r'reconstruction\a\b.h', r'reconstruction\a\c.h', r'..\repo2\b.h']
         self.assertEqual(ub.fold_case_includes(paths, '/w/repo', ['reconstruction/a/B.h'], []),
                          (['reconstruction/a/B.h'], paths[1:]))
+
+    def test_lower_case_toolchain_paths_count_only_when_they_open_that_file(self):
+        exact = '/Users/A/MSVC/Windows Kits/10/Include/um/DirectXMathConvert.inl'
+        # What Wine prints for a header included by its neighbour: the folder in lower case.
+        printed = 'z:' + (posixpath.dirname(exact).lower() + '/DirectXMathConvert.inl').replace('/', '\\')
+        strangers = ['/users/a/msvc-other/x.h', '/users/a/msvc/../secret.h', 'c:\\users\\a\\msvc\\x.h',
+                     posixpath.dirname(exact).lower() + '/Missing.h']
+
+        def insensitive(a, b):  # a volume that ignores case, as macOS has by default
+            if a.lower() != exact.lower():
+                raise FileNotFoundError(a)
+            return a.lower() == b.lower()
+
+        def fold(opened, samefile):
+            paths = types.SimpleNamespace(join=posixpath.join, realpath=posixpath.normpath, samefile=samefile)
+            with mock.patch.object(ub, 'os', types.SimpleNamespace(path=paths)):
+                return ub.fold_case_toolchain(opened, '/Users/A/repo', '/Users/A/MSVC')
+        self.assertEqual(fold([printed, *strangers], insensitive), (1, strangers))
+        # The path has to open the toolchain's file: a name that only folds to one is still outside.
+        self.assertEqual(fold([printed], lambda a, b: False), (0, [printed]))
+
+    def test_on_linux_a_case_variant_that_exists_must_be_the_closure_file(self):
+        def fold(existing, samefile):
+            paths = types.SimpleNamespace(join=posixpath.join, realpath=posixpath.normpath, samefile=samefile,
+                                          lexists=lambda p: p in existing)
+            with mock.patch.object(ub, 'os', types.SimpleNamespace(path=paths)), \
+                    mock.patch.object(ub.sys, 'platform', 'linux'):
+                return ub.fold_case_includes(['/w/REPO/reconstruction/a/b.h'], '/w/repo', ['reconstruction/a/b.h'], [])
+        accepted, refused = (['reconstruction/a/b.h'], []), ([], ['/w/REPO/reconstruction/a/b.h'])
+
+        def missing(a, b):
+            raise FileNotFoundError(b)
+        self.assertEqual(fold((), missing), accepted)  # Wine's spelling names nothing on this volume
+        other = ('/w/REPO/reconstruction/a/b.h',)
+        self.assertEqual(fold(other, lambda a, b: True), accepted)
+        self.assertEqual(fold(other, lambda a, b: False), refused)
+        self.assertEqual(fold(other, missing), refused)
 
     def test_closure_difference_both_directions(self):
         closure = ['reconstruction/a/B.cpp', 'reconstruction/a/B.h']
@@ -247,7 +301,8 @@ class StableSource(unittest.TestCase):
 @unittest.skipIf(sys.platform == 'win32', 'the fake msvc-wine compiler is a bash script, which the native Windows host path cannot run')
 class HostRun(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp()).resolve()
+        # The upper-case letter keeps the `lowered` path outside the repository until it is folded.
+        self.tmp = Path(tempfile.mkdtemp(prefix='Host-')).resolve()
         self.repo, self.msvc, self.work = self.tmp / 'repo', self.tmp / 'msvc', self.tmp / 'work'
         self.log = self.tmp / 'log'
         self.log.mkdir()
@@ -355,6 +410,11 @@ class HostRun(unittest.TestCase):
         self.assertEqual(code, 4)
         self.assertEqual(self.error(), 'include-closure-mismatch')
         self.assertIn('Other.h', out)
+
+    @unittest.skipUnless(sys.platform in ('darwin', 'linux'), 'the verifier folds Wine\'s spelling on macOS and Linux only')
+    def test_a_lower_cased_closure_include_reaches_the_comparator(self):
+        code, out = self.run_build('lowered')
+        self.assertEqual(code, 0, out)
 
     def test_relative_show_includes_reaches_the_comparator(self):
         code, out = self.run_build('relative')

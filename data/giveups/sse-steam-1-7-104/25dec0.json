@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x25dec0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a function-scope local",
+        "reading the flag early",
+        "the stack-check recipe"
+      ],
+      "still_differs": "The target reads a byte-swapped number from memory after the swap test and keeps each such local in its own stack slot. Best: 993 of 1010 bytes long, no score",
+      "suspected_cause": "known byte-swap wall of the record loaders",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

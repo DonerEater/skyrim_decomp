@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x80c820",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "seven one-argument forms"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. It needs an argument that the function never reads",
+      "suspected_cause": "the stack layout reserves an argument slot; the sibling body has one argument only",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

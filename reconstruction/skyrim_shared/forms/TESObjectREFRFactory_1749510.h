@@ -13,10 +13,9 @@
 constexpr unsigned char kReferenceFormType = 61;
 constexpr unsigned char kActorValueFormType = 95;
 
-// Both classes are local to their own source files in the game.
+// Both classes are local to their own source files in the game. They are declared at global scope here, because
+// an unnamed namespace would put a value made from the source path into the symbol names.
 // The overrides are declared for the function tables only; they are not compared here.
-namespace
-{
 // The form factory of placed objects.
 class TESObjectREFRFactory : public IFormFactory
 {
@@ -38,4 +37,3 @@ public:
     const char* GetFormName() const override;
     unsigned char GetFormType() const override;
 };
-}

@@ -10,8 +10,8 @@
 // and stores the result of the helper called with the text's characters and its length in ptr00.
 Ownera7bcb0::Ownera7bcb0(const std::string& a_text)
 {
-    byte08 = 4;
-    flags08 |= 0x100u;
+    kind = 4;
+    managed = 1;
     unk10 = 0;
     unk18 = 0;
     unk20 = 0;

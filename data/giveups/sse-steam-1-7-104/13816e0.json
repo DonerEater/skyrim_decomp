@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13816e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "text class with a heap block of three pointers instead of a vector",
+        "session text read directly, and through the shared helper",
+        "missing value passed as a null pointer, by value and by reference",
+        "event values passed by value and by reference; other parameter types",
+        "switch instead of the chain of tests on the event kind"
+      ],
+      "still_differs": "The draft keeps one 8-byte value more on the stack, so its frame is larger; the order of the calls is the same",
+      "suspected_cause": "guess: one helper has another form in the original, so that a temporary value is not kept",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 """Give-up records: format, leak rules, the tool, the surfaces and the contributor scope."""
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -203,6 +205,47 @@ class Tool(Repo):
             name = f'drafts/{BUILD}/include/1000/Toy.h'
             self.assertEqual(giveup.draft_problems(name, text(line)), [], repo)
             self.assertEqual(giveup.draft_problems(name, text(lint_reconstruction.SPDX_MIT)), ['draft-header'], repo)
+
+
+class Revision(Repo):
+    """Reading drafts and records from a commit."""
+    def setUp(self):
+        super().setUp()
+        self.git('init', '-q')
+        self.name = f'{giveup.DRAFT_DIR}/{BUILD}/1a2b30.cpp'
+
+    def git(self, *args, stdin=None):
+        return subprocess.run(['git', '-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid',
+                               '-c', 'commit.gpgsign=false', *args], cwd=self.root, check=True, input=stdin,
+                              capture_output=True).stdout.decode().strip()
+
+    def commit(self, files):
+        for name, (mode, blob) in files.items():
+            oid = self.git('hash-object', '-w', '--stdin', stdin=blob)
+            self.git('update-index', '--add', '--cacheinfo', f'{mode},{oid},{name}')
+        self.git('commit', '-qm', 'files')
+        return self.git('rev-parse', 'HEAD')
+
+    def test_text_missing_linked_and_oversized_files(self):
+        shared, big, link = 'reconstruction/main/a.h', self.name.replace('1a2b30', '2a2b30'), self.name.replace('1a', '3a')
+        head = self.commit({self.name: ('100644', b'one\n'), shared: ('100644', b'two\n\n'), link: ('120000', b'elsewhere'),
+                            big: ('100644', b'x' * (1024 * 1024 + 1)), self.name + '.sh': ('100755', b'run\n')})
+        with giveup.blob_reader(self.root, head) as read:
+            self.assertEqual(read(self.name), b'one\n')
+            for refused in (big, link, self.name + '.sh', 'reconstruction/main'):
+                with self.subTest(refused), self.assertRaises(ValueError):
+                    read(refused)
+            self.assertEqual(read(shared), b'two\n\n')  # a refused blob leaves the next answer in step
+            self.assertIsNone(read(self.name.replace('1a', '4a')))
+            self.assertIsNone(read('reconstruction/main/b.h'))
+
+    def test_the_number_of_git_processes_does_not_grow_with_the_files(self):
+        names = [f'{giveup.DRAFT_DIR}/{BUILD}/{n:x}.cpp' for n in range(0x1000, 0x1020)]
+        head = self.commit({name: ('100644', name.encode()) for name in names})
+        with mock.patch.object(subprocess, 'Popen', wraps=subprocess.Popen) as started:
+            with giveup.blob_reader(self.root, head) as read:
+                self.assertEqual([read(name) for name in names], [name.encode() for name in names])
+        self.assertEqual(started.call_count, 2)
 
 
 class Surfaces(Repo):

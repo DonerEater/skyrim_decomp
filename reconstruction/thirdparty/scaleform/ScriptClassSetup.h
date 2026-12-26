@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names and CommonLibSSE-NG declarations through the included header).
 // Code origin: original reconstruction from the pinned image listing; no Scaleform SDK source was used.
 // SPDX-License-Identifier: CC0-1.0
-// ScriptClassSetup, ScriptClassSetup::Register, BuiltinObject, BuiltinPrototype, kType, MakeConstructor, Type, Object, Functions, Constructor, Prototype: GUESS(low) STANDIN; the shared body of the functions that put a built-in script class into the global context
+// ScriptClassSetup, ScriptClassSetup::Register, PackageClassSetup, PackageClassSetup::Register, Package, BuiltinObject, BuiltinPrototype, kType, MakeConstructor, Type, Object, Functions, Constructor, Prototype: GUESS(low) STANDIN; the shared body of the functions that put a built-in script class into the global context
 #pragma once
 
 #include "GASPrototypeBase.h"
@@ -59,5 +59,26 @@ FunctionRef ScriptClassSetup<Constructor, Prototype>::Register(GASGlobalContext*
         new (a_globalContext->heap) Prototype(&context, a_globalContext->FindPrototyped27de0(GASGlobalContext::kObjectType), constructor));
     a_globalContext->SetPrototype(Prototype::kType, prototype);
     a_globalContext->GlobalObject()->SetMember0A(&context, a_globalContext->builtins[Prototype::kType], GASValue(constructor));
+    return constructor;
+}
+
+// Puts one built-in class into a package object of the global context.
+template <class Constructor, class Prototype, GASObject* GASGlobalContext::*Package>
+class PackageClassSetup
+{
+public:
+    static FunctionRef Register(GASGlobalContext* a_globalContext);
+};
+
+// Makes the constructor function and the prototype object of a built-in class and names the class in its package.
+template <class Constructor, class Prototype, GASObject* GASGlobalContext::*Package>
+FunctionRef PackageClassSetup<Constructor, Prototype, Package>::Register(GASGlobalContext* a_globalContext)
+{
+    GASStringContext context(a_globalContext, 8);
+    FunctionRef constructor(MakeConstructor<Constructor>(a_globalContext, &context));
+    ScriptPtr<GASObject> prototype(
+        new (a_globalContext->heap) Prototype(&context, a_globalContext->FindPrototyped27de0(GASGlobalContext::kObjectType), constructor));
+    a_globalContext->SetPrototype(Prototype::kType, prototype);
+    (a_globalContext->*Package)->SetMember0A(&context, a_globalContext->builtins[Prototype::kType], GASValue(constructor));
     return constructor;
 }

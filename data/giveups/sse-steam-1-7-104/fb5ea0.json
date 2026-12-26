@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfb5ea0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "temporary point type with zeroing default and member-wise copy constructors; local planar collider class"
+      ],
+      "still_differs": "nothing in bytes; the canonical NiPoint3 has neither constructor and the local class lacks its virtual slots",
+      "suspected_cause": "needs NiPoint3 constructors (changes every dependent constructor), the NiPSysCollider constructor, NiPlane and a full collider model",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes; a local pass with a stand-in",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/fb5ea0/1"
+      }
+    }
+  ]
+}

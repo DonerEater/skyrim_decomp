@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveForm, BGSSaveGameBuffer::SaveDataEndian: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger's prototypes list only the buffer, the image passes the form and a flag, or the data, its size, the swap size and a flag
-// BGSSaveGameBuffer::SaveReference, BGSSaveGameBuffer::SaveActorReference, BGSSaveGameBuffer::SaveValue, a_handle, a_form, a_flags, a_data, a_size, a_swapSize, a_value: GUESS(low)
+// BGSSaveGameBuffer::SaveReference, BGSSaveGameBuffer::SaveActorReference, BGSSaveGameBuffer::SaveValue, BGSSaveGameBuffer::SaveVariable, a_handle, a_form, a_flags, a_data, a_size, a_swapSize, a_value: GUESS(low)
+// BGSSaveGameBuffer::SaveFormID: from skyrim_shared/saveload/BGSSaveGameBuffer_639a80.h, labelled there
+// a_formID: GUESS(low)
 // ObjectRefHandle, ActorHandle, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefrPointer17ebe0: GUESS(low); a smart pointer filled through the 0x17ebe0 lookup
 // TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
@@ -37,7 +39,12 @@ class BGSSaveGameBuffer
 {
 public:
     void SaveForm(TESForm* a_form, std::uint32_t a_flags);  // compared callee: 0x639b00
+
+    // Writes a form's number as its three-byte save ID.
+    void SaveFormID(std::uint32_t a_formID, std::uint32_t a_flags);
     void SaveDataEndian(const void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize, std::uint32_t a_flags);  // compared callee: 0x639f00
+
+    void SaveVariable(std::uint32_t a_value);  // compared callee: 0x639cd0
 
     // Writes the form of the reference the handle names; a stale handle writes no form.
     void SaveReference(const ObjectRefHandle& a_handle, std::uint32_t a_flags);

@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // 0x3b35d0 TESFaction::TESFaction
 // Adapted bodies: none.
+// CI hash: 0x3b35d0 ??0TESFaction@@QEAA@XZ
 #include "TESFaction_3b35d0.h"
 
 #include <cstring>
@@ -16,13 +17,13 @@ TESFaction::TESFaction()
     , timerF0()
 {
     std::memset(&unk58, 0, sizeof(unk58));
-    std::memset(&unk60, 0, 0x48u);
-    flag90 = 1u;
-    flag91 = 1u;
-    std::memset(&unkA8, 0, 0x38u);
+    std::memset(&crime60, 0, sizeof(crime60));
+    crime60.flag30 = 1u;
+    crime60.flag31 = 1u;
+    std::memset(&vendorA8, 0, sizeof(vendorA8));
     crime50 = nullptr;
-    timerF0.unkF8 = -3.4028234663852886e+38f;
-    timerF0.unkFC = 3.4028234663852886e+38f;
-    unkD8 = -1;
+    timerF0.unk08 = -3.4028234663852886e+38f;
+    timerF0.unk0C = 3.4028234663852886e+38f;
+    vendorA8.unk30 = -1;
     formType1A = 0x0Bu;
 }

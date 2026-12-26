@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 
+import gh_reads
 import pr_claims
 import repo_slug
 import rest_fallback
@@ -52,6 +53,7 @@ class Reader:
         if not self.gh:
             raise Unavailable('Feedback unavailable: install GitHub CLI (gh) and run gh auth login.')
         self.rest = github.rest  # shared: one object knows which quota is used up
+        self.reads = github.reads
 
     def run_gh(self, argv):
         try:
@@ -65,7 +67,8 @@ class Reader:
             if path == 'graphql':
                 proc = self.rest.ask(argv)
             else:
-                proc = None if self.rest.spent else self.run_gh(argv)
+                proc = None if self.rest.spent else gh_reads.read(
+                    [self.gh, *argv], lambda words: self.run_gh(words[1:]), self.reads)
                 if proc is None or proc.returncode and rest_fallback.limited(proc.stderr):
                     self.rest.spent = True
                     return self.rest.read(path)

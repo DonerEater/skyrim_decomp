@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x45c3b0",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "21 spellings in 4 measured drafts"
+      ],
+      "still_differs": "the original keeps the byte swap of the value that was just cleared, the draft folds it away",
+      "suspected_cause": "the byte swap helper of the save storage class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

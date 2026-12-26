@@ -9,9 +9,8 @@
 
 namespace SkyrimScript
 {
-// The functors are local to their own source files in the game; only their names are needed here.
-namespace
-{
+// The functors are local to their own source files in the game; only their names are needed here. They are declared in
+// SkyrimScript itself, because an unnamed namespace would put a value made from the source path into the symbol names.
 class AddItemFunctor;
 class AddRemoveConstraintFunctor;
 class ApplyHavokImpulseFunctor;
@@ -35,7 +34,6 @@ class SetMotionTypeFunctor;
 class SetPositionFunctor;
 class SetScaleFunctor;
 class TetherFunctor;
-}
 
 // Creates the delayed script actions of one type, for example when a saved game is loaded.
 class DelayFunctorFactory

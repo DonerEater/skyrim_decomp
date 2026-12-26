@@ -1,23 +1,23 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community declarations; Address Library names; the pinned image listing; through BSTArray.h, BaseFormComponent.h and TESForm.h, community declarations)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1536e0 BGSEquipSlot::Function1536e0
-// CI hash: 0x1536e0 ?Function1536e0@BGSEquipSlot@@QEBAIXZ
+// CI hash: 0x1536e0 ?Function1536e0@BGSEquipSlot@@QEBA?AW4EquipSource@1@XZ
 // Adapted bodies: none
 #include "BGSEquipSlot_1536e0.h"
 
-// Returns 0, 1 or 2 when this is one of three known slots, else recurses into the first parent slot, else 3.
-std::uint32_t BGSEquipSlot::Function1536e0() const
+// Compares the slot with the left hand, right hand and voice slots, and goes on with its first parent when it is none of them.
+BGSEquipSlot::EquipSource BGSEquipSlot::Function1536e0() const
 {
-    if (this == GetEquipSlotByIndex(kSlotIndexA)) {
-        return 0;
+    if (this == BGSDefaultObjectManager::GetDefaultObject(DEFAULT_OBJECTS::kLeftHandEquip)) {
+        return kLeft;
     }
-    if (this == GetEquipSlotByIndex(kSlotIndexB)) {
-        return 1;
+    if (this == BGSDefaultObjectManager::GetDefaultObject(DEFAULT_OBJECTS::kRightHandEquip)) {
+        return kRight;
     }
-    if (this == GetEquipSlotByIndex(kSlotIndexC)) {
-        return 2;
+    if (this == BGSDefaultObjectManager::GetDefaultObject(DEFAULT_OBJECTS::kVoiceEquip)) {
+        return kOther;
     }
-    return parentSlots.size != 0 ? parentSlots[0]->Function1536e0() : 3;
+    return parentSlots.size != 0 ? GetParent(0)->Function1536e0() : kInstant;
 }

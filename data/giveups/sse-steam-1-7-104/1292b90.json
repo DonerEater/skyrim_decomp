@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1292b90",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "9 forms of the early return"
+      ],
+      "still_differs": "the destructor of the local is called instead of inlined; only a helper with a single use matches",
+      "suspected_cause": "an inlined accessor of the download class",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

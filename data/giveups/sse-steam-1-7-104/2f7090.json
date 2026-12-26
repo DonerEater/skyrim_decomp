@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f7090",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "body or world transform copied to the object with the movement returned",
+        "scoped scratch buffers for the two getters",
+        "both getters return their values",
+        "body transform read in an inline helper",
+        "one two-element scratch buffer for both getters"
+      ],
+      "still_differs": "the draft is six bytes longer and saves one more register",
+      "suspected_cause": "how the two getters return their values",
+      "best_similarity": 56.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2f7090/1"
+      }
+    }
+  ]
+}

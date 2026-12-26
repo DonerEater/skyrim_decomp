@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x961580",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Player local placement and accessor helpers for process and race",
+        "Life state test as member, local, switch and base subobject",
+        "Menu allowed flag as ternary, assignment and inline member",
+        "Declaration order swaps and pause test widths"
+      ],
+      "still_differs": "Before the first call three values (player, life state word and menu controls) rotate between two scratch registers, 1 byte long.",
+      "suspected_cause": "Scratch register rotation in one small block with no source lever.",
+      "best_similarity": 80.33,
+      "similarity_basis": "aligned matching bytes 1029/1281 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/961580.cpp"
+      }
+    }
+  ]
+}

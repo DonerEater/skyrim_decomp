@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the contributor-owned pack).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BGSTalkingActivator::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24); the name of the scalar deleting destructor, which goes with the C++ destructor declared here
 // BGSTalkingActivator, BGSTalkingActivator::~BGSTalkingActivator, ::tempRef, ::voiceType, TESObjectACTI, TESObjectACTI::~TESObjectACTI, TESObjectACTI::ClearData, TESObjectREFR, BGSVoiceType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundAnimObject, TESFullName, TESModelTextureSwap, TESMagicTargetForm, BGSDestructibleObjectForm, BGSOpenCloseForm, BGSOpenCloseForm::~BGSOpenCloseForm, BGSKeywordForm, BaseFormComponent, BaseFormComponent::~BaseFormComponent, ::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent, TESForm, TESForm::InitializeData, TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk08, TESBoundAnimObject::unk20, TESFullName::unk08, TESModelTextureSwap::unk08, BGSDestructibleObjectForm::unk08, BGSKeywordForm::unk08, TESObjectACTI::unkA8: GUESS(low); sizes only, from the vftable offsets the listing stores
+// TESForm::unk08, TESBoundAnimObject::unk20, TESFullName::unk08, TESModelTextureSwap::unk08, BGSDestructibleObjectForm::unk08, BGSKeywordForm::unk08, TESObjectACTI::unkA8: GUESS(low); sizes only, from the vftable offsets of the compared function
 #pragma once
 
 #include <cstdint>
@@ -13,8 +14,11 @@ class BaseFormComponent
 {
 public:
     virtual ~BaseFormComponent() {}                    // 00
+    // Sets up the component; empty by default.
     virtual void InitializeDataComponent() {}          // 01
+    // Releases what the component holds; empty by default.
     virtual void ClearDataComponent() {}               // 02
+    // Copies another component; empty by default.
     virtual void CopyComponent(BaseFormComponent*) {}  // 03
 };
 

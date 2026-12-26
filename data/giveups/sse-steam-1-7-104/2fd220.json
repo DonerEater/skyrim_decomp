@@ -27,6 +27,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2fd220.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Placed the published near-miss draft (99.56%, 453/455); ran 481 seeded declaration/statement-order rewrites via permute.py (30 rounds, 105 unique objects)"
+      ],
+      "still_differs": "The target zeroes the inner loop counter before loading the skin data and the bone count; every reconstruction zeroes it after; only the reset placement differs",
+      "suspected_cause": "Compiler scheduler placement of the counter reset, not source order; permutations cannot reach it - see the lesson in docs/cookbook-notes/2fd220-tesobjectrefr-function2fd220.md",
+      "best_similarity": 99.56,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

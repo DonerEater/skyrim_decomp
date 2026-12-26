@@ -51,6 +51,8 @@ struct GridCenter
 class GridCellArray : public GridArray
 {
 public:
+    static void* operator new(std::size_t a_size);  // guess: takes the memory from the game heap
+    GridCellArray();
     void ResetCenter();
     TESObjectCELL** GetCellSlot(std::uint32_t x, std::uint32_t y) const;
     bool SetCenter(std::int32_t x, std::int32_t y) override;

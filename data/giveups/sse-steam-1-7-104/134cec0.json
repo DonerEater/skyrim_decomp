@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x134cec0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "the value with an implicit constructor",
+        "a defaulted constructor"
+      ],
+      "still_differs": "the constructor of the answer's value is written into the caller; the original calls it",
+      "suspected_cause": "guess: the same value class as in 0x134bcf0, whose constructor the compiler does not inline",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

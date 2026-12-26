@@ -3,6 +3,7 @@
 // Code origin: the setter names, the key kinds and the order of the tables follow the sibling declaration; the bodies, the table sizes and the function types are read from the pinned image.
 // NiAnimationKey::SetCreateFunction, NiAnimationKey::SetCurvatureFunction, NiAnimationKey::SetInterpFunction, NiAnimationKey::SetInterpD1Function, NiAnimationKey::SetInterpD2Function, NiAnimationKey::SetEqualFunction, NiAnimationKey::SetCopyFunction, NiAnimationKey::SetArrayFunction, NiAnimationKey::SetDeleteFunction, NiAnimationKey::SetInsertFunction, NiAnimationKey::SetSaveFunction, NiAnimationKey::SetFillDerivedValsFunction, NiAnimationKey::SetKeySize, NiAnimationKey::KeyContent, NiAnimationKey::NUMKEYTYPES: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); declarations in include/NiAnimationKey.h
 // NiAnimationKey_331de00, NUMKEYCONTENTS, NUMKEYKINDS, CreateFunction, CurvatureFunction, InterpFunction, EqualFunction, CopyFunction, ArrayFunction, DeleteFunction, InsertFunction, SaveFunction, FillDerivedValsFunction, createFunctions_331de00, curvatureFunctions_331df20, interpFunctions_331e040, interpD1Functions_331e160, interpD2Functions_331e280, equalFunctions_331e3a0, copyFunctions_331e4c0, arrayFunctions_331e5e0, deleteFunctions_331e700, insertFunctions_331e820, saveFunctions_331e940, fillDerivedValsFunctions_331ea60, keySizes_331eb80, content, type, function, size: GUESS(low)
+// GetCreateFunction, GetKeySize: GUESS(low); after the setters
 #pragma once
 
 #include <cstdint>
@@ -110,6 +111,16 @@ public:
     static void SetKeySize(KeyContent content, KeyType type, unsigned char size)
     {
         keySizes_331eb80[content * NUMKEYTYPES + type] = size;
+    }
+
+    static CreateFunction GetCreateFunction(KeyContent content, KeyType type)
+    {
+        return createFunctions_331de00[content * NUMKEYTYPES + type];
+    }
+
+    static unsigned char GetKeySize(KeyContent content, KeyType type)
+    {
+        return keySizes_331eb80[content * NUMKEYTYPES + type];
     }
 
 private:

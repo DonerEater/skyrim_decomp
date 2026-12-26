@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2d6b80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: visitor over the reference set with a counted copy per element",
+        "form part given a virtual table so the shared count follows it at its observed offset",
+        "walk result declared before the end slot",
+        "element bound to a reference before the visitor takes its copy",
+        "visitor copy built from the raw pointer",
+        "visitor takes the counted copy returned by a slot accessor"
+      ],
+      "still_differs": "same size; one unused address load is missing and two registers are swapped",
+      "suspected_cause": "how the counted reference of each slot is built",
+      "best_similarity": 78.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2d6b80/1"
+      }
+    }
+  ]
+}

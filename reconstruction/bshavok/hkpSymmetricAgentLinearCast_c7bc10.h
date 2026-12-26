@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkArray.h, CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpCollisionAgent, hkpIterativeLinearCastAgent, hkpBvAgent, hkpBvTreeAgent, hkpBvTreeStreamAgent, hkpShapeCollectionAgent, hkpMoppAgent, hkpSphereCapsuleAgent, hkpSphereTriangleAgent, hkpCapsuleTriangleAgent, hkpSphereBoxAgent, hkpMultiSphereTriangleAgent, hkpMultiRayConvexAgent, hkpTransformAgent, hkpListAgent, hkpConvexListAgent, hkpMultiSphereAgent, hkpHeightFieldAgent, hkpSymmetricAgent, hkpSymmetricAgentLinearCast, hkpCdPointCollector, hkpSymmetricAgentFlipCastCollector: EXE_RTTI; partial views with only the slots and members used here, and bases may be left out
@@ -7,12 +7,17 @@
 // path, collector, position, normal, unk00, unk20, unk70, vertices, dimA, dimB, maxDimA, maxDimB, firstFreePoint, unk08, points, impactPosition, impactNormal, impactTime, unk3034, unk304C, unk3050, impactFeatures: GUESS(low)
 // AgentObject, AgentHeap, AgentMemoryRouter, BlockAlloc, heap, g_memoryRouterTlsSlot: GUESS(low) STANDIN; the counted base (hkReferencedObject by the type information) and the per-thread heap table, whose slot index is at 0x325a844
 // TlsGetValue, hkpContactMgr, contactManager, memSizeAndFlags, referenceCount, Slot00, unk10, unk18, unk20, unk30, unk40, unk50: GUESS(low)
+// hkpShape: EXE_RTTI
+// AgentTriangleShape: GUESS(low) STANDIN; partial view of the shape
+// TriangleVertices, Functionc938a0, Functionc93f60, a_vertices, a_cache, a_body, shape, kInvalidContactPoint, contactPointId, contactPointIds, triangleCache, contactPointStorage, kInlineCapacity, i: GUESS(low)
 // staticLinearCast has no vtable slot: the agent of each one is inferred from the function it calls and from the code that registers it.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <emmintrin.h>
+#include <intrin.h>
+
+#include "hkArray.h"
 
 // The sign bits of all four lanes, and of the first three.
 alignas(16) static const std::uint32_t kSignBits[4] = { 0x80000000, 0x80000000, 0x80000000, 0x80000000 };
@@ -42,7 +47,13 @@ struct AgentVector4
     __m128 quad;
 };
 
-struct hkpCdBody;
+class hkpShape;
+
+// The first member only; hkpWorld_b5a190.h has the others.
+struct hkpCdBody
+{
+    const hkpShape* shape;  // 00
+};
 
 struct hkpCollisionInput
 {
@@ -196,6 +207,8 @@ public:
     }
     static void operator delete(void* a_object);
 
+    // A new object is untagged (size 0xFFFF) and holds one reference.
+    AgentObject() : memSizeAndFlags(0xFFFF), referenceCount(1) {}
     virtual ~AgentObject();
 
     std::uint16_t memSizeAndFlags;  // 08
@@ -204,9 +217,29 @@ public:
 
 class hkpContactMgr;
 
+// The number of a contact point that does not exist.
+constexpr std::uint16_t kInvalidContactPoint = 0xFFFF;
+
+// The part of a triangle shape that the agents read.
+struct AgentTriangleShape
+{
+    std::uint64_t unk00[6];     // 00
+    AgentVector4  vertices[3];  // 30
+};
+
+inline const AgentVector4* TriangleVertices(const hkpCdBody& a_body)
+{
+    return reinterpret_cast<const AgentTriangleShape*>(a_body.shape)->vertices;
+}
+
+// Work out from the vertices what the tests against the triangle need each time.
+void Functionc938a0(const AgentVector4* a_vertices, float* a_cache);  // callee at 0xc938a0, declared only
+void Functionc93f60(const AgentVector4* a_vertices, float* a_cache);  // callee at 0xc93f60, declared only
+
 class hkpCollisionAgent : public AgentObject
 {
 public:
+    explicit hkpCollisionAgent(hkpContactMgr* a_manager) : contactManager(a_manager) {}
     virtual ~hkpCollisionAgent();
     virtual void Slot01();
     virtual void Slot02();
@@ -224,6 +257,8 @@ public:
 class hkpIterativeLinearCastAgent : public hkpCollisionAgent
 {
 public:
+    explicit hkpIterativeLinearCastAgent(hkpContactMgr* a_manager) : hkpCollisionAgent(a_manager) {}
+
     static void staticLinearCast(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpLinearCastCollisionInput& a_input,
         hkpCdPointCollector& a_collector, hkpCdPointCollector* a_startCollector);
 };
@@ -312,18 +347,38 @@ public:
 class hkpSphereTriangleAgent : public hkpIterativeLinearCastAgent
 {
 public:
-    hkpSphereTriangleAgent(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input, hkpContactMgr* a_manager);
+    hkpSphereTriangleAgent(const hkpCdBody&, const hkpCdBody& a_bodyB, const hkpCollisionInput&, hkpContactMgr* a_manager) :
+        hkpIterativeLinearCastAgent(a_manager),
+        contactPointId(kInvalidContactPoint)
+    {
+        Functionc938a0(TriangleVertices(a_bodyB), triangleCache);
+    }
     void processCollision(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input,
         hkpProcessCollisionOutput& a_output) override;
+
+    std::uint16_t contactPointId;    // 18
+    float         triangleCache[4];  // 1C
 };
+static_assert(sizeof(hkpSphereTriangleAgent) == 0x30, "the size its creator allocates");
 
 class hkpCapsuleTriangleAgent : public hkpIterativeLinearCastAgent
 {
 public:
-    hkpCapsuleTriangleAgent(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input, hkpContactMgr* a_manager);
+    hkpCapsuleTriangleAgent(const hkpCdBody&, const hkpCdBody& a_bodyB, const hkpCollisionInput&, hkpContactMgr* a_manager) :
+        hkpIterativeLinearCastAgent(a_manager)
+    {
+        contactPointIds[0] = kInvalidContactPoint;
+        contactPointIds[1] = kInvalidContactPoint;
+        contactPointIds[2] = kInvalidContactPoint;
+        Functionc93f60(TriangleVertices(a_bodyB), triangleCache);
+    }
     void processCollision(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input,
         hkpProcessCollisionOutput& a_output) override;
+
+    std::uint16_t contactPointIds[3];  // 18
+    float         triangleCache[6];    // 20
 };
+static_assert(sizeof(hkpCapsuleTriangleAgent) == 0x38, "the size its creator allocates");
 
 class hkpSphereBoxAgent : public hkpIterativeLinearCastAgent
 {
@@ -336,21 +391,35 @@ public:
 class hkpMultiSphereTriangleAgent : public hkpIterativeLinearCastAgent
 {
 public:
-    hkpMultiSphereTriangleAgent(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input, hkpContactMgr* a_manager);
+    hkpMultiSphereTriangleAgent(const hkpCdBody&, const hkpCdBody& a_bodyB, const hkpCollisionInput&, hkpContactMgr* a_manager) :
+        hkpIterativeLinearCastAgent(a_manager)
+    {
+        for (int i = 0; i < 8; ++i) {
+            contactPointIds[i] = kInvalidContactPoint;
+        }
+        Functionc938a0(TriangleVertices(a_bodyB), triangleCache);
+    }
     void processCollision(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input,
         hkpProcessCollisionOutput& a_output) override;
+
+    float         triangleCache[4];    // 18
+    std::uint16_t contactPointIds[8];  // 28
 };
+static_assert(sizeof(hkpMultiSphereTriangleAgent) == 0x38, "the size its creator allocates");
 
 class hkpMultiRayConvexAgent : public hkpIterativeLinearCastAgent
 {
 public:
-    // callee at 0xc89310
+    // compared: 0xc89310
     hkpMultiRayConvexAgent(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input, hkpContactMgr* a_manager);
     void processCollision(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input,
         hkpProcessCollisionOutput& a_output) override;
 
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20[2];  // 20
+    // The ids stand in the agent itself up to this many rays.
+    static constexpr std::int32_t kInlineCapacity = 4;
+
+    hkArray<std::uint16_t> contactPointIds;                       // 18
+    std::uint16_t          contactPointStorage[kInlineCapacity];  // 28
 };
 static_assert(sizeof(hkpMultiRayConvexAgent) == 0x30, "the size its creator allocates");
 
@@ -413,7 +482,7 @@ static_assert(sizeof(hkpMultiSphereAgent) == 0x68, "the size its creator allocat
 class hkpHeightFieldAgent : public hkpCollisionAgent
 {
 public:
-    // callee at 0x10d3390
+    // compared: 0x10d3390
     hkpHeightFieldAgent(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpCollisionInput& a_input, hkpContactMgr* a_manager);
     void linearCast(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpLinearCastCollisionInput& a_input,
         hkpCdPointCollector& a_collector, hkpCdPointCollector* a_startCollector) override;
@@ -422,8 +491,7 @@ public:
     static void staticLinearCast(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpLinearCastCollisionInput& a_input,
         hkpCdPointCollector& a_collector, hkpCdPointCollector* a_startCollector);
 
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20[1];  // 20
+    hkArray<std::uint16_t> contactPointIds;  // 18
 };
 static_assert(sizeof(hkpHeightFieldAgent) == 0x28, "the size its creator allocates");
 

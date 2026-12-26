@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeb59e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 measured rounds"
+      ],
+      "still_differs": "the index is read again when the function stands apart from the find function of the archive; in the same file two registers are swapped",
+      "suspected_cause": "both functions in one source file",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

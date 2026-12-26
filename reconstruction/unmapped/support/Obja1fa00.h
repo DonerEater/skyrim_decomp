@@ -1,38 +1,19 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Obja1fa00, Obja1fa00::Functiona1fa00, g_unka1fa00_0, Member0_a1fa00, Callee1499d90, g_unka1fa00_1, Member1_a1fa00, Callee118990, g_unka1fa00_2, local, a_arg1, a_arg2, a_arg3, a_arg4, Obja1fa00::Vfunc00, Obja1fa00::Vfunc01, Obja1fa00::Vfunc02, Locala1fa00, Locala1fa00::unk00, Locala1fa00::unk08, Locala1fa00::unk10, Locala1fa00::unk18, Locala1fa00::unk20, Locala1fa00::unk28, Locala1fa00::unk30, Locala1fa00::unk38, Locala1fa00::unk40, Locala1fa00::unk48, Locala1fa00::unk50, Locala1fa00::unk58, Locala1fa00::unk60, Locala1fa00::unk68, Locala1fa00::unk70, DataCa1fa00, DataCa1fa00::unk00, PtrBa1fa00, PtrBa1fa00::unk00, PtrBa1fa00::unk08, PtrBa1fa00::unk10, PtrBa1fa00::unk18, PtrBa1fa00::unk20, PtrBa1fa00::unk28, PtrBa1fa00::unk30, PtrBa1fa00::unk38, PtrBa1fa00::unk40, PtrBa1fa00::unk48, PtrBa1fa00::unk50, PtrBa1fa00::unk58, PtrBa1fa00::unk60, PtrBa1fa00::unk68, PtrBa1fa00::unk70, PtrBa1fa00::unk78, PtrBa1fa00::unk80, PtrBa1fa00::unk88, PtrBa1fa00::unk90, PtrBa1fa00::unk98, PtrBa1fa00::unkA0, PtrBa1fa00::unkA8, PtrBa1fa00::unkB0, PtrBa1fa00::unkB8, PtrBa1fa00::unkC0, PtrBa1fa00::unkC8, PtrBa1fa00::unkD0, PtrBa1fa00::unkD8, PtrBa1fa00::unkE0, PtrBa1fa00::unkE8, PtrBa1fa00::unkF0, PtrBa1fa00::unkF8, PtrBa1fa00::unk100, PtrBa1fa00::unk108, PtrBa1fa00::unk110, PtrBa1fa00::unk118, PtrBa1fa00::unk120, PtrBa1fa00::unk128, PtrBa1fa00::unk130, PtrBa1fa00::unk138, PtrBa1fa00::unk140, PtrBa1fa00::unk148, PtrBa1fa00::unk150, PtrBa1fa00::unk158, PtrBa1fa00::unk160, PtrBa1fa00::unk168, PtrBa1fa00::unk170, PtrBa1fa00::unk178, PtrBa1fa00::unk180, PtrBa1fa00::unk188, PtrBa1fa00::unk190, PtrBa1fa00::unk198, PtrBa1fa00::unk1A0, PtrBa1fa00::unk1A8, PtrBa1fa00::unk1B0, PtrBa1fa00::unk1B8, PtrBa1fa00::unk1C0, PtrBa1fa00::unk1C8, PtrBa1fa00::unk1D0, PtrBa1fa00::unk1D8, PtrBa1fa00::unk1E0, PtrBa1fa00::unk1E8, PtrBa1fa00::unk1F0, PtrBa1fa00::unk1F8, PtrBa1fa00::unk200, PtrBa1fa00::unk208, PtrBa1fa00::unk210, PtrBa1fa00::unk218, PtrBa1fa00::unk220, PtrBa1fa00::unk228, PtrBa1fa00::unk230, PtrBa1fa00::unk238, PtrBa1fa00::unk240, PtrBa1fa00::unk248, PtrBa1fa00::unk250, PtrBa1fa00::unk258, PtrBa1fa00::unk260, PtrBa1fa00::unk268, PtrBa1fa00::unk270, PtrBa1fa00::unk278, PtrBa1fa00::unk280, PtrBa1fa00::unk288: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Obja1fa00, Obja1fa00::Functiona1fa00, g_unka1fa00_0, Member0_a1fa00, Callee1499d90, Function118990, g_unka1fa00_2, kText_199d9a8, buffer, a_arg1, a_arg2, a_arg3, a_arg4, Obja1fa00::Vfunc00, Obja1fa00::Vfunc01, Obja1fa00::Vfunc02, DataCa1fa00, DataCa1fa00::unk00, PtrBa1fa00, PtrBa1fa00::unk00, PtrBa1fa00::unk08, PtrBa1fa00::unk10, PtrBa1fa00::unk18, PtrBa1fa00::unk20, PtrBa1fa00::unk28, PtrBa1fa00::unk30, PtrBa1fa00::unk38, PtrBa1fa00::unk40, PtrBa1fa00::unk48, PtrBa1fa00::unk50, PtrBa1fa00::unk58, PtrBa1fa00::unk60, PtrBa1fa00::unk68, PtrBa1fa00::unk70, PtrBa1fa00::unk78, PtrBa1fa00::unk80, PtrBa1fa00::unk88, PtrBa1fa00::unk90, PtrBa1fa00::unk98, PtrBa1fa00::unkA0, PtrBa1fa00::unkA8, PtrBa1fa00::unkB0, PtrBa1fa00::unkB8, PtrBa1fa00::unkC0, PtrBa1fa00::unkC8, PtrBa1fa00::unkD0, PtrBa1fa00::unkD8, PtrBa1fa00::unkE0, PtrBa1fa00::unkE8, PtrBa1fa00::unkF0, PtrBa1fa00::unkF8, PtrBa1fa00::unk100, PtrBa1fa00::unk108, PtrBa1fa00::unk110, PtrBa1fa00::unk118, PtrBa1fa00::unk120, PtrBa1fa00::unk128, PtrBa1fa00::unk130, PtrBa1fa00::unk138, PtrBa1fa00::unk140, PtrBa1fa00::unk148, PtrBa1fa00::unk150, PtrBa1fa00::unk158, PtrBa1fa00::unk160, PtrBa1fa00::unk168, PtrBa1fa00::unk170, PtrBa1fa00::unk178, PtrBa1fa00::unk180, PtrBa1fa00::unk188, PtrBa1fa00::unk190, PtrBa1fa00::unk198, PtrBa1fa00::unk1A0, PtrBa1fa00::unk1A8, PtrBa1fa00::unk1B0, PtrBa1fa00::unk1B8, PtrBa1fa00::unk1C0, PtrBa1fa00::unk1C8, PtrBa1fa00::unk1D0, PtrBa1fa00::unk1D8, PtrBa1fa00::unk1E0, PtrBa1fa00::unk1E8, PtrBa1fa00::unk1F0, PtrBa1fa00::unk1F8, PtrBa1fa00::unk200, PtrBa1fa00::unk208, PtrBa1fa00::unk210, PtrBa1fa00::unk218, PtrBa1fa00::unk220, PtrBa1fa00::unk228, PtrBa1fa00::unk230, PtrBa1fa00::unk238, PtrBa1fa00::unk240, PtrBa1fa00::unk248, PtrBa1fa00::unk250, PtrBa1fa00::unk258, PtrBa1fa00::unk260, PtrBa1fa00::unk268, PtrBa1fa00::unk270, PtrBa1fa00::unk278, PtrBa1fa00::unk280, PtrBa1fa00::unk288: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// a_buffer, a_format, a_size: GUESS(low) STANDIN; placeholder names
+// papyrus__Debug, Trace_14096E240, papyrus, Debug, Trace: CRASHLOGGER_PDB(59818@2026.10.24)
+// CrashLogger names this address papyrus__Debug::Trace_14096E240; the placeholder class models only the fields this function touches,
+// so its size is not CrashLogger's. Where CrashLogger's prototype or size differs from what the function reads,
+// writes, takes and returns, the function is followed (the address may be a derived class's or shared code).
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
-
-struct Locala1fa00;
 
 struct Member0_a1fa00
 {
-};
-
-struct Member1_a1fa00
-{
-};
-
-struct Locala1fa00
-{
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20;  // 20
-    std::uint64_t unk28;  // 28
-    std::uint64_t unk30;  // 30
-    std::uint64_t unk38;  // 38
-    std::uint64_t unk40;  // 40
-    std::uint64_t unk48;  // 48
-    std::uint64_t unk50;  // 50
-    std::uint64_t unk58;  // 58
-    std::uint64_t unk60;  // 60
-    std::uint64_t unk68;  // 68
-    std::uint8_t unk70;  // 70
 };
 
 struct DataCa1fa00
@@ -127,11 +108,11 @@ struct PtrBa1fa00
 };
 
 extern std::uint8_t g_unka1fa00_2;
-extern Member1_a1fa00 g_unka1fa00_1;
+extern const char kText_199d9a8[];  // 0x199d9a8: taken to be the format of a severity complaint (a guess)
 extern PtrBa1fa00* g_unka1fa00_0;
 
 void Callee1499d90(Member0_a1fa00*, void*, std::uint32_t);  // callee at 0x1499d90, declared only
-void Callee118990(Locala1fa00*, std::uint32_t, Member1_a1fa00*, std::uint32_t);  // callee at 0x118990, declared only
+int  Function118990(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990, declared only
 
 // A partial view of the class that owns the function.
 class Obja1fa00
@@ -141,6 +122,6 @@ public:
 
     virtual void Vfunc00();  // 00
     virtual void Vfunc01();  // 01
-    virtual void Vfunc02(Locala1fa00*, std::uint32_t, std::uint32_t);  // 02
+    virtual void Vfunc02(const char*, std::uint32_t, std::uint32_t);  // 02
 
 };

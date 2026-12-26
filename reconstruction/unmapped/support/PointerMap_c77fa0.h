@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// PointerMap_c77fa0, PointerMap_c77fa0::Entry, FindKey, Hash, IsValid, entries, numEntries, hashMod, key, value, a_key, a_hashMod: GUESS(low); the owner is not identified, and that the second word is a value is a guess
+// PointerMap_c77fa0, PointerMap_c77fa0::Entry, FindKey, GetValue, a_default, Hash, IsValid, entries, numEntries, hashMod, key, value, a_key, a_hashMod: GUESS(low); the owner is not identified, and that the second word is a value is a guess
 // Adapted bodies: none
 
 #pragma once
@@ -29,6 +29,8 @@ public:
     static bool IsValid(std::uint64_t a_key) { return a_key != ~0ull; }
 
     std::int64_t FindKey(std::uint64_t a_key) const;  // compared: 0xc77fa0
+    // Reads the low half of the value stored for a key, or gives a_default when the key is missing.
+    std::uint32_t GetValue(std::uint64_t a_key, std::uint32_t a_default) const;  // compared: 0xc78320
 
     Entry*        entries;     // 00
     std::uint32_t numEntries;  // 08

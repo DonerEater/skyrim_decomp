@@ -132,8 +132,10 @@ their targets and, for non-volatile registers, through calls (`followed_fields`)
 loaded by a RIP-relative `lea` of the image base (address 0). While a register holds the image base,
 the positive four-byte displacement of a memory operand that uses it as base or index is inferred as
 an image-relative (`ADDR32NB`) field. That register is followed the same way, and from the jump of a
-switch to its cases, and has to hold the image base on every path. An address that is loaded as a plain
-number, with the image base added to it afterwards, is not inferred. Like every inferred field, an
+switch to its cases, and has to hold the image base on every path. An address may also be loaded as a
+plain number, with the image base added to it afterwards (#5327): the displacement of an eight-byte
+`lea` that does not use the base, at least 0x100000, is such a field when a later eight-byte `add` puts
+that register and the base together on every path. Other forms are not inferred. Like every inferred field, an
 `ADDR32NB` field is masked, so host 1 does not see which table the function reads. Other internal
 branches and unrelated immediates stay unmasked.
 

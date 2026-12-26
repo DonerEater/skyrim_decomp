@@ -16,7 +16,12 @@
 
 struct FixedString_1c5fb0
 {
+    // FixedString_1c5fb0::Copy, apText: GUESS(low)
+    FixedString_1c5fb0(const char* apText);  // callee at 0xeb0f90, declared only
     FixedString_1c5fb0(const FixedString_1c5fb0& arOther);
+    ~FixedString_1c5fb0();  // callee at 0xeb1100, declared only
+
+    void Copy(const FixedString_1c5fb0& arOther);  // callee at 0xeb11e0, declared only
 
     bool operator==(const FixedString_1c5fb0& arOther) const
     {

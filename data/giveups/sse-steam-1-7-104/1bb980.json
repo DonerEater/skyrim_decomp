@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1bb980",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 32 variants",
+        "two copies of the success block (closest in shape, swaps two registers)"
+      ],
+      "still_differs": "only the final comparison of the found cell: the target has it once per branch and joins them at the jump",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

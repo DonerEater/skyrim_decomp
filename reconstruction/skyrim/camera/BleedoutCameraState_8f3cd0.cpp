@@ -1,9 +1,10 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original; the listing and community declarations only
+// Code origin: the listing and community declarations; the smart-pointer destructor in the header is adapted.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x8f3cd0 BleedoutCameraState::End
-// Adapted bodies: none
+// CI hash: 0x8f3cd0 ?End@BleedoutCameraState@@UEAAXXZ
+// Adapted bodies: NiPointer::~NiPointer in the header (CommonLibSSE-NG@b93280e, MIT); resemblances are listed there.
 #include "BleedoutCameraState_8f3cd0.h"
 
 // Releases the animated bone, resets the shared camera motion, stops the

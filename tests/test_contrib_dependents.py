@@ -162,6 +162,33 @@ class DependentChecks(unittest.TestCase):
         affected = list(dependents.affected_units(self.repo, self.records, {self.shared: 'A'}))
         self.assertEqual({unit for unit, *_ in affected}, {self.unit, self.other})
 
+    def test_a_batch_of_new_files_nothing_includes_reads_no_record(self):
+        self.commit_all()
+        new, header = 'reconstruction/toy/New.cpp', 'reconstruction/toy/New.h'
+        self.write(new, '#include "New.h"\n')
+        self.write(header, 'int New;\n')
+        changes = [('A', new), ('A', header)]
+        with patch('contrib_dependents.accepted_records', side_effect=AssertionError('records read')), \
+                patch('contrib_dependents.source_tree', side_effect=AssertionError('tree copied')):
+            self.assertEqual(dependents.recheck(self.ctx, changes, None)['units'], 0)
+            self.git('add', '.')
+            self.assertEqual(dependents.recheck(self.ctx, changes, self.git('write-tree'))['units'], 0)
+
+    def test_every_change_an_accepted_unit_could_see_takes_the_full_recheck(self):
+        self.write('reconstruction/toy/Early.cpp', '  #  include <toy/Late.h>  // resolves once the file exists\n')
+        self.commit_all()
+        self.write('reconstruction/toy/New.h', '')
+        self.write('reconstruction/toy/Late.h', '')
+        new = {'reconstruction/toy/New.h': 'A'}
+        self.assertTrue(dependents.unused_additions(self.ctx, None, new))
+        self.assertFalse(dependents.unused_additions(self.ctx, None, new | {'reconstruction/toy/Late.h': 'A'}))
+        for status in 'MDT':
+            self.assertFalse(dependents.unused_additions(self.ctx, None, new | {self.header: status}))
+        self.assertFalse(dependents.unused_additions(self.ctx, 'no-such-revision', new))
+        self.write('reconstruction/toy/Macro.cpp', '#include WIDGET_HEADER\n')
+        self.git('add', '.')
+        self.assertFalse(dependents.unused_additions(self.ctx, self.git('write-tree'), new))
+
     def test_compare_opt_in_reports_a_regression_after_a_passing_task(self):
         changes = [('M', self.header)]
         dependent = dict(functions=[dict(rva='0x1000', name='Widget::Work', unit=self.unit,

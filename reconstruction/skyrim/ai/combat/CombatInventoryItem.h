@@ -4,6 +4,8 @@
 // Origin: original reconstruction from independently decoded target and anonymous sibling.
 // Names and signature: GUESS; call slot corroborated by target.
 // CombatInventoryItem::CATEGORY, CombatInventoryItem::CATEGORY::kTotal, GetCategory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetCategory is the slot after GetEquipType
+// CombatInventoryItem::item, CombatInventoryItem::itemScore, CombatInventoryItem::itemSlot, CombatInventoryItemSlot, equipSlot, slot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatInventoryItem::unk1C: GUESS(low)
 // CombatInventoryItem::kMagicLasting, CombatInventoryItem::kMagicTactical: GUESS(low); the two values the magic items return, kept outside the community enum
 /*
 MIT License
@@ -32,9 +34,18 @@ SOFTWARE.
 #pragma once
 
 #include "CombatObject.h"
+#include <cstddef>
 #include <cstdint>
 
 class BGSEquipSlot;
+class TESForm;
+
+// Where an item is held.
+struct CombatInventoryItemSlot
+{
+    BGSEquipSlot* equipSlot;  // 00
+    std::uint32_t slot;       // 08; bit mask of the hand slots used
+};
 
 class CombatInventoryItem : public CombatObject
 {
@@ -61,4 +72,11 @@ public:
     virtual std::uint32_t GetType() const;  // 09
     virtual TYPE GetEquipType(unsigned int);  // 0A
     virtual CATEGORY GetCategory() = 0;  // 0B
+
+    TESForm*                item;       // 10
+    float                   itemScore;  // 18
+    std::uint32_t           unk1C;      // 1C
+    CombatInventoryItemSlot itemSlot;   // 20
 };
+static_assert(offsetof(CombatInventoryItem, itemSlot) == 0x20, "CombatInventoryItem::itemSlot offset");
+static_assert(sizeof(CombatInventoryItem) == 0x30, "CombatInventoryItem size");

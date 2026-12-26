@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names; through NiPointer.h, the Fallout 3 and FNV sibling bodies).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original; the listing, community declarations and the CrashLogger PDB names and layout only
@@ -9,12 +9,15 @@
 // GetHeadtrackData, ReleaseRunOncePackage, ClearRunOncePackageData, UpdateRunOncePackage, ActorPackage::SetPackage, ActorPackage::ClearPackage, ActorTargetSlot::SetTarget, CreateActorPackageData: GUESS(low)
 // HeadtrackTargetData, ActorTargetSlot, ActorPrefix: STANDIN GUESS(low); partial views with no full layout or ownership claim
 // every member named unknownNN: GUESS(low); the compared bodies read none of them
+// MiddleHighProcessData::charController: CRASHLOGGER_PDB(59818@2026.10.24); the pointed-to class stays the counted base
+// NiPointer, NiRefObject: from reconstruction/gamebryo/nimain/NiPointer.h, labelled there
 // AIProcess::GetLastSeenLocation, MiddleHighProcessData::lastSeenPosition, HighProcessData::deathForceDirection, HighProcessData::deathForce, HighProcessData::actorsGeneratedDetectionEvent, HighProcessData::unk298, HighProcessData::unk465, HighProcessData::unk46A: CRASHLOGGER_PDB(59818@2026.10.24)
 // HighProcessData::unk278, HighProcessData::unk28C, HighProcessData::unk463, HighProcessData::unk464, HighProcessData::unk466, HighProcessData::unk467, HighProcessData::unk469: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HighProcessData::unk460, HighProcessData::unk461, HighProcessData::unk462, HighProcessData::unk468, HighProcessData::unk46B: GUESS(low); the bytes around the two read bools are split out as single members
 // defaultDeathForce, defaultDeathForceDirection, DetectionEvent: GUESS(low); the globals are the fallbacks the compared bodies read, named for their use
 #pragma once
 
+#include "../../gamebryo/nimain/NiPointer.h"
 #include <cstdint>
 #include <cstddef>
 
@@ -146,7 +149,7 @@ public:
     std::uint64_t unknown238;  // 238
     std::uint64_t unknown240;  // 240
     std::uint64_t unknown248;  // 248
-    std::uint64_t unknown250;  // 250
+    NiPointer<NiRefObject> charController;  // 250
     std::uint64_t unknown258;  // 258
     InventoryEntryData* rightHand;  // 260
     std::uint64_t unknown268;  // 268

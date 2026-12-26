@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x99ee30",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "16 variants",
+        "a separate scope per branch in the cursor helper (two states, but contradicts the image's own table of 0x99d220)"
+      ],
+      "still_differs": "All code bytes agree; the exception table has two states in the image and one in ours, the extra one has no action. Best: 447 of 447 bytes long, no usable score (eh-data-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

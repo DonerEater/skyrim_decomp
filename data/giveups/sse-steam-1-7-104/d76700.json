@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd76700",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "plain flags",
+        "setters",
+        "a scoped lock"
+      ],
+      "still_differs": "the two flags are cleared with one store here and with two in the target",
+      "suspected_cause": "the flags are probably volatile in the source; not claimed without other evidence",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x15278c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "for, while, do and goto loops; index declared before the loop",
+        "references, pointers and a helper for the slots; std::array members",
+        "seven forms of the smart pointer assignment",
+        "64-bit index cut to 32 bits: registers right, one extra load of the count"
+      ],
+      "still_differs": "in the loop over the landscape textures the loop index and the default texture use each other's registers; size and order of instructions agree",
+      "suspected_cause": "a different form of the index or of the smart pointer in the original loop changes the allocation order",
+      "best_similarity": 66.0,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/15278c0-bslightingshadermateriallandscape-receiv.md"
+      }
+    }
+  ]
+}

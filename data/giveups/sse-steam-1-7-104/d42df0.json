@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd42df0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "fields cleared one by one, the entry kept or deleted; delete with a normal destructor"
+      ],
+      "still_differs": "the last branch calls the compiler-made deleting destructor instead of freeing the entry in place",
+      "suspected_cause": "guess: the entry has a virtual or an out-of-line destructor",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

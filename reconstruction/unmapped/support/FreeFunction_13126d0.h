@@ -7,6 +7,8 @@
 // a_amount, a_externalId: GUESS(low); after the field names that the constructor at 0x13a2730 writes them under
 // NoOption13126d0, Request_13a2730, Client13126d0, Context13126d0, New13126d0, CloneForSession13126d0: GUESS(low) STANDIN
 // Slot1, Slot2, Clone, Unk_03, Unk_04, Submit_13485b0, IsReady_12fce70, FindSession_13050d0, GetContext_12fc5f0, Fail_13109a0, DeleteRequest_130f980, g_noSession_3358030: GUESS(low)
+// a_data, a_release, a_other, a_session, a_option, a_callback, a_request, a_error, a_args, memory, result: GUESS(low)
+// OptionalNumber13485b0, value, engaged, ClientPartB650, unk0750, OperationQueue, ClientPart0, ClientPart8, Push, Start, Submit, ClientSettings, SettingsRef, GetSettings, settings, a_settings, unk00, unk06B8, unk0018, unk0740, unkB650, unkB658, state, a_operation, proxy: GUESS(low) STANDIN
 // data, release, session, client, value, engaged, unk000, unk078, unk080, text, unk0000, unk1A53, unk1A55, started, stopped: GUESS(low)
 // Obj13109a0, FixedText, gGlobalAllocFn, ServiceRequest, ServiceRequestBase: GUESS(low) STANDIN; declared in the included headers
 #pragma once
@@ -19,6 +21,7 @@
 
 #include "FreeFunction_14261c0.h"
 #include "Obj13109a0.h"
+#include "Object130a390.h"
 #include "ServiceRequest.h"
 
 // An owned object and the function that releases it. Moving hands both over; the destructor
@@ -64,7 +67,7 @@ public:
     Release release;  // 08
 };
 
-// A callback that has been cloned for one request. It also holds the response that the request fills in.
+// What Callback13126d0::Clone makes for one request. It holds the response that the request fills in.
 struct Response13126d0
 {
     std::uint8_t     unk000[0x78];   // 000
@@ -126,11 +129,95 @@ public:
 };
 static_assert(sizeof(Request_13a2730) == 0x23040, "Request_13a2730 size");
 
-class Client13126d0
+// Takes over operations, which are jobs of the class PrimaryBase130a390.
+class OperationQueue
 {
 public:
-    Obj13109a0 Submit_13485b0(UniquePtr13126d0<ServiceRequestBase>&& a_request);
+    virtual void Push(UniquePtr13126d0<PrimaryBase130a390> a_operation) = 0;  // 00
+
+    // Makes the proxy for an operation, then hands the operation over.
+    template <class T>
+    Obj13109a0 Start(UniquePtr13126d0<T>&& a_operation)
+    {
+        Obj13109a0 proxy(a_operation.data);
+        Push(std::move(a_operation));
+        return proxy;
+    }
 };
+
+// The first base of the client. guess: polymorphic, because it takes the eight bytes of a table pointer.
+class ClientPart0
+{
+public:
+    virtual ~ClientPart0();
+};
+
+// The second base of the client, polymorphic for the same reason. The session operations keep a pointer to it.
+class ClientPart8
+{
+public:
+    virtual ~ClientPart8();
+};
+
+// The settings inside the client. The compared functions use only their address.
+struct ClientSettings
+{
+    std::uint64_t unk00;  // 00
+};
+
+// Refers to the client's settings.
+class SettingsRef
+{
+public:
+    // Keeps the address of the settings.
+    explicit SettingsRef(ClientSettings* a_settings) :
+        settings(a_settings)
+    {}
+
+    ClientSettings* settings;  // 00
+};
+
+// guess: a number that may be absent. Submit_13485b0 passes the address of the client's one to MakeOperation_13e5690.
+struct OptionalNumber13485b0
+{
+    std::uint64_t value;    // 00
+    bool          engaged;  // 08
+};
+static_assert(sizeof(OptionalNumber13485b0) == 0x10, "OptionalNumber13485b0 size");
+
+// Something the client points to. Submit_13485b0 passes the pointer to MakeOperation_13e5690; nothing else of it is known.
+struct ClientPartB650;
+
+// The client that sends the requests. guess: its queue is a private base, and Submit is how others reach it.
+class Client13126d0 : public ClientPart0, public ClientPart8, private OperationQueue
+{
+public:
+    // Makes an operation that sends a request, and starts it.
+    Obj13109a0 Submit_13485b0(UniquePtr13126d0<ServiceRequestBase>&& a_request);  // compared: 0x13485b0
+
+    // Starts an operation on the client's queue, which callers cannot reach because it is a private base.
+    template <class T>
+    Obj13109a0 Submit(UniquePtr13126d0<T>&& a_operation)
+    {
+        return Start(std::move(a_operation));
+    }
+
+    // Refers to the settings inside the client.
+    SettingsRef GetSettings() { return SettingsRef(&settings); }
+
+    std::uint8_t   unk0018[0x698];  // 0018
+    ClientSettings settings;        // 06B0
+    std::uint8_t   unk06B8[0x88];   // 06B8
+    OptionalNumber13485b0 unk0740;  // 0740
+    std::uint8_t   unk0750[0xAF00]; // 0750
+    ClientPartB650* unkB650;        // B650
+    std::uint8_t   unkB658[0x308];  // B658
+    std::uint32_t  state;           // B960
+};
+static_assert(offsetof(Client13126d0, settings) == 0x6B0, "settings offset");
+static_assert(offsetof(Client13126d0, unk0740) == 0x740, "unk0740 offset");
+static_assert(offsetof(Client13126d0, unkB650) == 0xB650, "unkB650 offset");
+static_assert(offsetof(Client13126d0, state) == 0xB960, "state offset");
 
 // The object the whole service hangs on.
 struct Context13126d0
@@ -140,7 +227,7 @@ struct Context13126d0
     std::uint8_t   unk1A53;          // 1A53
     std::uint8_t   stopped;          // 1A54; IsReady_12fce70 wants it clear
     std::uint8_t   unk1A55[0x1B];    // 1A55
-    Client13126d0* client;           // 1A70
+    std::unique_ptr<Client13126d0> client;  // 1A70; guess: owned by the context
 };
 static_assert(offsetof(Context13126d0, started) == 0x1A52, "started offset");
 static_assert(offsetof(Context13126d0, stopped) == 0x1A54, "stopped offset");

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x726ce0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "the owner without a null test (two spellings), GetHandle of the reference, the null test by hand in the call",
+        "no merged unit, community header or sister source has a general conversion that answers null with the empty handle"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: 446 and 468 of 458 bytes without the hand-written test, with it the function matches",
+      "suspected_cause": "the authors tested the owner by hand although the function uses it without a test further down; the sister body has the same test",
+      "best_similarity": 100.0,
+      "similarity_basis": "bytes of an earlier passing compare, from the report",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+// Source exposure: mixed (this project's unit for 0x1287f40; the pinned image listing).
+// Code origin: original, from the pinned image listing; the form follows that unit.
+// SPDX-License-Identifier: CC0-1.0
+// Item12781d0: GUESS(low) STANDIN
+// Optional1277fb0, unk00, unk10, unk20, unk28, _Uninitialized_move, HookedVectorAllocator, HookedVector, _Change_array, _Emplace_reallocate: GUESS(low)
+#pragma once
+
+#include "unmapped/support/HookedVectorAllocator_1263b90.h"
+#include "unmapped/support/Optional1277fb0.h"
+
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
+// guess: the pair of OptionalPair_1277fb0.h, with the copying and moving left to the compiler.
+struct Item12781d0
+{
+    Optional1277fb0<std::uint64_t> unk00;  // 00
+    Optional1277fb0<std::uint64_t> unk10;  // 10
+    std::uint64_t                  unk20;  // 20
+    std::uint64_t                  unk28;  // 28
+};
+
+// noinline: the target calls this copy out of line, at 0x1279900.
+template <>
+Item12781d0* std::_Uninitialized_move<Item12781d0*, Item12781d0*, HookedVectorAllocator<Item12781d0>>(Item12781d0* const, Item12781d0* const, Item12781d0*, HookedVectorAllocator<Item12781d0>&);
+// noinline: the target calls this copy out of line, at 0x127aaf0.
+template <>
+void HookedVector<Item12781d0>::_Change_array(Item12781d0* const, const std::size_t, const std::size_t);

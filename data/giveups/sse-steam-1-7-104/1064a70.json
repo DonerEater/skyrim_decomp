@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1064a70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 45 spellings of the clamp and the conversion in 6 measured runs"
+      ],
+      "still_differs": "only one scratch float register of the scaled height",
+      "suspected_cause": "an inlined clamp helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

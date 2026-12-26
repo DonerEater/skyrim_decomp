@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbd3b70",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "a not-aliasing mark on the callee (right size, two instructions in another order, not kept)"
+      ],
+      "still_differs": "The image keeps the track pointer in a register. Best: 416 of 424 bytes long, no score",
+      "suspected_cause": "the constructor 0xbd72c0 must be visible; solve the two together",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

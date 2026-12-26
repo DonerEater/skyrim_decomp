@@ -1,4 +1,4 @@
-// Source exposure: mixed (image RTTI; the pinned image listing; CrashLogger PDB names through TIStream_fe4b50.h).
+// Source exposure: mixed (image RTTI; the pinned image listing; CrashLogger PDB names through TIStream_fe4b50.h; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0xfe46b0 (reconstruction/unmapped/support/BSIStream_fe46b0.cpp).
 // SPDX-License-Identifier: CC0-1.0
 // 0xfe4900 BSOStream::BSOStream

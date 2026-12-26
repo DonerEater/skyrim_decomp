@@ -23,6 +23,30 @@ namespace BSResource
         kFileError = 3
     };
 
+    // Translates a result of the operating-system file into a stream error.
+    inline ErrorCode_ed62b0 ToErrorCode(std::uint32_t a_result)
+    {
+        ErrorCode_ed62b0 error;
+        switch (a_result) {
+        case 0:
+            error = ErrorCode_ed62b0::kNone;
+            break;
+        case 2:
+            error = ErrorCode_ed62b0::kNotExist;
+            break;
+        case 4:
+            error = ErrorCode_ed62b0::kInvalidPath;
+            break;
+        case 1:
+            error = ErrorCode_ed62b0::kFileError;
+            break;
+        default:
+            error = ErrorCode_ed62b0::kFileError;
+            break;
+        }
+        return error;
+    }
+
     // The operating-system file, with one call that the shared BSSystemFile does not declare.
     class BSSystemFile_ed62b0 : public BSSystemFile
     {

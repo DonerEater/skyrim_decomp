@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe24710",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "base constructor plus the same members as the plain shape; the rectangle through its setter"
+      ],
+      "still_differs": "the store of the base table and of the first members, and how the empty rectangle is cleared",
+      "suspected_cause": "guess: the base class constructor is not the one assumed",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

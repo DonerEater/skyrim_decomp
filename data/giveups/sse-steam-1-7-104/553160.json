@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x553160",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "10 plain forms without the inner block (one scope, early return, getter returning the pointer, explicit release, by reference, split tests)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: 185 to 258 bytes instead of 190; the flag is loaded before the manager is released, the image loads it after",
+      "suspected_cause": "the counted pointer lives in a narrower scope in the original, perhaps in an inlined function whose name and shape no source shows; with an inner block it matches",
+      "best_similarity": 100.0,
+      "similarity_basis": "bytes of an earlier passing compare, from the report",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -2,9 +2,9 @@
 // Code origin: original, written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d26f0 SkyrimScript::StoryEventArguments::StoryEventArguments
-// CI hash: 0x9d26f0 ??0?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD222@Z
+// CI hash: 0x9d26f0 ??0?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VFormStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD22222@Z
 // 0x9d2800 SkyrimScript::StoryEventArguments::StoryEventArguments
-// CI hash: 0x9d2800 ??0?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD222@Z
+// CI hash: 0x9d2800 ??0?$StoryEventArguments@VRefStoryEventArgConverter@SkyrimScript@@V12@VLocationStoryEventArgConverter@2@VUIntStoryEventArgConverter@2@VEmptyStoryEventArgConverter@2@V52@@SkyrimScript@@QEAA@PEBVBGSStoryEvent@@PEAVIVirtualMachine@BSScript@@PEBD22222@Z
 // 0x9d2ac0 SkyrimScript::StoryEventArguments::operator()
 // CI hash: 0x9d2ac0 ??R?$StoryEventArguments@VActorValueStoryEventArgConverter@SkyrimScript@@VEmptyStoryEventArgConverter@2@V32@V32@V32@V32@@SkyrimScript@@UEBA_NAEAV?$BSScrapArray@VVariable@BSScript@@@@@Z
 // 0x9d2df0 SkyrimScript::StoryEventArguments::operator()
@@ -58,7 +58,7 @@ template SkyrimScript::StoryEventArguments<
     SkyrimScript::EmptyStoryEventArgConverter,
     SkyrimScript::EmptyStoryEventArgConverter>::StoryEventArguments(
     const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, const char* a_code0, const char* a_code1,
-    const char* a_code2, const char* a_code3);
+    const char* a_code2, const char* a_code3, const char* a_code4, const char* a_code5);
 
 // The constructor for a reference, a reference, a location and a number.
 template SkyrimScript::StoryEventArguments<
@@ -69,7 +69,7 @@ template SkyrimScript::StoryEventArguments<
     SkyrimScript::EmptyStoryEventArgConverter,
     SkyrimScript::EmptyStoryEventArgConverter>::StoryEventArguments(
     const BGSStoryEvent* a_event, BSScript::IVirtualMachine* a_vm, const char* a_code0, const char* a_code1,
-    const char* a_code2, const char* a_code3);
+    const char* a_code2, const char* a_code3, const char* a_code4, const char* a_code5);
 
 // The pack for the name of an actor value.
 template bool SkyrimScript::StoryEventArguments<

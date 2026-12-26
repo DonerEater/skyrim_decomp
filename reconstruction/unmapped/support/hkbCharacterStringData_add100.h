@@ -5,6 +5,7 @@
 // hkbCharacterStringData::name, hkbCharacterStringData::rigName: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbCharacterStringData::ragdollName, hkbCharacterStringData::behaviorFilename: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkbCharacterStringData::FinishLoadedObject: CRASHLOGGER_PDB(59818@2026.10.24); hkbCharacterStringData::ctor
+// hkbCharacterStringData::GetVtable: GUESS(low)
 // hkFinishLoadedObjectFlag: STANDIN GUESS(low)
 // hkFinishLoadedObjectFlag::m_finishing, hkStringPtr::m_stringAndFlag, unknown08: GUESS(low)
 #pragma once
@@ -40,6 +41,8 @@ public:
     }
 
     static void FinishLoadedObject(void* a_ptr, std::int32_t a_finishing);  // compared: 0xadd100
+    // The table pointer of an object built in place on the stack; nothing is destroyed afterwards.
+    static const void* GetVtable();  // compared: 0xae5e20, in unmapped/support/hkbCharacterStringData_ae5e20.cpp
 
     std::uint8_t unknown08[0x98];  // 08
     hkStringPtr  name;             // A0

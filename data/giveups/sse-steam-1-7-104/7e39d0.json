@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7e39d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "handle release under a write guard followed by removal of the list entry",
+        "entry bits read by other threads; age taken before the entry is read",
+        "plain entry bits with the next position stored unmasked"
+      ],
+      "still_differs": "the draft is 12 bytes longer; it updates the bits of the handle entry in another way",
+      "suspected_cause": "the helper that releases a handle entry",
+      "best_similarity": 44.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7e39d0/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7af240",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "lookup helper and engine array appends written from the listing",
+        "deferred case as the else branch and an unchecked held-list append",
+        "queued change assigned by element index; size held in a local in the lookup",
+        "lookup picks not-found or the position in one choice; lookup advances its counter before the comparison",
+        "back to the plain lookup with the deferred case last",
+        "handler list append written as grow then assign by index",
+        "handler append through the plain-call helper, other appends through the array's own steps"
+      ],
+      "still_differs": "the arguments of the first append are set up in another order, and the queued change is stored differently",
+      "suspected_cause": "the append step for elements of 16 bytes",
+      "best_similarity": 93.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7af240/1"
+      }
+    }
+  ]
+}

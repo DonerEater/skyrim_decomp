@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x359e90",
+  "records": [
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "signed and unsigned level",
+        "reference to the level or to zero",
+        "switch"
+      ],
+      "still_differs": "The target compares the level in memory and reads it again; the best try keeps it in a register.",
+      "suspected_cause": "The level is probably read through an inline function that clamps it.",
+      "best_similarity": 0.95,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

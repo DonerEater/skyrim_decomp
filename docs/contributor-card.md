@@ -159,7 +159,7 @@ Source rules:
   path in the `.cpp`), and with the task's recipe when the unit names none. CI uses that same declared recipe
   for `// CI hash:` requests and falls back to the default v141 recipe for a unit that names none. A recipe
   also names the compiler (by the `cl.exe` hash it records): Havok code uses the `msvc-19.00.23918-*` recipes
-  (VS 2015 Update 2), and `msvc-19.00.23506-*` (Update 1) is for units of recorded libraries only; see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
+  (VS 2015 Update 2), and `msvc-19.00.23506-*` (Update 1) is for units of recorded libraries (`-o2-gs*`) and for Havok code that Update 2 was tried on and does not match (the others), and `msvc-14.00.50727-*` (VS 2005) for 0x1000 to 0x7870 only; see `docs/contributing-agent.md`, "Havok and other code built with another compiler".
 - PDB layouts: when `start` prints `PDB layout`, read that class header for field names, offsets and bases. A unit that
   already declares the class takes just the members it needs into its own header (a second definition of the class
   in one include closure fails); a unit that does not may include it as `"generated/crashlogger_pdb/types/X.h"` with
@@ -184,18 +184,8 @@ pseudo-C; see [the guide](contributing-agent.md).
 
 ## Extending a shared header
 
-A PR may add members or declarations to a shared header, or fold duplicate declarations into one,
-when its new units need them, instead of keeping private copies of those types (R1). The rule is the
-gate itself: every already matched function whose include closure the edit touches must still byte-match
-on both hosts against your version. The bot finds them, compares them with your functions, re-reviews
-only those whose own definition changed, writes their new records into the merge commit and blocks the
-merge if any one fails. `./sr preflight` lists them as `project re-confirmation needed (no action for
-you)`, and `./sr compare --dependents` (or `preflight --base <ref>`) rechecks them locally first.
-`tools/check.py` on your branch reports them as `Stale acceptance (unit changed)`; that is expected
-until the bot merges, and is not a contributor check. Keep the edit additive: a change that moves an
-existing member or alters a matched function's code fails the compare and blocks the PR. The header
-ships in the same PR as the units that use it. A unit header whose class is defined in that shared
-header names it by including the header; it does not repeat the class, even in a comment.
+What a PR may change in a shared header, and what the bot then re-checks, is in
+[the guide](contributing-agent.md#extending-a-shared-header).
 
 ## When a function needs a hint
 
@@ -278,6 +268,8 @@ The bot's one sticky comment on your PR ends with a table that names a verdict p
 accepted, so you can see whose move it is. Accepted functions and ones that already failed before your PR are
 not named. A strike is recorded only by a maintainer, from a completed CI hash comparison that contradicts a
 function your PR explicitly claims; three active strikes stop automatic intake (`tools/contributor_standing.py`).
+An accepted function in a unit or header your PR changes is different, whether your PR names it or not: it has to
+match on both hosts with your version, and holds the PR when it does not, even if it already failed before.
 The table below is generated from `tools/verdicts.py`.
 
 <!-- verdicts:start -->
@@ -290,7 +282,7 @@ The table below is generated from `tools/verdicts.py`.
 | `needs_review` | A failure on our side: toolchain, verifier host, CI hash infrastructure, or a record that could not be written. The function was not judged. | none | Nothing to do: the bot re-verifies the head automatically, and a maintainer looks if it repeats. |
 | `refused_rules` | The unit breaks a mechanical source rule (R38 codegen steering, R39 decompiler leftovers, R40 comment contents, R41 a loop that null-tests its own iterator) and was refused before any compare. | counts only if the rule was in docs/code-rules.md at the PR's base; none for a newer rule | Fix the line the finding names and push. |
 | `review_rejected` | Both hosts byte-matched, but the review did not approve the source. | none | Read the notes under the function, fix the ground they name and push. |
-| `debt` | The function already failed to match before this PR; it never blocks, is not recorded and is not named in the comment. | none | Nothing is asked of this PR. |
+| `debt` | The function already failed to match before this PR; it does not block, is not recorded and is not named in the comment. An accepted function of a unit or header the PR changes is the exception: it holds the PR, named by the PR or not, and the comment lists it. | none | Nothing is asked of this PR, unless the comment lists the function as holding it. |
 | `held` | The whole PR was held (a leak finding or a regression of an accepted function); this function was not judged. | none | Read the message above the table, fix what it names and push. |
 <!-- verdicts:end -->
 

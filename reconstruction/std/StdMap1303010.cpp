@@ -1,18 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; one more explicit instantiation of the compiler's standard header template. Stamped as a twin of exemplar 0x12b3030 (std/StdMap12b3030). Loose twin: element size and the constants that follow it differ from the exemplar and follow this function's code.
-// guess: the element type is unknown; StdMap1303010 is a placeholder for it.
-// StdMap1303010: GUESS(low) STANDIN
+// Source exposure: binary-analysis (the pinned image listing; the source of 0x12b3030 on main).
+// Code origin: copied from 0x12b3030 (std/StdMap12b3030), one more explicit instantiation of the compiler's standard header template; here the key is an 8-byte id and the value a std::shared_ptr, there both are stand-in structs, and only the compared member is instantiated.
 // SPDX-License-Identifier: CC0-1.0
-// Adapted bodies: none
+// Adapted bodies: the explicit instantiation of _Insert_at, from 0x12b3030 (std/StdMap12b3030)
 // 0x1303010 std::_Tree<>::_Insert_at
-// CI hash: 0x1303010 ??$_Insert_at@AEBU?$pair@$$CBUStdMap1303010@@U1@@std@@PEAU?$_Tree_node@U?$pair@$$CBUStdMap1303010@@U1@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@UStdMap1303010@@U1@U?$less@UStdMap1303010@@@std@@V?$allocator@U?$pair@$$CBUStdMap1303010@@U1@@std@@@3@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUStdMap1303010@@U1@@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CBUStdMap1303010@@U1@@std@@PEAX@1@AEBU?$pair@$$CBUStdMap1303010@@U1@@1@1@Z
+// CI hash: 0x1303010 ??$_Insert_at@AEAU?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@_KV?$shared_ptr@UOwned1303010@@@std@@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@std@@PEAX@1@AEAU?$pair@$$CB_KV?$shared_ptr@UOwned1303010@@@std@@@1@1@Z
 #include "StdMap1303010.h"
 
-using Map1303010 = std::map<StdMap1303010, StdMap1303010>;
-using Tree1303010 = Map1303010::_Mybase;
-template class std::map<StdMap1303010, StdMap1303010>;
-template Tree1303010::iterator Tree1303010::_Insert_at<const Map1303010::value_type&, Tree1303010::_Nodeptr>(
+template StdMap1303010::Tree::iterator StdMap1303010::Tree::_Insert_at<StdMap1303010::Map::value_type&, StdMap1303010::Tree::_Nodeptr>(
     bool,
-    Tree1303010::_Nodeptr,
-    const Map1303010::value_type&,
-    Tree1303010::_Nodeptr);
+    StdMap1303010::Tree::_Nodeptr,
+    StdMap1303010::Map::value_type&,
+    StdMap1303010::Tree::_Nodeptr);

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfb7f20",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "about 50 variants of the transform copies"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. Three small local transform helpers exist partly because the copies only match when made from a parameter",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "NiAVObject.h and NiAVObject_f09600.h transform families",
+        "named result transform",
+        "member-wise and point copy experiments"
+      ],
+      "still_differs": "frame layout and the order and split of the two world-transform copies",
+      "suspected_cause": "the original transform copy or world accessor shape is not what either shared family models; the inverse callee is not on any shared transform type",
+      "best_similarity": 10.66,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

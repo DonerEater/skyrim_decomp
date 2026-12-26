@@ -1,16 +1,30 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; compared functions from the pinned image; the listing of the caller for the fields of the copied block).
 // Code origin: original reconstruction from pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// No name of the unit was taken from the community headers that the first line records.
 // Labels: v2
-// Function_158afe0, ShaderData_158afe0, Context3331f30_158afe0, Allocator3331f40_158afe0, g_3331f30, g_3331f40: GUESS(low)
+// Function_158afe0, ShaderData_158afe0, Context3331f30_158afe0, Allocator3331f40_158afe0, g_3331f30, g_3331f40, Float4_158afe0, x, y, z, w, unk00, unk10, unk20, unk30, flag1A1, a_arg1, a_arg2, a_slot, a_data, a_flags, a_idx, a_outData, a_count, a1, a2, a3, a_src, dst, slot: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
+// Four floats side by side.
+struct Float4_158afe0
+{
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+// Sixty-four bytes: four vectors of four floats.
 struct ShaderData_158afe0
 {
-    std::uint8_t data[0x40];
+    Float4_158afe0 unk00;  // 00
+    Float4_158afe0 unk10;  // 10
+    Float4_158afe0 unk20;  // 20
+    Float4_158afe0 unk30;  // 30
 };
 static_assert(sizeof(ShaderData_158afe0) == 0x40, "ShaderData_158afe0 size");
 

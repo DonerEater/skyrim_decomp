@@ -2,14 +2,19 @@
 // Code origin: the helpers SetSize and SetAt and the compared grow-and-store function are adapted from the
 // sibling array template listed below; stand-in types and other names are ours. Stamped as a twin of exemplar 0x1c9540 (unmapped/support/FreeFunction_1c9540).
 // Labels: v2
-// Functionf6a790, Arrayf6a790, Functioneac790, Functioneaca30, vftable, base, maxSize, size, elemCount, growBy: GUESS(low)
+// Functionf6a790, Arrayf6a790, Functioneac790, Functioneaca30, base, maxSize, size, elemCount, growBy: GUESS(low)
+// a_memory: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <cstddef>
 
+void  Functioneaca30(void* a_memory);
+
 struct Arrayf6a790
 {
-    void*         vftable;   // 00
+    // Frees the slot array.
+    virtual ~Arrayf6a790() { Functioneaca30(base); }  // 00
+
     void**        base;      // 08
     std::uint16_t maxSize;   // 10
     std::uint16_t size;      // 12
@@ -18,7 +23,5 @@ struct Arrayf6a790
 };
 
 void* Functioneac790(std::size_t a_size);
-
-void  Functioneaca30(void* a_memory);
 
 std::uint32_t Functionf6a790(Arrayf6a790* a_this, std::uint32_t a_index, void* const& a_element);

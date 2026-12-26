@@ -1,17 +1,21 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names; the image's run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
 // TESObjectCELL, TESObjectCELL::Function4494c0, TESObjectCELL::~TESObjectCELL, TESObjectCELL::ClearData, TESObjectCELL::Load, TESObjectCELL::CreateDuplicateForm, TESObjectCELL::FindInFileFast, TESObjectCELL::SaveGame, TESObjectCELL::LoadGame, TESObjectCELL::Revert, TESObjectCELL::InitItemImpl, TESObjectCELL::GetFormDetailedString, TESObjectCELL::SetAltered, TESObjectCELL::BelongsInGroup, TESObjectCELL::CreateGroupData, TESObjectCELL::GetFormEditorID, TESObjectCELL::SetFormEditorID, TESObjectCELL::IsParentForm, TESObjectCELL::IsFormTypeChild: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CellInfoNode, CellInfoSeed, TESObjectCELL::FillInfo: CRASHLOGGER_PDB(59818@2026.10.24); the decorated names are the PDB's
+// CellInfoNode, CellInfoSeed, TESObjectCELL::FillInfo: GUESS(low); the CrashLogger PDB tables (59818@2026.10.24, reconstruction/generated/crashlogger_pdb) hold none of these names
+// BGSAIWorldLocationInteriorCell: EXE_RTTI; the image's name of CellInfoNode
 // CellInfoNode::owner, CellInfoNode::info, CellInfoSeed::x, CellInfoSeed::y, CellInfoSeed::z: GUESS(low); offsets and the twelve-byte seed are read from the listing
-// CellInfoNodeManager31e7780, CellInfoNodeManager31e7780::~CellInfoNodeManager31e7780, CellInfoNodeManager31e7780::AcquireNode, g_cellInfoNodeManager31e7780: GUESS(low); the singleton at 0x31e7780 and its virtual slot are read from the listing
+// g_interiorCellCreator_31e7780: GUESS(low); unmapped/support/FreeFunction_454a40.cpp registers the maker of interior cell locations there
+// IBSTCreator: from bssystem/AutoRegisterFactory.h, labelled there; IAIWorldLocation: from skyrim/ai/IAIWorldLocation.h, labelled there
 // unknown20: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
+#include "../../bssystem/AutoRegisterFactory.h"
+#include "../../skyrim/ai/IAIWorldLocation.h"
 
 struct CellInfoNode;
 
@@ -24,23 +28,19 @@ struct CellInfoSeed
 };
 static_assert(sizeof(CellInfoSeed) == 0xC, "seed size");
 
-struct CellInfoNode
+// The package location of an interior cell. Its base IAIWorldLocation holds only the pointer to the virtual functions.
+struct CellInfoNode : public IAIWorldLocation
 {
 public:
-    std::uint64_t unkAD00;  // AD00
     void*        owner;  // 08
     void*        info;   // 10
 };
 static_assert(offsetof(CellInfoNode, info) == 0x10, "info offset");
+// The class the image's run-time type information names BGSAIWorldLocationInteriorCell. The accepted symbol of 0x4494c0 holds the name CellInfoNode, so the class keeps it.
+using BGSAIWorldLocationInteriorCell = CellInfoNode;
 
-class CellInfoNodeManager31e7780
-{
-public:
-    virtual ~CellInfoNodeManager31e7780();  // 00
-    virtual CellInfoNode* AcquireNode();    // 08
-};
-
-extern CellInfoNodeManager31e7780* g_cellInfoNodeManager31e7780;
+// Makes the locations of interior cells; 0x454a40 registers it.
+extern IBSTCreator<IAIWorldLocation>* g_interiorCellCreator_31e7780;  // 0x31e7780
 
 class TESObjectCELL : public TESForm
 {

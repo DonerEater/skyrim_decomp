@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x991a30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Scope and declaration order of the shown flag, static array and key",
+        "Loop signedness, hash helper and entry access forms",
+        "Local copies of the queue strings and several selection forms",
+        "An inline remember helper, which the compiler did not inline"
+      ],
+      "still_differs": "Callee saved assignment is rotated over the whole function, and the target rebuilds the array base in the last unrolled copies, 14 bytes more than ours. It is a free function in a unit named for SendHUDMessage.",
+      "suspected_cause": "Register allocation in an unrolled loop.",
+      "best_similarity": 34.58,
+      "similarity_basis": "aligned matching bytes 333/963 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/991a30.cpp"
+      }
+    }
+  ]
+}

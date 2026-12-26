@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// Function5e8af0, Target5e8af0, reserved, property, g_source5e8af0, g_scale5e8af0, g_previous5e8af0, g_threshold5e8af0, Read5e8af0, Find5e8af0, Bind5e8af0, Set5e8af0: GUESS(low)
+// Function5e8a50, Callee5e8b80, Callee5e8e30, Function5e8af0, Target5e8af0, reserved, property, g_source5e8af0, g_scale5e8af0, g_previous5e8af0, g_threshold5e8af0, Read5e8af0, Find5e8af0, Bind5e8af0, Set5e8af0: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -22,3 +22,10 @@ extern "C" void Bind5e8af0(void**, void**);
 extern "C" void Set5e8af0(void**, float);
 
 void Function5e8af0();
+
+// Not reconstructed here; guess: two more updates of the same kind.
+void Callee5e8b80();
+void Callee5e8e30();
+
+// Runs the three updates one after the other.
+void Function5e8a50();

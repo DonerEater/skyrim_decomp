@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3d31d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an empty argument by reference",
+        "an empty argument by value",
+        "the argument as a parameter"
+      ],
+      "still_differs": "the call is a jump in the target and a normal call here",
+      "suspected_cause": "an empty argument whose address does not block the jump",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

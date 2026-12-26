@@ -1,8 +1,9 @@
-// Source exposure: mixed (CrashLogger PDB declarations and the contributor-owned pack).
+// Source exposure: mixed (CrashLogger PDB declarations; the contributor-owned pack with the pinned image listing).
 // Code origin: original reconstruction written from the pinned image listing; declarations from CrashLogger PDB as labelled.
 // SPDX-License-Identifier: CC0-1.0
-// BSSystemUtility, BSSystemUtility::ctor, BSSystemUtility::unk120, BSSystemUtility::unk121, BSTEventSink, BSTEventSource, BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::lock, BSTEventSource::notifying, BSSpinLock, BSTArray, BSGamepadEvent, BSSystemEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArrayAllocator, BSTArrayAllocator::data, BSTArrayAllocator::capacity, BSTArraySize, BSTArraySize::size, BSTArraySize::unk04, BSSpinLock::owningThread, BSSpinLock::lockCount, BSSystemUtility::unk60, BSSystemUtility::unkE0, BSSystemUtility::unkE8, BSSystemUtility::unkF0, BSSystemUtility::unkF8, BSSystemUtility::unk100, BSSystemUtility::unk108, BSSystemUtility::unk110, BSSystemUtility::unk114, BSSystemUtility::unk118, BSSystemUtility::lostFocus, BSSystemUtility::unk11D, BSSystemUtility::unk11E, BSSystemUtility::unk11F: GUESS(low)
+// BSSystemUtility, BSSystemUtility::BSSystemUtility, BSSystemUtility::unk120, BSSystemUtility::unk121, BSTEventSink, BSTEventSource, BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::lock, BSTEventSource::notifying, BSSpinLock, BSTArray, BSGamepadEvent, BSSystemEvent: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTArrayAllocator, BSTArrayAllocator::data, BSTArrayAllocator::capacity, BSTArraySize, BSTArraySize::size, BSTArraySize::unk04, BSSpinLock::owningThread, BSSpinLock::lockCount, BSSystemUtility::initString, BSSystemUtility::unkE0, BSSystemUtility::unkE8, BSSystemUtility::unkF0, BSSystemUtility::unkF8, BSSystemUtility::unk100, BSSystemUtility::unk108, BSSystemUtility::unk110, BSSystemUtility::unk114, BSSystemUtility::unk118, BSSystemUtility::lostFocus, BSSystemUtility::unk11D, BSSystemUtility::unk11E, BSSystemUtility::unk11F: GUESS(low)
+// Event, T: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
@@ -59,6 +60,7 @@ template <class Event>
 class BSTEventSource
 {
 public:
+    // No sink is registered and nobody holds the lock.
     BSTEventSource()
         : lock{ 0, 0 }
         , notifying(false)
@@ -80,11 +82,12 @@ class BSSystemUtility
     , public BSTEventSource<BSSystemEvent>
 {
 public:
-    // Initializes event source arrays, clears system state buffers, and sets default flags.
+    // Initializes the bases, clears the 0x80-byte member and sets the initial state fields.
     BSSystemUtility();  // compared: 0x1599550
     ~BSSystemUtility() override;
 
-    char          unk60[0x80];  // 60
+    // A guess: a string of at most 0x7F characters; the constructor empties it.
+    char          initString[0x80];  // 60
     std::uint64_t unkE0;        // E0
     std::uint64_t unkE8;        // E8
     std::uint64_t unkF0;        // F0
@@ -101,7 +104,7 @@ public:
     std::uint8_t  unk120;       // 120
     bool          unk121;       // 121
 };
-static_assert(offsetof(BSSystemUtility, unk60) == 0x60, "BSSystemUtility::unk60 offset");
+static_assert(offsetof(BSSystemUtility, initString) == 0x60, "BSSystemUtility::initString offset");
 static_assert(offsetof(BSSystemUtility, unkE0) == 0xE0, "BSSystemUtility::unkE0 offset");
 static_assert(offsetof(BSSystemUtility, unk110) == 0x110, "BSSystemUtility::unk110 offset");
 static_assert(offsetof(BSSystemUtility, unk114) == 0x114, "BSSystemUtility::unk114 offset");

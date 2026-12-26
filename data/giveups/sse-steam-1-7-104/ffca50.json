@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xffca50",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "match with a byte-flag result local (dropped at the pre-submit screen)"
+      ],
+      "still_differs": "bool result local gives other registers",
+      "suspected_cause": "the shared BSProceduralLightningController.h keeps a parameter block as filler and its IsEqual slot is mis-modelled",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

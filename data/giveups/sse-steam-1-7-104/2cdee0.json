@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2cdee0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: the walk shape of the other cell walker with a tree-update visit",
+        "visit takes the holder by value",
+        "slot typed as a counted pointer and copied into the visit",
+        "walk written as a for loop",
+        "holder default-built then assigned from the slot, result declared first"
+      ],
+      "still_differs": "the draft reloads the held reference after counting it; the registers of two constants differ",
+      "suspected_cause": "how the counted reference is passed to the visit",
+      "best_similarity": 77.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/2cdee0/1"
+      }
+    }
+  ]
+}

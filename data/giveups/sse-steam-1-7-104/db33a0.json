@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdb33a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "length from the end or from strlen, clamped at 0, one return for each case"
+      ],
+      "still_differs": "the original computes the length in the other branch order and passes an unused 0",
+      "suspected_cause": "guess: the clamp is an inline helper with its own parameter",
+      "best_similarity": 58.62,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "not drafted"
+      ],
+      "still_differs": "it needs a clamp to zero just before a test for more than zero, which can never matter",
+      "suspected_cause": "a shared inlined length helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

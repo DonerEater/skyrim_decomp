@@ -5,6 +5,10 @@
 // hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpConstraintListener, hkpConstrainedSystemFilter: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
 // hkpConstrainedSystemFilter::unk50, hkpCollisionFilter::unk30: GUESS(low); offsets from the image, purposes unknown
 // Sharedaa2770::RemoveReference: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpConstraintInstance: EXE_RTTI; only named here
+// hkpConstraintListener::constraintAddedCallback, hkpConstraintListener::constraintRemovedCallback, hkpConstraintListener::constraintDeletedCallback, hkpConstraintListener::constraintViolatedCallback, hkpConstraintListener::constraintBreakingCallback, hkpConstraintListener::constraintRepairedCallback, hkpConstraintBrokenEvent, hkpConstraintRepairedEvent: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_instance, a_event: GUESS(low)
+// hkReferencedObjectInlineView: from bshavok/hkReferencedObjectInlineView.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -65,10 +69,21 @@ public:
     std::uint8_t unk30[0x18];  // 30
 };
 
+class hkpConstraintInstance;
+struct hkpConstraintBrokenEvent;
+struct hkpConstraintRepairedEvent;
+
+// The seven slots of the class's table in the image. The callbacks are only declared.
 class hkpConstraintListener
 {
 public:
-    virtual ~hkpConstraintListener() {}
+    virtual ~hkpConstraintListener() {}  // 00
+    virtual void constraintAddedCallback(hkpConstraintInstance* a_instance);  // 01
+    virtual void constraintRemovedCallback(hkpConstraintInstance* a_instance);  // 02
+    virtual void constraintDeletedCallback(hkpConstraintInstance* a_instance);  // 03
+    virtual void constraintViolatedCallback(hkpConstraintInstance* a_instance);  // 04
+    virtual void constraintBreakingCallback(hkpConstraintBrokenEvent* a_event);  // 05
+    virtual void constraintRepairedCallback(hkpConstraintRepairedEvent* a_event);  // 06
 };
 
 class hkpConstrainedSystemFilter : public hkpCollisionFilter, public hkpConstraintListener

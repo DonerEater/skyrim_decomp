@@ -1,46 +1,30 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; the pinned image listing; through BSSimpleList.h, community declarations, Fallout 4 symbol-file names and sibling sources)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: local stand-ins (no ancestor has a shared header).
-// ProcessLists, ProcessLists::GetCrimeByIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTSingletonSDM: STANDIN GUESS(low)
+// ProcessLists: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::GetCrimeByIndex: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTSingletonSDM::~BSTSingletonSDM, Crime, CrimeListNode, CrimeListNode::item, CrimeListNode::next, CrimeListNode::Empty, ProcessLists::unknown08, ProcessLists::crimeLists, ProcessLists::unknownB8, a_type, a_index: GUESS(low)
+// Crime, ProcessLists::globalCrimes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_type, a_index, ProcessLists::kCrimeTypeCount: GUESS(low); the image does not check the type here
+// ProcessLists::unk000, index, node: GUESS(low)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
+
+#include "../../bscore/BSSimpleList.h"
 
 #include <cstddef>
 #include <cstdint>
 
-class BSTSingletonSDM
-{
-public:
-    virtual ~BSTSingletonSDM() = default;
-};
-
 struct Crime;
 
-struct CrimeListNode
-{
-    bool Empty() const
-    {
-        return !next && !item;
-    }
-
-    Crime* item;          // 00
-    CrimeListNode* next;  // 08
-};
-static_assert(offsetof(CrimeListNode, item) == 0x00, "item offset");
-static_assert(offsetof(CrimeListNode, next) == 0x08, "next offset");
-static_assert(sizeof(CrimeListNode) == 0x10, "CrimeListNode size");
-
-class ProcessLists : public BSTSingletonSDM
+class ProcessLists
 {
 public:
-    Crime* GetCrimeByIndex(std::int32_t a_type, std::uint16_t a_index) const;  // compared: 0x7828c0
+    static constexpr std::uint32_t kCrimeTypeCount = 7;
 
-    std::uint8_t unknown08[0xA8];   // 08
-    CrimeListNode* crimeLists[1];   // B0
-    std::uint8_t unknownB8[0x138];  // B8
+    // The nth crime of one type, or null.
+    Crime* GetCrimeByIndex(std::int32_t a_type, std::uint16_t a_index) const;
+
+    std::uint8_t unk000[0xB0];                            // 000
+    BSSimpleList<Crime*>* globalCrimes[kCrimeTypeCount];  // 0B0
 };
-static_assert(offsetof(ProcessLists, crimeLists) == 0xB0, "crimeLists offset");
-static_assert(sizeof(ProcessLists) == 0x1F0, "ProcessLists size");
+static_assert(offsetof(ProcessLists, globalCrimes) == 0xB0, "ProcessLists::globalCrimes offset");

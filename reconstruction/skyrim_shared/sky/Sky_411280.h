@@ -1,13 +1,20 @@
-// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community headers).
+// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community headers, one name from momusdigital/f4_decomp@ac7151ed, a sibling decompilation, and the locations there that the origin check reports).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer, NiRefObject::IncRefCount as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
+// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer, NiPointer::operator=, NiRefObject::IncRefCount, NiRefObject::DecRefCount, BSTArray::Clear, BSTArray::Elements as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (named by the origin check, not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (named by the origin check, not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (named by the origin check, not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:56 resembles NiPointer::operator= (named by the origin check, not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1425c0000_6_o2.cpp:437 resembles BSTArray::Clear (named by the origin check, not opened for this change; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_4_o2.cpp:563 resembles BSTArray::Elements (named by the origin check, not opened for this change; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sky, Sky::~Sky, Sky::root, Sky::moonsRoot, Sky::auroraRoot, Sky::auroraModel, Sky::atmosphere, Sky::stars, Sky::sun, Sky::clouds, Sky::masser, Sky::secunda, Sky::precip, Sky::currentReferenceEffect, Sky::lastReferenceEffect, Sky::effectController, Sky::storedCloudTextures, Sky::storedWorldMapCloudTextures, Sky::skyStaticRefData, BSMultiBoundNode, NiNode, Atmosphere, Stars, Sun, Clouds, Moon, Precipitation, ReferenceEffect, SkyEffectController, NiTexture, SkyStaticRefData, NiPointer, NiRefObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer::_ptr, NiRefObject::DeleteThis, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Sky::ClearStoredCloudTextures: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AuroraModelHandle, SkyStaticRefArray, BSMultiBoundNodeSub, Clear, Elements, Function20c650, VFunc00, VFunc38, Function418580, Function4199A0, Function418E10, IncRefCount, DecRefCount, m_uiRefCount, unk00, unk0C, unk10, unk28, unk30, unkA8, BSTArrayHeapAllocator::Release: GUESS(low)
 #pragma once
 
@@ -276,7 +283,8 @@ struct SkyStaticRefData
 class Sky
 {
 public:
-    virtual ~Sky();  // compared: 0x411280
+    virtual ~Sky();                   // compared: 0x411280
+    void ClearStoredCloudTextures();  // 0x4187b0, compared in Sky_4187b0.cpp
     void Function418580();
     void Function4199A0();
     void Function418E10(bool a_arg);

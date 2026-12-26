@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing and its run-time type information; community headers through BSUserContent.h).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x5f30a0 ContentReply<Value5f30a0>::ContentReply
 // CI hash: 0x5f30a0 ??0?$ContentReply@UValue5f30a0@@@@QEAA@IPEBDIAEBUValue5f30a0@@@Z
@@ -15,7 +15,7 @@
 // 0x5f3580 ContentReply<Value5f3580>::ContentReply
 // CI hash: 0x5f3580 ??0?$ContentReply@UValue5f3580@@@@QEAA@IPEBDIAEBUValue5f3580@@@Z
 // 0x5f3630 ContentReply<BSPlatform::BSUserContentCollection>::ContentReply
-// CI hash: 0x5f3630 ??0?$ContentReply@UBSUserContentCollection@BSPlatform@@@@QEAA@IPEBDIAEBUBSUserContentCollection@BSPlatform@@@Z
+// CI hash: 0x5f3630 ??0?$ContentReply@VBSUserContentCollection@BSPlatform@@@@QEAA@IPEBDIAEBVBSUserContentCollection@BSPlatform@@@Z
 // 0x5f3b80 ContentReply<Value5f3b80>::ContentReply
 // CI hash: 0x5f3b80 ??0?$ContentReply@UValue5f3b80@@@@QEAA@IPEBDIAEBUValue5f3b80@@@Z
 // Adapted bodies: none.

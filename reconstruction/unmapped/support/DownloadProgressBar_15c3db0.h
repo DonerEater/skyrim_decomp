@@ -1,29 +1,22 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; bscore/MemoryManager.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
-// DownloadProgressBar, DownloadProgressBar::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
-// DownloadProgressBarHeap, Initialize, Allocate, g_DownloadProgressBarHeap, g_DownloadProgressBarHeapState, DownloadProgressBarAllocation, operator new, DownloadProgressBarBounds, left, top, right, bottom, DownloadProgressBarControl, DownloadProgressBarPart, DownloadProgressBarElement, Draw, unknown08, leading, trailing, storage, g_DownloadProgressBarEmpty, DownloadProgressBarTextStorage, text, length, capacity, DownloadProgressBarText, Set, DownloadProgressBarBuffer, DownloadProgressBarCount, DownloadProgressBarList, buffer, count, progress, width, active, caption, items: GUESS(low)
+// DownloadProgressBar, DownloadProgressBar::DownloadProgressBar: CRASHLOGGER_PDB(59818@2026.10.24)
+// DownloadProgressBarAllocation, size, DownloadProgressBarBounds, left, top, right, bottom, DownloadProgressBarControl, DownloadProgressBarPart, DownloadProgressBarElement, Draw, unknown08, leading, trailing, data, g_DownloadProgressBarEmpty, DownloadProgressBarTextStorage, text, length, capacity, DownloadProgressBarText, Set, DownloadProgressBarBuffer, DownloadProgressBarCount, DownloadProgressBarList, buffer, count, progress, width, active, caption, items: GUESS(low)
+// Allocate, Instance, MemoryManager: from bscore/MemoryManager.h, labelled there
+// bounds, id, owner, parent, value: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>
 
-struct DownloadProgressBarHeap
-{
-    void Initialize(unsigned* state);
-    void* Allocate(std::size_t size, unsigned alignment, bool aligned);
-};
-
-extern DownloadProgressBarHeap g_DownloadProgressBarHeap;
-extern unsigned g_DownloadProgressBarHeapState;
+#include "../../bscore/MemoryManager.h"
 
 struct DownloadProgressBarAllocation
 {
+    // Takes the storage of a new object from the game heap.
     static void* operator new(std::size_t size)
     {
-        if (g_DownloadProgressBarHeapState != 2) {
-            g_DownloadProgressBarHeap.Initialize(&g_DownloadProgressBarHeapState);
-        }
-        return g_DownloadProgressBarHeap.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -73,17 +66,21 @@ struct DownloadProgressBarTextStorage
 
 struct DownloadProgressBarText : DownloadProgressBarTextStorage
 {
+    // Starts empty and takes a copy of the text.
     explicit DownloadProgressBarText(const char* value) { Set(value, 0); }
     ~DownloadProgressBarText();
     bool Set(const char* value, unsigned size);
 };
 
+// A guess: the heap allocator half of an engine array, a block and its capacity. The element type is not known.
 struct DownloadProgressBarBuffer
 {
     DownloadProgressBarBuffer();
     ~DownloadProgressBarBuffer();
-    unsigned char storage[0x10];
+    void*    data;      // 00
+    unsigned capacity;  // 08
 };
+static_assert(sizeof(DownloadProgressBarBuffer) == 0x10, "DownloadProgressBarBuffer size");
 
 struct DownloadProgressBarCount
 {

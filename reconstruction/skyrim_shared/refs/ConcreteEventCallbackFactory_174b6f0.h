@@ -5,15 +5,13 @@
 // UnregisterFactory, Unk_01, Unk_02, GetNext, SetNext, a_factory, a_next: GUESS(low); the next pair is named after what the list walk at 0x2feb00 does with it
 #pragma once
 
-// The callbacks are local to their own source files in the game; only their names are needed here.
-namespace
-{
+// The callbacks are local to their own source files in the game; only their names are needed here. They are declared at
+// global scope, because an unnamed namespace would put a value made from the source path into the symbol names.
 class SceneActionResultsCallBack;
 class ScenePhaseResultsCallBack;
 class SceneResultsCallBack;
 class StageItemFinishedCallback;
 class TopicResultCallBack;
-}
 
 namespace REFREventCallbacks
 {

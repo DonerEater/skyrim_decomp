@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4966e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "switched over five step tables with an inline pick",
+        "read each setting through an accessor inside both branches and carried the fallback from the top",
+        "kept the fallback in one local shared by all cases and updated it through a reference",
+        "chose the picked number and the fallback with two conditional expressions",
+        "advanced a step pointer after reading both numbers",
+        "copied each step and reset the picked number when the amount passed the limit"
+      ],
+      "still_differs": "the draft is 24 bytes longer; the five table searches branch in another way",
+      "suspected_cause": "the helper that picks a step from a table",
+      "best_similarity": 52.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/4966e0/1"
+      }
+    }
+  ]
+}

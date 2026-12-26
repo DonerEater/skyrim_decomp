@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x766cf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 45 variants of accessors, storage shapes, guards, helpers and const or static forms"
+      ],
+      "still_differs": "Only which of two saved registers holds the object and which the saved memory context. Best: 280 of 280 bytes long, no usable score (code-byte-mismatch)",
+      "suspected_cause": "not recorded; the same fix should solve 0x765350",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

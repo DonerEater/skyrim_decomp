@@ -9,6 +9,7 @@
 // ScaleLanes, a_vector, a_scale, i: GUESS(low)
 // kVersionLengthScale, kOldLengthScale: from bshavok/bhkPlaneShape_10b1730.h, labelled there
 // bhkConvexShape, bhkConvexShapeCinfo, a_stream: from bshavok/bhkConvexTransformShape_10acb20.h, labelled there
+// SaveBinary: from bshavok/bhkConvexTransformShape_10acb20.h, labelled there
 // SwapEndian, NiStream, hkVector4: from bshavok/bhkOrientHingedBodyAction_10c07b0.h, bshavok/bhkRigidBody.h and bshavok/hkVector4.h, labelled there
 // a_created: GUESS(low)
 #pragma once
@@ -33,5 +34,6 @@ class bhkTriangleShape : public bhkConvexShape
 {
 public:
     void LoadBinary(NiStream& a_stream) override;             // 18, compared: 0x10b21a0
+    void SaveBinary(NiStream& a_stream) override;             // 1B, compared: 0x10b22a0
     bhkTriangleShapeCinfo* Unk_2F(bool& a_created) override;  // 2F
 };

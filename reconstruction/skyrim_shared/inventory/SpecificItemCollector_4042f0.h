@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing and declarations only; no Havok SDK source was used; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // SpecificItemCollector, hkpClosestRayHitCollector, hkpRayHitCollector: EXE_RTTI
-// hkpClosestRayHitCollector::AddRayHit, hkpCdBody, parent, hkpCollidable, broadPhaseHandle, hkpTypedBroadPhaseHandle, collisionFilterInfo: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpClosestRayHitCollector::AddRayHit, hkpCdBody, parent, hkpCollidable, broadPhaseHandle, hkpTypedBroadPhaseHandle, type, ownerOffset, objectQualityType, forceCollideOntoPpu, shapeSizeOnSpu, collisionFilterInfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // SpecificItemCollector::AddRayHit, hkpShapeRayCastCollectorOutput, hitFraction, CFilter, filter: CRASHLOGGER_PDB(59818@2026.10.24)
 // minHitFraction: SYMBOLS(fo4-pdb)
 // GetRootCollidable, unk00, unk08, unk0C, unk14, unk24, unk28, unk2D, unk78: GUESS(low)
@@ -34,7 +34,11 @@ struct hkpTypedBroadPhaseHandle
     // 00
     std::uint32_t unk00;
     // 04
-    std::uint32_t unk04;
+    std::int8_t type;
+    // 05
+    std::int8_t ownerOffset;
+    // 06
+    std::int8_t objectQualityType;
     // 08
     CFilter collisionFilterInfo;
 };
@@ -42,10 +46,17 @@ struct hkpTypedBroadPhaseHandle
 struct hkpCollidable : hkpCdBody
 {
     // 20
-    std::uint32_t unk20;
+    std::int8_t ownerOffset;
+    // 21
+    std::uint8_t forceCollideOntoPpu;
+    // 22
+    std::uint16_t shapeSizeOnSpu;
     // 24
     hkpTypedBroadPhaseHandle broadPhaseHandle;
 };
+
+static_assert(0x0C == sizeof(hkpTypedBroadPhaseHandle), "handle keeps its filter at 0x8");
+static_assert(0x30 == sizeof(hkpCollidable), "collidable ends with its handle here");
 
 inline const hkpCollidable* hkpCdBody::GetRootCollidable() const
 {

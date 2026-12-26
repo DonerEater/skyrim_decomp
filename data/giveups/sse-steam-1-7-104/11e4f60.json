@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11e4f60",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "about 36 variants",
+        "the callee marked as not aliasing (right size, one address encoding left, not kept)"
+      ],
+      "still_differs": "The kept version is longer because output values are read again. Best: 467 of 434 bytes long, no score",
+      "suspected_cause": "the original compiler knew the body of 0x11dfdd0; retry once that is compared",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

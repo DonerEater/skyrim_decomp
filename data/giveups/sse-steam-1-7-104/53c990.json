@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x53c990",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "table walk queuing matching quests on one of two arrays",
+        "flag bit fields and a found flag in the first slot search",
+        "plain flag word and the request matching its own quest",
+        "queue choice through two quest accessors",
+        "second append as its own instantiation",
+        "walk end set before its position and the id test written as a negation",
+        "first slot search as a for loop with a selected step"
+      ],
+      "still_differs": "same size in the closest form; the search flag uses another register and one compare is turned round",
+      "suspected_cause": "the helper that finds the first used slot",
+      "best_similarity": 82.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/53c990/1"
+      }
+    }
+  ]
+}

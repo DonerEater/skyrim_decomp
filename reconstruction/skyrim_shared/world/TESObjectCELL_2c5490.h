@@ -2,6 +2,9 @@
 // Code origin: adapted in part; the body of TESObjectCELL::LoadTempDataImpl follows the shape of the sibling function cited below; the navmesh step, the thread-local flags and every name are reconstructed from the pinned image listing.
 // Adapted bodies: TESObjectCELL::LoadTempDataImpl, body shape adapted from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:18066 (CC0-1.0): the same header checks, the record loop over cell child types and the temporary group skip; no name was taken from it.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:18066 (cell temporary data load, first line of the function, body ends at line 18151; body shape adapted, no name taken; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_f_f4.cpp:150 resembles IsBitSet (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f80000_d_f4.cpp:205 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // body shape (cell temporary data load; body adapted, name not taken from it): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // TESObjectCELL::LoadTempDataImpl, TESFile::SeekNextForm, TESFile::NextGroup, TESDataHandler::ConstructObject, BSTArrayHeapAllocator::BSTArrayHeapAllocator: CRASHLOGGER_PDB(59818@2026.10.24)

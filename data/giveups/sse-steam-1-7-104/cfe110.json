@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcfe110",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "GString::assign on the shared GString.h with HeapType and GStringDH added there (matches; 59 local dependents still match)"
+      ],
+      "still_differs": "matches locally; withdrawn because the GString.h edit makes the PR bot recheck 15 accepted Scaleform functions that already fail on its hosts before the change",
+      "suspected_cause": "a bot-side failure of those Scaleform dependents; resubmit with the GString.h edit once they verify on the bot's hosts",
+      "best_similarity": 100.0,
+      "similarity_basis": "local byte match, not shipped",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

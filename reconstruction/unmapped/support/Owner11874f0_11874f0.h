@@ -1,52 +1,29 @@
-// Source exposure: mixed (the pinned image listing; through MemoryContextImpl_d7d810.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers; names from the included unmapped/support/Owner1187470_1187470.h and bscore/MemoryContextImpl_d7d810.h, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Stamped as a twin of 0x1187370 (unmapped/support/Owner1187370_1187370): source copied, the class names replaced.
-// GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included header
-// GRefCountImplCore: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included header
-// GRefCountImplCore::refCount, g_globalHeap3275ae0: GUESS(low); declared in the included header
-// Owner11874f0, Element11874f0, ElementPtr11874f0, Release, data, count, element: GUESS(low) STANDIN; classes unknown, only what the destructor uses is declared
+// Code origin: twin of 0x1187470 (unmapped/support/Owner1187470_1187470): source copied, the class name replaced; it refers to the element class declared there.
+// Adapted bodies: ~Owner11874f0, from ~Owner1187470 in unmapped/support/Owner1187470_1187470.cpp, which names the CommonLibSSE-NG body it follows.
+// Owner11874f0: GUESS(low) STANDIN; a second Scaleform array of counted pointers, of which only the destructor is compared
+// data, size, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there data and size are members of GArrayDataBase, and capacity is one of its policy, GArrayDefaultPolicy
+// Element1187470, DestructArray: from unmapped/support/Owner1187470_1187470.h, labelled there
+// GPtr, GMemoryHeap::Free, g_globalHeap3275ae0: from bscore/MemoryContextImpl_d7d810.h, labelled there
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/MemoryContextImpl_d7d810.h"
+#include "Owner1187470_1187470.h"
 
-// A counted object; the base brings the count at 0x08 and the virtual destructor.
-class Element11874f0 : public GRefCountImplCore
-{
-public:
-    // Drops one count and deletes the object when none is left.
-    void Release()
-    {
-        // volatile: the interlocked intrinsics take a volatile long pointer
-        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {
-            delete this;
-        }
-    }
-};
-
-// Counted pointer whose destructor drops one count of the held object.
-struct ElementPtr11874f0
-{
-    // Drops one count of the held object.
-    ~ElementPtr11874f0()
-    {
-        if (element) {
-            element->Release();
-        }
-    }
-
-    Element11874f0* element;  // 00
-};
-
-// An array of counted pointers.
+// Another growable array of counted pointers. What sets it apart from Owner1187470 is not visible in its destructor.
 class Owner11874f0
 {
 public:
-    // Destroys the elements from the last to the first, then returns the storage to the global heap.
-    ~Owner11874f0();
+    // Destroys the pointers, the last one first, which releases what they hold, and frees their memory.
+    ~Owner11874f0();  // compared: 0x11874f0
 
-    ElementPtr11874f0* data;  // 00
-    std::uint64_t count;      // 08
+    GPtr<Element1187470>* data;  // 00
+    std::uint64_t size;          // 08
+    std::uint64_t capacity;      // 10
 };
+static_assert(offsetof(Owner11874f0, size) == 0x08, "Owner11874f0::size offset");
+static_assert(sizeof(Owner11874f0) == 0x18, "Owner11874f0 size");

@@ -30,4 +30,5 @@ static_assert(offsetof(Pool245d60, freeIndex) == 0x600, "freeIndex offset");
 
 void Functioneb1100(void* a_str);
 
-void Function245d60(Pool245d60* a_this, Entry245d60* a_entry);  // compared: 0x245d60
+// nothrow: the exception data of 0x2454a0, a caller, treats this call as one that cannot throw; the spelling is a guess
+__declspec(nothrow) void Function245d60(Pool245d60* a_this, Entry245d60* a_entry);  // compared: 0x245d60

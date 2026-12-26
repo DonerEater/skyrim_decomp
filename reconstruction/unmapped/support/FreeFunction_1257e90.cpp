@@ -6,7 +6,7 @@
 // CI hash: 0x1257e90 ?Function1257e90@@YAXPEAUOwner1257d20@@@Z
 #include "FreeFunction_1257e90.h"
 
-// Forwards the call to the child object when there is one.
+// Forwards the call to the child object. Does nothing when there is none.
 void Function1257e90(Owner1257d20* a_self)
 {
     if (a_self->unk40) {

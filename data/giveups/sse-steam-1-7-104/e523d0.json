@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe523d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "read-only and selectable flags tested through inline getters; 0 or the end passed to the cursor setter"
+      ],
+      "still_differs": "the original tests the two flags again before the call; the draft joins the tests",
+      "suspected_cause": "guess: a nested inline helper that decides about the selection",
+      "best_similarity": 37.78,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

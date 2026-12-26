@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MarketplaceEvent, MarketplaceEvent::MARKETPLACE_EVENT_TYPE, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT, MarketplaceEvent::MarketplaceEventDetail: EXE_RTTI; the names only, out of the names of bound functions
-// CreationInfo, HasId, a_id, unk00, contentId, unk90, unkB0, unkB8, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, kEvent_5, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
+// CreationInfo, HasId, a_id, unk00, contentId, unk90, unkB0, unkB8, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, kNotSet, contents, kEvent_5, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,6 +18,8 @@
 class CreationInfo
 {
 public:
+    static constexpr std::uint64_t kNotSet = static_cast<std::uint64_t>(-1);
+
     CreationInfo(const CreationInfo& a_other);             // callee at 0x11e4b0
     CreationInfo& operator=(const CreationInfo& a_other);  // callee at 0x15bd0a0
     ~CreationInfo();                                       // callee at 0x15bdb80
@@ -35,9 +37,13 @@ public:
     bool            unkE1;        // E1
     std::uint8_t    unkE2[0x03];  // E2
     bool            unkE5;        // E5
-    std::uint8_t    unkE6[0x8A];  // E6
+    std::uint8_t    unkE6[0x1A];  // E6
+    std::uint64_t   unk100;       // 100, used when unk108 is not set
+    std::uint64_t   unk108;       // 108, kNotSet when there is none
+    std::uint8_t    unk110[0x60]; // 110
 };
 static_assert(offsetof(CreationInfo, contentId) == 0x80, "CreationInfo::contentId");
+static_assert(offsetof(CreationInfo, unk100) == 0x100, "CreationInfo::unk100");
 static_assert(sizeof(CreationInfo) == 0x170, "CreationInfo size");
 
 // Guess from the names: what the online store tells the menu. It stands here because all its users need the content too.
@@ -58,11 +64,12 @@ namespace MarketplaceEvent
         kResult_Success = 0
     };
 
-    // One value that comes with an event. Which member is meant depends on the event; only the two used here are listed.
+    // One value that comes with an event. Which member is meant depends on the event; only the three used here are listed.
     union MarketplaceEventDetail
     {
-        const CreationsString*    id;     // 00
-        std::vector<std::string>* names;  // 00
+        const CreationsString*      id;        // 00
+        std::vector<std::string>*   names;     // 00
+        std::vector<CreationInfo*>* contents;  // 00
     };
     static_assert(sizeof(MarketplaceEventDetail) == 0x08, "one pointer");
 }

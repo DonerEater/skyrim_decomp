@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb0a580",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "writing the three numbers of a leg through a reference, through a pointer and by index",
+        "a reset member of the leg, a constructor of the leg, and an assignment from an empty leg",
+        "the flags before, between and after the numbers, plain and through a wrapper type"
+      ],
+      "still_differs": "In the loop that resets the legs, three stores to one leg come in another order; everything else agrees.",
+      "suspected_cause": "A leg type whose members are set by an inline function of the engine that is not known yet.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

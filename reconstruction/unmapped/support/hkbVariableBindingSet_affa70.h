@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; compared functions from the pinned image; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // hkbVariableBindingSet, hkbVariableBindingSet::findBindingByMemberPath: CRASHLOGGER_PDB(59818@2026.10.24)
-// Binding, BindingArray, hkStringCompare, fields: GUESS(low)
+// Binding, BindingArray, hkStringCompare, fields, IsMemberBound, a_bindingSet, a_memberPath: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -44,3 +44,9 @@ public:
     BindingArray bindings;     // 10
 };
 static_assert(offsetof(hkbVariableBindingSet, bindings) == 0x10, "bindings offset");
+
+// Whether a variable of the behavior graph sets the member of this path.
+inline bool IsMemberBound(hkbVariableBindingSet* a_bindingSet, const char* a_memberPath)
+{
+    return a_bindingSet && a_bindingSet->findBindingByMemberPath(a_memberPath);
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1428bc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "copy assignment of a growing vector of pointers",
+        "integers, enums and small structs of eight bytes as the item"
+      ],
+      "still_differs": "the two copy loops step both pointers in the candidate; the target steps one and reaches the other from it",
+      "suspected_cause": "guess: the items have their own inline copy constructor",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

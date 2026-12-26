@@ -1,4 +1,5 @@
 // Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Code origin: community declarations; the layout and the compared functions from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only class names, base chain,
 // slot order and sizes are claimed.
@@ -26,6 +27,9 @@ static_assert(sizeof(BaseFormComponent) == 0x8, "layout");
 // BGSListForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque, only used by pointer
 class BGSListForm;
 
+// TESFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque here, declared in skyrim_shared/forms/TESFile.h
+class TESFile;
+
 // BGSOverridePackCollection: EXE_RTTI; class name and base from the image RTTI, 4 primary vftable slots
 // sizeof BGSOverridePackCollection 0x28: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
 class BGSOverridePackCollection : public ::BaseFormComponent
@@ -41,6 +45,9 @@ public:
 	void ClearDataComponent() override;  // 02
 	// BGSOverridePackCollection::CopyComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 3, target 0x1dab00, inherited name
 	void CopyComponent() override;  // 03
+
+	// BGSOverridePackCollection::LoadChunk, a_file: GUESS(low); reads the form number of one override list from the current chunk
+	void LoadChunk(TESFile* a_file);  // compared: 0x1dab60
 
 		// spectatorOverRidePackList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 	BGSListForm* spectatorOverRidePackList;  // 08

@@ -1,16 +1,20 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing; community declarations and sibling symbol-file names through the included header).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; sibling symbol-file names; CrashLogger PDB names; community declarations through the included header; the Fallout 4 sibling (f4_decomp) was read for the slot order, which the image confirms).
 // Code origin: original; the slot count is the length of the class's vftable in the image, the allocation path follows reconstruction/bscore/IOManager.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IProcedure: EXE_RTTI STANDIN
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot30, a_size: GUESS(low)
+// InitExecState, InitActorAnimPose, Process: SYMBOLS(tesv-2013-map) SYMBOLS(fo4-pdb); the slots of BGSProcedureUnlock, BGSProcedureFind and BGSProcedureHover that hold their functions of these names
+// BGSProcessContext: CRASHLOGGER_PDB(59818@2026.10.24)
+// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot10, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21, Slot22, Slot23, Slot24, Slot25, Slot26, Slot27, Slot28, Slot29, Slot30, a_size: GUESS(low)
 #pragma once
 
 #include "../../bscore/MemoryManager.h"
 #include <cstddef>
 #include <cstdint>
 
-// The interface of package procedures. Its vftable has 31 slots (0 to 30). Slot 17 is the one the
-// procedures' matched Slot17 functions override; the others are declared only to give it its place.
+class BGSProcessContext;
+
+// The interface of package procedures. Its vftable has 31 slots (0 to 30). The named slots and
+// slot 17 are the ones that matched functions override; the others are declared only to give them their places.
 // guess: they are declared without `= 0`, although several are pure in the image, because the
 // overriding classes are not modelled yet.
 class IProcedure
@@ -31,10 +35,10 @@ public:
     virtual void Slot06();  // 06
     virtual void Slot07();  // 07
     virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
+    virtual void InitExecState(BGSProcessContext& a_context);  // 09
     virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
+    virtual void InitActorAnimPose(BGSProcessContext& a_context);  // 11
+    virtual void Process(BGSProcessContext& a_context);  // 12
     virtual void Slot13();  // 13
     virtual void Slot14();  // 14
     virtual void Slot15();  // 15

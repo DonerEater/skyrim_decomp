@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x65c730",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "walk over counted actor pointers with erase",
+        "shared counted pointer template for the entries",
+        "end of the array written with a branch"
+      ],
+      "still_differs": "the draft is 18 bytes longer; it saves its registers in another way",
+      "suspected_cause": "the type of the entries and how the erase takes them",
+      "best_similarity": 65.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/65c730/1"
+      }
+    }
+  ]
+}

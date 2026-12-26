@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x31edf0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "5 variants",
+        "no-throw marks and hand-written iterator copies (later removed)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The code passes; a clean rerun without local hints was never finished, and the function belongs to the data handler class, not the assigned one",
+      "suspected_cause": "not recorded",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "typed key probe",
+        "declaration order",
+        "parameter versus local key",
+        "separate versus reused parent cursor"
+      ],
+      "still_differs": "the target passes the material variable itself by reference as the insert key; with a typed key a key/value slot swap and a register swap remain",
+      "suspected_cause": "the insert callee's key is declared as an untyped pointer reference in its shared placeholder",
+      "best_similarity": 69.47,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

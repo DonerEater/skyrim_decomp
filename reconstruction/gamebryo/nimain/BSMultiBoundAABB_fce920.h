@@ -1,5 +1,5 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// the compared functions from the pinned image).
+// the compared functions from the pinned image; an F4 sibling body the origin check flagged as similar, not opened).
 // Code origin: declarations generated from a tools/skeleton.py skeleton and extended by hand from the local listings; names follow the community headers.
 // BSMultiBoundAABB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSMultiBoundShape: STANDIN EXE_RTTI
@@ -7,6 +7,7 @@
 // unknown10, unknown18, unknown28, unknown38: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundAABB::RegisterStreamables, BSMultiBoundAABB::SetCenter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, the bodies are written from the target listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (found by a similarity scan; that file was not opened for this header's changes and nothing was adapted from it; CC0-1.0)
 // RegisterStreamablesBase: GUESS(low); address 0xfe4f30, takes the object and the stream and returns a byte that RegisterStreamables turns into a bool
 #pragma once
 
@@ -110,9 +111,12 @@ static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 // NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LoadTriple: GUESS(low); member loader called on the two NiPoint3 members, stream as second argument, declared not defined
+// NiPoint3::NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's default constructor leaves the members at their 0.0F default initialisers
 class NiPoint3
 {
 public:
+    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
+
     void LoadTriple(NiStream& a_stream);  // 0xedbfb0 (declared only)
 
     float x;  // 00

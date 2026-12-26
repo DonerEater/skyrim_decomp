@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8002d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 56 variants",
+        "the flag set first (shortens the phantom test)"
+      ],
+      "still_differs": "The valid flag is set a few instructions later than in the target. Best: 312 of 312 bytes long, no usable score (code-byte-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

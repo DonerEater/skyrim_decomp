@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8f7360",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "three library spellings of the absolute value and a hand-written one",
+        "precise floating point (clearly wrong)",
+        "clamp helper by value and by reference"
+      ],
+      "still_differs": "The target keeps the absolute-value mask in a saved register across a call, ours loads it again; almost everything else lines up. Best: 670 of 692 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

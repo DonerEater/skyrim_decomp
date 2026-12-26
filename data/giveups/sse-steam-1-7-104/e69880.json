@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe69880",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "initializers",
+        "assignments",
+        "a class for the last three fields",
+        "classes for both groups"
+      ],
+      "still_differs": "the order of the first and the last three fields",
+      "suspected_cause": "the layout of the base classes",
+      "best_similarity": 16.42,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

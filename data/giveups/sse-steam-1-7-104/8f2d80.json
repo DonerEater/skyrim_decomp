@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8f2d80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 25 spellings of the default value in 3 measured runs"
+      ],
+      "still_differs": "the original stores the empty value before the lookup and still returns a new zero",
+      "suspected_cause": "a holder type for the default value",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

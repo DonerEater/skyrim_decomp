@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8269a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "26 spellings in 5 rounds"
+      ],
+      "still_differs": "the original keeps a second stack home slot busy, so it saves two more registers",
+      "suspected_cause": "a small struct passed by value through an inlined helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

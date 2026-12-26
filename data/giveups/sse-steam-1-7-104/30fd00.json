@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x30fd00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "first draft: bucket-map walk with a counted pointer per entry",
+        "following-entry step written as two branches; value copied out before the number",
+        "key given its own class with a written-out copy, taken by value by the hash slot",
+        "hash index computed from the entry's own key; bucket search returns as soon as it finds an entry",
+        "map pointer named before asking for the first entry",
+        "first-entry search written out in the function, reading the map through the world each time",
+        "bucket count read into a local before the first search"
+      ],
+      "still_differs": "same size; other registers in the first bucket search",
+      "suspected_cause": "the declarations of the map walk",
+      "best_similarity": 84.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/30fd00/1"
+      }
+    }
+  ]
+}

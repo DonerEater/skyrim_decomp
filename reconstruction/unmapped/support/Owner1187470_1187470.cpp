@@ -1,19 +1,16 @@
-// Source exposure: mixed (the pinned image listing; through MemoryContextImpl_d7d810.h, CommonLibSSE-NG declarations and CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; community headers; names from the included bscore/MemoryContextImpl_d7d810.h, labelled there; the Fallout 4 sibling, named by the origin check only).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: Stamped as a twin of 0x1187370 (unmapped/support/Owner1187370_1187370): source copied, the class names replaced.
+// Code origin: the array's destructor and DestructArray are adapted from the cited CommonLibSSE-NG bodies and checked against the pinned image listing; the rest is written from that listing.
+// Adapted bodies: ~Owner1187470 from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:26 to 30 (GArrayDataBase::~GArrayDataBase, MIT), DestructArray from include/RE/G/GConstructorMov.h:54 to 60 (GConstructorMov::DestructArray, MIT).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142100000_8_o2.cpp:1460 resembles DestructArray (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0x1187470 Owner1187470::~Owner1187470
 // CI hash: 0x1187470 ??1Owner1187470@@QEAA@XZ
-// Adapted bodies: none.
 #include "Owner1187470_1187470.h"
 
-// Destroys the elements from the last to the first, then returns the storage to the global heap.
+// Destroys the pointers, the last one first, which releases what they hold, and frees their memory.
 Owner1187470::~Owner1187470()
 {
-    ElementPtr1187470* last = data + (count - 1);
-    for (std::uint64_t remaining = count; remaining != 0; --remaining) {
-        last->~ElementPtr1187470();
-        --last;
-    }
+    DestructArray(data, size);
     g_globalHeap3275ae0->Free(data);
 }

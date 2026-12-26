@@ -1,6 +1,8 @@
 // Source exposure: mixed (the pinned image listing; its run-time type information; CommonLibSSE-NG bodies as credited below; names from CommonLibSSE-NG, the CrashLogger PDB and the Fallout 4 program database through the included headers).
 // Code origin: original reconstruction from the pinned image listing; see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x15eeeb0 UI_Manager_15eeeb0::UpdateContent
+// CI hash: 0x15eeeb0 ?UpdateContent@UI_Manager_15eeeb0@@QEAAXPEAVCreationInfo@@@Z
 // 0x15ff0a0 UI_homePage::UpdateContent
 // Adapted bodies: CreationsString::CreationsString(const CreationsString&) and CreationsString::c_str, through CreationsString.h, treated as adapted: shaped like BSStringT (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 and :192, MIT)
 // Recipe: reconstruction/recipes/o2-fpfast.json
@@ -19,4 +21,12 @@ void UI_homePage::UpdateContent(CreationInfo* a_content)
             }
         }
     }
+}
+
+// Gives everything that shows this piece of content the new state of it.
+void UI_Manager_15eeeb0::UpdateContent(CreationInfo* a_content)
+{
+    unk30->Function15c9d80(a_content);
+    homePage->UpdateContent(a_content);
+    unk40->Function15f8750(a_content, false);
 }

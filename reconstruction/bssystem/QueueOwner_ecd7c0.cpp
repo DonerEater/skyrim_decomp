@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing; run-time type information through the included merged header).
+// Source exposure: mixed (the pinned image listing; through EntryDB_246130.h, run-time type information, community headers and a sibling body).
 // Code origin: from the pinned image listing; the merge follows merged bssystem/EntryDB_246130.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

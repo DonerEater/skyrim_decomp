@@ -151,6 +151,15 @@ void Thing::Different() { Compute(); }
         self.write('// Adapted code: Other from Owner/NG src/Thing.cpp (MIT).\n')
         self.assertFalse(next(h for h in self.hits() if h['function'] == 'Thing::Same')['declared'])
 
+    def test_a_header_writes_operator_new_with_a_space(self):
+        for method in ('operatornew', 'operatordelete'):
+            written = method.replace('operator', 'operator ')
+            for name, found in ((written, True), (written.replace(' ', '\n// '), True), (written + 'er', False),
+                                (written + '[]', False)):
+                header = f'// Adapted code: Thing::{name} from Owner/NG src/Thing.cpp (MIT).'
+                with self.subTest(header=header):
+                    self.assertEqual(co.declared(header, 'Owner/NG', 'src/Thing.cpp', method), found)
+
     def test_a_declared_resemblance_that_was_not_opened_is_reported_as_such(self):
         self.write('// Adapted bodies: none known. The origin check reports Thing::Same as similar to Owner/NG@abc1234 '
                    'src/Thing.cpp:2 (MIT); that file was not opened while drafting and nothing was adapted from it.\n')

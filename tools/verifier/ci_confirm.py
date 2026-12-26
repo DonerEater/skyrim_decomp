@@ -35,7 +35,7 @@ import repo_slug
 
 REPOSITORY = repo_slug.current_slug()
 # The compilers .github/workflows/ci-confirm.yml installs. A unit that names another is refused before the dispatch.
-WORKFLOW_TOOLSETS = (toolsets.DEFAULT, toolsets.HAVOK, toolsets.VS2015_U1)
+WORKFLOW_TOOLSETS = (toolsets.DEFAULT, toolsets.HAVOK, toolsets.VS2015_U1, toolsets.VS2005)
 
 
 def command(argv, root, data=None, env=None):

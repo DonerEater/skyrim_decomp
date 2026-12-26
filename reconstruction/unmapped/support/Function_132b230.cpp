@@ -24,9 +24,12 @@ std::int32_t Function_132b230::Function132b230(Array_132b230* a_out)
     }
 
     if (service->Check()) {
-        Dispatch([a_out, &result]() {
-            result = 0;
-            (void)a_out;
+        // On success the callback copies the answer into the output and keeps the status.
+        Dispatch([a_out, &result](std::int32_t a_status, std::uint32_t, const Response_132b230& a_response) {
+            if (a_status == 0) {
+                a_response.CopyTo(a_out);
+                result = a_status;
+            }
         })->Wait();
         return result;
     }

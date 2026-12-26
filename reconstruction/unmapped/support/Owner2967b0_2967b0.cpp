@@ -6,7 +6,8 @@
 // CI hash: 0x2967b0 ?GetGroup@Owner2967b0@@QEAAPEA_KI@Z
 #include "Owner2967b0_2967b0.h"
 
-// guess: gives the group that belongs to a kind number, or null for a kind without one.
+// Each of the kinds Kind28, Kind40 to Kind43 and Kind47 that the switch lists has a member of its own, which is
+// returned; a kind without one gives null. That these are groups of a kind is a guess from the code.
 std::uint64_t* Owner2967b0::GetGroup(std::uint32_t a_kind)
 {
     std::uint64_t* result = nullptr;

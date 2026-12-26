@@ -1,63 +1,30 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
-// Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
-// SPDX-License-Identifier: CC0-1.0
-// BSAnimNotes, BSAnimNotes::RegisterStreamables, NiStream: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObjectBase, AnimNoteEntry, unk08, notes, count: GUESS(low)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; a sibling body named below, found by the origin check after drafting; the pinned image listing; through NiObject.h, community declarations)
+// Code origin: original; written from the pinned image listing, names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/bsanimnote.cpp:81 (similar body: BSAnimNotes::RegisterStreamables, CC0-1.0; found by the origin check after drafting, nothing adapted)
+// BSAnimNotes: EXE_RTTI
+// BSAnimNote, BSAnimNotes::RegisterStreamables: CRASHLOGGER_PDB(59818@2026.10.24)
+// notes, count, a_stream, i, result: GUESS(low); notes and count are the names in BSAnimNotes_f8aab0.h
+// Partial declarations for this unit: other units of this class still keep their own (open R1 work).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class NiStream;
+#include "gamebryo/nimain/NiObject.h"
 
-class AnimNoteEntry
+class BSAnimNote : public NiObject
 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual bool RegisterStreamables(NiStream& a_stream); // 1A (0xD0)
 };
 
-class NiObjectBase
+// The notes attached to an animation.
+class BSAnimNotes : public NiObject
 {
 public:
-    virtual ~NiObjectBase();
-    bool RegisterStreamables(NiStream& a_stream);
+    bool RegisterStreamables(NiStream& a_stream) override;  // 1A
 
-    std::uint64_t unk08; // 08
+    BSAnimNote**  notes;  // 10
+    std::uint16_t count;  // 18
 };
-
-class BSAnimNotes : public NiObjectBase
-{
-public:
-    bool RegisterStreamables(NiStream& a_stream);
-
-    AnimNoteEntry** notes; // 10
-    std::uint16_t count;   // 18
-};
-static_assert(offsetof(BSAnimNotes, notes) == 0x10, "BSAnimNotes::notes offset");
 static_assert(offsetof(BSAnimNotes, count) == 0x18, "BSAnimNotes::count offset");
+static_assert(sizeof(BSAnimNotes) == 0x20, "BSAnimNotes size");

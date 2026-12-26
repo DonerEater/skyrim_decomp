@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2202a8205ee942b4ea2f6dd166e11eacc4c76bc2f9b9870d4fc49b156aaef6a6.json",
+  "versions": [
+    {
+      "sha256": "2202a8205ee942b4ea2f6dd166e11eacc4c76bc2f9b9870d4fc49b156aaef6a6",
+      "base": null,
+      "added": [
+        "?Functionb5d010@@YA?AUhkBool@@PEBUWorldView_b5d010@@PEAVReferenceListb7ae20@@@Z",
+        "?Add@ReferenceListb7ae20@@QEAAXPEAVhkReferencedObject@@@Z"
+      ]
+    }
+  ]
+}

@@ -112,6 +112,10 @@ def switch_entries(data, rva, at):
     return entries if len(entries) > 1 else []
 
 
+# A plain number below this that the image base is added to may be a member offset, not an address in the image.
+LOWEST_PLAIN_RVA = 0x100000
+
+
 def followed_fields(code, rva, tls_size, cases):
     """The fields that only the value of a register tells from plain numbers: the offsets of those that hold a
     thread-local variable's offset in the TLS section (SECREL), and {offset: RVA} of those that hold the RVA of
@@ -122,10 +126,11 @@ def followed_fields(code, rva, tls_size, cases):
     index is a block, and a constant added to a block is such an offset (#3983). The compiler loads that constant
     and the block apart from each other and on more than one path, so the registers are followed along the control
     flow, not down the listing. Per register the state is 'table', 'slot' (address of a table entry), 'block',
-    'image' (the image base), or the set of immediate fields its value may come from. Where paths meet, the sets
+    'image' (the image base), a (field offset, RVA) pair (the address was taken as a plain number and the image
+    base is added to it next, #5327; an image-relative field once that `add` is seen), or the set of immediate fields its value may come from. Where paths meet, the sets
     are joined, a register known on one path only stays known, and of two different kinds the first one found
-    stays. So a register may be taken for a block on a path where it is none. The image base is stricter: it has
-    to be in the register on every path. Values kept on the stack are not followed.
+    stays. So a register may be taken for a block on a path where it is none. The image base and the plain RVA are
+    stricter: each has to be in the register on every path. Values kept on the stack are not followed.
     """
     from iced_x86 import FlowControl, InstructionInfoFactory, Mnemonic, OpAccess, OpKind, Register, RegisterExt
     full, width = RegisterExt.full_register, RegisterExt.size
@@ -134,6 +139,10 @@ def followed_fields(code, rva, tls_size, cases):
     calls = (FlowControl.CALL, FlowControl.INDIRECT_CALL)
     info = InstructionInfoFactory()
     found, entry, by_ip = set(), {}, {ins.ip: (ins, fields) for ins, fields in code}
+    later = {}  # field offset: RVA, of an address the image base is added to after it was loaded
+
+    def strict(value):
+        return value == 'image' or type(value) is tuple
 
     def after(ins, fields, state):
         """The register state after `ins`; adds the fields it proves to `found`."""
@@ -185,6 +194,10 @@ def followed_fields(code, rva, tls_size, cases):
         elif (ins.mnemonic == Mnemonic.LEA and ins.is_ip_rel_memory_operand and ins.ip_rel_memory_address == 0
                 and size == 8):
             new = 'image'
+        elif (ins.mnemonic == Mnemonic.LEA and size == 8 and plain and fields.displacement_size == 4
+                and LOWEST_PLAIN_RVA <= ins.memory_displacement < 1 << 31
+                and 'image' not in (state.get(base), state.get(index))):
+            new = (offset + fields.displacement_offset, ins.memory_displacement)
         out = dict(state)
         for used in info.info(ins).used_registers():
             if used.access in writes:
@@ -202,11 +215,11 @@ def followed_fields(code, rva, tls_size, cases):
             entry[ip] = dict(state)
             return True
         known, changed = entry[ip], False
-        for reg in [reg for reg, value in known.items() if value == 'image' and state.get(reg) != 'image']:
+        for reg in [reg for reg, value in known.items() if strict(value) and state.get(reg) != value]:
             del known[reg]
             changed = True
         for reg, value in state.items():
-            if value == 'image':  # needed on every path, so one path adds nothing
+            if strict(value):  # needed on every path, so one path adds nothing
                 continue
             old = known.get(reg)
             both = isinstance(old, frozenset) and isinstance(value, frozenset)
@@ -230,12 +243,20 @@ def followed_fields(code, rva, tls_size, cases):
                 following.append(ins.near_branch_target)
             following += cases.get(ins.ip, ())
             work += [ip for ip in following if ip in by_ip and meet(ip, state)]
+    for ins, _fields in code:  # after the walk, so only what holds on every path counts
+        if (ins.mnemonic == Mnemonic.ADD and ins.op_count == 2 and ins.op0_kind == ins.op1_kind == OpKind.REGISTER
+                and width(ins.op0_register) == 8):
+            state = entry.get(ins.ip, {})
+            a, b = state.get(full(ins.op0_register)), state.get(full(ins.op1_register))
+            for held, other in ((a, b), (b, a)):
+                if type(held) is tuple and other == 'image':
+                    later[held[0]] = held[1]
     images = {}
     for ins, fields in code:
         held = [entry.get(ins.ip, {}).get(full(reg)) for reg in (ins.memory_base, ins.memory_index)]
         if 'image' in held and fields.displacement_size == 4 and 0 < ins.memory_displacement < 1 << 31:
             images[ins.ip - rva + fields.displacement_offset] = ins.memory_displacement
-    return found, images
+    return found, {**images, **later}
 
 
 def target_section(data, rva, tls_size=None):
@@ -250,6 +271,7 @@ def target_section(data, rva, tls_size=None):
     `[r + index*scale + disp32]`, where disp32 is the table's RVA. A register is taken to hold the
     image base from a rip-relative `lea` of address 0 until it is written, or until a call when it is
     volatile, on every path; a positive disp32 of a memory operand with it as base or index is such a field.
+    So is the disp32 of a `lea` without it whose result has the base added by a later `add` (#5327).
 
     A switch table is read the same way but stands behind the code, inside the function's range (#3514).
     The code ends where the first such table starts. The tables stay exact bytes, and so does the operand

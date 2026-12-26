@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1533870",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "fpfast recipe; countdown while; rot-first loads; data computed early; ternary min"
+      ],
+      "still_differs": "n in ecx vs edx; data rdx vs rcx; hoisted default-n store; rot store chain pulled before pos/vel stores",
+      "suspected_cause": "MSVC scheduler state differs; source shape equivalent",
+      "best_similarity": 58.47,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

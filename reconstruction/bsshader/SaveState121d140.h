@@ -1,14 +1,18 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers).
+// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names, community headers; sibling names through the included headers; sibling symbol-file names through the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSSaveFormBuffer, BSTSmallArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SaveState121d140, Func1, SaveFloat, SaveUInt32, SaveFormData, Unk_02..Unk_0A, Unk40, Entry, SaveGame, Write, data, capacity, ptr, storage, entries, count, unk00, unk04, unk40, unkA4, unkA8, unkB0, unkB4, unkB8: GUESS(low) STANDIN
+// SaveRecord12512b0, records, unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C, unk30: GUESS(low) STANDIN
+// SaveState121d140, Func1, SaveFloat, SaveUInt32, SaveFormData, Unk_02..Unk_0A, Unk40, Entry, SaveGame, data, capacity, ptr, storage, entries, count, unk00, unk04, unk40, unkA4, unkA8, unkB0, unkB4, unkB8: GUESS(low) STANDIN
+// Write: CRASHLOGGER_PDB(59818@2026.10.24); there a method of BSPathingAvoidNode, a name that does not fit this layout, so Entry stays a stand-in
 // ImageSpaceEffectGetHit::Func1: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low); that name does not fit the save-buffer calls or the layout used here, so the class is a stand-in.
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+
+#include "../bscore/BSTArray_ce0a20.h"
 
 class BGSSaveFormBuffer
 {
@@ -28,11 +32,54 @@ public:
     virtual void SaveFormData(void* a_data);
 };
 
+// One of the records of an Unk40.
+struct SaveRecord12512b0
+{
+    void SaveGame(BGSSaveFormBuffer* a_buf) const
+    {
+        a_buf->SaveFloat(unk00);
+        a_buf->SaveFloat(unk04);
+        a_buf->SaveFloat(unk08);
+        a_buf->SaveFloat(unk0C);
+        a_buf->SaveFloat(unk10);
+        a_buf->SaveFloat(unk14);
+        a_buf->SaveFloat(unk18);
+        a_buf->SaveFloat(unk1C);
+        a_buf->SaveFloat(unk20);
+        a_buf->SaveFloat(unk24);
+        a_buf->SaveFloat(unk28);
+        a_buf->SaveFloat(unk2C);
+        a_buf->SaveFloat(unk30);
+    }
+
+    float unk00;  // 00
+    float unk04;  // 04
+    float unk08;  // 08
+    float unk0C;  // 0C
+    float unk10;  // 10
+    float unk14;  // 14
+    float unk18;  // 18
+    float unk1C;  // 1C
+    float unk20;  // 20
+    float unk24;  // 24
+    float unk28;  // 28
+    float unk2C;  // 2C
+    float unk30;  // 30
+};
+static_assert(sizeof(SaveRecord12512b0) == 0x34, "SaveRecord12512b0 size");
+
 class Unk40
 {
 public:
-    void SaveGame(BGSSaveFormBuffer* a_buf);  // callee at 0x12512b0, not compared
-    std::uint8_t unk00[0x30];
+    void SaveGame(BGSSaveFormBuffer* a_buf);  // compared: 0x12512b0
+
+    BSTArray<SaveRecord12512b0, BSTArrayHeapAllocator> records;  // 00
+    float                       unk18;    // 18
+    float                       unk1C;    // 1C
+    float                       unk20;    // 20
+    float                       unk24;    // 24
+    float                       unk28;    // 28
+    float                       unk2C;    // 2C
 };
 static_assert(sizeof(Unk40) == 0x30, "Unk40 size");
 

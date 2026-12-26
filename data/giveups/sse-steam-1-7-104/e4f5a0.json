@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe4f5a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "iterator loop with a found flag and a break after the last line of the paragraph"
+      ],
+      "still_differs": "the order of two set-up statements and the temporary for the line number",
+      "suspected_cause": "guess: another iterator constructor",
+      "best_similarity": 72.08,
+      "similarity_basis": "aligned matching bytes",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

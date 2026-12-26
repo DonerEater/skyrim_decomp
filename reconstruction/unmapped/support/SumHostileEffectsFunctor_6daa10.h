@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // SumHostileEffectsFunctor, SumHostileEffectsFunctor::Func1_140635D60: CRASHLOGGER_PDB(59818@2026.10.24)
 // HostileEffectSetting, HostileActiveEffect, CheckConditions, IsHostile, GetCost, GetMagnitude, actorValue, conditions, baseEffect, totalMagnitude, target10, target18, unk00, unk0C, unkE0: GUESS(low)
+// a_arg, a_arg1, a_arg2, a_effect, base, current, setting: GUESS(low) STANDIN; placeholder names
 #pragma once
 
 #include <cstddef>

@@ -20,7 +20,8 @@ extern const char g_text1b0ae20[];
 extern const char g_text1b0ae38[];
 extern const char g_text1ad26f8[];
 
-// Maps a_id from 1 to 12 to one text each; any other value gives the fallback text.
+// Maps a_id from 1 to 12 to one text each; any other value gives the fallback text. The texts are only declared
+// here, not defined in this repository; what the numbers stand for is not known.
 const char* Owner13d29c0::Function13d29c0(std::uint64_t a_id)
 {
     switch (a_id) {

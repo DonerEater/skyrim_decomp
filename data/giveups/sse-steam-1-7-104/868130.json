@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x868130",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Collector setter and accessor helpers and local aliases for the pick data and cell",
+        "Parameter forms, lock guard forms and early return shapes",
+        "A shape declaration padded to the frame size, not kept"
+      ],
+      "still_differs": "This and the pick data swap two callee saved registers. With the sphere shape at its declared size the frame and unwind data also differ; a variant with invented padding scored 562 of 636 and was not published.",
+      "suspected_cause": "Register allocation tie, plus a sphere shape or stack temporary whose true size is not known.",
+      "best_similarity": 84.91,
+      "similarity_basis": "aligned matching bytes 540/636 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/868130.cpp"
+      }
+    }
+  ]
+}

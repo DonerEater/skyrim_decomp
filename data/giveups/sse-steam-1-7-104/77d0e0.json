@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x77d0e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "the find of the handle array with one result variable, the four lists walked by pointer"
+      ],
+      "still_differs": "the value for a missing actor is set once before the loop over the lists, in the drafts inside it",
+      "suspected_cause": "a guess: another form of the inlined find of the handle array",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

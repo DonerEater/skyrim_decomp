@@ -194,6 +194,16 @@ class ProgressTests(unittest.TestCase):
                          [('prepare', 30), ('review', 70)])
 
 
+class LogLineTests(unittest.TestCase):
+    def test_a_step_line_has_its_time_and_is_written_whole(self):
+        out = mock.Mock()
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(pr_bot.sys, 'stdout', out):
+            pr_bot.Progress(directory, 7, HEAD).begin('review', 3)
+        (line,), = [call.args for call in out.write.call_args_list]
+        self.assertRegex(line, r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d{4} '
+                               rf'progress pr7 {HEAD[:12]} review 0/3 pass=0 fail=0\n$')
+
+
 class FakeAttemptTests(unittest.TestCase):
     """compare_on_host with a fake verifier: progress is visible while attempts are still running."""
 

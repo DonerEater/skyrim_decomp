@@ -1,22 +1,29 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Function12f46b0, Item12f46b0, Helper10d6a0, str38, str48: GUESS(low)
+// Function_10d6a0: declared and labelled in the included header
+// Function12f46b0, Item12f46b0, Text12f46b0, length, unk00, text38, text48: GUESS(low)
 #pragma once
+
+#include "Function_10d6a0.h"
 
 #include <cstddef>
 #include <cstdint>
 
+// A counted text: the merged Function_10d6a0 is its owning pointer, the count follows it.
+struct Text12f46b0 : Function_10d6a0
+{
+    std::uint32_t length;  // 08
+};
+static_assert(sizeof(Text12f46b0) == 0x10, "Text12f46b0 size");
+
 struct Item12f46b0
 {
-    std::uint8_t unk00[0x38];  // 00
-    std::uint8_t str38[0x10];  // 38
-    std::uint8_t str48[0x10];  // 48
+    std::uint64_t unk00[7];  // 00
+    Text12f46b0   text38;    // 38
+    Text12f46b0   text48;    // 48
 };
+static_assert(offsetof(Item12f46b0, text48) == 0x48, "Item12f46b0::text48 offset");
 static_assert(sizeof(Item12f46b0) == 0x58, "Item12f46b0 size");
-static_assert(offsetof(Item12f46b0, str38) == 0x38, "str38 offset");
-static_assert(offsetof(Item12f46b0, str48) == 0x48, "str48 offset");
 
-extern void Helper10d6a0(void* str);  // external: 0x10d6a0
-
-void Function12f46b0(void* unused, Item12f46b0* begin, Item12f46b0* end);
+void Function12f46b0(void* a_allocator, Item12f46b0* a_begin, Item12f46b0* a_end);  // compared: 0x12f46b0

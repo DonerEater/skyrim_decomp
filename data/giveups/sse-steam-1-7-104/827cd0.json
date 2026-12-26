@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x827cd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "spell type test, slot check, attacker lock, skill checker, CreateMagicInventoryItem, AddItem",
+        "the new item as a named local and as an argument"
+      ],
+      "still_differs": "which temporary holds the attacker handle, four to six instructions",
+      "suspected_cause": "guess: the slot check returns through another inline step",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

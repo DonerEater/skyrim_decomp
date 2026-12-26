@@ -29,6 +29,35 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:59 (similar body: NiBound::SetCenterAndRadius)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (similar body: TestBit; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:103 (similar body: NiPoint3::operator+; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:102 (similar body: NiPoint3::operator-; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 (similar body: NiPoint3::operator-; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:112 (similar body: NiPoint3::operator+=; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nihalfspacebv.cpp:176 (similar body: NiPoint3::operator-=; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:113 (similar body: NiPoint3::operator-=; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:105 (similar body: NiPoint3::operator*; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:89 (similar body: NiPoint3::Dot; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140848730.cpp:147 (similar body: NiPoint3::SqrLength; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140860000_9_f2.cpp:901 (similar body: NiPoint3::Length; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_4_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:21 (similar body: NiMatrix3::operator*; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/console/nimatrix3.inl:18 (similar body: NiMatrix3::operator==; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428d0000_9_f2.cpp:279 (similar body: NiTransform::operator*; this body follows CommonLibSSE-NG)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nigeometry_decls.h:262 (similar body: NiBound::SetCenterAndRadius; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ba0000_4_o2.cpp:109 (similar body: NiBound::SetCenterAndRadius; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141cd8b40.cpp:396 (similar body: NiUpdateData::GetFlag; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_7_o2.cpp:588 (similar body: NiUpdateData::SetFlag; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c8d700.cpp:187 (similar body: NiAVObject::operatornew; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_f_f4.cpp:54 (similar body: NiTNewInterface::Deallocate; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_e_f4.cpp:314 (similar body: NiTArray::~NiTArray; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c4ce0.cpp:529 (similar body: NiTArray::GetAt; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:84 (similar body: NiTArray::SetAtGrow; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140118c50.cpp:293 (similar body: NiTArray::SetAtGrow; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:76 (similar body: NiTArray::Add; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c50000_8_f4.cpp:328 (similar body: NiTArray::Add; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b90000_8_f4.cpp:342 (similar body: NiTArray::AddFirstEmpty; reported by the origin check, not opened in this change)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_o2.cpp:231 (similar body: NiTArray::SetAt; reported by the origin check, not opened in this change)
 // Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::{operator+, operator-, operator+=, operator-=, operator*, operator==, Dot, SqrLength, Length} (src/RE/N/NiPoint3.cpp), NiMatrix3::{Transpose, operator*, operator==} (src/RE/N/NiMatrix3.cpp), NiTransform::operator* (src/RE/N/NiTransform.cpp), NiTArray::~NiTArray (include/RE/N/NiTArray.h)
 // Adapted bodies: NiTArray::{Add, SetAtGrow, GetAt, SetAt}, NiTNewInterface::Deallocate, NiPoint3::operator=, NiMatrix3::GetCol, NiBound::SetCenterAndRadius, TestBit (sibling lines above; pins permitted in AGENTS.md, "Keep private inputs private")
 // NiNode, NiAVObject, NiObjectNET, NiObject, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -44,7 +73,9 @@
 // _data, _capacity, _freeIdx, _size, _growthSize, NiBound::center, NiBound::radius, time, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlagByte, GetFlagBit, CloneNode, HasClone, cloneMapCapacity, cloneMapEnd, cloneMapEntries, lodMode: GUESS(low)
 // NiAVObject::CopyMembers, NiNode::CopyMembers: SYMBOLS(fo4-pdb); names permitted by the 2026-11-22 decision in docs/authorizations.md
-// unk10: GUESS(low)
+// NiTimeController::flags, NiTimeController::frequency, NiTimeController::phase, NiTimeController::loKeyTime, NiTimeController::hiKeyTime, NiTimeController::startTime, NiTimeController::lastTime, NiTimeController::weightedLastTime, NiTimeController::scaledTime, NiTimeController::target: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiTimeController::SetTarget, NiTimeController::IsTransformController, NiTimeController::IsVertexController, NiTimeController::ComputeScaledTime, NiTimeController::OnPreDisplay, NiTimeController::IsStreamable, NiTimeController::TargetIsRequiredType, BSFixedString::empty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTimeController::CopyMembers: GUESS(low); the function at 0xef7cf0, named as in gamebryo/nianimation/NiTimeController_ef7cf0.h
 // Transpose, Invert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator+=, NiPoint3::operator-=, NiPoint3::operator*, NiPoint3::operator==, NiPoint3::Dot, NiPoint3::SqrLength, NiPoint3::Length, NiMatrix3::Transpose, NiMatrix3::operator*, NiMatrix3::operator==, NiTransform::operator*, NiTArray::~NiTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTArray::Add, NiTArray::SetAtGrow, NiTArray::GetAt, NiTArray::SetAt, NiTNewInterface::Deallocate, NiBound::SetCenterAndRadius: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -86,6 +117,7 @@ class NiLines;
 class NiNode;
 class NiObject;
 class NiObjectGroup;
+class NiObjectNET;
 class NiParticles;
 class NiRTTI;
 class NiStream;
@@ -166,6 +198,7 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString& a_rhs);
     BSFixedString& operator=(const char* a_rhs);
+    bool empty() const;  // callee at 0xeb1270
 
     const char* _data;  // 00
 };
@@ -414,14 +447,40 @@ static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 class NiTimeController : public NiObject
 {
 public:
-    ~NiTimeController() override;                 // 00
-    virtual void Start(float a_time);             // 25
-    virtual void Stop();                          // 26
-    virtual void Update(NiUpdateData& a_data);    // 27
+    ~NiTimeController() override;                             // 00
+    const NiRTTI* GetRTTI() const override;                   // 02
+    void LoadBinary(NiStream& a_stream) override;             // 18
+    void LinkObject(NiStream& a_stream) override;             // 19
+    bool RegisterStreamables(NiStream& a_stream) override;    // 1A
+    void SaveBinary(NiStream& a_stream) override;             // 1B
+    bool IsEqual(NiObject* a_object) override;                // 1C
+    void ProcessClone(NiCloningProcess& a_cloning) override;  // 1D
+    virtual void Start(float a_time);                         // 25
+    virtual void Stop();                                      // 26
+    virtual void Update(NiUpdateData& a_data);                // 27
+    virtual void SetTarget(NiObjectNET* a_target);            // 28
+    virtual bool IsTransformController() const;               // 29
+    virtual bool IsVertexController() const;                  // 2A
+    virtual float ComputeScaledTime(float a_time);            // 2B
+    virtual void OnPreDisplay();                              // 2C
+    virtual bool IsStreamable() const;                        // 2D
+    virtual bool TargetIsRequiredType() const;                // 2E
 
-    std::uint8_t      unk10[0x30];  // 10
-    NiTimeController* next;         // 40
+    void CopyMembers(NiTimeController* a_dest, NiCloningProcess& a_cloning);  // callee at 0xef7cf0
+
+    std::uint16_t     flags;             // 10
+    float             frequency;         // 14
+    float             phase;             // 18
+    float             loKeyTime;         // 1C
+    float             hiKeyTime;         // 20
+    float             startTime;         // 24
+    float             lastTime;          // 28
+    float             weightedLastTime;  // 2C
+    float             scaledTime;        // 30
+    NiObjectNET*      target;            // 38
+    NiTimeController* next;              // 40
 };
+static_assert(offsetof(NiTimeController, target) == 0x38, "NiTimeController::target offset");
 static_assert(offsetof(NiTimeController, next) == 0x40, "NiTimeController::next offset");
 
 class NiObjectNET : public NiObject
@@ -560,7 +619,7 @@ public:
     void RemoveAll()
     {
         for (std::uint16_t i = 0; i < _freeIdx; ++i) {
-            _data[i] = nullptr;
+            _data[i] = T();
         }
         _freeIdx = 0;
         _size = 0;

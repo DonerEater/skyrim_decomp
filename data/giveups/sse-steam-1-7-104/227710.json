@@ -16,6 +16,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Dereference of the matched GetCellSlot helper result with an early null return: 48 B, 28/53; the allocator indexes through r8 and never saves arg1",
+        "Reordered the index expression to y + x * length: identical codegen, 48 B, 28/53",
+        "Void return, proved by the missing rax setup on the null path: 45 B, 24/53; the compiler then merges the tail call into the null-check branch"
+      ],
+      "still_differs": "The target stores arg1 into r10 before the bounds checks, computes the index through eax and edx, reloads rdx from r10 for the tail call and keeps the null path as a jump to a final ret; every candidate keeps rdx live, indexes through r8 and merges the tail call into the branch",
+      "suspected_cause": "The original source likely forced an early arg1 spill (a different parameter kind or an extra live value across the index computation), which also keeps the tail call unmerged; no honest local spelling reproduced that allocator choice",
+      "best_similarity": 52.8,
+      "similarity_basis": "aligned matching bytes 28/53 (unverified)",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft-history",
+        "ref": "drafts/sse-steam-1-7-104/227710.cpp"
+      }
     }
   ]
 }

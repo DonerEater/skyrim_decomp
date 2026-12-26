@@ -1,4 +1,4 @@
-// Source exposure: mixed (local pinned-image analysis and labelled declarations).
+// Source exposure: mixed (local pinned-image analysis, community declarations, CrashLogger PDB names).
 // Code origin: reconstructed from the local listing and the sources named below.
 // Adapted bodies: BSSpinLock::Lock, BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -9,6 +9,7 @@
 // CI hash: 0x15215b0 ?DrawCollectedLodLandscapeGeometry@BSShaderAccumulator@@QEAAXXZ
 #include "BSShaderAccumulator_15215b0.h"
 
+// Acquires the lock, counting recursion by the owning thread.
 inline void BSSpinLock::Lock(std::uint32_t pauseAttempts)
 {
     std::uint32_t myThreadID = GetCurrentThreadId();
@@ -49,6 +50,7 @@ inline void BSSpinLock::Lock(std::uint32_t pauseAttempts)
     }
 }
 
+// Releases one level of the lock.
 inline void BSSpinLock::Unlock()
 {
     // Order owner check after protected critical-section loads.
@@ -67,11 +69,13 @@ inline void BSSpinLock::Unlock()
     }
 }
 
+// Takes the lock for the guard's lifetime.
 inline RenderLockGuard::RenderLockGuard(BSSpinLock* spinLock) : lock(spinLock)
 {
     lock->Lock();
 }
 
+// Releases the lock.
 inline RenderLockGuard::~RenderLockGuard()
 {
     lock->Unlock();
@@ -88,7 +92,7 @@ void BSShaderAccumulator::DrawCollectedLodLandscapeGeometry()
         BSShaderProperty* prop = geom->shaderProperty;
         RenderLockGuard guard(BSGraphics::GetThreadRenderContextLock());
         // NOTE: original binary passes null as the first argument to BSShader::MakeRenderPass here.
-        BSRenderPass* pass = static_cast<BSShader*>(nullptr)->MakeRenderPass(prop, geom, 0x5C006075u, 0, nullptr);
+        BSRenderPass* pass = BSShader::MakeRenderPass(nullptr, prop, geom, 0x5C006075u, 0, nullptr);
         BSBatchRenderer::SetupAndDrawPass(pass, pass->passEnum, true, 0);
         BSRenderPass::ClearRenderPass(pass);
         geom = (currItem != 0) ? items[--currItem] : nullptr;

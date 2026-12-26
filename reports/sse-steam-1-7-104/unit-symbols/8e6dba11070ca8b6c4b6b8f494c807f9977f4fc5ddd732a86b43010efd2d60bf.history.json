@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8e6dba11070ca8b6c4b6b8f494c807f9977f4fc5ddd732a86b43010efd2d60bf.json",
+  "versions": [
+    {
+      "sha256": "8e6dba11070ca8b6c4b6b8f494c807f9977f4fc5ddd732a86b43010efd2d60bf",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1hkConstraintCinfo@@UEAA@XZ",
+        "??_7hkConstraintCinfo@@6B@",
+        "?Function1091250@hkConstraintCinfo@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

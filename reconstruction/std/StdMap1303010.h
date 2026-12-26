@@ -1,27 +1,19 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original; one more explicit instantiation of the compiler's standard header template. Stamped as a twin of exemplar 0x12b3030 (std/StdMap12b3030).
-// guess: the element type is unknown; StdMap1303010 is a placeholder for it.
-// StdMap1303010, unkPad: GUESS(low) STANDIN
+// Source exposure: binary-analysis (the pinned image listing; the source of 0x12b3030 on main).
+// Code origin: copied from 0x12b3030 (std/StdMap12b3030), one more explicit instantiation of the compiler's standard header template; here the key is an 8-byte id and the value a std::shared_ptr, there both are stand-in structs, and only the compared member is instantiated.
 // SPDX-License-Identifier: CC0-1.0
+// StdMap1303010, StdMap1303010::Map, StdMap1303010::Tree, Owned1303010: GUESS(low)
 #pragma once
 
+#include <cstdint>
 #include <map>
-#include <string.h>
+#include <memory>
 
+// The class behind the shared pointers is not known; this code only holds them.
+struct Owned1303010;
+
+// Only short names for the map and the tree under it; the struct holds no data. guess: the key is an id and the value is a shared pointer.
 struct StdMap1303010
 {
-    int a, b;
-    // guess: only the node size fixes how large the element is
-    unsigned char unkPad[0x4];
+    using Map = std::map<std::uint64_t, std::shared_ptr<Owned1303010>>;
+    using Tree = Map::_Mybase;
 };
-
-// order by object bytes so the struct can key a container without naming members
-inline bool operator<(StdMap1303010 const& l, StdMap1303010 const& r)
-{
-    return memcmp(&l, &r, sizeof(StdMap1303010)) < 0;
-}
-
-inline bool operator==(StdMap1303010 const& l, StdMap1303010 const& r)
-{
-    return memcmp(&l, &r, sizeof(StdMap1303010)) == 0;
-}

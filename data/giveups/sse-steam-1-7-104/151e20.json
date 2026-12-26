@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x151e20",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "first draft: pointer compare-exchange, counted-pointer assignment, then reference transfer",
+        "assignment reads the old pointer first; reference transfer written as a second assignment",
+        "add and drop of a reference share one inline compare-exchange loop",
+        "trial: assignment forced inline, to see whether inlining is the only difference",
+        "counted pointer written as a class template",
+        "trial with forced inline: comparison operands of the assignment exchanged"
+      ],
+      "still_differs": "the draft calls the assignment of the pointer instead of having it in place",
+      "suspected_cause": "why the original compiler placed the assignment in the function",
+      "best_similarity": 36.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/151e20/1"
+      }
+    }
+  ]
+}

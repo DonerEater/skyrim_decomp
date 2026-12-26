@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x31a420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Loop forms, case orders and guard variants",
+        "A heap local, size local and array read helper in the list case",
+        "Several increment forms for the swap loop",
+        "All flag recipes and two permuter runs"
+      ],
+      "still_differs": "Ours keeps the guard saved value in a register for the whole function and pushes one more callee saved register, renaming the rest and growing the frame by 8 bytes; one pointer increment is also scheduled earlier.",
+      "suspected_cause": "Allocation tie between spilling and using an extra callee saved register.",
+      "best_similarity": 55.48,
+      "similarity_basis": "aligned matching bytes 567/1022 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/31a420.cpp"
+      }
+    }
+  ]
+}

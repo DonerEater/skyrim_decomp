@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x223940",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "early draft on gamebryo/nimain/NiAVObject.h with local controller-manager and palette views"
+      ],
+      "still_differs": "longer; a stray frame pointer and the pointer releases do not line up",
+      "suspected_cause": "needs NiPointer with destructor and copy-assignment, BSXFlags, NiControllerManager object palette slots on the shared family",
+      "best_similarity": 39.8,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/223940/1"
+      }
+    }
+  ]
+}

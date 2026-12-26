@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2431c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Declaration order, width and signedness of the result, size and offset values",
+        "Scan and decode loop helper forms and five constructor spellings",
+        "The neighbouring constructor defined out of line in the same unit",
+        "All flag recipes and two permuter runs"
+      ],
+      "still_differs": "Three long lived values rotate between callee saved registers and the result pointer follows; size is 3 bytes short from prefixes and padding only.",
+      "suspected_cause": "Register allocation tie; calls, control flow, stack slots, exception states and funclets agree.",
+      "best_similarity": 72.83,
+      "similarity_basis": "aligned matching bytes 740/1016 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/2431c0.cpp"
+      }
+    }
+  ]
+}

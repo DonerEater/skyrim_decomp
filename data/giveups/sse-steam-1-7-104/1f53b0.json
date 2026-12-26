@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1f53b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "several forms of the loop over the separators that follow a part",
+        "other orders in the comparisons and another form of the text length"
+      ],
+      "still_differs": "the place of the temporaries on the stack and their cleanup",
+      "suspected_cause": "the array may take the text through another inline helper",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

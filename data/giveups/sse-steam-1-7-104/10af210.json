@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10af210",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "an inlined array copy with a counting loop",
+        "other recipes of the project"
+      ],
+      "still_differs": "the target copies the vectors from the other end of the array",
+      "suspected_cause": "guess: a copy helper of the array class that counts down",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

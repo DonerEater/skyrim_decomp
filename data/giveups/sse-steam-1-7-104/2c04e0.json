@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2c04e0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "copy constructor of the counted pointer with the count raised in the body, in the initializer, by way of an assignment and by way of a plain pointer"
+      ],
+      "still_differs": "The target stores the copied pointer a second time after the count goes up; natural copy constructors read it back instead.",
+      "suspected_cause": "The copy probably goes through two layers of the original smart pointer that are not known.",
+      "best_similarity": 0.99,
+      "similarity_basis": "aligned instruction similarity",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

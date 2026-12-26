@@ -1,44 +1,16 @@
-// Source exposure: mixed (pinned image and community-generated names and declarations).
-// Code origin: original typed reconstruction from local observations. Adapted bodies: none.
-// BSBatchRenderer, GeometryGroup, BSRenderPass, NiPoint3, ComputeAlphaGroupDepth, ClearAllRenderPasses, GetNextPassSlotInGroup: CRASHLOGGER_PDB(59818@2026.10.24)
-// FindActivePass, FindNextActivePass, ClearGeometryGroupPasses, PassIndexEntry, DepthGeometry, PointBound, MemoryContextGuard, renderMemoryContext, g_memoryContext, alphaGroupCount, alphaGroups, fields: GUESS(low) STANDIN
-/*
-MIT License
-
-Copyright (c) 2018 Ryan-rsm-McKenzie
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-*/
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources and symbol-file names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
+// BSBatchRenderer, ClearAllRenderPasses, ClearGeometryGroupPasses: CRASHLOGGER_PDB(59818@2026.10.24); GeometryGroup and its members come from the generated header
+// a_group, a_clearGeometryGroups: GUESS(low)
+// The argument of ClearGeometryGroupPasses is a geometry group: OBSERVED; the CrashLogger name makes the function a member of the renderer
 #pragma once
-struct BSRenderPass;
+#include "generated/crashlogger_pdb/types/GeometryGroup.h"
+
+// Partial declaration for this unit: other units of this class still keep their own.
 class BSBatchRenderer
 {
 public:
-    struct GeometryGroup
-    {
-        BSBatchRenderer* batchRenderer;
-        BSRenderPass* head;
-        BSRenderPass* tail;
-        void* unrecovered18;
-        float depth;
-        unsigned short count;
-        void ClearGeometryGroupPasses();
-    };
-    void ClearAllRenderPasses(unsigned int flags);
+    static void ClearGeometryGroupPasses(GeometryGroup* a_group);
+    void ClearAllRenderPasses(bool a_clearGeometryGroups);
 };

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x779e30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 24 spellings in 5 rounds: pointer class, policy functions, lookup helper, visitor helper"
+      ],
+      "still_differs": "the controller pointer and the address of its count sit in each other's saved registers",
+      "suspected_cause": "another inlined reference counting layer",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

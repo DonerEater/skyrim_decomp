@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x151dd60 BSGrassShaderProperty::~BSGrassShaderProperty
 // CI hash: 0x151dd60 ??_GBSGrassShaderProperty@@UEAAPEAXI@Z
+// 0x151d8c0 BSGrassShaderProperty::~BSGrassShaderProperty
+// CI hash: 0x151d8c0 ??1BSGrassShaderProperty@@UEAA@XZ
 // Adapted bodies: none
 #include "BSGrassShaderProperty_151dd60.h"
 

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3b8b50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "table walk deleting and emptying two arrays per value",
+        "walk end taken before the first slot",
+        "clearing written as members of the array and the value"
+      ],
+      "still_differs": "the draft is 16 bytes shorter; it keeps one constant in a register",
+      "suspected_cause": "the helpers that empty the two arrays",
+      "best_similarity": 44.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3b8b50/1"
+      }
+    }
+  ]
+}

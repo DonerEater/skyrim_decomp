@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a0b2d1f7cd4c7a1f0322c8133e2d2d0bf931f851153c52c0d4caf775411ef434.json",
+  "versions": [
+    {
+      "sha256": "a0b2d1f7cd4c7a1f0322c8133e2d2d0bf931f851153c52c0d4caf775411ef434",
+      "base": null,
+      "added": [
+        "?Functionbafc70@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0BSBoneSwitchGeneratorBoneData@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

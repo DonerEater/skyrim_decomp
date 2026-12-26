@@ -1,14 +1,16 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; through hkbModifier.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; CrashLogger PDB names; a Fallout 4 sibling declaration through hkbEventQueue.h).
 // Code origin: original reconstruction written from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSEventOnDeactivateModifier: EXE_RTTI; the RTTI name of the vtable that holds this Clone
 // BSEventOnDeactivateModifier::Clone: GUESS(low); the body copies the object
-// unk50, unk58: GUESS(low); named by offset, typed by the width the copy constructor stores (hkRefPtr where it adds a reference, hkArray where it resets an array, hkVector4 for a 16-byte copy)
+// event: OBSERVED; member names, types and offsets in the image's reflection data
+// Deactivate, a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 7 of hkbNode
+// hkbEventProperty, hkbContext: from hkbEventQueue.h, labelled there
 // BSEventOnDeactivateModifier::BSEventOnDeactivateModifier (copy constructor): GUESS(low); not reconstructed here
 #pragma once
 
 #include "hkbModifier.h"
-#include "hkRefPtr.h"
+#include "hkbEventQueue.h"
 #include <cstddef>
 
 class BSEventOnDeactivateModifier : public hkbModifier
@@ -19,9 +21,9 @@ public:
 
     BSEventOnDeactivateModifier* Clone() const;
 
-    std::uint32_t                unk50;  // 50
-    hkRefPtr<hkReferencedObject> unk58;  // 58
+    void Deactivate(const hkbContext& a_context);  // virtual, slot 7; compared: 0xbb75c0
+
+    hkbEventProperty event;  // 50
 };
 static_assert(sizeof(BSEventOnDeactivateModifier) == 0x60, "BSEventOnDeactivateModifier size");
-static_assert(offsetof(BSEventOnDeactivateModifier, unk50) == 0x50, "BSEventOnDeactivateModifier::unk50 offset");
-static_assert(offsetof(BSEventOnDeactivateModifier, unk58) == 0x58, "BSEventOnDeactivateModifier::unk58 offset");
+static_assert(offsetof(BSEventOnDeactivateModifier, event) == 0x50, "BSEventOnDeactivateModifier::event offset");

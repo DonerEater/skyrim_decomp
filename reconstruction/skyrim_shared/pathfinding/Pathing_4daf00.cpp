@@ -1,36 +1,29 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (the pinned image listing; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers).
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4daf00 Pathing::Function4daf00
-// Adapted bodies: none; IsInteriorCell in the header makes the same flag test as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/T/TESObjectCELL.cpp:140
+// Adapted bodies: none in this file; the headers name their own
 #include "Pathing_4daf00.h"
 
-namespace
-{
-    // guess: the allocation context used for pathing
-    constexpr std::uint32_t kPathingMemContext = 0x4B;
-}
-
-// Gets the pathing cell for a game cell: by world space and packed coordinates outdoors, by the cell's form id indoors.
-bool Pathing::Function4daf00(TESObjectCELL* a_gameCell, BSTSmartPointer<BSPathingCell>& a_result)
+// Gets the pathing cell for a game cell: by world space and packed coordinates, or by the cell's form id when it is an interior
+// or has no world space.
+bool Pathing::Function4daf00(TESObjectCELL* a_gameCell, BSTSmartPointer<BSPathingCell>& a_cellOut)
 {
     AutoMemContext context(kPathingMemContext);
     bool found = false;
     if (a_gameCell) {
         const TESWorldSpace* world = a_gameCell->IsInteriorCell() ? nullptr : a_gameCell->worldSpace;
-        const FormID worldSpaceID = world ? world->formID : 0;
+        const FormID worldSpaceID = world ? world->GetFormID() : 0;
         PathingCellInfo info;
         info.worldSpaceID = worldSpaceID;
         if (worldSpaceID) {
-            std::int32_t x;
-            std::int32_t y;
-            a_gameCell->GetCoordinates(x, y);
-            info.cellID = (static_cast<std::int16_t>(x) << 16) | static_cast<std::uint16_t>(y);
+            info.cellID = a_gameCell->GetKeyForCell();
         } else {
-            info.cellID = a_gameCell->formID;
+            info.cellID = a_gameCell->GetFormID();
         }
-        found = Function4db240(info, a_result);
+        found = Function4db240(info, a_cellOut);
     }
     return found;
 }

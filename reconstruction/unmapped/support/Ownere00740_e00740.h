@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // SPDX-License-Identifier: CC0-1.0
 // Code origin: original, from the pinned image listing.
-// Ownere00740, Ownere00740::SetStateFlag, Ownere00740::ReleaseLinked, Ownere00740::linked, Ownere00740::flags40, Ownere00740::flags42, Ownere00740::kStateShift, Ownere00740::kStateBit, Ownere00740::kLinkedShift, Ownere00740::kLinkedBit, Ownere00740::IsLinked, Ownere00740::kChangedBit, a_state, a_flags, a_linked: GUESS(low) STANDIN; only what the code uses is declared
+// Ownere00740, Ownere00740::SetStateFlag, Ownere00740::ReleaseLinked, Ownere00740::linked, Ownere00740::flags40, Ownere00740::flags42, Ownere00740::kStateShift, Ownere00740::kStateBit, Ownere00740::kLinkedShift, Ownere00740::kLinkedBit, Ownere00740::IsLinked, Ownere00740::kChangedBit, Ownere00740::SetFirstFlag, Ownere00740::kFirstBit, Ownere00740::kFirstChangedBit, a_state, a_flags, a_linked: GUESS(low) STANDIN; only what the code uses is declared
 // Linked0d4fb80, Callee0d4fb80, a_object: GUESS(low) STANDIN; a callee not reconstructed here, guess: it drops the held object
 // unk00, unk38, unk41: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -20,14 +20,19 @@ class Ownere00740
 public:
     static constexpr std::uint8_t  kStateShift = 1;      // in flags40
     static constexpr std::uint8_t  kStateBit = 0x02;     // in flags40
-    static constexpr std::uint16_t kLinkedShift = 11;    // in flags42
-    static constexpr std::uint16_t kLinkedBit = 0x0800;  // in flags42
-    static constexpr std::uint16_t kChangedBit = 0x0020; // in flags42
+    static constexpr std::uint16_t kLinkedShift = 11;          // in flags42
+    static constexpr std::uint16_t kLinkedBit = 0x0800;        // in flags42
+    static constexpr std::uint16_t kChangedBit = 0x0020;       // in flags42
+    static constexpr std::uint8_t  kFirstBit = 0x01;           // in flags40
+    static constexpr std::uint16_t kFirstChangedBit = 0x0010;  // in flags42
 
     // Stores the state bit. When the linked bit is set and the state bit differs from a_state, the held object
     // is passed to the callee if there is one, the pointer is cleared and the linked bit is cleared. In every
     // case the state bit is then set or cleared from a_state and the changed bit is set.
     void SetStateFlag(std::uint8_t a_state);  // compared: 0xe00740
+
+    // The same for the first bit of flags40 and its own changed bit.
+    void SetFirstFlag(std::uint8_t a_state);  // compared: 0xe00240
 
     // Tells whether the linked bit is set in a copy of flags42.
     static bool IsLinked(std::uint16_t a_flags)

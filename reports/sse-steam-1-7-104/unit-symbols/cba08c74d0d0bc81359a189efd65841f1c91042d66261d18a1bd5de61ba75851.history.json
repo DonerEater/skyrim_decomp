@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cba08c74d0d0bc81359a189efd65841f1c91042d66261d18a1bd5de61ba75851.json",
+  "versions": [
+    {
+      "sha256": "cba08c74d0d0bc81359a189efd65841f1c91042d66261d18a1bd5de61ba75851",
+      "base": null,
+      "added": [
+        "?Functionbafe80@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0BSEventOnDeactivateModifier@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

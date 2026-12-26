@@ -1,14 +1,16 @@
-// Source exposure: mixed. Drafted by claude-sonnet-5-5 from local instruction listings of the
-// pinned image, with names and types from the header beside this file.
+// Source exposure: mixed (FNV sibling; the pinned image listing; names and types from the header beside this file).
+// Code origin: written from the pinned image listing; two bodies adapted from the FNV sibling lines named here.
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:54
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:85
 // LoadFixedString, LoadStep1, LoadStep2, SaveFixedString below: GUESS(low); the image gives these
 // stream helpers no community name.
 // 0xeeb940 NiObjectNET::ctor
 // 0xeea6c0 NiObjectNET::LoadBinary
+// CI hash: 0xeea6c0 ?LoadBinary@NiObjectNET@@UEAAXAEAVNiStream@@@Z
 // 0xeeb8c0 NiObjectNET::ProcessClone
 // 0xeea7b0 NiObjectNET::RegisterStreamables
 // 0xeea880 NiObjectNET::SaveBinary
+// CI hash: 0xeea880 ?SaveBinary@NiObjectNET@@UEAAXAEAVNiStream@@@Z
 #include "NiObjectNET.h"
 
 // Stream helpers without community names; free functions taking the stream first.

@@ -1,8 +1,9 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing and CrashLogger PDB layout.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiQuaternionInterpolator, NiQuaternionInterpolator::Collapse, NiRotData, NiQuaternion, NiRotKey: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRotRefObject, NiRotDataPtr, g_invalidQuaternion, NiRotKeyType: GUESS(low)
+// NiQuaternionInterpolator::GetActiveTimeRange, a_beginKeyTime, a_endKeyTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiInterpolator declares it there
 #pragma once
 
 #include <cstddef>
@@ -121,6 +122,7 @@ class NiQuaternionInterpolator
 public:
     virtual ~NiQuaternionInterpolator();
     virtual void Collapse(); // compared: 0xf85aa0
+    void GetActiveTimeRange(float& a_beginKeyTime, float& a_endKeyTime) const; // compared: 0xf85be0; virtual in the game, but the slots between it and Collapse are not declared here
 
     std::uint8_t unk08[0x10]; // 08
     NiQuaternion quatValue;   // 18

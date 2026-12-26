@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1eb7e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "the loop alone (2 bytes short)",
+        "an early return and an enclosing test"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. It needs a zero-count test before a loop that tests the same count",
+      "suspected_cause": "the target and the sibling body both have the outer test",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

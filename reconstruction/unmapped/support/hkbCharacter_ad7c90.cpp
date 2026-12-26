@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names and layout).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names and layout; through hkbNode.h, CommonLibSSE-NG declarations).
 // Code origin: original, from the pinned image listing; names and offsets also from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -10,7 +10,7 @@
 // data name or an empty hkStringPtr.
 hkStringPtr hkbCharacter::getName() const
 {
-    if ((name.stringAndFlag & ~static_cast<std::uintptr_t>(1)) != 0) {
+    if ((reinterpret_cast<std::uintptr_t>(name._data) & ~static_cast<std::uintptr_t>(1)) != 0) {
         return name;
     }
     if (setup != nullptr && setup->data != nullptr && setup->data->stringData != nullptr) {

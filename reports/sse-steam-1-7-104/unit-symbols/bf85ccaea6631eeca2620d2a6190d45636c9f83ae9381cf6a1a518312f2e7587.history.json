@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf85ccaea6631eeca2620d2a6190d45636c9f83ae9381cf6a1a518312f2e7587.json",
+  "versions": [
+    {
+      "sha256": "bf85ccaea6631eeca2620d2a6190d45636c9f83ae9381cf6a1a518312f2e7587",
+      "base": null,
+      "added": [
+        "?Functionfeeb10@BSCullingProcess@@QEAAXXZ",
+        "?g_cullingProcessManager@@3PEAUCullingProcessManager@@EA"
+      ]
+    }
+  ]
+}

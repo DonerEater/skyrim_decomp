@@ -1,28 +1,25 @@
-// Source exposure: mixed (CrashLogger PDB names and the pinned image listing).
-// Code origin: original reconstruction written from the pinned image listing.
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; through NiUVData_f8a060.h, CrashLogger PDB names)
+// Code origin: original; written from the pinned image listing, names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xf89aa0 NiUVData::~NiUVData
 // CI hash: 0xf89aa0 ??1NiUVData@@UEAA@XZ
 // Adapted bodies: none
 #include "NiUVData_f89aa0.h"
 
-// Deletes each non-null UV key array using the float-key deleter table indexed by key type.
+// Frees the four key arrays, each with the deleter for its key type.
 NiUVData::~NiUVData()
 {
-    if (uOffset.keys != nullptr)
-    {
-        g_floatKeyDeleteFns[uOffset.keyType](uOffset.keys);
+    if (uOffsetKeys) {
+        NiFloatKey::GetKeyDeleter(uOffsetKeyType)(uOffsetKeys);
     }
-    if (vOffset.keys != nullptr)
-    {
-        g_floatKeyDeleteFns[vOffset.keyType](vOffset.keys);
+    if (vOffsetKeys) {
+        NiFloatKey::GetKeyDeleter(vOffsetKeyType)(vOffsetKeys);
     }
-    if (uTiling.keys != nullptr)
-    {
-        g_floatKeyDeleteFns[uTiling.keyType](uTiling.keys);
+    if (uTilingKeys) {
+        NiFloatKey::GetKeyDeleter(uTilingKeyType)(uTilingKeys);
     }
-    if (vTiling.keys != nullptr)
-    {
-        g_floatKeyDeleteFns[vTiling.keyType](vTiling.keys);
+    if (vTilingKeys) {
+        NiFloatKey::GetKeyDeleter(vTilingKeyType)(vTilingKeys);
     }
 }

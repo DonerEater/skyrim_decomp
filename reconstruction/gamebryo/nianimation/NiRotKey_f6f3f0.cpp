@@ -7,6 +7,8 @@
 // CI hash: 0xf6f3f0 ?RegisterLoader@NiRotKey_f6f3f0@@SAHXZ
 // 0xf6f4b0 NiRotKey_f6f3f0::RegisterSupportedFunctions
 // CI hash: 0xf6f4b0 ?RegisterSupportedFunctions@NiRotKey_f6f3f0@@SAXW4KeyContent@NiAnimationKey_331de00@@W4KeyType@NiAnimationKey@@@Z
+// 0xe5f60 theNiRotKeyautoloader (initializer)
+// CI hash: 0xe5f60 ??__EtheNiRotKeyautoloader@@YAXXZ
 // Adapted bodies: momusdigital/fnv_decomp@2b07cb3e src/generated/crt_callback_status_o2_variant.cpp:6950 CC0-1.0; momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a20000_o2.cpp:597 CC0-1.0; both through the twin NiEulerRotKey_f6d7a0.cpp
 #include "NiRotKey_f6f3f0.h"
 
@@ -41,3 +43,6 @@ int NiRotKey_f6f3f0::RegisterLoader()
     RegisterSupportedFunctions(Tables::ROTKEY, NOINTERP);
     return 1;
 }
+
+// Registers NiRotKey before the program runs.
+NiRotKeyautoloader theNiRotKeyautoloader;

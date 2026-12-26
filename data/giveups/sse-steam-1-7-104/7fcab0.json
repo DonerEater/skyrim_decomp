@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7fcab0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "wrote the muzzle flash query with a read lock guard, the shared broad phase and in-place array declarations and local views of the collidable",
+        "built the box corners through a three-argument point helper and tested the found flag before the hit count in the loop",
+        "the vector conversion helper takes the point by value",
+        "passed the box corners straight from the point operators to the vector helper without named locals",
+        "the point operators and the vector helper take the left point by value; one helper converts both box corners, taking them as temporaries",
+        "one helper builds the box from the location and the half extents and writes both Havok vectors",
+        "the same box helper source under the fast float recipe; the same source as a free function over a view of the placed object"
+      ],
+      "still_differs": "the draft is 20 bytes longer; it works out the corners of the query box in another order",
+      "suspected_cause": "the helper that turns a point into a Havok vector",
+      "best_similarity": 55.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/7fcab0/1"
+      }
+    }
+  ]
+}

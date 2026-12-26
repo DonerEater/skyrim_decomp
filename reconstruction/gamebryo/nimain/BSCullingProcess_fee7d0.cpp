@@ -1,42 +1,20 @@
-// Source exposure: mixed (local pinned-image analysis and community PDB facts).
-// Code origin: reconstructed from the contributor-owned image with adapted sibling helpers below.
-// Adapted bodies: AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext (momusdigital/f3_decomp@f5bac1b5, CC0-1.0; Sibling source below).
-// SPDX-License-Identifier: CC0-1.0
-// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386 (allocation-context restore)
-// 0xfee7d0 BSCullingProcess::TryInsertRoomShared
-// CI hash: 0xfee7d0 ?TryInsertRoomShared@BSCullingProcess@@QEAA_NPEAUNiAVObject@@@Z
+// Source exposure: mixed (CrashLogger PDB names; community declarations; the pinned image listing; through AutoMemContext.h, sibling sources and symbol-file names; through BSTScatterTableKernel_12b7770.h, an anonymous Fallout 4 sibling; through ScatterTable_feeb30.h, an anonymous Fallout 4 sibling and symbol-file names)
+// Code origin: original; written from the pinned image listing, names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// 0xfee7d0 BSCullingProcess::Functionfee7d0
+// CI hash: 0xfee7d0 ?Functionfee7d0@BSCullingProcess@@QEAA_NPEAVNiAVObject@@@Z
+// Adapted bodies: none
 #include "BSCullingProcess_fee7d0.h"
 
-namespace {
-class AutoMemContext {
-public:
-    // Saves the current thread allocation context and installs the requested context.
-    explicit AutoMemContext(std::uint32_t context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = context;
-    }
-
-    // Restores the previous thread allocation context.
-    ~AutoMemContext()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
-}  // namespace
-
-// Checks whether an object is already in roomSharedMap and inserts it under memory context 26 if absent.
-bool BSCullingProcess::TryInsertRoomShared(NiAVObject* object)
+// Adds the object to roomSharedMap. Returns false when it was there already.
+bool BSCullingProcess::Functionfee7d0(NiAVObject* a_object)
 {
-    AutoMemContext memContext(26);
-    if (roomSharedMap.Contains(object)) {
+    AutoMemContext context(kCullingContext);
+    if (HasObject(roomSharedMap, reinterpret_cast<std::uint64_t>(a_object))) {
         return false;
     }
-
-    roomSharedMap.InsertNew(object);
+    // The key is the pointer itself, handed over by reference.
+    MarkObject(roomSharedMap, reinterpret_cast<const std::uint64_t&>(a_object));
     return true;
 }

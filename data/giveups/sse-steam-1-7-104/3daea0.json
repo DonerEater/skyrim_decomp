@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3daea0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "returning the entry",
+        "returning the value",
+        "a pointer to the value",
+        "an out-parameter",
+        "a result local",
+        "a found flag",
+        "swapped mask operands"
+      ],
+      "still_differs": "The hash table entry pointer sits in another register, everything else agrees. Best: 166 of 166 bytes long, 53 of 166 compared bytes",
+      "suspected_cause": "not recorded",
+      "best_similarity": 31.93,
+      "similarity_basis": "compared code bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "map-level and table-level lookup on the shared TESQuest.h map; bool+out, entry, value and pointer-to-value returns",
+        "for versus do-while chain walk; named entries local; commuted index mask"
+      ],
+      "still_differs": "same length, calls and branches; the chain-walking entry pointer sits in another scratch register",
+      "suspected_cause": "lookup helper shape; the shared map lacks a table-level lookup and a pointer-key hash overload, and the type compare is signed in the original",
+      "best_similarity": 82.53,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

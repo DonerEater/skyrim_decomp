@@ -81,12 +81,12 @@ struct SyncedRecordList
     union
     {
         SyncedRecord* heap;
-        std::uint8_t local[kInlineRecords * sizeof(SyncedRecord)];
+        SyncedRecord local[kInlineRecords];
     };                   // 08
     std::uint32_t size;  // 50
 
     // Returns the element storage.
-    void* QBuffer() { return capacity < 0 ? static_cast<void*>(local) : heap; }
+    SyncedRecord* QBuffer() { return capacity < 0 ? local : heap; }
 
     // Returns the position of the first record, or a null position for an empty list.
     BSTArrayIterator<SyncedRecord> Begin()
@@ -94,7 +94,7 @@ struct SyncedRecordList
         if (size == 0) {
             return BSTArrayIterator<SyncedRecord>(nullptr);
         }
-        return BSTArrayIterator<SyncedRecord>(static_cast<SyncedRecord*>(QBuffer()));
+        return BSTArrayIterator<SyncedRecord>(QBuffer());
     }
 
     // Returns the position past the last record, or a null position for an empty list.
@@ -104,7 +104,7 @@ struct SyncedRecordList
         if (count == 0) {
             return BSTArrayIterator<SyncedRecord>(nullptr);
         }
-        return BSTArrayIterator<SyncedRecord>(static_cast<SyncedRecord*>(QBuffer()) + count);
+        return BSTArrayIterator<SyncedRecord>(QBuffer() + count);
     }
 };
 

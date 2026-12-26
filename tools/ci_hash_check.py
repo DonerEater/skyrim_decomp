@@ -42,7 +42,7 @@ def probe(root, bindir, toolset=toolsets.DEFAULT):
         banner = result.stdout + result.stderr
     except OSError:
         banner = ''
-    version = re.search(r'Version (19\.\d+\.\d+)(?:\.\d+)? for (x64|x86)', banner)
+    version = re.search(r'Version ((?:19|14)\.\d+\.\d+)(?:\.\d+)? for (x64|x86)', banner)
     version_ok = bool(version and version.group(1) == toolset and version.group(2) == 'x64')
     return dict(schema=1, kind='toolchain-probe',
                 version=version.group(0) if version else 'unrecognized',

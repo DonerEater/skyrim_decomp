@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e843abb86e67b5a382adfe5ec41b27c1ba7e89d88b62483e140589e975e3b6b3.json",
+  "versions": [
+    {
+      "sha256": "e843abb86e67b5a382adfe5ec41b27c1ba7e89d88b62483e140589e975e3b6b3",
+      "base": null,
+      "added": [
+        "?Functionddb770@GFxButtonCharacter@@UEAAX_N@Z"
+      ]
+    }
+  ]
+}

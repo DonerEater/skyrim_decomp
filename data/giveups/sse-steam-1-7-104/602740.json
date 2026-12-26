@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x602740",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "capsule push-out as a free function over two engine arrays with point operators, a clamp of two ternaries and a unitize helper, fast float recipe",
+        "read the particle position through a reference and clamp with the standard minimum and maximum",
+        "clamp through by-value larger and smaller helpers and store the pushed position member by member",
+        "nearest point written as the scaled axis plus the segment start",
+        "dot product written with the middle component first",
+        "nearest point on the segment moved into an inline helper"
+      ],
+      "still_differs": "the draft keeps the start of the segment in registers and multiplies in another order",
+      "suspected_cause": "the vector type of the segment",
+      "best_similarity": 13.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/602740/1"
+      }
+    }
+  ]
+}

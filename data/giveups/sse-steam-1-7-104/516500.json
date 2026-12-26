@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x516500",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "local, inline products, corner-plus-offset sum, member adds, operand orders",
+        "plain Lock/Unlock"
+      ],
+      "still_differs": "cell coordinate conversion order before the half-cell product; one extra ip-to-state entry after the array append",
+      "suspected_cause": "a point or cell-coordinate helper and the append temporary shape not yet modelled",
+      "best_similarity": 80.35,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 39 variants, forms not recorded",
+        "a size test around the loop was not tried"
+      ],
+      "still_differs": "The target reads the array size twice in the already-queued loop, ours once. Best: 341 of 341 bytes long, 162 of 341 compared bytes",
+      "suspected_cause": "a size test around the loop might fix it, but it is a redundant test",
+      "best_similarity": 47.51,
+      "similarity_basis": "compared code bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

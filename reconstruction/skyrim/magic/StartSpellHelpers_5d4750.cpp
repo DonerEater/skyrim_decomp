@@ -9,7 +9,11 @@
 // CI hash: 0x5d47d0 ??_GEffectGatherFunctor@StartSpellHelpers@@UEAAPEAXI@Z
 // 0x5d49e0 StartSpellHelpers::SpellEffectGatherFunctor::`scalar deleting destructor'
 // CI hash: 0x5d49e0 ??_GSpellEffectGatherFunctor@StartSpellHelpers@@UEAAPEAXI@Z
-// CrashLogger calls these three dtor; the name above spells out the deleting form of the destructor.
+// 0x5d4030 StartSpellHelpers::DoneEffectGatherFunctor::~DoneEffectGatherFunctor
+// CI hash: 0x5d4030 ??1DoneEffectGatherFunctor@StartSpellHelpers@@UEAA@XZ
+// 0x5d4120 StartSpellHelpers::SpellEffectGatherFunctor::~SpellEffectGatherFunctor
+// CI hash: 0x5d4120 ??1SpellEffectGatherFunctor@StartSpellHelpers@@UEAA@XZ
+// CrashLogger calls the first three dtor; the name above spells out the deleting form of the destructor.
 #include "StartSpellHelpers_5d4750.h"
 
 // Not compared: defined so that the compiler emits the vftable and, beside it, the

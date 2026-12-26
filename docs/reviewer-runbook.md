@@ -146,6 +146,9 @@ blocks; list what you find as `naming_findings` and still approve.
    `tools/source_digest.py`), recipe, compiler hash and target image hash agree with the files you
    hashed and with `builds/target.json`; the second-host reproduction is present;
    validate each function’s bindings during review; the full `python3 tools/check.py` must pass at integration (explicitly listed pending review-behind entries are expected during review).
+   A Havok unit built with VS 2015 Update 1 (an `msvc-19.00.23506` recipe other than `-o2-gs*`) carries an `// Update 1:` line.
+   Reject it when what the line says is false or nothing supports it: that the code is Havok's, or that 19.00.23918 was tried and
+   differed (`docs/authorizations.md`, Notes). A register difference alone does not show another compiler.
 4. **Claim scope.** The claim is only a byte match of the checked code, not the correctness of an
    inferred name and not behaviour.
 5. **Publication hygiene.** Nothing staged for publication contains game bytes, disassembly,

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x215700",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "largest usage over sixteen budget entries with inline helpers",
+        "inclusive bounds and a signed loop index",
+        "the sixteen kinds taken two per pass",
+        "divisor applied only when a unit cost exists, one plain loop"
+      ],
+      "still_differs": "the draft is 321 bytes longer; its loop is unrolled four times",
+      "suspected_cause": "how one entry of the budget table is measured",
+      "best_similarity": 21.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/215700/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1bbc80",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Smart reference destructor spellings and several loop helper shapes for the release loop",
+        "Exits inside the memory context guard scope and a dead reference local",
+        "Empty user destructors and no operation destructor helpers"
+      ],
+      "still_differs": "Every code byte matches; the target exception table holds one extra state with no action and no instruction range that our build does not create.",
+      "suspected_cause": "An extra scope exit of a local with a throwing destructor call, possibly from link time inlining of a helper that a single unit build cannot reproduce. Not proven.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes 607/607 (unverified)",
+      "model": "claude-opus-5-5",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1bbc80.cpp"
+      }
+    }
+  ]
+}

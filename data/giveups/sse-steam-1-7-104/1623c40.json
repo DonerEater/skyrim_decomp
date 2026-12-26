@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1623c40",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "a plain virtual call"
+      ],
+      "still_differs": "The target tests the virtual table address of the marker before the call and runs an inlined body. Best: 91 of 109 bytes long, no score",
+      "suspected_cause": "guarded inlining of a virtual call, which the pinned compiler does not produce from a plain call",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

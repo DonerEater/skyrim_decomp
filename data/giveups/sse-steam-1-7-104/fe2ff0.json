@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfe2ff0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 variants: lock classes",
+        "own and merged array",
+        "a helper for the locked part",
+        "order of statements"
+      ],
+      "still_differs": "Two saved registers are swapped, plus the place of one address calculation; exception data not compared yet. Best: 439 of 439 bytes long, no usable score (code-byte-mismatch)",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

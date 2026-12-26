@@ -1,103 +1,77 @@
-// Source exposure: mixed (community declarations; the pinned image listing; one body treated as adapted from the sibling momusdigital/f3_decomp, see the header).
-// Code origin: original reconstruction from the pinned image listing, except NiPoint3::operator= (see its sibling citation); names as labelled below
+// Source exposure: mixed (the pinned image listing; a sibling decompilation, whose function cited in Pathing.h counts as read; community declarations, CrashLogger PDB names, run-time type information and sibling names through the included headers; types from a sibling decompilation).
+// Code origin: drafted from the pinned image listing, except the types of the cited sibling; names as labelled below and in the included headers
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Pathing: STANDIN EXE_RTTI
-// a_location, a_radius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Location1abca28, Hit1abca28, Result1abca28, Visitor1abca28: STANDIN GUESS(low); named after the address of the visitor's virtual table
-// Function11b9af0, Function11c43f0, Function11c6fd0, kPathingMemContext, a_resultOut, a_callback, a_visitor: GUESS(low)
-// unk00, unk08, unk10, unk18, Visitor1abca28::location, Visitor1abca28::radius, result, bestDistanceSquared: GUESS(low)
-// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); treated as adapted in the units 11bc210, 11b9af0, 11b9c10, 4d7d70, 4d98d0 and 11be520, which share this body. It reached 11bc210 through the solved unit BSNavmesh_11e22c0.h, which adapted it from there; 11b9af0 and 11b9c10 followed BSPathingLocation_11b66b0.h, 4d7d70 and 4d98d0 followed Pathing_4d79f0.h, which both only note the resemblance; 11be520 followed bshavok/bhkLiquidAction_10bf080.h, which has no note
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
+// Adapted bodies: BSFastNavmeshTriHandle::operator= is that of the sibling source below; the included headers name their own
+// FindClosestOpenEdgeFunctor, FindClosestOpenEdgeFunctor::FindClosestOpenEdgeFunctor: EXE_RTTI; in an unnamed namespace in the image
+// BSFastNavmeshTriHandle, BSFastNavmeshTriHandle::operator=, BSNavmeshEdgeLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFastNavmeshEdgeHandle: EXE_RTTI; the name only, its layout is that of the sibling source below
+// navMesh, triangle, edge, BSNavmeshEdgeLocation::location, bestEdge: GUESS(low); after the sibling's names, in the spelling of this file
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142480000_c_f4_mnipoint3copy.cpp:35 (these types and the member names of the functor)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:213 resembles BSFastNavmeshTriHandle::operator= (found by the origin check; not opened for this file; CC0-1.0)
+// TriangleFilter11be740, a_filter: GUESS(low); as in the solved unit Pathing_11be740.h
+// visitor, found, a_rhs, Function11c43f0, Function11c4560, a_visitor, FindClosestOpenEdgeFunctor::location, FindClosestOpenEdgeFunctor::radius, bestDistanceSquared: GUESS(low)
 #pragma once
 
 #include <cfloat>
-#include <cstdint>
 
+#include "Pathing.h"
 #include "bscore/AutoMemContext.h"
+#include "unmapped/wrappers/FreeFunction_11c6fd0.h"
 
-struct NiPoint3
+// A triangle of a navmesh; the gap after its number is only padding.
+struct BSFastNavmeshTriHandle
 {
-    // Starts at the origin.
-    NiPoint3() :
-        x(0.0f), y(0.0f), z(0.0f)
-    {}
-
-    // Copies component by component.
-    NiPoint3(const NiPoint3& a_rhs) :
-        x(a_rhs.x), y(a_rhs.y), z(a_rhs.z)
-    {}
-
-    // Assigns component by component.
-    NiPoint3& operator=(const NiPoint3& a_rhs)
+    // Copies member by member.
+    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& a_rhs)
     {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
+        navMesh = a_rhs.navMesh;
+        triangle = a_rhs.triangle;
         return *this;
     }
 
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
+    BSNavmesh*    navMesh;   // 00
+    std::uint16_t triangle;  // 08
 };
+static_assert(sizeof(BSFastNavmeshTriHandle) == 0x10, "BSFastNavmeshTriHandle size");
 
-// guess: where the walk found something; its parts nest, and the gaps at 0A and 14 are only padding.
-struct Location1abca28
+// An edge of a triangle.
+struct BSFastNavmeshEdgeHandle
 {
-    // Copies field by field.
-    Location1abca28& operator=(const Location1abca28& a_rhs)
-    {
-        unk00 = a_rhs.unk00;
-        unk08 = a_rhs.unk08;
-        return *this;
-    }
-
-    void* unk00;          // 00
-    std::uint16_t unk08;  // 08
+    BSFastNavmeshTriHandle triangle;  // 00
+    std::int32_t           edge;      // 10
 };
+static_assert(sizeof(BSFastNavmeshEdgeHandle) == 0x18, "BSFastNavmeshEdgeHandle size");
 
-// guess: that place and one more value found with it.
-struct Hit1abca28
+// A point on an edge.
+struct BSNavmeshEdgeLocation
 {
-    Location1abca28 unk00;  // 00
-    std::uint32_t unk10;    // 10
+    BSFastNavmeshEdgeHandle edge;      // 00
+    NiPoint3                location;  // 18
 };
+static_assert(sizeof(BSNavmeshEdgeLocation) == 0x28, "BSNavmeshEdgeLocation size");
 
-// guess: what the walk found.
-struct Result1abca28
-{
-    Hit1abca28 unk00;  // 00
-    NiPoint3 unk18;    // 18
-};
-static_assert(sizeof(Result1abca28) == 0x28, "Result1abca28 size");
-
-// guess: keeps the best result within a radius of a point.
-class Visitor1abca28
+// guess: keeps the nearest open edge within a radius of a point.
+class FindClosestOpenEdgeFunctor : public BSPathing::EdgeFoundVisitor
 {
 public:
     // Starts with no result.
-    Visitor1abca28(const NiPoint3& a_location, float a_radius) :
+    FindClosestOpenEdgeFunctor(const NiPoint3& a_location, float a_radius) :
         location(a_location), radius(a_radius), bestDistanceSquared(FLT_MAX)
     {}
 
-    // Nothing to release.
-    virtual ~Visitor1abca28() {}
+    bool operator()(BSNavmesh* a_navMesh, std::uint16_t a_triangle, std::int32_t a_edge) override;  // 01
 
-    NiPoint3 location;          // 08
-    float radius;               // 14
-    Result1abca28 result;       // 18
-    float bestDistanceSquared;  // 40
+    NiPoint3              location;             // 08
+    float                 radius;               // 14
+    BSNavmeshEdgeLocation bestEdge;             // 18
+    float                 bestDistanceSquared;  // 40
 };
-static_assert(sizeof(Visitor1abca28) == 0x48, "Visitor1abca28 size");
+static_assert(sizeof(FindClosestOpenEdgeFunctor) == 0x48, "FindClosestOpenEdgeFunctor size");
 
-void Function11c6fd0();
-void Function11c43f0(void (*a_callback)(), const NiPoint3& a_location, float a_radius, Visitor1abca28& a_visitor);
+// The test the walks take; it gets two unused pointers, an index and the table to look in.
+using TriangleFilter11be740 = bool (*)(void*, void*, std::int32_t, const Table11c6fd0*);
 
-class Pathing
-{
-public:
-    bool Function11b9af0(const NiPoint3& a_location, float a_radius, Result1abca28& a_resultOut);  // compared: 0x11b9af0
-};
+// Both walk over the triangles near a point, the second one over a single navmesh.
+bool Function11c43f0(TriangleFilter11be740 a_filter, const NiPoint3& a_location, float a_radius, BSPathing::EdgeFoundVisitor& a_visitor);
+bool Function11c4560(TriangleFilter11be740 a_filter, const BSTSmartPointer<BSNavmesh>& a_navMesh, const NiPoint3& a_location, float a_radius, BSPathing::EdgeFoundVisitor& a_visitor);

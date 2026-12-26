@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1da760",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "Decoded the listing; named Activate 0xf57d50, Deactivate slot 0x128, UpdateCollisionObject, Get3D2 slot 0x380; placeholder precedent 0x161fb0"
+      ],
+      "still_differs": "Not drafted: two callees unbindable; claiming and reconstructing 0x2dea00 and 0xedf930 (unknown size, no names anywhere) would gate this function",
+      "suspected_cause": "Callee cascade: a 385-byte function gated behind two anonymous callees; negative per-function EV unless the cascade is drafted first",
+      "model": "llama.cpp/Swift-Qwen4-35B-A3B NVFP4",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

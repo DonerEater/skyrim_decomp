@@ -1,7 +1,9 @@
-// Source exposure: binary-analysis (the matched 0x127fb90 was reconstructed from the pinned image listing; for this instance only automated local comparisons with the pinned build, no listing read).
-// Code origin: generated from the matched 0x127fb90 (unmapped/support/Obj127fb90): a tool copied its source with placeholder names and set payload size, flag offset and object size from operand differences it found in an automated local shape comparison with the pinned build.
+// Source exposure: mixed (binary-analysis: the matched 0x127fb90 was reconstructed from the pinned image listing; for this instance automated local comparisons with the pinned build, its exception data and the listing of the payload move constructor at 0x12d15b0; unmapped/support/Allocator3356368.h, labelled there).
+// Code origin: generated from the matched 0x127fb90 (unmapped/support/Obj127fb90): a tool copied its source with placeholder names and set the payload size, flag offset and object size of this function from an automated local comparison with the pinned build.
 // SPDX-License-Identifier: CC0-1.0
-// Obj12d0dc0, Base12d0dc0, Callable12d0dc0, Holder12d0dc0, Inner12d0dc0, Payload12d0dc0, Function12d0dc0, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, unk00, a_other: GUESS(low) STANDIN; original owner is unknown
+// Obj12d0dc0, Base12d0dc0, Callable12d0dc0, Holder12d0dc0, Inner12d0dc0, Payload12d0dc0, Function12d0dc0, MoveInto, Reset, Slot00, Slot01, Slot02, data, release, Release, holder, buffer, callable, payload, flag, Text12d0dc0, length, text, Buffer12d0dc0, first, last, end, count, inlineStorage, unk000, unk008, unk828, unk830, unk834, second, unkC58, a_other: GUESS(low) STANDIN; original owner is unknown
+// acquire, g_allocator3356368, Allocator3356368: from unmapped/support/Allocator3356368.h, labelled there
+// a_buffer, a_data, a_release, a_size, memory, move, moved: GUESS(low) STANDIN; placeholder names
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -14,16 +16,19 @@ class Holder12d0dc0
 public:
     using Release = void (*)(void*);
 
+    // Holds nothing.
     Holder12d0dc0() :
         data(nullptr),
         release(nullptr)
     {}
 
+    // Takes the pointer and the function that releases it.
     Holder12d0dc0(void* a_data, Release a_release) :
         data(a_data),
         release(a_release)
     {}
 
+    // Takes over what another holder holds.
     Holder12d0dc0(Holder12d0dc0&& a_other)
     {
         release = a_other.release;
@@ -32,16 +37,15 @@ public:
         a_other.data = nullptr;
     }
 
+    // Releases what it holds.
     ~Holder12d0dc0() { Reset(); }
 
-    // noexcept: in the matched 0x127fb90 it is declared as on the matched holder
-    // assignment 0x1282540 (unmapped/support/Obj1282540.h); not separately established for this instance.
+    // noexcept: the exception data of Function12d0dc0 has a terminate state that covers both calls of this.
     Holder12d0dc0& operator=(Holder12d0dc0&& a_other) noexcept;  // declared only; a callee
 
-    // noexcept: in the matched 0x127fb90 the target's exception data has a terminate state covering the
-    // release call; not separately established for this instance.
-    // Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more,
+    // NOTE: original Reset leaves `release` set: if it is set, destroying the holder afterwards calls it once more,
     // with nullptr.
+    // noexcept: the exception data of Function12d0dc0 has an inner terminate state that covers the release calls.
     void Reset() noexcept
     {
         if (release) {
@@ -68,12 +72,10 @@ public:
 class Callable12d0dc0
 {
 public:
-    // noexcept: in the matched 0x127fb90 the target's exception data has no unwind state for the holder
-    // while this runs; not separately established for this instance.
+    // noexcept: the exception data of Function12d0dc0 has a terminate state here and none that destroys the holder.
     Callable12d0dc0(Callable12d0dc0&& a_other) noexcept { *this = std::move(a_other); }
 
-    // noexcept: in the matched 0x127fb90 the target's exception data has a terminate state covering the
-    // virtual move and the holder assignment; not separately established for this instance.
+    // noexcept: the exception data of Function12d0dc0 has a terminate state that covers the virtual move and the assignment.
     Callable12d0dc0& operator=(Callable12d0dc0&& a_other) noexcept
     {
         if (this != &a_other) {
@@ -96,15 +98,50 @@ public:
 };
 static_assert(sizeof(Callable12d0dc0) == 0x70, "Callable12d0dc0 size");
 
+// Text held in a fixed buffer of 0x200 characters, with its length.
+struct Text12d0dc0
+{
+    std::uint64_t unk000;       // 000
+    std::uint64_t length;       // 008
+    char          text[0x200];  // 010
+};
+static_assert(sizeof(Text12d0dc0) == 0x210, "Text12d0dc0 size");
+
+// Three pointers, a count and room for elements held in place (the move takes the pointers over, or
+// copies the held elements when the source uses its own room). The element type is not known.
+template <std::size_t N>
+struct Buffer12d0dc0
+{
+    void*         first;             // 00
+    void*         last;              // 08
+    void*         end;               // 10
+    std::uint64_t count;             // 18
+    std::uint8_t  inlineStorage[N];  // 20
+};
+
+// The payload.
 class Payload12d0dc0
 {
 public:
-    // noexcept: in the matched 0x127fb90 the target's exception data has no unwind state for the moved
-    // callable while this runs; not separately established for this instance.
+    // noexcept: the exception data of Function12d0dc0 has a terminate state here and none that destroys the callable.
     Payload12d0dc0(Payload12d0dc0&& a_other) noexcept;  // declared only; a callee
-    std::uint8_t unk00[3168];
+    std::uint64_t unk000;  // 000
+    Buffer12d0dc0<0x800> unk008;  // 008
+    std::uint64_t unk828;  // 828
+    std::uint32_t unk830;  // 830
+    std::uint32_t unk834;  // 834
+    Text12d0dc0 first;  // 838
+    Text12d0dc0 second;  // A48
+    std::uint64_t unkC58;  // C58
 };
 static_assert(sizeof(Payload12d0dc0) == 3168, "payload size");
+static_assert(offsetof(Payload12d0dc0, unk008) == 0x8, "Payload12d0dc0::unk008 offset");
+static_assert(offsetof(Payload12d0dc0, unk828) == 0x828, "Payload12d0dc0::unk828 offset");
+static_assert(offsetof(Payload12d0dc0, unk830) == 0x830, "Payload12d0dc0::unk830 offset");
+static_assert(offsetof(Payload12d0dc0, unk834) == 0x834, "Payload12d0dc0::unk834 offset");
+static_assert(offsetof(Payload12d0dc0, first) == 0x838, "Payload12d0dc0::first offset");
+static_assert(offsetof(Payload12d0dc0, second) == 0xa48, "Payload12d0dc0::second offset");
+static_assert(offsetof(Payload12d0dc0, unkC58) == 0xc58, "Payload12d0dc0::unkC58 offset");
 
 class Base12d0dc0
 {

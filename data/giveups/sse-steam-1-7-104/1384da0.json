@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1384da0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "kept the stride-only element type"
+      ],
+      "still_differs": "bytes match; the element type is a placeholder",
+      "suspected_cause": "the element class needs caller research",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-5",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -48,18 +48,18 @@ class ServiceTests(unittest.TestCase):
                 self.assertEqual(raw['hosts']['ci']['backend'], 'ci-hash')
 
     def test_a_new_host_takes_compiles_by_its_core_count(self):
-        self.assertEqual([service.local_load.compile_jobs(n) for n in (1, 2, 4, 8, 16, 24, 128)], [2, 2, 2, 4, 8, 8, 8])
+        self.assertEqual([service.local_load.compile_jobs(n) for n in (1, 2, 4, 8, 16, 24, 128)], [2, 2, 2, 4, 8, 12, 16])
         with patch.object(service.os, 'cpu_count', return_value=12):
             self.assertEqual(service.runners_template('linux')['hosts']['local']['max_parallel'], 6)
 
-    def test_configuration_rejects_invalid_limits_and_shared_auto_deploy_checkout(self):
+    def test_configuration_takes_an_old_sample_limit_and_rejects_a_shared_auto_deploy_checkout(self):
         self.config()
         text = self.path.read_text()
-        for changed, expected in ((text.replace('dry_run_sample = 10', 'dry_run_sample = 0'), 'positive'),
-                                  (text.replace('auto_deploy = false', 'auto_deploy = true'), 'separate')):
-            self.path.write_text(changed)
-            with self.assertRaisesRegex(ValueError, expected):
-                service.load_config(self.path)
+        self.path.write_text(text.replace('auto_deploy = false', 'auto_deploy = false\ndry_run_sample = 10'))
+        service.load_config(self.path)  # configs from before the replay was dropped still have this line
+        self.path.write_text(text.replace('auto_deploy = false', 'auto_deploy = true'))
+        with self.assertRaisesRegex(ValueError, 'separate'):
+            service.load_config(self.path)
 
     def mock_git(self, user='maintainer', identity=True):
         def run(argv, **kwargs):
@@ -165,6 +165,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(mac['ProgramArguments'], args)
         self.assertTrue(mac['KeepAlive'])
         self.assertEqual(mac['ThrottleInterval'], 30)
+        self.assertEqual(mac['ProcessType'], 'Interactive', 'any other type is throttled, with every compile under it')
         linux = service.service_definition('linux', 'fake-service', args + ['%i/$TEST']).decode()
         self.assertIn('"path with a space/service.py"', linux)
         self.assertIn('"%%i/$$TEST"', linux)
@@ -181,6 +182,20 @@ class ServiceTests(unittest.TestCase):
         (self.root / 'pythonw.exe').touch()
         self.assertEqual(service.task_python(str(python), 'win32'), str(self.root / 'pythonw.exe'))
         self.assertEqual(service.task_python(str(python), 'linux'), str(python))
+
+    def test_a_shared_mac_can_restore_launchd_throttling_without_changing_the_job(self):
+        config = self.config('darwin')
+        original = self.path.read_text()
+        with patch.object(service.sys, 'platform', 'darwin'), patch.object(service, 'check', return_value=[]):
+            service.install(config, self.root / 'default.plist', [])
+            self.path.write_text('macos_interactive = false\n' + original)
+            service.install(service.load_config(self.path), self.root / 'shared.plist', [])
+        default = plistlib.loads((self.root / 'default.plist').read_bytes())
+        self.assertEqual(default.pop('ProcessType'), 'Interactive')
+        self.assertEqual(plistlib.loads((self.root / 'shared.plist').read_bytes()), default)
+        self.path.write_text('macos_interactive = "false"\n' + original)
+        with self.assertRaisesRegex(ValueError, 'macos_interactive'):
+            service.load_config(self.path)
 
     @unittest.skipUnless(sys.platform == 'win32' and Path(sys.executable).with_name('pythonw.exe').is_file(),
                          'needs Windows and pythonw.exe')
@@ -294,7 +309,7 @@ class ServiceTests(unittest.TestCase):
         with patch.object(subprocess, 'run', side_effect=run):
             return service.start_command(config, config.env())
 
-    def test_startup_replays_a_newer_main_before_running_the_new_pin(self):
+    def test_startup_deploys_a_newer_main_before_running_the_new_pin(self):
         config, src, sha, newer = self._stale_pin_config()
         deployed = []
 
@@ -323,30 +338,6 @@ class ServiceTests(unittest.TestCase):
         self.assertIn(newer, err.getvalue())
         self.assertIn('CalledProcessError', err.getvalue())
         self.assertIn(sha, err.getvalue())
-
-    def test_startup_deploy_validates_dry_run_timeout_and_keeps_pin_on_bad_env(self):
-        config, _, sha, newer = self._stale_pin_config()
-        seen_timeouts = []
-        real_run = subprocess.run
-
-        def run(argv, *args, **kwargs):
-            if any('pr_bot_deploy.py' in str(part) for part in argv):
-                seen_timeouts.append(kwargs.get('timeout'))
-                config.pin.write_text(newer + '\n', encoding='utf-8')
-                return subprocess.CompletedProcess(argv, 0)
-            return real_run(argv, *args, **kwargs)
-
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err), patch.object(subprocess, 'run', side_effect=run):
-            service.start_command(config, {**config.env(), 'SR_BOT_DRY_RUN_TIMEOUT': '0'})
-        self.assertEqual(seen_timeouts, [])
-        self.assertEqual(config.pin.read_text().strip(), sha)
-        self.assertIn('ValueError', err.getvalue())
-
-        with patch.object(subprocess, 'run', side_effect=run):
-            service.start_command(config, {**config.env(), 'SR_BOT_DRY_RUN_TIMEOUT': '7200'})
-        self.assertEqual(seen_timeouts, [7200 + service.pr_bot_deploy.CHECKOUT_TIMEOUT + 300])
-        self.assertEqual(config.pin.read_text().strip(), newer)
 
 
 class SampleTests(unittest.TestCase):

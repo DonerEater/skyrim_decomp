@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb8d9a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "placement new with the Update 2 compiler, with and without exception handling, and with 19.16",
+        "bases, members and allocation functions of other shapes"
+      ],
+      "still_differs": "The target has no branch: it picks the new table or the old value and always stores.",
+      "suspected_cause": "Unknown; the merged loader function 0xaaa150, whose class has one more member, does branch.",
+      "best_similarity": 38.89,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionba4350@hkpTriggerVolume@@QEAAXXZ": {
+      "rva": 12206928,
+      "size": 182
+    },
+    "?RemovePostSimulationListener@WorldView_ba4350@@QEAAXPEAVhkpWorldPostSimulationListener@@@Z": {
+      "rva": 11899296,
+      "size": null
+    },
+    "?ReleaseExtension_ba4820@@YAXPEAVWorldView_ba4350@@@Z": {
+      "rva": 12208160,
+      "size": null
+    },
+    "?removeReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionba4350@hkpTriggerVolume@@QEAAXXZ",
+        "rva": "0xba4350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemovePostSimulationListener@WorldView_ba4350@@QEAAXPEAVhkpWorldPostSimulationListener@@@Z",
+        "rva": "0xb591a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseExtension_ba4820@@YAXPEAVWorldView_ba4350@@@Z",
+        "rva": "0xba4820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?removeReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa2770",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

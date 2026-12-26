@@ -41,6 +41,16 @@ class ObjectShapeTests(unittest.TestCase):
             with self.subTest(name):
                 self.assertIn('section', object_problem(obj(name)) or '')
 
+    def test_what_the_vs2005_compiler_writes_is_accepted_for_its_objects_only(self):
+        manifest = (' /manifestdependency:"type=\'win32\' name=\'Microsoft.VC80.CRT\' version=\'8.0.50727.762\' '
+                    'processorArchitecture=\'amd64\' publicKeyToken=\'1fc8b3b9a1e18e3b\'" ')
+        blob = obj('.text', settings=SETTINGS + manifest)
+        self.assertIsNone(object_problem(blob, vs2005=True))
+        self.assertIn('section', object_problem(blob) or '')
+        self.assertEqual(object_problem(obj(settings=manifest)), SETTING)
+        other = obj(settings=manifest.replace('VC80.CRT', 'VC80.ATL'))
+        self.assertEqual(object_problem(other, vs2005=True), SETTING)
+
     def test_any_other_linker_setting_is_refused(self):
         for text in ('/export:F', '/DEFAULTLIB:"other"', '/ENTRY:F', '/SECTION:.text,RWE', '/alternatename:a=b', '/merge:.a=.b',
                      '/DEFAULTLIB:"MSVCRT"/export:F', 'F', '-export:F', '/alternatename:__isa_available=other',

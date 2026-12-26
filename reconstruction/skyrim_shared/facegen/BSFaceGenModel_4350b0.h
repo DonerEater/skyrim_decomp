@@ -5,6 +5,9 @@
 // NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // BSFaceGenModel, BSFaceGenModelMeshData, BSFaceGenModelMeshData::unk00, modelMeshData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the owner is inferred from the neighbouring functions and the member at 0x10
 // BSFaceGenModel::Function4350b0, BSFaceGenModel::Function4351a0, BSFaceGenModel::useLock, BSFaceGenModelMeshData::model, BSFaceGenModelMeshData::entry, BSFaceGenModelMeshData::GetEntryObject, Model4350b0, Model4350b0::unk00, Model4350b0::object130, Entry4350b0, Entry4350b0::unk00, Entry4350b0::flags, Entry4350b0::unk10, Entry4350b0::data, Entry4350b0::IsReady, EntryData4350b0, EntryData4350b0::unk00, EntryData4350b0::object58, TryLockGuard4350b0, TryLock4350b0, taken, lock, locked, a_lock, a_object, kStateMask, kStateThree, kStateFour, state, guard: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140670000_8_f4.cpp:137 (the declaration of BSFaceGenModel::LoadModel)
+// BSFaceGenModel::LoadModel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// a_nifFileName, a_triFileName, a_hair: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <atomic>
@@ -105,6 +108,15 @@ struct BSFaceGenModelMeshData
 class BSFaceGenModel : public NiRefObject
 {
 public:
+    BSFaceGenModel();                              // callee at 0x434f80
+    BSFaceGenModel(const BSFaceGenModel& a_other);  // callee at 0x435020
+    ~BSFaceGenModel() override;                    // callee at 0x434fc0
+
+    static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
+
+    // Loads the meshes and the morphs of the model; true if that worked.
+    bool LoadModel(const char* a_nifFileName, const char* a_triFileName, bool a_hair);  // callee at 0x4352b0
+
     // Hands out the object of the directly held model; true if one was handed out.
     bool Function4350b0(NiPointer<NiRefObject>& a_object);  // compared: 0x4350b0
 

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3dd070",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "two map walks from the matched scatter table unit, then the array clears",
+        "end position written with both branches assigned",
+        "array clears go through a helper that takes a pointer",
+        "destructor writes its own clearing steps",
+        "map lists cleared through the same pointer helper",
+        "maps walked with a range loop; one map walk moved into a helper",
+        "element count is a member of the array and not a second base"
+      ],
+      "still_differs": "same size; the draft keeps the object's address in another place",
+      "suspected_cause": "the helpers that clear the three containers",
+      "best_similarity": 59.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "claude-sonnet-5-6",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/3dd070/1"
+      }
+    }
+  ]
+}

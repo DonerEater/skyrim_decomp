@@ -1,7 +1,8 @@
 // Source exposure: mixed (pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Functione14680, QueueNode_e14680, QueueState_e14680, QueueHolder_e14680, EnterCriticalSection, LeaveCriticalSection, CloseQueueItem: GUESS(low)
+// Functione14680, QueueNode_e14680, QueueState_e14680, QueueHolder_e14680: GUESS(low)
+// EnterCriticalSection, LeaveCriticalSection, SetEvent: OBSERVED; the kernel32 imports
 #pragma once
 
 #include <cstddef>
@@ -9,7 +10,7 @@
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* a_section);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* a_section);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* a_handle);
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* a_event);
 
 struct QueueNode_e14680
 {

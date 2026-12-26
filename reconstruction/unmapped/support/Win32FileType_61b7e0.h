@@ -2,7 +2,7 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // Win32FileType, Win32FileType::SaveGlobalDataChunks: CRASHLOGGER_PDB(59818@2026.10.24)
-// Win32FileTypeBuffer, Win32FileTypeStream, Win32FileTypePrepare, Win32FileTypeWrite, Win32FileTypePosition, Win32FileTypeReport, Win32FileTypeSaveSpecial, g_Win32FileTypeMessage, g_Win32FileTypeManager, g_Win32FileTypeBegin, Win32FileTypeBuffer::Win32FileTypeBuffer, Win32FileTypeBuffer::~Win32FileTypeBuffer, Win32FileTypeStream::Win32FileTypeStream, Win32FileTypeStream::~Win32FileTypeStream, flush, state, size, storage, Win32FileTypeTable, table, reserved, seek: GUESS(low)
+// Win32FileTypeBuffer, Win32FileTypeStream, Win32FileTypePrepare, Win32FileTypeWrite, Win32FileTypePosition, Win32FileTypeReport, Win32FileTypeSaveSpecial, g_Win32FileTypeMessage, g_Win32FileTypeManager, g_Win32FileTypeBegin, Win32FileTypeBuffer::Win32FileTypeBuffer, Win32FileTypeBuffer::~Win32FileTypeBuffer, Win32FileTypeStream::Win32FileTypeStream, Win32FileTypeStream::~Win32FileTypeStream, flush, state, size, storage, Win32FileTypeTable, table, reserved, seek, SaveStreamedChunk, buffer, end, file, first, id, resume, saved, start, type: GUESS(low)
 #pragma once
 
 class Win32FileType;
@@ -33,7 +33,7 @@ struct Win32FileTypeTable
 class Win32FileType
 {
 public:
-    unsigned SaveGlobalDataChunks(unsigned first, unsigned end);
+    unsigned SaveGlobalDataChunks(unsigned int first, unsigned int end);
     Win32FileTypeTable* table;
 };
 

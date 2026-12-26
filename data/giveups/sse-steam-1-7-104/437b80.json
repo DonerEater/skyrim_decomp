@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x437b80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "blend written as vertex += (target - vertex) * w with NiPoint3 operators; fpfast recipe",
+        "six spellings of the count minimum: std::min both orders, ternaries, if forms"
+      ],
+      "still_differs": "the count minimum compiles with its operands reversed; the loop remainder keeps vertex components in registers where the target reloads them",
+      "suspected_cause": "morph and index-list owners modelled locally; their shapes near the merged Node437020 and DiffMorphList_15a4f50 copies are not shared",
+      "best_similarity": 90.1,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/437b80/1"
+      }
+    }
+  ]
+}

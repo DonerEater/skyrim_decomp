@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd8830",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "measured on its sibling 0xfcb560 only",
+        "about 8 runs of measured spellings"
+      ],
+      "still_differs": "the stack slot of the value that the begin call fills, and the way constant results are returned",
+      "suspected_cause": "an inlined load helper with its own locals",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbca490",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "without the index test (8 bytes short)",
+        "the test inside an array insert method"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. A test for no index after a search that never answers none",
+      "suspected_cause": "the target and the sibling body have the test",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "value built field by field and as one aggregate",
+        "whole entry built first and copied",
+        "sorted search as array method or helper with index out-parameter"
+      ],
+      "still_differs": "calls, branches and store order agree; the pushed value's stack home is one slot lower",
+      "suspected_cause": "the original builds a whole entry whose priority store is dropped; also the graph model needs an array member at its recorded offset",
+      "best_similarity": 96.44,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

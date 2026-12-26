@@ -1,12 +1,20 @@
 // SPDX-License-Identifier: CC0-1.0
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; declarations of skyrim_shared/tempeffects/ReferenceEffect_5dbae0.h and gamebryo/nianimation/SimpleAnimationGraphManagerHolder.h, labelled there, of which no text stands in this file).
 // Code origin: original reconstruction from the pinned image listing.
 // SummonPlacementEffect, SummonPlacementEffect::FinishLoadGame: CRASHLOGGER_PDB(59818@2026.10.24)
-// SummonMemMgr, SummonLoadData, SummonLoadSlot, SummonLoadBufBase, SummonLoadSubBuf, SummonLoadBuf, SummonLoadVisitor, SummonRefTarget, SummonPlacedObj, SummonBaseEffect, g_summonMemState, g_summonMemMgr, g_summonApplyScale, InitSingleton, FreeBlock, ReadIntoBuffer, Clear, VisitTarget, ApplyLoadBuffer, GetEffectTarget, unk00, unk08, unk20, unk7C, field18, field48, posX70, posY74, posZ78, placed80, loadSlot88, data00, posX6C, posY70, posZ74, buf08: GUESS(low)
+// SummonMemMgr, SummonLoadData, SummonLoadSlot, SummonLoadBufBase, SummonLoadSubBuf, SummonLoadBuf, SummonLoadVisitor, SummonRefTarget, SummonPlacedObj, g_summonMemState, g_summonMemMgr, g_summonApplyScale, InitSingleton, FreeBlock, ReadIntoBuffer, Clear, VisitTarget, ApplyLoadBuffer, GetEffectTarget, unk00, unk08, unk20, unk68, unk7C, field18, posX70, posY74, posZ78, placed80, loadSlot88, data00, posX6C, posY70, posZ74, buf08: GUESS(low)
+// a_buf, aligned, b, buf, flags, holder, initState, placed, ptr, scale, target: GUESS(low) STANDIN; placeholder names
+// Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot1A, Slot1B, Slot1C, Slot1D, Slot1E, Slot1F, Slot20, Slot21, Slot22, Slot23, visitor: GUESS(low) STANDIN; placeholder names
+// BSAnimationGraphEvent, BSTEventSink, IAnimationGraphManagerHolder, SimpleAnimationGraphManagerHolder: from gamebryo/nianimation/SimpleAnimationGraphManagerHolder.h, labelled there
+// ReferenceEffect: from skyrim_shared/tempeffects/ReferenceEffect_5dbae0.h, labelled there
+// BGSLoadGameBuffer: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "gamebryo/nianimation/SimpleAnimationGraphManagerHolder.h"
+#include "skyrim_shared/tempeffects/ReferenceEffect_5dbae0.h"
 
 struct SummonMemMgr
 {
@@ -35,8 +43,10 @@ struct SummonLoadSubBuf
 };
 static_assert(sizeof(SummonLoadSubBuf) == 0x20, "SummonLoadSubBuf size");
 
+// The load buffer as this body builds it: the base buffer with its helper subobject.
 struct SummonLoadBuf : public SummonLoadBufBase, public SummonLoadSubBuf
 {
+    // Builds both bases.
     SummonLoadBuf() : SummonLoadBufBase(), SummonLoadSubBuf() {}
     virtual ~SummonLoadBuf() override = default;
 };
@@ -44,6 +54,7 @@ static_assert(sizeof(SummonLoadBuf) == 0x48, "SummonLoadBuf size");
 
 struct SummonLoadData
 {
+    // Frees the object's block through the game's memory manager.
     static void operator delete(void* ptr)
     {
         if (g_summonMemState != 2)
@@ -56,8 +67,10 @@ struct SummonLoadData
     std::uint8_t unk00[0x8];
 };
 
+// Hands the filled buffer to each animation graph target.
 struct SummonLoadVisitor
 {
+    // Holds the buffer to hand out.
     explicit SummonLoadVisitor(SummonLoadBuf* b) : buf08(b) {}
     virtual ~SummonLoadVisitor();
 
@@ -122,6 +135,7 @@ struct SummonLoadSlot
 {
     void ReadIntoBuffer(SummonLoadBuf* buf, std::uint32_t flags);
 
+    // Releases the data block.
     void Clear()
     {
         SummonLoadData::operator delete(data00);
@@ -131,26 +145,19 @@ struct SummonLoadSlot
     SummonLoadData* data00;
 };
 
-bool VisitTarget(void* targetSlot, SummonLoadVisitor* visitor);
+bool VisitTarget(IAnimationGraphManagerHolder& holder, SummonLoadVisitor* visitor);
 void ApplyLoadBuffer(void* target, SummonLoadBuf* buf, float scale);
 
-class SummonBaseEffect
+// The bases are the effect, its animation graph holder at 0x48 and its event sink at 0x60.
+class SummonPlacementEffect :
+    public ReferenceEffect,
+    public SimpleAnimationGraphManagerHolder,
+    public BSTEventSink<BSAnimationGraphEvent>
 {
 public:
-    virtual ~SummonBaseEffect();
-    virtual void FinishLoadGame();
+    void FinishLoadGame(BGSLoadGameBuffer* a_buf) override;
 
-    std::uint8_t unk08[0x40];
-    std::uint8_t field48[0x28];
-};
-static_assert(sizeof(SummonBaseEffect) == 0x70, "SummonBaseEffect size");
-static_assert(offsetof(SummonBaseEffect, field48) == 0x48, "SummonBaseEffect::field48 offset");
-
-class SummonPlacementEffect : public SummonBaseEffect
-{
-public:
-    virtual void FinishLoadGame() override;
-
+    std::uint8_t unk68[0x8];
     std::uint32_t posX70;
     std::uint32_t posY74;
     std::uint32_t posZ78;

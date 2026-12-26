@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1569780",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "16 spellings in 2 measured variants"
+      ],
+      "still_differs": "the original keeps a flag that says whether a temporary iterator was built",
+      "suspected_cause": "another iterator class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

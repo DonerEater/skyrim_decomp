@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/113e3f61fdaaf4c1ac7677ead506dbdf0f62ce992bf3b70f71fd401fe2027608.json",
+  "versions": [
+    {
+      "sha256": "113e3f61fdaaf4c1ac7677ead506dbdf0f62ce992bf3b70f71fd401fe2027608",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Create@hkbBlenderGeneratorInternalState@@SAPEAV1@XZ",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??_7hkbBlenderGeneratorInternalState@@6B@"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "651ac0d22393d49414ee4b32dd6c0669afc483cfbd0f2af08aaea1828768db51",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/FilterClassSetup.h",
+          "reconstruction/thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.cpp",
+          "reconstruction/thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.h",
+          "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
+          "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+          "reconstruction/thirdparty/scaleform/GHashSetBase.h",
+          "reconstruction/unmapped/support/Cxformd6dcf0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ea6fb72b10de1e122cfe6f89a444ada6fdebdc1a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "95fe3cdee9aa102cc99c909199fed6c5293e059b",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "7e7f3c1b49e2857d5d4fa32e71aa46189d5e6aa4cc41af46372689a4746237dc",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "28e87217132c63b423c0baaf9ac93a5ea0857856ccad5d1e4555052305c329c7",
+    "os": "windows",
+    "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52005098994,
+    "rva": "0xde5d80",
+    "schema": 2,
+    "source_sha256": "ad47956554656bb33b54f1aa56a68e8e4bb692d765f747d7554c43bbea83ccf2",
+    "status": "pass",
+    "symbols": [
+      "?Register@?$FilterClassSetup@VGASColorMatrixFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CK@@@$1?g_functions1a3aee0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "7e7f3c1b49e2857d5d4fa32e71aa46189d5e6aa4cc41af46372689a4746237dc",
+      "normalized_sha256": "28e87217132c63b423c0baaf9ac93a5ea0857856ccad5d1e4555052305c329c7",
+      "rva": 14572928,
+      "size": 949
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0xde5d80",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-noeh.json",
+    "sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "8b8f4ce7f4113b718edf2f0231e5d47d458a3a7afa14409966f90d9b29b057bc",
+          "code_sections": 1,
+          "object_sha256": "651ac0d22393d49414ee4b32dd6c0669afc483cfbd0f2af08aaea1828768db51"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 116,
+          "code_bytes_exact": 833,
+          "code_bytes_total": 949,
+          "eh": {
+            "bytes": 124,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 18,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 29
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 52,
+          "unwind_chained_entries": 6,
+          "unwind_entries": 7
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 14572928,
+          "size": 949,
+          "symbol": "?Register@?$FilterClassSetup@VGASColorMatrixFilterCtorFunction@@V?$FilterPrototype@V?$FilterObject@$0CK@@@$1?g_functions1a3aee0@@3QBUNameFunction@@B@@@@SA?AUFunctionRef@@PEAVGASGlobalContext@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.cpp",
+          "source_revision": "ad47956554656bb33b54f1aa56a68e8e4bb692d765f747d7554c43bbea83ccf2"
+        },
+        "symbol_map_sha256": "c2401ee62ba25261c995aa2ff6d0141f6c25a1c02191fcb576fa2c8a1bfcf9ff",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xde5d80"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.cpp",
+    "digest": "ad47956554656bb33b54f1aa56a68e8e4bb692d765f747d7554c43bbea83ccf2",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/thirdparty/scaleform/FilterClassSetup.h",
+      "reconstruction/thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.cpp",
+      "reconstruction/thirdparty/scaleform/GASColorMatrixFilterCtorFunction_de5d80.h",
+      "reconstruction/thirdparty/scaleform/GASPrototypeBase.h",
+      "reconstruction/thirdparty/scaleform/GArrayDataBase_e5f480.h",
+      "reconstruction/thirdparty/scaleform/GHashSetBase.h",
+      "reconstruction/unmapped/support/Cxformd6dcf0.h"
+    ]
+  },
+  "submitter": "bencorbin91",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/c2401ee62ba25261c995aa2ff6d0141f6c25a1c02191fcb576fa2c8a1bfcf9ff.json",
+    "sha256": "c2401ee62ba25261c995aa2ff6d0141f6c25a1c02191fcb576fa2c8a1bfcf9ff"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -66,6 +66,9 @@ static_assert(offsetof(BSResourceStream, flags) == 0x10, "BSResourceStream::flag
 class BSResourceStreamPtr
 {
 public:
+    // Starts without a stream.
+    BSResourceStreamPtr() : ptr(nullptr) {}
+
     BSResourceStreamPtr(const BSResourceStreamPtr& a_rhs)
         : ptr(a_rhs.ptr)
     {

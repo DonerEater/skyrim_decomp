@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8362c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "cost and already-cast tests, range from magnitude and minimum, desired attack range of the target",
+        "the range test as a plain compare and as the distance proxy"
+      ],
+      "still_differs": "which local holds the result, and the order of the range computation",
+      "suspected_cause": "guess: the desired range is compared through an inline proxy",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

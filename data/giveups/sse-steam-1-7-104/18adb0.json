@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x18adb0",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "temporary local model loader, model component, projectile, fade node and arrow data; fpfast recipe"
+      ],
+      "still_differs": "two registers saved in the caller's spill area, not pushed, so locals land elsewhere; float abs and index argument set up in another order",
+      "suspected_cause": "needs TESModel and BGSProjectile on BaseFormComponent.h (an open PR rewrites it) and NiPointer with a destructor",
+      "best_similarity": 73.3,
+      "similarity_basis": "aligned matching bytes of the best compare",
+      "model": "claude-opus-5-5",
+      "harness": "claude-code",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "local",
+        "ref": ".local/giveups/sse-steam-1-7-104/18adb0/1"
+      }
+    }
+  ]
+}

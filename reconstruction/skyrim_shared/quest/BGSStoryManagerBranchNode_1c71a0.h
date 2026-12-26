@@ -1,91 +1,63 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; through BSTArray.h and BGSStoryManagerQuestFinder_535290.h, community declarations; through TESForm.h, community declarations and Address Library names)
+// Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSStoryManagerBranchNode, BGSStoryManagerBranchNode::~BGSStoryManagerBranchNode, ::children, BGSStoryManagerNodeBase, BGSStoryManagerNodeBase::~BGSStoryManagerNodeBase, ::parent, ::previousSibling, ::maxQuests, ::flags, ::conditions, BGSStoryManagerTreeForm, ::lastVisitorID, ::pad24, TESCondition, TESCondition::~TESCondition, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSStoryManagerNodeBase::Function536120: GUESS(low); the call the node base destructor makes on itself, purpose not known
-// BSTArray, BSTArray::clear, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, ::capacity, BSTArrayBase, BSTArrayBase::size, BaseFormComponent, BaseFormComponent::~BaseFormComponent, TESForm, TESForm::~TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Free, ::pad0C, BSTArrayBase::pad04, BSTArray::~BSTArray, TESForm::unk08: GUESS(low); the array release follows unmapped/leaves/ArrayLeaf325320.cpp in this repository
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 resembles BSTArray::~BSTArray (found by the origin check after drafting; nothing was adapted from it; MIT)
+// BGSStoryManagerTreeForm, BGSStoryManagerNodeBase, BGSStoryManagerBranchNode: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCondition, ::~TESCondition, ::head, BGSStoryManagerTreeForm::QChildCount, ::GetChild, ::QConditions, ::AcceptVisitor, ::lastVisitorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSStoryManagerTreeForm::unk24: GUESS(low)
+// BGSStoryManagerNodeBase::Flags, Flags::nodeFlags, Flags::questFags, BGSStoryManagerNodeBase::~BGSStoryManagerNodeBase, ::InitializeData, ::ClearData, ::QConditions, ::parent, ::previousSibling, ::maxQuests, ::flags, ::conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSStoryManagerBranchNode::~BGSStoryManagerBranchNode, ::InitItemImpl, ::QChildCount, ::GetChild, ::AcceptVisitor, ::children, a_idx, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
+#include <cstdint>
 
-struct BSTArrayHeapAllocator
-{
-    ~BSTArrayHeapAllocator();  // out of line
-    void Free();
-
-    void* data;              // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
-struct BSTArrayBase
-{
-    ~BSTArrayBase();  // out of line
-
-    std::uint32_t size;   // 00
-    std::uint32_t pad04;  // 04
-};
-
-template <class T>
-struct BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-    ~BSTArray() { clear(); }
-
-    void clear()
-    {
-        if (data) {
-            Free();
-            size = 0;
-        }
-    }
-};
-static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;  // out of line
-
-    std::uint8_t unk08[0x18];  // 08
-};
+#include "bscore/BSTArray.h"
+#include "skyrim_shared/quest/BGSStoryManagerQuestFinder_535290.h"
+#include "skyrim_shared/forms/TESForm.h"
 
 class TESCondition
 {
 public:
-    ~TESCondition();  // out of line
+    ~TESCondition();
 
     void* head;  // 00
 };
 
+// Its destructor is the implicit one. The node classes declare only some of their overrides here.
 class BGSStoryManagerTreeForm : public TESForm
 {
 public:
+    virtual std::uint32_t QChildCount() const;                                                                  // 3B
+    virtual BGSStoryManagerTreeForm* GetChild(std::uint32_t a_idx) const;                                       // 3C
+    virtual TESCondition* QConditions() = 0;                                                                    // 3D
+    virtual BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor& a_visitor) = 0;  // 3E
+
     std::uint32_t lastVisitorID;  // 20
-    std::uint32_t pad24;          // 24
+    std::uint32_t unk24;          // 24
 };
+static_assert(sizeof(BGSStoryManagerTreeForm) == 0x28, "BGSStoryManagerTreeForm size");
 
 class BGSStoryManagerBranchNode;
 
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm
 {
 public:
-    ~BGSStoryManagerNodeBase() override { Function536120(); }
+    struct Flags
+    {
+        std::uint16_t nodeFlags;  // 0
+        std::uint16_t questFags;  // 2
+    };
 
-    void Function536120();
+    ~BGSStoryManagerNodeBase() override { BGSStoryManagerNodeBase::ClearData(); }  // 00
+    void InitializeData() override;                                                // 04
+    void ClearData() override;                                                     // 05
+    TESCondition* QConditions() override;                                          // 3D
 
     BGSStoryManagerBranchNode* parent;         // 28
     BGSStoryManagerNodeBase* previousSibling;  // 30
     std::uint32_t maxQuests;                   // 38
-    std::uint32_t flags;                       // 3C
+    Flags flags;                               // 3C
     TESCondition conditions;                   // 40
 };
 static_assert(sizeof(BGSStoryManagerNodeBase) == 0x48, "BGSStoryManagerNodeBase size");
@@ -93,8 +65,13 @@ static_assert(sizeof(BGSStoryManagerNodeBase) == 0x48, "BGSStoryManagerNodeBase 
 class BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase
 {
 public:
-    ~BGSStoryManagerBranchNode() override;
+    ~BGSStoryManagerBranchNode() override;                                                              // 00
+    void InitItemImpl() override;                                                                       // 13
+    std::uint32_t QChildCount() const override;                                                         // 3B
+    BGSStoryManagerTreeForm* GetChild(std::uint32_t a_idx) const override;                              // 3C
+    BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor& a_visitor) override;  // 3E
 
     BSTArray<BGSStoryManagerNodeBase*> children;  // 48
 };
+static_assert(offsetof(BGSStoryManagerBranchNode, children) == 0x48, "BGSStoryManagerBranchNode::children offset");
 static_assert(sizeof(BGSStoryManagerBranchNode) == 0x60, "BGSStoryManagerBranchNode size");

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x78aad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the shared range walk as a template with a function object, with the player in a local or read each time"
+      ],
+      "still_differs": "the player pointer is read again after its reference is taken; the drafts keep the first value",
+      "suspected_cause": "a guess: the inlined constructor of the counted pointer in the original has another form",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

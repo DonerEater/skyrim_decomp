@@ -154,7 +154,7 @@ class BackgroundChecks(unittest.TestCase):
                         mock.patch.object(check.multiprocessing, 'get_context', side_effect=AssertionError('process')):
                     with check.background([(seen.append, ('call',))], spawn=spawn):
                         with check.local_load.heavy('check', want=24, foreground=False) as granted:
-                            self.assertEqual(granted, 24 if cap == 'off' else 8)
+                            self.assertEqual(granted, 24 if cap == 'off' else 7)  # one slot is left to foreground work
                         seen.append('body')
                     self.assertEqual(seen, ['body', 'call'])
 

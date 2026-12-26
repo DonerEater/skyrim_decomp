@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x997010",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "many constructor, destructor and scope shapes"
+      ],
+      "still_differs": "Same number of instructions, but three values sit in other registers around the temporary transition pointer; belongs to the map camera. Best: 285 of 283 bytes long, no score",
+      "suspected_cause": "not recorded",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

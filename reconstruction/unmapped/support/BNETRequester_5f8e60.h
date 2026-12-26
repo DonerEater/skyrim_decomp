@@ -10,6 +10,7 @@
 // MemoryManager, MemoryManager::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included header
 // BNETRequester::Details, BNETRequester::Request, BNETRequester::ResponseQueue, BNETRequester::ResponseQueue::Push, BNETRequester::PendingRequests, BNETRequester::PendingRequests::Take_5f7950, BNETRequester::instance_32049c0, Form32049c0, BNETRequester::pending, BNETRequester::responses, first, unk08, lock, name, result, details, items: GUESS(low)
 // BNETRequester::QueueStringList, BNETRequester::QueueEntitlementList, BNETRequester::QueueModList, BNETRequester::QueueCreationList, BNETRequester::QueueModResponse, BNETRequester::QueueCreationResponse, BNETRequester::QueueCollectionResponse, BNETRequester::QueueBundlePreviewResponse: GUESS(low); no symbol names them, each queues the response its name mentions
+// a_unk00, a_name: GUESS(low)
 // Entitlement_5fbbc0, Content_5fbd30: GUESS(low); the elements of the lists, never defined here
 #pragma once
 
@@ -70,6 +71,8 @@ public:
     struct Request
     {
         Request();  // callee at 0x5fbe40
+        // Defined beside its one user, in unmapped/support/Owner5f6f50.h.
+        Request(std::uint32_t a_unk00, const char* a_name);
 
         std::uint32_t    unk00;    // 00
         BSStringT_5f8e60 name;     // 08

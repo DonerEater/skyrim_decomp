@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2844d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 28 variants: conditional expression or if",
+        "inline helpers",
+        "a null-safe accessor",
+        "a shared base pointer",
+        "a result variable"
+      ],
+      "still_differs": "One jump goes elsewhere: without a worldspace behind the door the target goes on to the encounter zone test, ours goes straight to the allowed exit. Best: 350 of 350 bytes long, 196 of 350 compared bytes",
+      "suspected_cause": "not recorded",
+      "best_similarity": 56.0,
+      "similarity_basis": "compared code bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

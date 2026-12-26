@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type name only, NG declares it opaque
-// GASString::node, GASStringNode, GASStringNode::unk00, GASStringNode::lowercase, GASStringNode::ResolveLowercase, NameMatches, a_name, a_builtin, a_caseSensitive: GUESS(low) STANDIN; how the AS2 name compares read the string, not an identified layout
+// GASString::node, GASStringNode, GASStringNode::chars, GASStringNode::lowercase, GASStringNode::refCount, GASStringNode::unk14, GASStringNode::length, GASStringNode::ResolveLowercase, NameMatches, a_name, a_builtin, a_caseSensitive: GUESS(low) STANDIN; how the AS2 name compares read the string, not an identified layout
 #pragma once
 
 #include <cstdint>
@@ -12,8 +12,11 @@ struct GASStringNode
 {
     void ResolveLowercase();  // callee at 0xd0aa20, declared only
 
-    std::uint64_t unk00;  // 00
+    const char* chars;  // 00  the string's bytes
     GASStringNode* lowercase;  // 08
+    std::uint32_t refCount;  // 10
+    std::uint32_t unk14;  // 14
+    std::uint32_t length;  // 18  byte count of chars
 };
 
 struct GASString

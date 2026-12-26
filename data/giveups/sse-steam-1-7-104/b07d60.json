@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb07d60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "a copy constructor of the element that sets the members in the list, in the body, and one left to the compiler",
+        "copying the last four numbers one by one, as a pair of pairs and as an array",
+        "the loop inside the array class and inside the constructor of the expression data"
+      ],
+      "still_differs": "In the loop that copies the elements, four loads come in another order; everything else agrees.",
+      "suspected_cause": "The last members of the element are of a type with its own copy that is not known yet.",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

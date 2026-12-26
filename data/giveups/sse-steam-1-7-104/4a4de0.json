@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4a4de0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "a form that passes the compare, withdrawn by us",
+        "16 plain ways to give back the reference of a package location (no test of the actor in the package-start branch, that type as a case of the switch",
+        "returns instead of one result, the actor as start value, the branch first, a second method for the other types, the test split in the caller)"
+      ],
+      "still_differs": "The form that passes the compare is not offered as source. The other forms: 59 to 90 percent of the lines, 8 bytes short in the best form",
+      "suspected_cause": "the original asks for the actor in the package-start branch although a null actor gives a null result anyway (the sister game too), so every matching source needs that useless test",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

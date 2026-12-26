@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x778a10",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the player field held in a local, read again after the merge, or tested through an inline helper"
+      ],
+      "still_differs": "the depth of field instance is read a second time after the branches meet; the drafts reuse the first value",
+      "suspected_cause": "a guess: the two branches assign a smart pointer, and the test after them is an inlined member of it",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

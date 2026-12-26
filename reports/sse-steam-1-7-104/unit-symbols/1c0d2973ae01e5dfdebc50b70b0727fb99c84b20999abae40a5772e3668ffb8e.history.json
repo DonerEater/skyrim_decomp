@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1c0d2973ae01e5dfdebc50b70b0727fb99c84b20999abae40a5772e3668ffb8e.json",
+  "versions": [
+    {
+      "sha256": "1c0d2973ae01e5dfdebc50b70b0727fb99c84b20999abae40a5772e3668ffb8e",
+      "base": null,
+      "added": [
+        "?Functionbafca0@@YAXPEAXUhkFinishLoadedObjectFlag@@@Z",
+        "??0BSCyclicBlendTransitionGenerator@@QEAA@UhkFinishLoadedObjectFlag@@@Z"
+      ]
+    }
+  ]
+}

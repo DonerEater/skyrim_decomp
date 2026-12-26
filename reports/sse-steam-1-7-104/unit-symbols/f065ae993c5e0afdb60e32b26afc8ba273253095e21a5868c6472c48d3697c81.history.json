@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f065ae993c5e0afdb60e32b26afc8ba273253095e21a5868c6472c48d3697c81.json",
+  "versions": [
+    {
+      "sha256": "f065ae993c5e0afdb60e32b26afc8ba273253095e21a5868c6472c48d3697c81",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "local-5bp6wvvo-wbghfhcr-kqi7jwew-rrthpy6o-shysvolb-n5574buq-sjna",
+        "?g_modManagerMovie32111a8@@3V?$GPtr@VGFxMovieView@@@@A",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
