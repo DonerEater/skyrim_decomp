@@ -1,33 +1,20 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (a class name from the CrashLogger map; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x1612ed0 Function1612ed0
+// CI hash: 0x1612ed0 ?Function1612ed0@@YA_NAEAVTileList1612ed0@@AEAUScrollMove1612ed0@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_1612ed0.h"
 
-// Step back one entry or start a transition at the beginning of the sequence.
-bool Function1612ed0(Sequence1612ed0* sequence, Transition1612ed0* transition)
+// Moves the focus one row up; from the first row it scrolls the page to that row instead. Tells whether the first row has the focus.
+bool Function1612ed0(TileList1612ed0& a_list, ScrollMove1612ed0& a_scroll)
 {
-    const int previous = sequence->index - 1;
-    if (previous < 0) {
-        const float start = transition->value;
-        const float end = -(sequence->index * sequence->step);
-        float duration = g_duration1612ed0;
-        if (start == end)
-            duration = 0.0f;
-        transition->value = start == end ? end : start;
-        transition->start = start;
-        transition->end = end;
-        transition->active = 1;
-        transition->duration = duration;
-        transition->elapsed = 0;
-        transition->rate = 0;
+    const std::int32_t above = a_list.row - 1;
+    if (above < 0) {
+        a_scroll.StartTo(-(a_list.row * a_list.tileHeight));
         return true;
     }
-    if (previous != sequence->index) {
-        sequence->index = previous;
-        Select1612ed0(sequence, transition, sequence->base + 4 * previous);
-    }
-    return sequence->index == 0;
+    a_list.SelectRow(a_scroll, above);
+    return a_list.row == 0;
 }

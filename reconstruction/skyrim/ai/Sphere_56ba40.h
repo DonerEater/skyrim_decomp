@@ -4,6 +4,8 @@
 // CombatMathUtilities, CheckIntersection, CalculateSupport, Shape, Capsule, Cone, SweptShape: SYMBOLS(fo4-pdb)
 // Sphere, Center, fRadius, QCenter, QRadius: GUESS(low) STANDIN; third shape next to Capsule and Cone, a point with a radius
 // Adapted bodies: CalculateSupport for Capsule, Cone and two shapes, from the merged skyrim/ai/SweptShape_56b580.cpp (this project, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140920000_0_o2.cpp:477 resembles CalculateSupport (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408d0000_a_f2_mnipoint3.cpp:176 resembles CalculateSupport (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 #pragma once
 
 #include "SweptShape_56b580.h"

@@ -1,12 +1,14 @@
-// Source exposure: mixed (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
-// 0x15a7684 Function15a7684
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: CC0-1.0
+// 0x15a7684 __scrt_dllmain_uninitialize_critical
+// CI hash: 0x15a7684 __scrt_dllmain_uninitialize_critical
 // Adapted bodies: none
 #include "FreeFunction_15a7684.h"
 
-// Invokes Helper15b9db0 with null and then tail-calls it with no arguments.
-void Function15a7684()
+// Shuts down the critical parts of the C runtime, then those of the compiler's runtime.
+extern "C" bool __cdecl __scrt_dllmain_uninitialize_critical()
 {
-    Helper15b9db0(nullptr);
-    Helper15b9db0();
+    __acrt_uninitialize_critical(false);
+    return __vcrt_uninitialize_critical();
 }

@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations).
 // Code origin: original reconstruction from the pinned image listing; class names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14089c630.cpp:420 resembles CombatObject::operator new (operatornew in the origin check) (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // CombatInventoryItemMagicT: EXE_RTTI
 // CombatInventoryItemMagic, CombatInventoryItemShout, CombatInventoryItemStaff, CombatInventoryItemPotion, CombatInventoryItemScroll, CombatInventoryItem, CombatObject: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatMagicCasterOffensive, CombatMagicCasterStagger, CombatMagicCasterDisarm, CombatMagicCasterTargetEffect, CombatMagicCasterParalyze, CombatMagicCasterScript, CombatMagicCasterRestore, CombatMagicCasterWard, CombatMagicCasterSummon, CombatMagicCasterCloak, CombatMagicCasterLight, CombatMagicCasterInvisibility, CombatMagicCasterBoundItem, CombatMagicCasterArmor, CombatMagicCasterReanimate: EXE_RTTI

@@ -6,6 +6,10 @@
 // REntryCache, table, tableSize, tombstoneCount: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); see EntryDBBase_20bd20.h for the shared names
 // BSTObjectArena, BSTObjectArenaScrapAlloc, allocate_bytes, deallocate_bytes, scrapHeap, Page, next, iterator, clear, begin, end, empty, push_back, Allocator, N, T, a_bytes, a_page, a_value: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // Adapted bodies: BSTObjectArena::~BSTObjectArena, clear, begin, end, push_back, AddPage, FreeHead and iterator::operator++, treated as adapted: shaped like the BSTObjectArena members of powerof3/CommonLibSSE@654e55f include/RE/B/BSTObjectArena.h:138 to 310 (GPL-3.0). Changes: elements in place of bytes, emptied pages go back to the heap at once, and the append is one function for plain values.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e71d60.cpp:65 resembles Page::End (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:611 resembles iterator::operator* (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_d_f4.cpp:299 resembles BSTObjectArena::end (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1426e0000_7_f4.cpp:227 resembles BSTObjectArena::AddPage (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Rehash, End, AddPage, FreeHead, Entries, entries, entry, moved, slot, items, page, item, head, nextLink, tail, freePages, last, first, count: GUESS(low) STANDIN
 // a_memory, a_item, a_other: GUESS(low) STANDIN
 #pragma once

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 (CC0-1.0; resemblance of BSSoundHandle::operator= found by the similarity scan after drafting, nothing adapted)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (operatornew in the origin check) (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // ExtraDataList, BSExtraData, ExtraSound, ExtraCreatureAwakeSound, ExtraCreatureMovementSound, ExtraWeaponIdleSound, ExtraWeaponAttackSound, ExtraActivateLoopSound: EXE_RTTI
 // BSSoundHandle, soundID, assumeSuccess, state, kInvalidID, IsValid, ExtraDataType, GetByType, Add, Remove, next, handle, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kSound, kCreatureAwakeSound, kCreatureMovementSound, kWeaponIdleSound, kWeaponAttackSound, kActivateLoopSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type each setter asks for

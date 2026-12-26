@@ -5,7 +5,10 @@
 // CombatPathingGoalPolicyRetreat, CombatPathingGoalPolicyFindAttackLocation, CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicySearch, CombatPathingGoalPolicySearchWander, CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyLocation, CombatPathingGoalPolicyStandard: EXE_RTTI
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from include/RE/B/BSTSmartPointer.h, attach and release written as there
 // Adapted bodies: BSTSmartPointer constructors and destructor from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h (MIT)
-// CreatePathBuilder, CombatPathBuilderContext, Goal, Search, Builder, Request, ptr, refCount, unk0C, unk10, unk08, followsStandardPath, a_request, a_context, a_object, a_other, a_size, held, Attach, Y: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408b0000_6_f4.cpp:185 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408a0000_d_f4.cpp:67 resembles CombatPathBuilder::operator new (operatornew in the origin check) (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// CreatePathBuilder, CombatPathBuilderContext, Goal, Search, Builder, Request, ptr, PathLocation8871a0, PathSearch8871a0, position, request, locations, capacity, size, search, searches, unk08, unk18, unk20, unk28, unk38, unk48, unk50, unk68, unk7C, unk80, unk84, unk88, unk8C, refCount, unk0C, unk10, followsStandardPath, a_request, a_context, a_object, a_other, a_size, held, Attach, Y: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -76,6 +79,31 @@ public:
     T* ptr;  // 00
 };
 
+// A place a path can lead to; the constructor at 0x11b65c0 starts it with no position and no triangle.
+struct PathLocation8871a0
+{
+    float         position[3];  // 00
+    std::uint64_t unk10;        // 10
+    std::uint64_t unk18;        // 18
+    std::uint64_t unk20;        // 20
+    std::uint32_t unk28;        // 28
+};
+static_assert(sizeof(PathLocation8871a0) == 0x30, "PathLocation8871a0 size");
+
+// One search for a path, made by the constructor at 0x8e3330.
+struct PathSearch8871a0
+{
+    CombatPathingRequest* request;    // 00
+    PathLocation8871a0    unk08;      // 08
+    PathLocation8871a0    unk38;      // 38
+    std::uint32_t         unk68;      // 68
+    PathLocation8871a0*   locations;  // 70
+    std::uint32_t         capacity;   // 78
+    std::uint32_t         unk7C;      // 7C
+    std::uint32_t         size;       // 80
+};
+static_assert(sizeof(PathSearch8871a0) == 0x88, "PathSearch8871a0 size");
+
 class CombatPathBuilder
 {
 public:
@@ -83,6 +111,11 @@ public:
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     virtual ~CombatPathBuilder();
+
+    CombatPathingRequest* request;  // 08
+    void*                 unk10;    // 10
+    PathLocation8871a0    unk18;    // 18
+    std::uint64_t         unk48;    // 48
 };
 
 class CombatPathBuilderStandard : public CombatPathBuilder
@@ -90,7 +123,12 @@ class CombatPathBuilderStandard : public CombatPathBuilder
 public:
     CombatPathBuilderStandard(const BSTSmartPointer<CombatPathingRequest>& a_request, const CombatPathBuilderContext& a_context);  // callee at 0x8e00c0
 
-    std::uint8_t unk08[0x198];  // 08
+    PathLocation8871a0 unk50;        // 50
+    float              unk80;        // 80
+    float              unk84;        // 84
+    float              unk88;        // 88
+    float              unk8C;        // 8C
+    PathSearch8871a0   searches[2];  // 90
 };
 static_assert(sizeof(CombatPathBuilderStandard) == 0x1a0, "the allocation size of the standard builder");
 
@@ -99,7 +137,7 @@ class CombatPathBuilderOpen : public CombatPathBuilder
 public:
     CombatPathBuilderOpen(const BSTSmartPointer<CombatPathingRequest>& a_request, const CombatPathBuilderContext& a_context);  // callee at 0x8e1620
 
-    std::uint8_t unk08[0xd0];  // 08
+    PathSearch8871a0 search;  // 50
 };
 static_assert(sizeof(CombatPathBuilderOpen) == 0xd8, "the allocation size of the open builder");
 

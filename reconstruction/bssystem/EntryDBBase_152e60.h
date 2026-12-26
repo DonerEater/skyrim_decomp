@@ -1,7 +1,8 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names, none taken; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names, none taken; run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b70000_f_o2.cpp:106 resembles Location::CreateStream (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSResource, Location, DoMount, DoUnmount, DoCreateStream, ErrorCode, ID, a_path, a_stream, a_location, a_readOnly: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // EntryDBBase, Entry: STANDIN EXE_RTTI
 // name, stream: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); see EntryDBBase_20bd20.h for the shared names

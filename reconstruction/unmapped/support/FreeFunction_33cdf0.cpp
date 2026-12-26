@@ -1,6 +1,8 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// SPDX-License-Identifier: CC0-1.0
 // 0x33cdf0 GetNumericPackageData
+// CI hash: 0x33cdf0 ?GetNumericPackageData@@YA_NPEAX00PEAN@Z
 // Adapted bodies: none
 #include "FreeFunction_33cdf0.h"
 

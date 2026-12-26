@@ -1,6 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_3_f4.cpp:173 resembles RequestPtr::RequestPtr (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e43f90.cpp:226 resembles RequestPtr::~RequestPtr (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // AutoRegisterPathBuilderFactory, PathingRequest: EXE_RTTI
 // CombatPathingRequestGeneric, CombatPathingRequestBuilder, CombatPathingSearchPolicyStandard, CombatPathingSearchPolicyFlank: EXE_RTTI
 // CombatPathingGoalPolicyFindTargetLocation, CombatPathingGoalPolicyFindAttackLocation, CombatPathingGoalPolicyFlank, CombatPathingGoalPolicyFlankDistant, CombatPathingGoalPolicyFindHideCover, CombatPathingGoalPolicyFlee, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicySearch, CombatPathingGoalPolicySearchWander, CombatPathingGoalPolicyFindCover, CombatPathingGoalPolicyRetreat: EXE_RTTI

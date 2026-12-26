@@ -1,8 +1,9 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: CC0-1.0
 // GetNumericPackageData: CRASHLOGGER_PDB(59818@2026.10.24)
 // Holder33cdf0, Node33cdf0, Type33cdf0, Sink33cdf0: STANDIN GUESS(low)
-// Function44bcd0, g_sink31dfb70, g_kind_31e91a8, g_kind_31e9198, g_kind_31e91a0, k_fmt1838ee8, Function33cdf0_tls_0x600, Function33cdf0_tls_0x640, TestBit33cdf0, unk08, flags, unk0A, value, intValue, floatValue, kind, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B: GUESS(low)
+// Function44bcd0, g_sink31dfb70, g_kind_31e91a8, g_kind_31e9198, g_kind_31e91a0, k_fmt1838ee8, Function33cdf0_tls_0x600, Function33cdf0_tls_0x640, TestBit33cdf0, flags, unk0A, intValue, floatValue, kind, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, SlotB, ref, unk2, unk3, result, holder, node, bit, fmt: GUESS(low)
 // Adapted bodies: none
 #pragma once
 #include <cstddef>
@@ -61,4 +62,4 @@ __declspec(thread) extern bool Function33cdf0_tls_0x600;
 __declspec(thread) extern Holder33cdf0* Function33cdf0_tls_0x640;
 
 // Reads the numeric value of the current package data.
-bool GetNumericPackageData(void* ref, void* param1, void* param2, double* result);  // compared: 0x33cdf0
+bool GetNumericPackageData(void* ref, void* unk2, void* unk3, double* result);  // compared: 0x33cdf0
