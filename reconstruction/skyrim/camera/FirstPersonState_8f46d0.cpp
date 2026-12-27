@@ -7,19 +7,20 @@
 // Adapted bodies: none
 #include "FirstPersonState_8f46d0.h"
 
-// Starts the first person view: tells the player, listens to the controls and takes over the direction the player looks in.
+// Starts the first person view: tells the player, registers with the controls, copies
+// the position of the player and sets the spring velocity and some other fields to their first values.
 void FirstPersonState::Begin()
 {
     g_player3230778->CallPlayer748d10(true);
     gPlayerControls31a5698->RegisterHandler(this, 0);
     unk89 = false;
     PlayerStandin* player = g_player3230778;
-    unk30 = player->unk54;
-    unk34 = player->unk58;
-    unk38 = player->unk5C;
-    unk3C = gDefaultVec331c458.x;
-    unk40 = gDefaultVec331c458.y;
-    unk44 = gDefaultVec331c458.z;
+    lastPosition.x = player->location.x;
+    lastPosition.y = player->location.y;
+    lastPosition.z = player->location.z;
+    lastFrameSpringVelocity.x = gDefaultVec331c458.x;
+    lastFrameSpringVelocity.y = gDefaultVec331c458.y;
+    lastFrameSpringVelocity.z = gDefaultVec331c458.z;
     unk80 = 1.0f;
     unk84 = 0.0f;
 }

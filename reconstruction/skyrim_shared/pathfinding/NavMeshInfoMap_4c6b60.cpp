@@ -8,6 +8,8 @@
 // Adapted bodies: none
 #include "NavMeshInfoMap_4c6b60.h"
 
+// Looks up the info that ckNavMeshInfoMap has for the id of a form and a second id, with the lock of the maps held for reading.
+// Returns null without a form or an entry.
 BSNavmeshInfo* NavMeshInfoMap::sub_140462A80(const TESForm* a_form, std::uint32_t a_id)
 {
     BSReadLockGuard guard(mapLock);

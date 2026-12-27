@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image and sibling study reference).
 // Code origin: original reconstruction informed by the anonymous sibling study reference.
 // SPDX-License-Identifier: CC0-1.0
-// NiString: SIBLING(fo4-private@1b765c70, author-permission); name lead, identity unproven
-// CharStringCtorLeaf156b5e0, CharStringHeader, AllocateCharStringStorage156b5e0, AllocateStringBuffer, Append, UpdateLength, kSmallAllocation, allocation, references, length, data, Char, value, size, suffix, header, text: GUESS(low)
+// CharStringCtorLeaf156b5e0: GUESS(low); the name lead is NiString of the anonymous sibling fo4-private@1b765c70, identity unproven
+// CharStringHeader, AllocateCharStringStorage156b5e0, AllocateStringBuffer, Append, UpdateLength, kSmallAllocation, allocation, references, length, data, Char, value, size, suffix, header, text: GUESS(low)
 #pragma once
 #include <cstddef>
 #include <string>

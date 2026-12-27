@@ -32,7 +32,7 @@ struct TESCondition
     bool IsTrue(ConditionContext* a_context) const;
 };
 
-// Evaluation context filled by its constructor; the body reads unk10 and unk28.
+// The object that a context points to; only its conditions are used here.
 struct ConditionOwner
 {
     std::uint8_t unk00[0x108];
@@ -40,6 +40,7 @@ struct ConditionOwner
 };
 static_assert(offsetof(ConditionOwner, conditions) == 0x108, "owner conditions offset");
 
+// Evaluation context filled by its constructor; the body reads unk10 and unk28.
 struct ConditionContext
 {
     ConditionContext(void* a_speaker, void* a_target, TESQuest* a_quest);

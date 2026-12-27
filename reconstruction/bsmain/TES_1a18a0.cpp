@@ -15,6 +15,8 @@
 #include "TES_1a18a0.h"
 #include "../skyrim_shared/world/FlagWord.h"
 
+// Calls Function2ba5d0 on the interior cell. Without one, calls Function227810 on the grid of cells and Function2ba5d0 on the
+// sky cell of the world space, if there is one.
 void TES::Function1a18a0()
 {
     if (interiorCell) {
@@ -38,6 +40,8 @@ inline std::int32_t WorldToCellCoord(float a_pos)
 }
 }
 
+// Returns the cell that a point lies in: the interior cell if there is one, otherwise the loaded cell of that grid square.
+// Returns null when that cell is missing or is neither attached nor being attached.
 TESObjectCELL* TES::GetCell(const NiPoint3& a_position) const
 {
     if (interiorCell) {
@@ -54,6 +58,9 @@ TESObjectCELL* TES::GetCell(const NiPoint3& a_position) const
     return nullptr;
 }
 
+// Puts an exterior cell into the buffer of exterior cells, at the front or behind as many places as the loaded grid has. The
+// cells from there on move back by one, up to the old place of the cell, and a cell that falls off the end is unloaded.
+// An interior cell goes to Function1ab530 instead.
 void TES::Function1ab460(TESObjectCELL* a_cell)
 {
     if (!a_cell) {
@@ -89,6 +96,9 @@ void TES::Function1ab460(TESObjectCELL* a_cell)
     }
 }
 
+// Unloads cells from the buffer of exterior cells and returns their number. Cells with form flag 21 or a locked reference list
+// stay; with a_flag, so do cells that are attached or being attached; with a_worldSpace, so do cells that are not in it.
+// If the buffer is empty afterwards, the current world space is set to null.
 std::uint32_t TES::Function1ab800(bool a_flag, TESWorldSpace* a_worldSpace)
 {
     std::uint32_t removed = 0;

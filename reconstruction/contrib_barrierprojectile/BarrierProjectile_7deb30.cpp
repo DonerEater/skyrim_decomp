@@ -11,6 +11,7 @@
 // kBarrierProjectileFormType: GUESS(low); the form type value the compared constructor stores
 constexpr FormType kBarrierProjectileFormType = static_cast<FormType>(0x45);
 
+// Makes a barrier projectile: the base class gets a_arg, and the width is a_width times a global scale.
 BarrierProjectile::BarrierProjectile(void* a_arg, std::int32_t a_width)
     : Projectile(a_arg), width(static_cast<float>(a_width) * g_barrierWidthScale), collisionData()
 {

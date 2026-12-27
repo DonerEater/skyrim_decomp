@@ -4,8 +4,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BGSStoryManagerEventNode, ::InitializeData, ::GetFormEditorID, ::event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSRegisteredStoryEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's struct is 0x28 bytes, only the name accessor is declared
-// BGSRegisteredStoryEvent::GetName: GUESS(low); a function of its own at 0x532f30, which gives the name of the event
+// BGSRegisteredStoryEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // TestBit: GUESS(low); tells whether a flag word has the bit with that number
 // BGSStoryManagerBranchNode, ::QChildCount, ::GetChild, ::children: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryManagerNodeBase, ::Flags, ::parent, ::previousSibling, ::maxQuests, ::flags, ::conditions, ::QConditions, ::InitializeData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -94,10 +93,7 @@ public:
 };
 static_assert(sizeof(BGSStoryManagerBranchNode) == 0x60, "layout");
 
-class BGSRegisteredStoryEvent {
-public:
-    const char* GetName() const;
-};
+class BGSRegisteredStoryEvent;
 
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
@@ -108,10 +104,8 @@ class BGSStoryManagerEventNode : public BGSStoryManagerBranchNode {
 public:
     BGSStoryManagerEventNode();
     ~BGSStoryManagerEventNode() override;
-    void DestroyContents();
     void InitItemImpl() override;
     bool Load(TESFile* a_mod) override;
-    bool LoadNodeBase(TESFile* a_mod);
     void SetFormFlag(bool);
     void        InitializeData() override;         // 04
     const char* GetFormEditorID() const override;  // 32
@@ -127,13 +121,5 @@ static_assert(sizeof(BGSStoryManagerEventNode) == 0x68, "layout");
 
 // eventID, BGSStoryEventManager, FindStoryEventIndex, GetStoryEventAt, RegisterStoryEventNode, g_storyEventNodeRegistry: GUESS(low)
 class BGSStoryEventManager { public: static BGSStoryEventManager* GetSingleton(); std::int32_t FindStoryEventIndex(std::uint32_t); const BGSRegisteredStoryEvent* GetStoryEventAt(std::int32_t); };
-std::int32_t FindStoryEventIndex(BGSStoryEventManager*, std::uint32_t);
-const BGSRegisteredStoryEvent* GetStoryEventAt(BGSStoryEventManager*, std::int32_t);
 extern void* g_storyEventNodeRegistry;
 void RegisterStoryEventNode(void*, const BGSRegisteredStoryEvent*, BGSStoryManagerEventNode*);
-// ReadFileData, GetSubRecordType, SeekNextSubrecordOf: GUESS(low)
-void ReadFileData(TESFile*, void*, std::uint32_t);
-std::uint32_t GetSubRecordType(TESFile*);
-void SeekNextSubrecordOf(TESFile*);
-
-// DestroyContents: GUESS(low); cleanup called before the base destructor

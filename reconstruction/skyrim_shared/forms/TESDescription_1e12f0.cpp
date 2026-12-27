@@ -10,6 +10,7 @@
 #include "TESDescription_1e12f0.h"
 #include "../../bscore/AutoMemContext.h"
 
+// Passes unk0C and the file to TESDescriptionLocalizedCopy, then copies the offset of the file. Needs a description and a file.
 void TESDescription::sub_1401903F0(TESDescription* a_description, TESFile* a_file)
 {
     AutoMemContext memContext(0x65);

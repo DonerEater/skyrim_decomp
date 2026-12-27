@@ -22,7 +22,7 @@ public:
     virtual void InitializeDataComponent() ;  // 01
     virtual void ClearDataComponent() ;  // 02
     virtual void CopyComponent(BaseFormComponent* a_rhs) ;  // 03
-    // Reads the text of a description from a_file and notes where in the file it is. Does nothing without both.
+    // Passes unk0C and a_file to TESDescriptionLocalizedCopy, then copies the offset of the file. Needs both.
     static void sub_1401903F0(TESDescription* a_description, TESFile* a_file);  // compared: 0x1e12f0
 
     std::uint32_t fileOffset;  // 08

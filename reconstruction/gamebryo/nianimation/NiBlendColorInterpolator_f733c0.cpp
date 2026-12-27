@@ -17,6 +17,7 @@ NiBlendColorInterpolator::NiBlendColorInterpolator(bool managerControlled, std::
 {
 }
 
+// The same start, with the default constructor of the base class.
 NiBlendColorInterpolator::NiBlendColorInterpolator() :
     value(gDefaultValue), valid(false)
 {

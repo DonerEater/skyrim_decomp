@@ -6,6 +6,9 @@
 // Adapted bodies: none
 #include "Actor_a02d50.h"
 
+// Script function that sets the vehicle of an actor. The handle of a vehicle that is a character goes to the extra data of the
+// actor, that of any other vehicle to Function6abc00. Without a vehicle, or with the actor itself as the vehicle,
+// Function6abc00 gets the invalid handle.
 void papyrus::Actor::SetVehicle(VM*, std::uint32_t, ::Actor* a_self, TESObjectREFR* a_vehicle)
 {
     if (a_vehicle && a_self != a_vehicle) {

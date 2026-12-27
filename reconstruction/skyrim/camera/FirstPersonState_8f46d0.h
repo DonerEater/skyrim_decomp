@@ -7,7 +7,9 @@
 // unk09, unk0A, unk0C: GUESS(low)
 // FirstPersonState, FirstPersonState::Begin, FirstPersonState::~FirstPersonState, FirstPersonState::CanProcess, FirstPersonState::End, FirstPersonState::Update, FirstPersonState::GetRotation, FirstPersonState::ProcessButton, FirstPersonState::GetTranslation, FirstPersonState::SaveGame, FirstPersonState::LoadGame, FirstPersonState::Revert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InputEvent, ButtonEvent, PlayerControlsData, BGSSaveFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk30, unk34, unk38, unk3C, unk40, unk44, unk80, unk84, unk89, PlayerStandin, unk54, unk58, unk5C, g_player3230778, CallPlayer748d10, PlayerControlsStandin, RegisterHandler, gPlayerControls31a5698, DefaultVec331c458, x, y, z: GUESS(low)
+// unk80, unk84, unk89, PlayerStandin, g_player3230778, CallPlayer748d10, PlayerControlsStandin, RegisterHandler, gPlayerControls31a5698, gDefaultVec331c458: GUESS(low)
+// lastPosition, lastFrameSpringVelocity, location: CRASHLOGGER_PDB(59818@2026.10.24); the last one is OBJ_REFR::location there
+// NiPoint3: declared and labelled in skyrim/camera/TESCameraState.h
 #pragma once
 
 #include <cstdint>
@@ -32,9 +34,7 @@ public:
     void CallPlayer748d10(bool a_flag);
 
     std::uint8_t unk00[0x54];
-    std::uint32_t unk54;
-    std::uint32_t unk58;
-    std::uint32_t unk5C;
+    NiPoint3 location;  // 54, the position in the world
 };
 
 extern PlayerStandin* g_player3230778;
@@ -67,14 +67,7 @@ public:
 
 extern PlayerControlsStandin* gPlayerControls31a5698;
 
-struct DefaultVec331c458
-{
-    float x;
-    float y;
-    float z;
-};
-
-extern const DefaultVec331c458 gDefaultVec331c458;
+extern const NiPoint3 gDefaultVec331c458;
 
 class FirstPersonState : public TESCameraState, public PlayerInputHandler
 {
@@ -91,12 +84,8 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* a_buf) ;  // 07
     virtual void Revert(BGSLoadFormBuffer* a_buf) ;  // 08
 
-    std::uint32_t unk30;  // 30
-    std::uint32_t unk34;  // 34
-    std::uint32_t unk38;  // 38
-    float unk3C;  // 3C
-    float unk40;  // 40
-    float unk44;  // 44
+    NiPoint3 lastPosition;  // 30
+    NiPoint3 lastFrameSpringVelocity;  // 3C
     std::uint8_t unknown48[0x38];  // 48
     float unk80;  // 80
     float unk84;  // 84
@@ -105,6 +94,6 @@ public:
     std::uint8_t unknown8A[0x6];  // 8A
 };
 static_assert(sizeof(FirstPersonState) == 0x90, "FirstPersonState size");
-static_assert(offsetof(FirstPersonState, unk30) == 0x30, "FirstPersonState unk30 offset");
+static_assert(offsetof(FirstPersonState, lastPosition) == 0x30, "FirstPersonState lastPosition offset");
 static_assert(offsetof(FirstPersonState, unk80) == 0x80, "FirstPersonState unk80 offset");
 static_assert(offsetof(FirstPersonState, unk89) == 0x89, "FirstPersonState unk89 offset");

@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSAIWorldLocationPointRadius, BGSAIWorldLocationPointRadius::sub_1403E6F20, unk00, center, unk14, unk18, unk20, unk28, unk2C, unk30, unk31: GUESS(low)
+// NiPoint3, x, y, z: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReadA_639f00, ReadB_639b00: GUESS(low); callees of the compared body
 #pragma once
 

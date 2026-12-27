@@ -8,6 +8,7 @@
 #include "EffectSetting_14b150.h"
 #include "../../bscore/AutoMemContext.h"
 
+// Passes the full name and a_name to Function20d150, unless the two already compare as equal.
 void EffectSetting::Function14b150(const char* a_name)
 {
     if (fullName.EqualsCString20d3d0(a_name)) {
