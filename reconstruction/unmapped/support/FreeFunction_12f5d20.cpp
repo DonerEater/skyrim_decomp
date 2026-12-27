@@ -2,12 +2,12 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // 0x12f5d20 Function12f5d20
-// CI hash: 0x12f5d20 ?Function12f5d20@@YAPEBDW4Environment12f5d20@@@Z
+// CI hash: 0x12f5d20 ?Function12f5d20@@YAPEBDH@Z
 // Adapted bodies: none.
 #include "FreeFunction_12f5d20.h"
 
 // Returns the name an environment is reported under. The last environment has none, and neither has an unknown one.
-const char* Function12f5d20(Environment12f5d20 environment)
+const char* Function12f5d20(int environment)
 {
     switch (environment) {
     case kEnvironmentDev:

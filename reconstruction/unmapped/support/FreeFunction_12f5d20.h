@@ -25,4 +25,4 @@ extern const char g_certName1ad2b5c[];
 extern const char g_prodName1ad2b64[];
 extern const char g_noName1b58020[];  // the empty text
 
-const char* Function12f5d20(Environment12f5d20 environment);  // compared: 0x12f5d20
+const char* Function12f5d20(int environment);  // compared: 0x12f5d20

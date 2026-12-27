@@ -9,6 +9,6 @@
 // Reports whether there is no entry or either of its two flags is set.
 bool Function147b3e0(const Owner147b3e0* a_self)
 {
-    const Entry147b3e0* entry = a_self->target->entry;
+    const Entry147b3e0* entry = a_self->unk00->unk00;
     return entry == nullptr || entry->unk1D2 || entry->unk1D0;
 }

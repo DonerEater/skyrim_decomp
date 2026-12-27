@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling-build symbol names through the included shared header; sibling source f4_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; FO4 sibling source that resembles two of the bodies, not opened while drafting; sibling-build symbol names through the included shared header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_a_f4.cpp:111 resembles TESForm::operator new (operatornew in the origin check; found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140315e50.cpp:28 resembles BSTArray::BSTArray (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_a_f4.cpp:111 resembles TESForm::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140315e50.cpp:28 resembles BSTArray::BSTArray (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // The form bases, components and containers that the form factory units of this directory share, and the generic body of slot 1.
 // ConcreteFormFactory: from ConcreteFormFactory.h, labelled there
 // CreateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot 1 name of IFormFactory. The body here is the generic one of the template
@@ -18,6 +18,8 @@
 // InitializeDataComponent, ClearDataComponent, CopyComponent, InitializeData, ClearData, GetFullNameLength, GetFullName, GetModel, SetModel, GetAsModelTextureSwap, HasKeyword, GetDefaultKeyword, HandleOpen, HandleClose, a_rhs, a_model, a_keyword, a_target, a_activator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, data, keywords, numKeywords, boundData, boundMin, boundMax: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); sourceFiles and textures are kept as bare pointers
 // fileOffset, descriptionText: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::LoadData, a_file, a_data, a_size: GUESS(low)
+// TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only declared here
 // SetFormFlag: GUESS(low); the TESForm helper at 0x1e60b0, named as in most merged units
 // a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNPShortPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -50,6 +52,7 @@
 #include "ConcreteFormFactory.h"
 
 class BGSKeyword;
+class TESFile;
 class TESObjectREFR;
 struct DestructibleObjectData;
 struct TESConditionItem;
@@ -118,6 +121,9 @@ public:
 
     // Sets or clears the record flag of an initialised form.
     void SetFormFlag(bool a_set);  // callee at 0x1e60b0
+
+    // Reads the data of a record and the values of the form's components from the current part of a file.
+    void LoadData(TESFile* a_file, void* a_data, std::uint16_t a_size);  // compared: 0x1e37d0
 
     void* sourceFiles;              // 08
     std::uint32_t formFlags;        // 10

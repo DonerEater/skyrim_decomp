@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Owner147b3e0, Target147b3e0, Entry147b3e0, Function147b3e0, entry, target, unk000, unk1D0, unk1D1, unk1D2: GUESS(low) STANDIN; the classes are not identified, and that the flags are shared between threads is inferred from how they are read
+// Owner147b3e0, Target147b3e0, Entry147b3e0, Function147b3e0, unk00, unk000, unk1D0, unk1D1, unk1D2: GUESS(low) STANDIN; the classes are not identified, and that the flags are shared between threads is inferred from how they are read
 #pragma once
 
 #include <atomic>
@@ -20,12 +20,12 @@ static_assert(offsetof(Entry147b3e0, unk1D2) == 0x1D2, "Entry147b3e0::unk1D2 off
 
 struct Target147b3e0
 {
-    Entry147b3e0* entry;  // 00
+    Entry147b3e0* unk00;  // 00
 };
 
 struct Owner147b3e0
 {
-    Target147b3e0* target;  // 00
+    Target147b3e0* unk00;  // 00
 };
 
 bool Function147b3e0(const Owner147b3e0* a_self);  // compared: 0x147b3e0
