@@ -1,19 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// 0xac8f70 Objac8f70::Functionac8f70
-// CI hash: 0xac8f70 ?Functionac8f70@Objac8f70@@QEAAX_K@Z
-// Adapted bodies: none.
+// Source exposure: mixed (the pinned image listing; the names of the CrashLogger PDB; through bshavok/hkPointerMapStorage_b08ae0.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xac8f70 Objac8f70::AddBodyac8f70
+// CI hash: 0xac8f70 ?AddBodyac8f70@Objac8f70@@QEAAXPEBVhkpRigidBody@@@Z
+// Adapted bodies: none
 #include "Objac8f70.h"
 
-void Objac8f70::Functionac8f70(std::uint64_t a_arg1)
+// Remembers a body when it is part of the ragdoll.
+void Objac8f70::AddBodyac8f70(const hkpRigidBody* a_body)
 {
-    if (unk88 != nullptr)
-    {
-        const auto result = Calleeacad50(unk88);
-        if (result != 0xFFFFFFFF)
-        {
-            Calleeaa6a60(&unk70, &g_unkac8f70_0, a_arg1, 1);
-        }
+    if (ragdoll && ragdoll->FindBodyacad50(a_body) != -1) {
+        bodies.Insert(g_containerAllocator20bce08, reinterpret_cast<std::uint64_t>(a_body), 1);
     }
 }

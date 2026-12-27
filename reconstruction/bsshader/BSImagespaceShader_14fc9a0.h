@@ -1,8 +1,11 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; sibling body through a matched unit; community headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; anonymous private Fallout 4 sibling body through a matched unit; the public Fallout 4, New Vegas and Fallout 3 sibling decompilations, for the resemblances noted below; community headers).
 // Code origin: original reconstruction from the pinned image listing, except BSTArray::Add (see Adapted bodies).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Adapted bodies: BSTArray::Add, from reconstruction/bscore/BSTArray_3aa130.h (author-permission)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1425666f0.cpp:35 resembles BSTArray::Add (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14271e4b0.cpp:51 resembles BSTArray::Reserve (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiRefObject, NiBoneMatrixSetterI, BSReloadShaderI, BSShader, ImageSpaceEffect, BSImagespaceShader: EXE_RTTI

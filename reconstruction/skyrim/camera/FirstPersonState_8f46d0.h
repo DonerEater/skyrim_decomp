@@ -1,7 +1,10 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header skyrim/camera/TESCameraState.h for TESCameraState.
+// PlayerInputHandler, inputEventHandlingEnabled, ThumbstickEvent, MouseMoveEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// ProcessMotionGesture, ProcessSixaxis, MotionGestureEvent, SixaxisEvent: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk09, unk0A, unk0C: GUESS(low)
 // FirstPersonState, FirstPersonState::Begin, FirstPersonState::~FirstPersonState, FirstPersonState::CanProcess, FirstPersonState::End, FirstPersonState::Update, FirstPersonState::GetRotation, FirstPersonState::ProcessButton, FirstPersonState::GetTranslation, FirstPersonState::SaveGame, FirstPersonState::LoadGame, FirstPersonState::Revert: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InputEvent, ButtonEvent, PlayerControlsData, BGSSaveFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk30, unk34, unk38, unk3C, unk40, unk44, unk80, unk84, unk89, PlayerStandin, unk54, unk58, unk5C, g_player3230778, CallPlayer748d10, PlayerControlsStandin, RegisterHandler, gPlayerControls31a5698, DefaultVec331c458, x, y, z: GUESS(low)
@@ -13,6 +16,10 @@
 
 class InputEvent;
 class ButtonEvent;
+class ThumbstickEvent;
+class MouseMoveEvent;
+class MotionGestureEvent;
+class SixaxisEvent;
 class PlayerControlsData;
 class BGSSaveFormBuffer;
 template <typename T>
@@ -32,11 +39,30 @@ public:
 
 extern PlayerStandin* g_player3230778;
 
+// The part of a camera state that input events are sent to.
+class PlayerInputHandler
+{
+public:
+    virtual ~PlayerInputHandler();                                                          // 00
+    virtual bool CanProcess(InputEvent* a_event);                                           // 01
+    virtual void ProcessMotionGesture(MotionGestureEvent* a_event, PlayerControlsData* a_data);  // 02
+    virtual void ProcessSixaxis(SixaxisEvent* a_event, PlayerControlsData* a_data);         // 03
+    virtual void ProcessThumbstick(ThumbstickEvent* a_event, PlayerControlsData* a_data);   // 04
+    virtual void ProcessMouseMove(MouseMoveEvent* a_event, PlayerControlsData* a_data);     // 05
+    virtual void ProcessButton(ButtonEvent* a_event, PlayerControlsData* a_data);           // 06
+
+    bool          inputEventHandlingEnabled;  // 08
+    std::uint8_t  unk09;                      // 09
+    std::uint16_t unk0A;                      // 0A
+    std::uint32_t unk0C;                      // 0C
+};
+static_assert(sizeof(PlayerInputHandler) == 0x10, "PlayerInputHandler size");
+
 // PlayerControlsStandin: GUESS(low); holder of the handler registration entry.
 class PlayerControlsStandin
 {
 public:
-    void RegisterHandler(void* a_handler, int a_mode);
+    void RegisterHandler(PlayerInputHandler* a_handler, int a_mode);
 };
 
 extern PlayerControlsStandin* gPlayerControls31a5698;
@@ -50,7 +76,7 @@ struct DefaultVec331c458
 
 extern const DefaultVec331c458 gDefaultVec331c458;
 
-class FirstPersonState : public TESCameraState
+class FirstPersonState : public TESCameraState, public PlayerInputHandler
 {
 public:
     virtual ~FirstPersonState() ;  // 00
@@ -65,7 +91,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* a_buf) ;  // 07
     virtual void Revert(BGSLoadFormBuffer* a_buf) ;  // 08
 
-    std::uint8_t unknown20[0x10];  // 20
     std::uint32_t unk30;  // 30
     std::uint32_t unk34;  // 34
     std::uint32_t unk38;  // 38

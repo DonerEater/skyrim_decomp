@@ -4,22 +4,16 @@
 // papyrus::Actor::StopCombat: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, VM: EXE_RTTI
 // Actor::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CombatController03480, CombatController03480::stopFlag, Actor::combatController, ExtraDataList::Function16eaf0, Actor::Function6864b0, Actor::Unk_00 to Actor::Unk_E5, g_actor31df300: GUESS(low)
+// CombatController03480, CombatController03480::stopFlag, Actor::combatController, Actor::Function6864b0, Actor::Unk_00 to Actor::Unk_E5, g_actor31df300: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../extradata/ExtraDataList_157420.h"
+
 class VM;
 class Actor;
-
-class ExtraDataList
-{
-public:
-    void Function16eaf0(Actor* a_owner);
-
-    std::uint8_t data[0x18];
-};
 
 class CombatController03480
 {
@@ -267,7 +261,7 @@ public:
 
     std::uint8_t           pad08[0x68];
     ExtraDataList          extraList;  // 0x70
-    std::uint8_t           pad88[0xD8];
+    std::uint8_t           pad90[0xD0];
     CombatController03480* combatController;  // 0x160
 };
 static_assert(offsetof(Actor, extraList) == 0x70, "extra list offset");

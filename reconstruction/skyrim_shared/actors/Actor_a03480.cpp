@@ -6,6 +6,7 @@
 // Adapted bodies: none
 #include "Actor_a03480.h"
 
+// Script function: makes an actor stop fighting.
 void papyrus::Actor::StopCombat(VM*, std::uint32_t, ::Actor* a_self)
 {
     CombatController03480* controller = a_self->combatController;

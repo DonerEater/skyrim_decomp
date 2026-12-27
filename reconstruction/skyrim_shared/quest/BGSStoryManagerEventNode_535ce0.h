@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (community headers; the executable's run-time type information; the pinned image listing; the public Fallout 3 sibling decompilation).
+// Code origin: original reconstruction from the pinned image listing; names and declarations as labelled below.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BGSStoryManagerEventNode, ::InitializeData, ::GetFormEditorID, ::event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSRegisteredStoryEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG's struct is 0x28 bytes, only the name accessor is declared
-// BGSRegisteredStoryEvent::GetName: GUESS(low); the target tail-jumps (0x532f30) with the event pointer as this; NG reads event->name.c_str() inline
-// TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value (the listing loads, shifts and tests the low byte)
+// BGSRegisteredStoryEvent::GetName: GUESS(low); a function of its own at 0x532f30, which gives the name of the event
+// TestBit: GUESS(low); tells whether a flag word has the bit with that number
 // BGSStoryManagerBranchNode, ::QChildCount, ::GetChild, ::children: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryManagerNodeBase, ::Flags, ::parent, ::previousSibling, ::maxQuests, ::flags, ::conditions, ::QConditions, ::InitializeData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSStoryManagerNodeBase::Flags::nodeFlags, ::questFags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain 16-bit integers here
@@ -56,6 +59,7 @@ public:
     static_assert(sizeof(Flags) == 0x4, "layout");
 
     void          InitializeData() override;  // 04
+    void          InitItemImpl() override;    // 13
     TESCondition* QConditions() override;     // 3D
 
     // members
@@ -113,11 +117,15 @@ public:
     const char* GetFormEditorID() const override;  // 32
 
     // members
-    const BGSRegisteredStoryEvent* event;  // 60
+    union
+    {
+        const BGSRegisteredStoryEvent* event;    // 60
+        std::uint32_t                  eventID;  // 60, what the file has until the node is set up
+    };
 };
 static_assert(sizeof(BGSStoryManagerEventNode) == 0x68, "layout");
 
-// BGSStoryEventManager, FindStoryEventIndex, GetStoryEventAt, RegisterStoryEventNode, g_storyEventNodeRegistry: GUESS(low)
+// eventID, BGSStoryEventManager, FindStoryEventIndex, GetStoryEventAt, RegisterStoryEventNode, g_storyEventNodeRegistry: GUESS(low)
 class BGSStoryEventManager { public: static BGSStoryEventManager* GetSingleton(); std::int32_t FindStoryEventIndex(std::uint32_t); const BGSRegisteredStoryEvent* GetStoryEventAt(std::int32_t); };
 std::int32_t FindStoryEventIndex(BGSStoryEventManager*, std::uint32_t);
 const BGSRegisteredStoryEvent* GetStoryEventAt(BGSStoryEventManager*, std::int32_t);

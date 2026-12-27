@@ -6,7 +6,7 @@
 // CI hash: 0x11ecb00 ??0BSCompressedNavmeshBounds@@QEAA@XZ
 #include "BSCompressedNavmeshBounds_11ecb00.h"
 
-// Initializes compressed navmesh bounds to the zero point and cleared metadata.
+// Starts with both corners at the zero point and the three other members, whose use is not known, cleared.
 BSCompressedNavmeshBounds::BSCompressedNavmeshBounds()
     : minBound(gZeroPoint3)
     , maxBound(gZeroPoint3)

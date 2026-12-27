@@ -1,11 +1,10 @@
-// Source exposure: mixed (sibling game-code body; the pinned image listing).
-// Code origin: adapted from the sibling bodies listed in the header; names and prototypes as labelled there
-// SPDX-License-Identifier: CC0-1.0
-// Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
-// CI hash: 0x9f1130 ?Allocate@?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@PEBVNiAVObject@@PEBVBSISoundOutputModel@@UBSTScatterTableDefaultKVStorage@@@@@@QEBAPEAU?$BSTScatterTableEntry@PEBVNiAVObject@@PEBVBSISoundOutputModel@@UBSTScatterTableDefaultKVStorage@@@@I@Z
-// 0x9f1130 BSTScatterTableHeapAllocator<BSTScatterTableEntry<const NiAVObject*, const BSISoundOutputModel*, BSTScatterTableDefaultKVStorage>>::Allocate
-// Adapted bodies: BSTScatterTableHeapAllocator::Allocate from fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:145
+// Source exposure: mixed (the pinned image listing; sibling game-code names and body; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Code origin: original reconstruction from the pinned image listing; the code is the storage policy of the shared template in BSTScatterTable.h.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x9f1130 ScatterTableHeapStorage<ScatterTableEntry<Key9f1130*, Value9f1130*>>::Allocate
+// CI hash: 0x9f1130 ?Allocate@?$ScatterTableHeapStorage@U?$ScatterTableEntry@PEAUKey9f1130@@PEAUValue9f1130@@@@@@QEAAPEAU?$ScatterTableEntry@PEAUKey9f1130@@PEAUValue9f1130@@@@I@Z
+// Adapted bodies: none
 #include "BSTScatterTableHeapAllocator_9f1130.h"
 
-template BSTScatterTableEntry<const NiAVObject*, const BSISoundOutputModel*, BSTScatterTableDefaultKVStorage>*
-BSTScatterTableHeapAllocator<BSTScatterTableEntry<const NiAVObject*, const BSISoundOutputModel*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+// Allocates room for a number of entries.
+template ScatterTableEntry<Key9f1130*, Value9f1130*>* ScatterTableHeapStorage<ScatterTableEntry<Key9f1130*, Value9f1130*>>::Allocate(std::uint32_t);

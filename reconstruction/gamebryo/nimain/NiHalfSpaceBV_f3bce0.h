@@ -1,35 +1,55 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing and its RTTI).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// NiHalfSpaceBV, Functionf3bce0, Unk_14369ac98, Unk_14369a810, Unk_cde810, Unk_cde250, Unk_15a743c, Unk_331c458, Unk_20ced58: GUESS(low); placeholder spellings for the callees and globals read from the listing
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiHalfSpaceBV: EXE_RTTI
+// NiBoundingVolume: declared and labelled in NiBoundingVolume.h
+// NiPoint3, NiPlane, normal, constant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Create, plane, center, unk24, a_center, a_normal: GUESS(low); the constructor makes the plane at 0x08 and copies its first argument to 0x18
+// MemoryManager, Instance, Allocate: declared and labelled in bscore/MemoryManager.h
+// g_point331c458, g_direction20ced58, a_size: GUESS(low) STANDIN
 #pragma once
+
 #include <cstddef>
 #include <cstdint>
 
-extern std::uint32_t Unk_14369ac98;
-extern char Unk_14369a810;
-extern char Unk_331c458;
-extern char Unk_20ced58;
+#include "../../bscore/MemoryManager.h"
+#include "NiBoundingVolume.h"
 
-void Unk_cde810(void* a_object, std::uint32_t* a_state);
-void* Unk_cde250(void* a_object, std::uint64_t a_size, std::uint32_t a_count, bool a_flag);
-void operator delete(void* a_ptr, std::size_t a_size) noexcept;
+class NiPoint3
+{
+public:
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
 
-class NiHalfSpaceBV
+class NiPlane
+{
+public:
+    NiPoint3 normal;    // 00
+    float    constant;  // 0C
+};
+static_assert(sizeof(NiPlane) == 0x10, "NiPlane size");
+
+extern const NiPoint3 g_point331c458;
+extern const NiPoint3 g_direction20ced58;
+
+// A volume that takes up everything on one side of a plane.
+class NiHalfSpaceBV : public NiBoundingVolume
 {
 public:
     static void* operator new(std::size_t a_size)
     {
-        if (Unk_14369ac98 != 2) {
-            Unk_cde810(&Unk_14369a810, &Unk_14369ac98);
-        }
-        return Unk_cde250(&Unk_14369a810, a_size, 0, false);
+        return MemoryManager::Instance().Allocate(a_size, 0, false);
     }
 
-    NiHalfSpaceBV(const void* a_point, void* a_arg);
-    static NiHalfSpaceBV* Functionf3bce0(NiHalfSpaceBV* a_other);
+    NiHalfSpaceBV(const NiPoint3& a_center, const NiPoint3& a_normal);  // callee at 0xf3bb80
 
-private:
-    char unk[0x28];
+    // Makes a volume with the default plane. The argument is not used.
+    static NiHalfSpaceBV* Create(void* a_unused);  // compared: 0xf3bce0
+
+    NiPlane       plane;   // 08
+    NiPoint3      center;  // 18
+    std::uint32_t unk24;   // 24
 };
-static_assert(sizeof(NiHalfSpaceBV) == 0x28, "allocation size read from the listing");
+static_assert(sizeof(NiHalfSpaceBV) == 0x28, "NiHalfSpaceBV size");

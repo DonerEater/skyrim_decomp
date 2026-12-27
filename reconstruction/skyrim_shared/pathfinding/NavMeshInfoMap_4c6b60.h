@@ -6,7 +6,8 @@
 // NavMeshInfoMap, BSNavmeshInfoMap, PrecomputedNavmeshInfoPathMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown28: GUESS(low); offsets read from the pinned image listing; ckNavMeshInfoMap layout fields
-// TESForm: GUESS(low)
+// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// a_form, unk1B, unk1C: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -47,8 +48,16 @@ class TESForm
 {
 public:
     virtual ~TESForm();              // 00
-    std::uint8_t unk08[0x18];        // 08
+
+    void*         sourceFiles;      // 08
+    std::uint32_t formFlags;        // 10
+    std::uint32_t formID;           // 14
+    std::uint16_t inGameFormFlags;  // 18
+    std::uint8_t  formType;         // 1A
+    std::uint8_t  unk1B;            // 1B
+    std::uint32_t unk1C;            // 1C
 };
+static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BSNavmeshInfoMap
@@ -67,7 +76,7 @@ static_assert(sizeof(PrecomputedNavmeshInfoPathMap) == 0x48, "PrecomputedNavmesh
 class NavMeshInfoMap : public TESForm, public BSNavmeshInfoMap
 {
 public:
-    BSNavmeshInfo* sub_140462A80(void* a_file, std::uint32_t a_id);
+    BSNavmeshInfo* sub_140462A80(const TESForm* a_form, std::uint32_t a_id);
 
     std::uint8_t unknown28[8]; // 28
     PrecomputedNavmeshInfoPathMap precomputedNavmeshInfoPathMap; // 30

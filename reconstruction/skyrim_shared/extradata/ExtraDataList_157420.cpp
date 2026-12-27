@@ -1,7 +1,8 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x157420 ExtraDataList::ExtraDataList
+// CI hash: 0x157420 ??0ExtraDataList@@QEAA@XZ
 // Adapted bodies: none
 #include "ExtraDataList_157420.h"
 

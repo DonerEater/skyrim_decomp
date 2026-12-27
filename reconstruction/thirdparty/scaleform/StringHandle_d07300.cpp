@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; community declarations through GMemoryHeap.h).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community declarations and bodies).
+// Code origin: original reconstruction from the pinned image listing; the hash table is adapted from CommonLibSSE-NG (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd07300 HandleOwnerd07300::`scalar deleting destructor'
@@ -22,7 +22,7 @@
 // CI hash: 0xe5a3a0 ??_GHandleOwnere5a3a0@@UEAAPEAXI@Z
 // 0xe5b230 HandleTable<HandleKeye5b230, HandleValuee5b230>::Clear
 // CI hash: 0xe5b230 ?Clear@?$HandleTable@UHandleKeye5b230@@UHandleValuee5b230@@@@QEAAXXZ
-// Adapted bodies: none.
+// Adapted bodies: HandleTable::Clear, HandleEntry::Clear and HandleEntry::IsEmpty, from GHashSetBase::Clear, GHashsetCachedEntry::Clear and GHashsetCachedEntry::IsEmpty, CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); both are in the header
 #include "StringHandle_d07300.h"
 
 template class HandleTable<HandleKeyd7bcc0, HandleValued7bcc0>;

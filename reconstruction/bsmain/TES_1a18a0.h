@@ -8,7 +8,7 @@
 // TES::GetLoadedCell, TESDataHandler::singleton, TESDataHandler::UnloadCell, TESObjectCELL::IsReferenceListLocked: CRASHLOGGER_PDB(59818@2026.10.24)
 // iTempExteriorBufferSize: SYMBOLS(fo4-pdb)
 // TES::Function1a18a0, TES::Function1ab460, TES::Function1ab530, TES::Function1a6bf0, TES::Function1ab800, GridCellArray::Function227810, TESObjectCELL::Function2ba5d0, BGSLargeRefData::Function291f50, TESObjectCELL::Function2c9600, TESWorldSpace::Function30d780, g_uGridsToLoad: GUESS(low)
-// kAttachRangeFirst, IsAttachingOrAttached: GUESS(low); first state of the attach range and the range test
+// CellState::kAttaching, IsAttachingOrAttached: GUESS(low); the state before kAttached, which the functions treat like it
 #pragma once
 
 
@@ -43,18 +43,16 @@ class TESObjectCELL
 public:
     enum class CellState : std::uint8_t
     {
+        kAttaching = 6,
         kAttached = 7
     };
-
-    // first state of the attach range; the community enumeration does not name it
-    static constexpr CellState kAttachRangeFirst = static_cast<CellState>(6);
 
     void Function2ba5d0();
     bool IsReferenceListLocked() const;
 
     bool IsAttachingOrAttached() const
     {
-        if (cellState < kAttachRangeFirst) {
+        if (cellState < CellState::kAttaching) {
             return false;
         }
         return cellState <= CellState::kAttached;

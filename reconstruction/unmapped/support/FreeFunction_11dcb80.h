@@ -1,32 +1,13 @@
-// SPDX-License-Identifier: CC0-1.0
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the types of BSPathingSolution_11d9080.h, with community headers, CrashLogger names and the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
-// Function11dcb80, Obj11dcb80, Elem11dcb80, Storage11dcb80, Call1203690: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// VirtualNodeArray, BSVirtualPathingNode, GetData: declared and labelled in BSPathingSolution_11d9080.h
+// Function11dcb80, a_nodes, a_start, a_count: GUESS(low)
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 
-struct Elem11dcb80
-{
-    std::uint8_t unk00[0x38];  // 0x00
-};
-static_assert(sizeof(Elem11dcb80) == 0x38, "Elem11dcb80 size");
+#include "../../skyrim_shared/pathfinding/BSPathingSolution_11d9080.h"
 
-union Storage11dcb80
-{
-    Elem11dcb80* heapPtr;
-    Elem11dcb80 inlineBuf[1];
-};
-
-struct Obj11dcb80
-{
-    std::int32_t mode00;        // 0x00
-    std::uint8_t unk04[0x04];   // 0x04
-    Storage11dcb80 storage08;   // 0x08
-};
-static_assert(offsetof(Obj11dcb80, storage08) == 0x08, "storage08 offset");
-
-void Call1203690(Elem11dcb80* a_elem);  // 0x1203690
-
-void Function11dcb80(Obj11dcb80* a_obj, std::uint32_t a_start, std::uint32_t a_count);  // compared: 0x11dcb80
+// Destroys a_count nodes of the list, from a_start on.
+void Function11dcb80(VirtualNodeArray* a_nodes, std::uint32_t a_start, std::uint32_t a_count);  // compared: 0x11dcb80

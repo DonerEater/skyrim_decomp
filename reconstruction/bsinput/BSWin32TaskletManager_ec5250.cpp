@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xec5250 BSWin32TaskletManager::~BSWin32TaskletManager
+// CI hash: 0xec5250 ??1BSWin32TaskletManager@@UEAA@XZ
 // Adapted bodies: none.
 #include "BSWin32TaskletManager_ec5250.h"
 

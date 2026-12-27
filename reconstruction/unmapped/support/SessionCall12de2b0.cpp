@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the merged headers bssystem/WebRequest_1353b50.h and ServiceQueue_13485b0.h, which state their own sources).
+// Code origin: original reconstruction from the pinned image listing; the operations are declared as in the merged unit unmapped/support/FreeFunction_1310da0.h (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x12de2b0 SessionCall12de2b0::Submit<Operation12d6e00>
@@ -28,7 +28,7 @@
 // CI hash: 0x12e6950 ??$Submit@VOperation12d7800@@UResponse12dace0@@UArgument1368f70@@@SessionCall12de2b0@@SA?AVServiceResult@@_KAEBUArgument1368f70@@AEAV?$ResponseFactory@UResponse12dace0@@@@@Z
 // 0x12e9f50 SessionCall12de2b0::Submit<Operation12d7c00>
 // CI hash: 0x12e9f50 ??$Submit@VOperation12d7c00@@UResponse12db520@@UArgument1371210@@@SessionCall12de2b0@@SA?AVServiceResult@@_KAEBUArgument1371210@@AEAV?$ResponseFactory@UResponse12db520@@@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the order of the checks and the hand-over, from Function1310da0 in unmapped/support/FreeFunction_1310da0.cpp (this project, CC0-1.0)
 #include "SessionCall12de2b0.h"
 
 // The calls that only need a session.

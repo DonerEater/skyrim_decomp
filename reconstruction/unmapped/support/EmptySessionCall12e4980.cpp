@@ -1,5 +1,5 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; the merged headers bssystem/WebRequest_1353b50.h and ServiceQueue_13485b0.h, which state their own sources).
+// Code origin: original reconstruction from the pinned image listing; the operations are declared as in the merged unit unmapped/support/FreeFunction_1310da0.h (this project, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x12e4980 EmptySessionCall12e4980::Submit<Operation12d7680>
@@ -14,7 +14,7 @@
 // CI hash: 0x13d8c10 ??$Submit@VOperation13d7e70@@UResponse13d84a0@@UArgument143f5e0@@@EmptySessionCall12e4980@@SA?AVServiceResult@@_KAEBUArgument143f5e0@@AEAV?$ResponseFactory@UResponse13d84a0@@@@@Z
 // 0x13d8e00 EmptySessionCall12e4980::Submit<Operation13d7e30>
 // CI hash: 0x13d8e00 ??$Submit@VOperation13d7e30@@UResponse13d8550@@UArgument14404c0@@@EmptySessionCall12e4980@@SA?AVServiceResult@@_KAEBUArgument14404c0@@AEAV?$ResponseFactory@UResponse13d8550@@@@@Z
-// Adapted bodies: none.
+// Adapted bodies: the order of the checks and the hand-over, from Function1310da0 in unmapped/support/FreeFunction_1310da0.cpp (this project, CC0-1.0)
 #include "EmptySessionCall12e4980.h"
 
 // The calls that compare the session with an empty one.

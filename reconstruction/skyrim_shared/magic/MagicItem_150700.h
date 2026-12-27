@@ -1,33 +1,22 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicItem::Copy_140100A60: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicItem, MagicItem::CopyMagicItemData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MemoryManager, MemoryManager::EnsureInit, MemoryManager::Allocate, g_memoryManager369a810, g_memoryManagerState369ac98: CRASHLOGGER_PDB(59818@2026.10.24)
+// MemoryManager: declared and labelled in bscore/MemoryManager.h
 // Function1e6a10, Function151700, Function151140, Effect, Effect::Effect, Effect::operator new, EffectArray, effects, data, size, unk08, unk0C, unk18, unk1C, unk70: GUESS(low); slots and offsets read from the listing; Unk_01..Unk_68
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class MemoryManager
-{
-public:
-    void EnsureInit(std::uint32_t* guard);
-    void* Allocate(std::size_t size, std::int32_t alignment, bool alignmentRequired);
-};
-
-extern MemoryManager g_memoryManager369a810;
-extern std::uint32_t g_memoryManagerState369ac98;
+#include "../../bscore/MemoryManager.h"
 
 struct Effect
 {
     static void* operator new(std::size_t size)
     {
-        if (g_memoryManagerState369ac98 != 2) {
-            g_memoryManager369a810.EnsureInit(&g_memoryManagerState369ac98);
-        }
-        return g_memoryManager369a810.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     Effect(const Effect& a_src);
 
@@ -160,9 +149,9 @@ public:
     virtual void Unk_68();
     virtual void CopyMagicItemData(MagicItem* a_src);  // 69
 
-    void Function1e6a10();
-    void Function151700();
-    void Function151140(Effect* a_effect);
+    void Function1e6a10(MagicItem* a_src);  // callee at 0x1e6a10, which the merged unit has on AlchemyItem
+    void Function151700();                  // callee at 0x151700
+    void Function151140(Effect* a_effect);  // callee at 0x151140
     void Copy_140100A60(MagicItem* a_src);  // compared: 0x150700
 
     std::uint8_t unk08[0x50];   // 08

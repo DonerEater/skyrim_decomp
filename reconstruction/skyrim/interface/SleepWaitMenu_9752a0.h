@@ -4,7 +4,7 @@
 // SleepWaitMenu_9752a0, SleepWaitMenu_9752a0::OnConfirm, SleepWaitMenu_9752a0::unk00, SleepWaitMenu_9752a0::unk30, SleepWaitMenu_9752a0::unk34, SleepWaitMenu_9752a0::unk50, SleepWaitMenu_9752a0::unk51: GUESS(low) STANDIN
 // Args_9752a0, Args_9752a0::unk00, Args_9752a0::menu, Args_9752a0::unk20, Args_9752a0::values, Value_9752a0, Value_9752a0::unk00, Value_9752a0::number: GUESS(low) STANDIN
 // Strings_9752a0, Strings_9752a0::unk000, Strings_9752a0::unk138, Strings_9752a0::unk140, Strings_9752a0::unk1f8, String_9752a0, String_9752a0::data: GUESS(low) STANDIN
-// Owner_21a05c0, Owner_21a05c0::IsShown_116e0d0, Owner_3230778, Owner_3230778::Begin_741370, Owner_3230778::Begin_7414c0, Helper_98dd00, g_unk_21a05c0, g_unk_21a05c8, g_unk_3230778: GUESS(low) STANDIN
+// Owner_21a05c0, Owner_21a05c0::IsShown_116e0d0, Owner_3230778, Owner_3230778::Begin_741370, Owner_3230778::Begin_7414c0, Helper_98dd00, g_unk_21a05c0, g_unk_21a05c8, g_unk_3230778, g_unk_20bb900: GUESS(low) STANDIN
 // PlaySound_9920a0: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
@@ -39,6 +39,7 @@ struct Owner_3230778
 extern Owner_21a05c0* g_unk_21a05c0;
 extern Strings_9752a0* g_unk_21a05c8;
 extern Owner_3230778* g_unk_3230778;
+extern float g_unk_20bb900;  // a float the program keeps in writable data
 
 void PlaySound_9920a0(const char* a_sound);
 void Helper_98dd00(bool a_arg1, bool a_arg2, float a_arg3, bool a_arg4, float a_arg5);

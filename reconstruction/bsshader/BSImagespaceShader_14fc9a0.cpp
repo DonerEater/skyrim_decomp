@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; sibling body through a matched unit; community headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; anonymous private Fallout 4 sibling body through a matched unit; the public Fallout 4, New Vegas and Fallout 3 sibling decompilations, for the resemblances noted in the header; community headers).
 // Code origin: original reconstruction from the pinned image listing, except BSTArray::Add in the header (see there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json

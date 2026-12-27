@@ -15,7 +15,7 @@
 // Adapted bodies: SliceBSSimpleList::RemoveAll and SliceBSSimpleList::AddHead adapted from fnv_decomp
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:62 (BSSimpleList::RemoveAll)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:81 (BSSimpleList::AddHead)
-// SliceTESForm, SliceTESFullName, formID, inGameFormFlags, formType, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, TESDataHandler, Function1aabb0, Function104dea0, Function2bcbf0, Function2b04b0, Function2b1af0, Function2b09e0, Function2b0f50, Function2aaa70, Function227120, Function227aa0, Function2c72b0, Function1acc70, Function1b56c0, Function1b5740, Function30e510, HasNoLandscape, GetCellAtGrid, IsCellLoaded, FloatToIntFloor, g_uGridsToLoad, g_TES, gExteriorbhkWorld, g_landTexCacheX, g_landTexCacheY, g_landTexCache, g_garbageCollector, g_unk2077750, g_unk2077768, GetChild1a6980, childrenData, childrenSize, triangleCount, SliceBSSimpleList, DeadCountItem, actor, count, item, SliceBSSimpleList::next, unkD8, unk124, unkF4: GUESS(low); unk00..unk2B8
+// SliceTESForm, SliceTESFullName, formID, inGameFormFlags, formType, TES::Function1a45c0, TES::Function1a4900, TES::Function1a4a30, TES::Function1a4b80, TES::Function1a5760, TES::Function1a5cd0, TES::Function1a6980, TES::Function1a6af0, TES::Function1a6dd0, TES::Function1a6ec0, TES::Function1a71c0, TESDataHandler, Function1aabb0, Function104dea0, Function2bcbf0, Function2b04b0, Function2b1af0, Function2b09e0, Function2b0f50, Function2aaa70, FloorCoordinate, FloorPosition, Function227120, Function227aa0, Function2c72b0, Function1acc70, Function1b56c0, Function1b5740, Function30e510, HasNoLandscape, GetCellAtGrid, IsCellLoaded, FloatToIntFloor, g_uGridsToLoad, g_TES, gExteriorbhkWorld, g_landTexCacheX, g_landTexCacheY, g_landTexCache, g_garbageCollector, g_unk2077750, g_unk2077768, GetChild1a6980, childrenData, childrenSize, triangleCount, SliceBSSimpleList, DeadCountItem, actor, count, item, SliceBSSimpleList::next, unkD8, unk124, unkF4: GUESS(low); unk00..unk2B8
 // NiSourceTexture, Sky, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiControllerManager: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
@@ -261,6 +261,8 @@ static_assert(sizeof(SliceBSSimpleList<void*>) == 0x10, "SliceBSSimpleList size"
 
 struct DeadCountItem
 {
+    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
     TESActorBase* actor; // 00
     std::int16_t count;  // 08
 };

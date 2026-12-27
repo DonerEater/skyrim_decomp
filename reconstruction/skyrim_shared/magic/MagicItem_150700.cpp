@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x150700 MagicItem::Copy_140100A60
+// CI hash: 0x150700 ?Copy_140100A60@MagicItem@@QEAAXPEAV1@@Z
 // Adapted bodies: none
 #include "MagicItem_150700.h"
 
@@ -13,7 +14,7 @@ void MagicItem::Copy_140100A60(MagicItem* a_src)
     if (!a_src) {
         return;
     }
-    Function1e6a10();
+    Function1e6a10(a_src);
     CopyMagicItemData(a_src);
     Function151700();
     for (std::uint32_t i = 0; i < a_src->effects.size; ++i) {

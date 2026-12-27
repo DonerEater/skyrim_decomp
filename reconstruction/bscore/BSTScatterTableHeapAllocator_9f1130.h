@@ -1,60 +1,18 @@
-// Source exposure: mixed (sibling game-code names and body; compared function from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (the pinned image listing; sibling game-code names and body; through BSTScatterTable.h, sibling game-code names, sibling symbol data, 2013 map names, CrashLogger PDB names and community headers).
+// Code origin: original reconstruction from the pinned image listing; the code is the storage policy of the shared template in BSTScatterTable.h.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTScatterTable.h:145
-// Sibling source: fo4-private@1b765c70 src/BSCore/MemoryManager.h:5
-// MemoryManager, Instance, Allocate, BSTScatterTableHeapAllocator, BSTScatterTableEntry, BSTScatterTableDefaultKVStorage, Key, Value, pNext: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; declarations
-// NiAVObject, BSISoundOutputModel, UpdateInitState, storage: GUESS(low)
+// BSTScatterTableHeapAllocator_9f1130, Key9f1130, Value9f1130: GUESS(low) STANDIN; the original types are not known, only that an entry takes 0x18 bytes
+// BSTScatterTableHeapAllocator: declared and labelled in BSTScatterTableKernel_12b7770.h
+// ScatterTableHeapStorage, ScatterTableEntry, Allocate: declared and labelled in BSTScatterTable.h
 #pragma once
 
-class NiAVObject;
-class BSISoundOutputModel;
+#include "BSTScatterTable.h"
+#include "BSTScatterTableKernel_12b7770.h"
 
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance();
-    static void UpdateInitState(void* storage, unsigned int* fence);
-    void* Allocate(unsigned long long uiSize, int alignment, bool aligned);
+// guess: the table maps pointers to pointers, which gives the size of its entries.
+struct Key9f1130;
+struct Value9f1130;
 
-    unsigned char storage[1160];
-};
-
-template <class K, class V>
-struct BSTScatterTableDefaultKVStorage
-{
-    K Key;
-    V Value;
-};
-
-template <class K, class V, template <class, class> class KVPolicy>
-struct BSTScatterTableEntry : public KVPolicy<K, V>
-{
-    BSTScatterTableEntry* pNext;
-};
-
-template <class T>
-struct BSTScatterTableHeapAllocator
-{
-    T* Allocate(unsigned int auiCount) const;
-};
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    static char cbuffer[sizeof(MemoryManager)];
-    static unsigned int uiinitFence;
-    if (uiinitFence != 2)
-        UpdateInitState(cbuffer, &uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(cbuffer);
-}
-
-inline void* operator new(unsigned long long uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
-
-template <class T>
-inline T* BSTScatterTableHeapAllocator<T>::Allocate(unsigned int auiCount) const
-{
-    return reinterpret_cast<T*>(::operator new(auiCount * sizeof(T)));
-}
+// Takes the entries of that table from the process allocator. 0x14c9830 does the same for a table of its own.
+using BSTScatterTableHeapAllocator_9f1130 = ScatterTableHeapStorage<ScatterTableEntry<Key9f1130*, Value9f1130*>>;

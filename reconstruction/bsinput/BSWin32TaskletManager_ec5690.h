@@ -7,14 +7,15 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSCriticalSection_cea7e0.h"
 
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* a_section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* a_section);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* a_section);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* a_section);
 
 struct BSTaskletGroupData
 {
     std::uint8_t pad00[0x18];  // 00
-    std::uint8_t lock[0x28];   // 18
+    CRITICAL_SECTION lock;     // 18
     bool         active;       // 40
     bool         open;         // 41
 };

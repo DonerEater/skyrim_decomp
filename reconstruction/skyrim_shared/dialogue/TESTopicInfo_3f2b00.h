@@ -1,26 +1,18 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names).
 // Code origin: original; written from the pinned image listing and the community PDB layout.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: shared header declarations/TESForm.h for TESForm.
+// Base form: shared header skyrim_shared/forms/TESForm.h for TESForm.
 // TESTopicInfo, TESTopicInfo::Function3f2b00, TESTopicInfo::~TESTopicInfo, TESTopicInfo::InitializeData, TESTopicInfo::ClearData, TESTopicInfo::Load, TESTopicInfo::LoadGame, TESTopicInfo::Revert, TESTopicInfo::InitItemImpl, TESTopicInfo::GetFormDetailedString, TESTopicInfo::SetAltered, TESTopicInfo::BelongsInGroup, TESTopicInfo::CreateGroupData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESTopicInfo, parentTopic, dataInfo, objConditions, infoIndex, saidOnce, favorLevel, dataFlags, timeUntilReset, fileOffset, TESTopic::ownerQuest: CRASHLOGGER_PDB(59818@2026.10.24)
-// ConditionContext, ConditionContext::ConditionContext, TESCondition::IsTrue, TESFormFlagsView: GUESS(low)
+// ConditionContext, ConditionContext::ConditionContext, TESCondition::IsTrue, ConditionOwner, conditions, head, a_speaker, a_target, a_quest, a_context: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-#include "declarations/TESForm.h"
+#include "skyrim_shared/forms/TESForm.h"
 
 class TESTopicInfo;
 class TESQuest;
-
-// TESFormFlagsView: GUESS(low); names the flags dword inside the shared TESForm storage.
-struct TESFormFlagsView
-{
-    std::uint8_t unk00[0x10];
-    std::uint32_t formFlags;  // 10
-};
-static_assert(offsetof(TESFormFlagsView, formFlags) == 0x10, "form flags offset");
 
 // Only ownerQuest is read from a TESTopic here.
 struct TESTopic

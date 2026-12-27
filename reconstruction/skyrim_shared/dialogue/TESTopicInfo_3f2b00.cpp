@@ -3,21 +3,25 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3f2b00 TESTopicInfo::Function3f2b00
+// CI hash: 0x3f2b00 ?Function3f2b00@TESTopicInfo@@QEAA_NPEAEPEAX1@Z
 // Adapted bodies: none
 #include "TESTopicInfo_3f2b00.h"
+
+// kDeleted, kSayOnce: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a form flag and a flag of the topic info
+constexpr std::uint32_t kDeleted = 1 << 5;
+constexpr std::uint16_t kSayOnce = 1 << 2;
 
 // Guards on the form's deleted flag and on the said-once bit of its topic data, then
 // evaluates the info's own conditions plus the ones owned by the constructed context.
 bool TESTopicInfo::Function3f2b00(std::uint8_t* a_out, void* a_arg2, void* a_arg3)
 {
-    const std::uint8_t deleted =
-        static_cast<std::uint8_t>((reinterpret_cast<const TESFormFlagsView*>(this)->formFlags >> 5) & 1);
-    if (deleted != 0)
+    const bool deleted = (formFlags & kDeleted) != 0;
+    if (deleted)
     {
         return false;
     }
-    const std::uint8_t noSayOnce = static_cast<std::uint8_t>((dataFlags >> 2) & 1);
-    if (noSayOnce != 0 && saidOnce)
+    const bool sayOnce = (dataFlags & kSayOnce) != 0;
+    if (sayOnce && saidOnce)
     {
         return false;
     }

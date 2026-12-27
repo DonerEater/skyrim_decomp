@@ -3,18 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x7e07f0 BeamProjectile::Function7e07f0
+// CI hash: 0x7e07f0 ?Function7e07f0@BeamProjectile@@QEAAMXZ
 // Adapted bodies: none
 #include "BeamProjectile_7e07f0.h"
 
-// Returns the float stored at +0x70 of the bone named kBeamEndBoneName under the
-// projectile's 3D root, or 0.0 when the bone is missing.
+// How far the beam's end bone is moved along the y axis of its parent, or 0.0 when the bone is missing.
 float BeamProjectile::Function7e07f0()
 {
     static BSFixedString s_beamEndName(kBeamEndBoneName);
     NiAVObject* node = Get3D2();
     NiAVObject* bone = node->LookupBoneNodeByName(&s_beamEndName, true);
     if (bone) {
-        return *reinterpret_cast<const float*>(reinterpret_cast<const char*>(bone) + 0x70);
+        return bone->local.translate.y;
     }
     return 0.0f;
 }

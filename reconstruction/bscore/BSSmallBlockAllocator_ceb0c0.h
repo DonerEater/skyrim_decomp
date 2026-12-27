@@ -1,16 +1,21 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations; the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142572100.cpp:33 resembles BSCriticalSection::~BSCriticalSection (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BSSmallBlockAllocator, BSSmallBlockAllocator::~BSSmallBlockAllocator, ::pools, ::lock, ::addressSpaceSize, ::pad1234, ::allocBase, ::blockPageCommitMin, ::blockPageCommit, ::megaBlockPageList, ::megaBlockCurrAlloc, ::totalFreeBlockPages, ::allowDecommits, ::pad1265, ::pad1266, BSSmallBlockAllocator::Pool, BSSmallBlockAllocator::MegaBlockPage, IMemoryStore, IMemoryStore::~IMemoryStore, BSCriticalSection, BSCriticalSection::criticalSection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSCriticalSection::~BSCriticalSection, Pool::~Pool, Pool::unk00: GUESS(low); the critical section is deleted and the pools are destroyed out of line, as the listing does
+// BlockPage, pageList, currAlloc, totalFreeBlocks, totalAllocatedBlocks, totalBytes, elementSize, Pool::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CRITICAL_SECTION, BSCriticalSection, criticalSection: declared and labelled in BSCriticalSection_cea7e0.h
+// BSCriticalSection::~BSCriticalSection, Pool::~Pool: GUESS(low); the lock is given back in place, a pool by a function of its own
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
+#include "BSCriticalSection_cea7e0.h"
+
 // The two Win32 imports the destructors call, declared here instead of including the SDK header.
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* a_address, std::size_t a_size, unsigned long a_freeType);
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* a_criticalSection);
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* a_section);
 
 class IMemoryStore
 {
@@ -18,24 +23,32 @@ public:
     virtual ~IMemoryStore();  // out of line
 };
 
-struct BSCriticalSection
+// Gives the system's lock back.
+inline BSCriticalSection::~BSCriticalSection()
 {
-    ~BSCriticalSection() { DeleteCriticalSection(&criticalSection); }
-
-    std::uint8_t criticalSection[0x28];  // 00
-};
-static_assert(sizeof(BSCriticalSection) == 0x28, "BSCriticalSection size");
+    DeleteCriticalSection(&criticalSection);
+}
 
 class BSSmallBlockAllocator : public IMemoryStore
 {
 public:
+    struct BlockPage;
+
+    // The blocks of one size.
     class Pool
     {
     public:
         ~Pool();  // out of line
 
-        std::uint8_t unk00[0x48];  // 00
+        BlockPage*        pageList;              // 00
+        BlockPage*        currAlloc;             // 08
+        std::uint32_t     totalFreeBlocks;       // 10
+        std::uint32_t     totalAllocatedBlocks;  // 14
+        std::uint32_t     totalBytes;            // 18
+        std::uint32_t     elementSize;           // 1C
+        BSCriticalSection lock;                  // 20
     };
+    static_assert(sizeof(Pool) == 0x48, "Pool size");
 
     struct MegaBlockPage;
 

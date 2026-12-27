@@ -9,7 +9,7 @@
 void papyrus::Actor::SetVehicle(VM*, std::uint32_t, ::Actor* a_self, TESObjectREFR* a_vehicle)
 {
     if (a_vehicle && a_self != a_vehicle) {
-        ::Actor* vehicleActor = a_vehicle->formType == 0x3E ? static_cast<::Actor*>(a_vehicle) : nullptr;
+        ::Actor* vehicleActor = a_vehicle->formType == FormType::ActorCharacter ? static_cast<::Actor*>(a_vehicle) : nullptr;
         if (vehicleActor) {
             a_self->extraList.Function172010(a_vehicle->Function2f60c0());
         } else {

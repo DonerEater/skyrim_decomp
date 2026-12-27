@@ -1,43 +1,26 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Obj4277e0, Obj4277e0::Function4277e0, g_unk4277e0_0, Callee427820, Member0_4277e0, Obj4277e0::unk00, Obj4277e0::unk08, Obj4277e0::unk10, Obj4277e0::unk18, Obj4277e0::unk20, Obj4277e0::unk28, Obj4277e0::unk30, Obj4277e0::unk38, Obj4277e0::unk40, Obj4277e0::unk48, Obj4277e0::unk50, PtrA4277e0, PtrA4277e0::Vfunc00: GUESS(low) STANDIN; the owner class and the fields are not identified, only the moves the function makes
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; through skyrim_shared/facegen/FutBinaryFileC_15a0260.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// FutBinaryFileC: declared in skyrim_shared/facegen/FutBinaryFileC_15a0260.h
+// BSResourceFaceGenBinaryFile: EXE_RTTI
+// Obj4277e0, part: GUESS(low) STANDIN
 #pragma once
 
-#include <cstdint>
+#include "../../skyrim_shared/facegen/FutBinaryFileC_15a0260.h"
 
-class Obj4277e0;
-struct PtrA4277e0;
-
-struct Member0_4277e0
-{
-};
-
-struct PtrA4277e0
-{
-    virtual void Vfunc00(std::uint32_t);  // 00
-
-};
-
-extern Member0_4277e0 g_unk4277e0_0;
-
-void Callee427820(Obj4277e0*);  // callee at 0x427820, declared only
-
-// A partial view of the class that owns the function.
+// What the file object deletes when it goes.
 class Obj4277e0
 {
 public:
-    void Function4277e0();
-
-    Member0_4277e0* unk00;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20;  // 20
-    std::uint64_t unk28;  // 28
-    std::uint64_t unk30;  // 30
-    std::uint64_t unk38;  // 38
-    std::uint64_t unk40;  // 40
-    std::uint64_t unk48;  // 48
-    PtrA4277e0* unk50;  // 50
+    virtual ~Obj4277e0();
 };
+
+// A file of a generated face that is read through the resource system; the part is presumably the stream.
+class BSResourceFaceGenBinaryFile : public FutBinaryFileC
+{
+public:
+    ~BSResourceFaceGenBinaryFile() override;
+
+    Obj4277e0* part;  // 50
+};
+static_assert(sizeof(BSResourceFaceGenBinaryFile) == 0x58, "BSResourceFaceGenBinaryFile size");

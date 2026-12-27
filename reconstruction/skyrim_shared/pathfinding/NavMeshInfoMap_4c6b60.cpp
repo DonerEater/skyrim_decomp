@@ -2,19 +2,20 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x4c6b60 NavMeshInfoMap::sub_140462A80
+// CI hash: 0x4c6b60 ?sub_140462A80@NavMeshInfoMap@@QEAAPEAVBSNavmeshInfo@@PEBVTESForm@@I@Z
 // NavMeshInfoMap::sub_140462A80: CRASHLOGGER_PDB(59818@2026.10.24)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none
 #include "NavMeshInfoMap_4c6b60.h"
 
-BSNavmeshInfo* NavMeshInfoMap::sub_140462A80(void* a_file, std::uint32_t a_id)
+BSNavmeshInfo* NavMeshInfoMap::sub_140462A80(const TESForm* a_form, std::uint32_t a_id)
 {
     BSReadLockGuard guard(mapLock);
 
     BSNavmeshInfo* result = nullptr;
-    if (a_file != nullptr) {
-        std::uint32_t fileId = *reinterpret_cast<std::uint32_t*>(reinterpret_cast<char*>(a_file) + 0x14);
-        std::uint64_t key = (static_cast<std::uint64_t>(fileId) << 32) | a_id;
+    if (a_form != nullptr) {
+        const std::uint32_t formID = a_form->formID;
+        std::uint64_t key = (static_cast<std::uint64_t>(formID) << 32) | a_id;
 
         std::uint32_t hash;
         CRC32Calculator::SizeOf64(hash, key);

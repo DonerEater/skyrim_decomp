@@ -10,10 +10,12 @@
 
 class IngredientItem;
 
+// A set of pairs of ingredients, keyed by their two form ids.
 class IngredientMap
 {
 public:
-    void Function14f8c0(std::uint64_t* a_key, std::uint64_t* a_key2, std::uint64_t* a_out);  // 14f8c0
+    // Adds a_key to the set. a_lookupKey is the same key, and the last argument is not read, because a set has no values.
+    bool Function14f8c0(const std::uint64_t& a_lookupKey, const std::uint64_t& a_key, const std::uint32_t& a_noValue);  // callee at 0x14f8c0
 };
 
 extern IngredientMap g_unk20766C8;  // 20766C8

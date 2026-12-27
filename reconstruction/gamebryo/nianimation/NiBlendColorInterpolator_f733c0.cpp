@@ -1,29 +1,25 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned blend and spline code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// 0xf734f0 NiBlendColorInterpolator::Ctor
+// 0xf734f0 NiBlendColorInterpolator::NiBlendColorInterpolator(bool, std::uint8_t, float)
 // CI hash: 0xf734f0 ??0NiBlendColorInterpolator@@QEAA@_NEM@Z
-// 0xf73600 NiBlendColorInterpolator::Ctor
+// 0xf73600 NiBlendColorInterpolator::NiBlendColorInterpolator()
 // CI hash: 0xf73600 ??0NiBlendColorInterpolator@@QEAA@XZ
 // 0xf733c0 NiBlendColorInterpolator::IsEqual
 // 0xf73660 NiBlendColorInterpolator::UpdateColor
 // Adapted bodies: none
 #include "NiBlendColorInterpolator_f733c0.h"
 
-extern const NiColorA gDefaultValue;
-extern const float gInvalidTime;
-
+// Starts without a blended colour: the value is the default one and is not valid yet.
 NiBlendColorInterpolator::NiBlendColorInterpolator(bool managerControlled, std::uint8_t capacity, float weightThreshold) :
     NiBlendInterpolator(managerControlled, capacity, weightThreshold), value(gDefaultValue), valid(false)
 {
-
 }
 
 NiBlendColorInterpolator::NiBlendColorInterpolator() :
     value(gDefaultValue), valid(false)
 {
-
 }
 
 bool NiBlendColorInterpolator::IsEqual(NiObject* object)

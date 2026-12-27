@@ -65,7 +65,7 @@ void TES::Function1ab460(TESObjectCELL* a_cell)
     }
     Function1a6bf0(a_cell);
 
-    bool front = (a_cell->cellState == TESObjectCELL::kAttachRangeFirst ||
+    bool front = (a_cell->cellState == TESObjectCELL::CellState::kAttaching ||
                   a_cell->cellState == TESObjectCELL::CellState::kAttached);
     const std::uint32_t gridCount = g_uGridsToLoad * g_uGridsToLoad;
     if (!exteriorBuffer[gridCount - 1]) {

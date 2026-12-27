@@ -1,14 +1,14 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// 0xa1e5a0 Obja1e5a0::Functiona1e5a0
-// CI hash: 0xa1e5a0 ?Functiona1e5a0@Obja1e5a0@@QEAAXPEAX_KM@Z
-// Adapted bodies: none.
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; the sources named in skyrim_shared/forms/TESForm.h).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xa1e5a0 SetVolumea1e5a0
+// CI hash: 0xa1e5a0 ?SetVolumea1e5a0@@YAXPEAVVirtualMachine@Internal@BSScript@@IPEAVBGSSoundCategory@@M@Z
+// Adapted bodies: none
 #include "Obja1e5a0.h"
 
-void Obja1e5a0::Functiona1e5a0(void* a_arg1, std::uint64_t a_arg2, float a_arg3)
+// Script function: sets the volume of a category.
+void SetVolumea1e5a0(BSScript::Internal::VirtualMachine*, std::uint32_t, BGSSoundCategory* a_category, float a_volume)
 {
-    Locala1e5a0 local;
-    Calleecd48e0(&local, a_arg2 != 0 ? (a_arg2 + 0x30) : 0);
-    Calleecd4ac0(&local, a_arg3);
+    Obja1e5a0 handle(a_category);
+    handle.SetVolume(a_volume);
 }

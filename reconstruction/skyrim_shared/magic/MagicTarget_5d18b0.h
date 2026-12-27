@@ -1,31 +1,15 @@
-// Source exposure: mixed (community declarations; pinned-image observations).
+// Source exposure: mixed (pinned-image observations; community declarations; CrashLogger PDB names; permitted sibling algorithm lead).
 // Code origin: original; declarations from labelled naming sources
-// SPDX-License-Identifier: CC0-1.0
-// MagicTarget, MagicTarget::HasMagicEffectThatCausesDamage: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActiveEffect, EffectNode, DamageVisitor, remaining members: STANDIN GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// DamageVisitor, Accept, found: STANDIN GUESS(low)
+// MagicTarget, EffectVisitor, VisitEffects: declared and labelled in MagicTarget_5d1400.h
 #pragma once
-#include <cstdint>
+#include "MagicTarget_5d1400.h"
 
-struct ActiveEffect;
-struct EffectNode { ActiveEffect* effect; EffectNode* next; };
-class DamageVisitor
+// Looks for an effect that does damage.
+class DamageVisitor : public EffectVisitor
 {
 public:
-    virtual ~DamageVisitor() {}
-    virtual std::uint32_t Accept(ActiveEffect*);
+    std::uint32_t Accept(ActiveEffect* effect) override;
     bool found = false;
-};
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual EffectNode* GetActiveEffectList();
-    void VisitEffects(DamageVisitor& visitor);
-    bool HasMagicEffectThatCausesDamage();
 };

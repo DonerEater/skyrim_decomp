@@ -1,11 +1,13 @@
-// Source exposure: mixed (the pinned image listing; community declarations through GMemoryHeap.h).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; community declarations and bodies).
+// Code origin: original reconstruction from the pinned image listing; the hash table is adapted from CommonLibSSE-NG (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HandleOwnerd07300, HandleOwnerdb4bb0, HandleOwnerde7d80, HandleOwnerde7e60, HandleOwnere5a3a0: GUESS(low) STANDIN; what each object is for is not known
 // HandleKeyd7bcc0, HandleValued7bcc0, HandleKeyde7450, HandleValuede7450, HandleKeye346b0, HandleValuee346b0, HandleKeye34980, HandleValuee34980, HandleKeye5b230, HandleValuee5b230: GUESS(low) STANDIN; the two halves of each table's entries
 // GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in GMemoryHeap.h
-// StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore, HandleTable, HandleTable::Clear, Table, HandleEntry, GetEntry, IsEmpty: GUESS(low) STANDIN
-// handle, kFlagMask, kEmpty, size, refCount, table, next, hash, key, value, entryCount, sizeMask, handleBits: GUESS(low)
+// StringData, StringHandle, StringHandle::GetData, OwnerCore, LargeOwnerCore, GetEntry: GUESS(low) STANDIN
+// HandleTable, HandleTable::Clear, Table, table, entryCount, sizeMask, HandleEntry, HandleEntry::Clear, IsEmpty, nextInChain, hashValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GHashSetBase and GHashsetCachedEntry there
+// Adapted bodies: HandleTable::Clear, HandleEntry::Clear and HandleEntry::IsEmpty, from GHashSetBase::Clear, GHashsetCachedEntry::Clear and GHashsetCachedEntry::IsEmpty, CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
+// handle, kFlagMask, kEmpty, size, refCount, key, value, handleBits: GUESS(low)
 // unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, data, more: GUESS(low)
 #pragma once
 
@@ -141,19 +143,19 @@ private:
     {
         static constexpr std::ptrdiff_t kEmpty = -2;
 
-        bool IsEmpty() const { return next == kEmpty; }
+        bool IsEmpty() const { return nextInChain == kEmpty; }
 
         void Clear()
         {
             key.~Key();
             value.~Value();
-            next = kEmpty;
+            nextInChain = kEmpty;
         }
 
-        std::ptrdiff_t next;   // 00, the next entry of the chain
-        std::size_t    hash;   // 08
-        Key            key;    // 10
-        Value          value;  // 18
+        std::ptrdiff_t nextInChain;  // 00
+        std::size_t    hashValue;    // 08
+        Key            key;          // 10
+        Value          value;        // 18
     };
 
     struct Table

@@ -1,19 +1,15 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// 0x13e5fe0 Obj13e5fe0::Function13e5fe0
-// CI hash: 0x13e5fe0 ?Function13e5fe0@Obj13e5fe0@@QEAAXPEAX_K@Z
-// Adapted bodies: none.
+// Source exposure: mixed (the pinned image listing; through UrlText_13e5980.h, the sources named there).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x13e5fe0 Obj13e5fe0::AddParameter
+// CI hash: 0x13e5fe0 ?AddParameter@Obj13e5fe0@@QEAAXPEBD0@Z
+// Adapted bodies: none
 #include "Obj13e5fe0.h"
 
-void Obj13e5fe0::Function13e5fe0(void* a_arg1, std::uint64_t a_arg2)
+// Writes the name, then the value.
+void Obj13e5fe0::AddParameter(const char* a_name, const char* a_value)
 {
-    if (a_arg2 != 0)
-    {
-        const auto result = Callee13e5ee0();
-        if (result != 0)
-        {
-            Callee13e5e30(this, a_arg2);
-        }
+    if (a_value && StartParameter13e5ee0(a_name)) {
+        AppendEscaped13e5e30(a_value);
     }
 }

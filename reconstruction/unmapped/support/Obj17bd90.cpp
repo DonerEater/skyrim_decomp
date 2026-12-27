@@ -1,27 +1,23 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// 0x17bd90 Obj17bd90::Assign
-// CI hash: 0x17bd90 ??4Obj17bd90@@QEAAAEAU0@PEAUTarget17bd90@@@Z
-// Adapted bodies: none.
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations).
+// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x17bd90 Obj17bd90::operator=
+// CI hash: 0x17bd90 ??4Obj17bd90@@QEAAAEAV0@PEAVActorCause@@@Z
+// Adapted bodies: none
 #include "Obj17bd90.h"
-#include <intrin.h>
 
-Obj17bd90& Obj17bd90::Assign(Target17bd90* a_rhs)
+// Takes a count of the new cause before the old one is given back.
+Obj17bd90& Obj17bd90::operator=(ActorCause* a_cause)
 {
-    Target17bd90* rhs = a_rhs;
-    Target17bd90* old = unk00;
-    if (old != rhs)
-    {
-        if (rhs != nullptr)
-        {
-            // Atomic reference-count update via interlocked intrinsic.
-            _InterlockedIncrement(&rhs->unk14);
+    ActorCause* const old = cause;
+    if (old != a_cause) {
+        if (a_cause) {
+            // the count is shared between threads
+            _InterlockedIncrement(&a_cause->refCount);
         }
-        unk00 = rhs;
-        if (old != nullptr)
-        {
-            old->Release17bd90();
+        cause = a_cause;
+        if (old) {
+            old->Release441f30();
         }
     }
     return *this;

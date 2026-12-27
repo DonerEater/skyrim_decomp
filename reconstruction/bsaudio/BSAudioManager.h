@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, community names and sibling source).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; the anonymous Fallout 4 sibling, for one method).
 // Code origin: original declarations and the labelled sibling method.
 // Sibling source: fo4-private@1b765c70 src/BSAudio/BSAudioManager.cpp:75
 // BSAudioManager::QPlatformInstance: SIBLING(fo4-private@1b765c70, author-permission)

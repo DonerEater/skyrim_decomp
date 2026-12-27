@@ -1,21 +1,19 @@
-// Source exposure: binary-analysis (pinned image listing and CrashLogger PDB name map).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // BSTCommonScrapHeapMessageQueue_BSPackedTask_::Func7: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTCommonScrapHeapMessageQueue_BSPackedTask_, PackedTask6628a0, TaskNode6628a0, FreeTaskNode6628a0, payload, next, task, unk00, heap, head: GUESS(low)
+// BSPackedTask: declared and labelled in bscore/TaskQueueInterface_668030.h
+// BSTCommonScrapHeapMessageQueue_BSPackedTask_, TaskNode6628a0, FreeTaskNode6628a0, next, task, unk00, heap, head: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct PackedTask6628a0 {
-    std::uint8_t payload[0x80];
-};
-static_assert(sizeof(PackedTask6628a0) == 0x80, "PackedTask6628a0 size");
+#include "../../bscore/TaskQueueInterface_668030.h"
 
 struct TaskNode6628a0 {
     TaskNode6628a0*  next;  // 00
-    PackedTask6628a0 task;  // 08
+    BSPackedTask      task;  // 08
 };
 static_assert(offsetof(TaskNode6628a0, task) == 0x8, "TaskNode6628a0::task");
 
@@ -24,7 +22,7 @@ void FreeTaskNode6628a0(void* a_heap, TaskNode6628a0* a_node);  // callee at 0xc
 class BSTCommonScrapHeapMessageQueue_BSPackedTask_
 {
 public:
-    bool Func7(PackedTask6628a0* a_out);  // compared: 0x6628a0
+    bool Func7(BSPackedTask* a_out);  // compared: 0x6628a0
 
     std::uint8_t    unk00[0x10];
     void*           heap;         // 10

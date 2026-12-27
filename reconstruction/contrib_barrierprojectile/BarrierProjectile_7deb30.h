@@ -1,7 +1,7 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack; CrashLogger PDB names).
+// Source exposure: mixed (community declarations; the pinned image listing; CrashLogger PDB names; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: shared header declarations/TESForm.h for TESForm.
+// Base form: shared header skyrim_shared/forms/TESForm.h for TESForm.
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BarrierProjectile: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject, DeleteThis, refCount, BSHandleRefObject, BSAnimationGraphEvent, BSTEventSink, ProcessEvent, IAnimationGraphManagerHolder, Unk01, TESObjectREFR, unk40, Projectile, unkA0, BSTArrayAllocator, BSTArraySize, data, capacity, size, unk04, CollisionDataArray, collisionData, width, unk1E4, BarrierProjectile, g_barrierWidthScale: GUESS(low)
@@ -9,7 +9,7 @@
 
 #include <cstdint>
 #include <cstddef>
-#include "declarations/TESForm.h"
+#include "skyrim_shared/forms/TESForm.h"
 
 class NiRefObject
 {

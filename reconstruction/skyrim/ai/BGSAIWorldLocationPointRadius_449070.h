@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// BGSAIWorldLocationPointRadius, BGSAIWorldLocationPointRadius::sub_1403E6F20, unk08, unk18, unk20, unk28, unk2C, unk30, unk31: GUESS(low)
+// BGSAIWorldLocationPointRadius, BGSAIWorldLocationPointRadius::sub_1403E6F20, unk00, center, unk14, unk18, unk20, unk28, unk2C, unk30, unk31: GUESS(low)
 // ReadA_639f00, ReadB_639b00: GUESS(low); callees of the compared body
 #pragma once
 
@@ -13,15 +13,22 @@ extern "C" {
     void __cdecl ReadB_639b00(void* stream, void* value, std::uint32_t zero);
 }
 
+// A point in the world.
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+
 class BGSAIWorldLocationPointRadius
 {
 public:
     void sub_1403E6F20(void* stream);
 
-private:
-    std::uint8_t unk00[0x8];
-    std::uint8_t unk08[0xC];  // 08
-    std::uint8_t unk14[0x4];  // 14
+    void* unk00;              // 00; the table of the class
+    NiPoint3 center;          // 08
+    std::uint32_t unk14;      // 14
     void* unk18;              // 18
     void* unk20;              // 20
     std::uint32_t unk28;      // 28

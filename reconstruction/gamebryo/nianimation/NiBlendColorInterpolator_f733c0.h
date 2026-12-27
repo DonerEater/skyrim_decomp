@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned blend and spline code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendColorInterpolator: EXE_RTTI
@@ -19,3 +19,6 @@ private:
     NiColorA value;
     bool valid;
 };
+
+extern const NiColorA gDefaultValue;
+extern const float    gInvalidTime;

@@ -1,7 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// EntryD062c0, nextInChain, key, TableD062c0, entryCount, sizeMask, HashSetD062c0, table, GetEntry, FindIndexCore, Find: GUESS(low) STANDIN
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and bodies).
+// Code origin: adapted from the CommonLibSSE-NG hash set (MIT), checked against the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// EntryD062c0, TableD062c0, HashSetD062c0, GetEntry: GUESS(low) STANDIN
+// nextInChain, key, entryCount, sizeMask, table, FindIndexCore, Find: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GHashSetBase and its entry there
+// Adapted bodies: FindIndexCore and Find, from GHashSetBase::FindIndexCore and GHashSetBase::Get, CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 #pragma once
 
 #include <cstdint>
@@ -14,7 +16,7 @@ struct EntryD062c0
 
 struct TableD062c0
 {
-    std::uint64_t entryCount; // 0x00
+    std::uint64_t entryCount; // 0x00, not read here
     std::uint64_t sizeMask;   // 0x08
 };
 

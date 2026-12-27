@@ -1,11 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing and its RTTI).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// 0xf3bce0 NiHalfSpaceBV::Functionf3bce0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0xf3bce0 NiHalfSpaceBV::Create
+// CI hash: 0xf3bce0 ?Create@NiHalfSpaceBV@@SAPEAV1@PEAX@Z
 // Adapted bodies: none
 #include "NiHalfSpaceBV_f3bce0.h"
 
-NiHalfSpaceBV* NiHalfSpaceBV::Functionf3bce0(NiHalfSpaceBV* a_other)
+// Makes a volume from the default plane.
+NiHalfSpaceBV* NiHalfSpaceBV::Create(void*)
 {
-    return new NiHalfSpaceBV(&Unk_331c458, &Unk_20ced58);
+    return new NiHalfSpaceBV(g_point331c458, g_direction20ced58);
 }
